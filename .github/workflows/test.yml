@@ -21,8 +21,10 @@ jobs:
         run: uv sync --locked
       - name: 오프라인 재생(모델 없음)
         run: make demo-offline UV=uv
-      - name: 기대 판정 대조
-        run: uv run --no-sync agent-core verify --strict
+      - name: 기대 판정 대조(방금 만든 오프라인 재생 기록, 하나라도 틀리면 실패)
+        run: AGENT_CORE_OUT=out/local-run uv run --no-sync agent-core verify --strict
+      - name: 커밋된 실행 기록 지표 출력
+        run: uv run --no-sync agent-core verify
       - name: pytest 와 커버리지
         run: make test UV=uv
       - uses: actions/upload-artifact@v4

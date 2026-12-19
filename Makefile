@@ -105,7 +105,8 @@ GITLEAKS_SHA256_darwin_arm64 := b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607
 GITLEAKS_SHA256_linux_x64 := 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
 GL_PLATFORM := $(shell uname -s | tr A-Z a-z)_$(shell uname -m | sed -e 's/x86_64/x64/' -e 's/aarch64/arm64/')
 GITLEAKS ?= $(shell command -v gitleaks 2>/dev/null || echo .tools/gitleaks)
-UVX := $(dir $(UV))uvx
+# UV 가 경로 없이 이름만(uv) 오면 PATH 의 uvx 를 쓴다
+UVX := $(if $(findstring /,$(UV)),$(dir $(UV))uvx,uvx)
 BANDIT := $(UVX) bandit@1.9.4
 PIP_AUDIT := $(UVX) pip-audit@2.10.1
 SEMGREP := $(UVX) semgrep@1.190.0

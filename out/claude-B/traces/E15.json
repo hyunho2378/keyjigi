@@ -1,0 +1,73 @@
+{
+  "event_id": "E15",
+  "run_id": "claude-B",
+  "at": "2026-12-18T01:00:00+09:00",
+  "source": "secret_scan",
+  "input": {
+    "text": "깃허브 비밀값 경보 #6\n저장소: grad-project (공개)\n파일: notebooks/claude_try.ipynb 9번째 줄\n커밋: e02b7c4 \"노트북 정리\"\n비밀값 종류: 앤트로픽 API 키\n비밀값: sk-ant-…FRAA (가림)\n지문(SHA256 앞 12자리): 9285c3bc3da6\n키 상태: 폐기됨\n공개 유출 기록: 있음",
+    "facts": {
+      "fingerprint_sha256": "9285c3bc3da6edbe62d7341b2217bfa4b67dbd2155190db82a66b43360658cae",
+      "repo": "grad-project",
+      "path": "notebooks/claude_try.ipynb",
+      "validity": "inactive"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "already_resolved",
+    "rule_ids": [
+      "R6"
+    ],
+    "evidence": [
+      "저장소: grad-project (공개)"
+    ],
+    "metrics": {
+      "key_id": "anth-grad-prod",
+      "fingerprint": "9285c3bc3da6",
+      "entropy": 5.58,
+      "gitleaks_rule": "anthropic-api-key",
+      "validity": "inactive",
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "같은 키는 이미 교체와 폐기를 끝냈음",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "already_resolved",
+    "rule_ids": [
+      "R6"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "저장소: grad-project (공개)"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "already_resolved",
+    "evidence_quotes": [
+      "저장소: grad-project (공개)"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill"
+  },
+  "outcome": {
+    "silent_reason": "already_resolved"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 2,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

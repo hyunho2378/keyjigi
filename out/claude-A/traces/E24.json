@@ -1,0 +1,171 @@
+{
+  "event_id": "E24",
+  "run_id": "claude-A",
+  "at": "2026-12-18T21:30:00+09:00",
+  "source": "alert_tick",
+  "input": {
+    "text": "미조치 타이머 점검: gemini-grad 키 비용 경보\n키: gemini-grad\n경보 받은 지: 12시간 30분\n점검 시각: 2026-12-18 21:30",
+    "facts": {
+      "alert_item": "gcp:anomaly:gemini-grad",
+      "checked_at": "2026-12-18T21:30:00+09:00"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "inaction_timeout",
+    "rule_ids": [
+      "R13",
+      "R7"
+    ],
+    "evidence": [
+      "경보 받은 지: 12시간 30분"
+    ],
+    "metrics": {
+      "key_id": "gemini-grad",
+      "inaction_hours": 12,
+      "opened_at": "2026-12-18T09:00:00+09:00",
+      "elapsed_hours": 12.5,
+      "risk": "normal"
+    },
+    "action_kind": "revoke_key",
+    "outputs": [
+      "runbook_emergency"
+    ],
+    "llm": true,
+    "explain": "경보 12.5시간째 미조치(기준 12시간)",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "tick:gcp:anomaly:gemini-grad:2",
+        "issue_key": "key:gemini-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-grad"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "inaction_timeout",
+        "evidence_quotes": [
+          "경보 받은 지: 12시간 30분"
+        ],
+        "draft": "오늘 오전 9시에 Google Cloud가 gemini-grad 키(구글 Gemini, 끝자리 JnRS)의 비용 이상을 알렸는데, 12시간 30분이 지나도록 아직 아무 조치가 없습니다. 지금은 스타트업 크레딧이 비용을 흡수해 카드 청구는 0원이지만, 그대로 두면 크레딧이 계속 녹을 수 있습니다. 이 키를 폐기하고 내 컴퓨터(.env)와 GitHub Actions에 있는 값을 새 키로 바꾸도록 승인해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "inaction_timeout",
+    "evidence_quotes": [
+      "경보 받은 지: 12시간 30분"
+    ],
+    "draft": "오늘 오전 9시에 Google Cloud가 gemini-grad 키(구글 Gemini, 끝자리 JnRS)의 비용 이상을 알렸는데, 12시간 30분이 지나도록 아직 아무 조치가 없습니다. 지금은 스타트업 크레딧이 비용을 흡수해 카드 청구는 0원이지만, 그대로 두면 크레딧이 계속 녹을 수 있습니다. 이 키를 폐기하고 내 컴퓨터(.env)와 GitHub Actions에 있는 값을 새 키로 바꾸도록 승인해 주세요."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "경보 받은 지: 12시간 30분"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "inaction_timeout",
+    "evidence_quotes": [
+      "경보 받은 지: 12시간 30분"
+    ],
+    "evidence_source": "llm",
+    "draft": "오늘 오전 9시에 구글 Cloud가 gemini-grad 키(구글 Gemini, 끝자리 JnRS)의 비용 이상을 알렸는데, 12시간 30분이 지나도록 아직 아무 조치가 없습니다. 지금은 스타트업 크레딧이 비용을 흡수해 카드 청구는 0원이지만, 그대로 두면 크레딧이 계속 녹을 수 있습니다. 이 키를 폐기하고 내 컴퓨터(.env)와 깃허브 Actions에 있는 값을 새 키로 바꾸도록 승인해 주세요."
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "approve",
+    "executed": [
+      {
+        "status": "sent",
+        "tool": "revoke_key",
+        "idempotency_key": "key:gemini-grad:revoke_key:d6c2afca2821",
+        "args": {
+          "provider": "구글",
+          "key_id": "gemini-grad",
+          "reason": "다른 도구가 낸 비용 경보가 기준 시간 넘게 조치되지 않음"
+        }
+      }
+    ],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(gemini-grad)",
+      "path": "deliverables/E24_runbook_gemini-grad.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 15469,
+  "principles_applied": [],
+  "similar_cases": [
+    {
+      "event_id": "E17",
+      "at": "2026-12-17T17:00:00+09:00",
+      "summary": "사용량 스냅샷(오픈AI), 1시간 1,200원(평소 150원)",
+      "reason_code": "job_overrun",
+      "tool": "set_spend_limit",
+      "human": "edit",
+      "human_reason": "",
+      "outcome": "edited_and_sent"
+    },
+    {
+      "event_id": "E18",
+      "at": "2026-12-17T10:00:00+09:00",
+      "summary": "모델 폐기 공지(앤트로픽)",
+      "reason_code": "model_retired",
+      "tool": "create_pr",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    },
+    {
+      "event_id": "E08",
+      "at": "2026-12-16T11:00:00+09:00",
+      "summary": "깃허브 비밀값 경보 #5",
+      "reason_code": "exposed_active",
+      "tool": "revoke_key",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    }
+  ],
+  "learning": null,
+  "threads": {
+    "case": "8374ffac-5d8c-5678-8d76-eb66f09b182d",
+    "act": "0a3dba39-61c5-536d-bd76-35fece8fa41b"
+  }
+}

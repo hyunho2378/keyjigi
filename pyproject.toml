@@ -1,0 +1,38 @@
+[project]
+name = "agent-core"
+version = "0.1.0"
+description = "Topic-agnostic proactive agent core (Deep Agents)"
+authors = [
+    { name = "로캐모아(hyunho2378)" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "deepagents==0.7.53",
+    "fastapi==0.168.3",
+    "langchain-anthropic==1.9.1",
+    "langchain-ollama==1.2.0",
+    "langchain-openai==1.8.11",
+    "langgraph-checkpoint-sqlite==3.2.0",
+    "python-dotenv==1.2.4",
+    "pyyaml==6.0.5",
+    "uvicorn==0.58.0",
+]
+
+[project.scripts]
+agent-core = "agent_core:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "hypothesis==6.151.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+filterwarnings = ["ignore::FutureWarning", "ignore::DeprecationWarning"]

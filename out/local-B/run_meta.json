@@ -1,0 +1,13 @@
+{
+  "run_id": "local-B",
+  "profile": "B",
+  "profile_name": "서연",
+  "mode": "local",
+  "model": "ollama:gpt-oss:20b",
+  "domain": "apikey_guard",
+  "events": 28,
+  "tracing": false,
+  "started_at": "2026-12-19T16:37:36+09:00",
+  "finished_at": "2026-12-19T16:41:15+09:00",
+  "elapsed_s": 218.3
+}

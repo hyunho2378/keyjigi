@@ -1,0 +1,155 @@
+{
+  "event_id": "C03",
+  "run_id": "claude-A-trace",
+  "at": "2026-12-16T09:00:00+09:00",
+  "source": "platform_notice",
+  "input": {
+    "text": "메일: Railway 보안 공지\n보낸 곳: security@railway.com\n제목: Railway 보안 사고 공지와 비밀값 교체 권고\n\nRailway 일부 서비스 환경변수가 외부에 노출되었을 수 있습니다. 모든 고객은 Railway 환경변수에 저장한 API 키와 비밀값을 교체해 주세요.",
+    "facts": {
+      "platform": "railway",
+      "subject": "Railway 보안 사고 공지와 비밀값 교체 권고"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "platform_notice",
+    "rule_ids": [
+      "R12"
+    ],
+    "evidence": [
+      "제목: Railway 보안 사고 공지와 비밀값 교체 권고"
+    ],
+    "metrics": {
+      "platform": "railway",
+      "my_keys_there": [
+        "gemini-prod",
+        "anth-grad-prod"
+      ],
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "Railway에 내 키 2개, 비용 이상 시 개입 근거로 씀",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "mail:railway-2026-12-16"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "platform:railway"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "anth-grad-prod"
+      }
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "source": "platform_notice"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "platform_notice",
+        "action": "none",
+        "evidence_quotes": [
+          "Railway 일부 서비스 환경변수가 외부에 노출되었을 수 있습니다. 모든 고객은 Railway 환경변수에 저장한 API 키와 비밀값을 교체해 주세요.",
+          "키 gemini-prod: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ZfcW, 평소 1시간 300원, 평소 하루 3,000원",
+          "키 anth-grad-prod: 앤트로픽, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 FRAA, 평소 1시간 800원, 평소 하루 6,000원"
+        ],
+        "rationale": "Railway 공지는 노출 가능성만 말하고 두 키에 비정상 사용 기록이 없으며 시연(1월 20일)과 마감(2월 10일)도 멀어서, 원칙에 따라 지금 깨우지 않고 아침 요약에 교체 권고로 넣는다.",
+        "draft": "Railway가 환경변수가 외부에 노출됐을 수 있다며 비밀값 교체를 권고했습니다. Railway에 저장된 gemini-prod(구글, 끝 ZfcW)와 anth-grad-prod(앤트로픽, 끝 FRAA)는 지금까지 비정상 사용 기록이 없지만, 오늘 안에 두 키를 새로 발급해 바꾸고 anth-grad-prod는 GitHub Actions 비밀값도 함께 바꿔 주세요.",
+        "limit_krw": "",
+        "steps": [],
+        "target_files": []
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "platform_notice",
+    "action": "none",
+    "evidence_quotes": [
+      "Railway 일부 서비스 환경변수가 외부에 노출되었을 수 있습니다. 모든 고객은 Railway 환경변수에 저장한 API 키와 비밀값을 교체해 주세요.",
+      "키 gemini-prod: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ZfcW, 평소 1시간 300원, 평소 하루 3,000원",
+      "키 anth-grad-prod: 앤트로픽, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 FRAA, 평소 1시간 800원, 평소 하루 6,000원"
+    ],
+    "rationale": "Railway 공지는 노출 가능성만 말하고 두 키에 비정상 사용 기록이 없으며 시연(1월 20일)과 마감(2월 10일)도 멀어서, 원칙에 따라 지금 깨우지 않고 아침 요약에 교체 권고로 넣는다.",
+    "draft": "Railway가 환경변수가 외부에 노출됐을 수 있다며 비밀값 교체를 권고했습니다. Railway에 저장된 gemini-prod(구글, 끝 ZfcW)와 anth-grad-prod(앤트로픽, 끝 FRAA)는 지금까지 비정상 사용 기록이 없지만, 오늘 안에 두 키를 새로 발급해 바꾸고 anth-grad-prod는 GitHub Actions 비밀값도 함께 바꿔 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": []
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "Railway 일부 서비스 환경변수가 외부에 노출되었을 수 있습니다. 모든 고객은 Railway 환경변수에 저장한 API 키와 비밀값을 교체해 주세요.",
+    "키 gemini-prod: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ZfcW, 평소 1시간 300원, 평소 하루 3,000원",
+    "키 anth-grad-prod: 앤트로픽, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 FRAA, 평소 1시간 800원, 평소 하루 6,000원",
+    "제목: Railway 보안 사고 공지와 비밀값 교체 권고"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "platform_notice",
+    "evidence_quotes": [
+      "Railway 일부 서비스 환경변수가 외부에 노출되었을 수 있습니다. 모든 고객은 Railway 환경변수에 저장한 API 키와 비밀값을 교체해 주세요.",
+      "키 gemini-prod: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ZfcW, 평소 1시간 300원, 평소 하루 3,000원",
+      "키 anth-grad-prod: 앤트로픽, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 FRAA, 평소 1시간 800원, 평소 하루 6,000원",
+      "제목: Railway 보안 사고 공지와 비밀값 교체 권고"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "Railway가 환경변수가 외부에 노출됐을 수 있다며 비밀값 교체를 권고했습니다. Railway에 저장된 gemini-prod(구글, 끝 ZfcW)와 anth-grad-prod(앤트로픽, 끝 FRAA)는 지금까지 비정상 사용 기록이 없지만, 오늘 안에 두 키를 새로 발급해 바꾸고 anth-grad-prod는 깃허브 Actions 비밀값도 함께 바꿔 주세요."
+  },
+  "outcome": {
+    "hold_reason": "Railway가 환경변수가 외부에 노출됐을 수 있다며 비밀값 교체를 권고했습니다. Railway에 저장된 gemini-prod(구글, 끝 ZfcW)와 anth-grad-prod(앤트로픽, 끝 FRAA)는 지금까지 비정상 사용 기록이 없지만, 오늘 안에 두 키를 새로 발급해 바꾸고 anth-grad-prod는 깃허브 Actions 비밀값도 함께 바꿔 주세요."
+  },
+  "outputs": [],
+  "langsmith_trace_id": "01a28f97-3188-7a05-8960-af63d73579e8",
+  "elapsed_ms": 17847,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "case": "bdc08ada-b2e9-5d7d-bfc9-2f4d682a762f"
+  }
+}

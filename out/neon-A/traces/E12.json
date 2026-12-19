@@ -1,0 +1,144 @@
+{
+  "event_id": "E12",
+  "run_id": "neon-A",
+  "at": "2026-12-16T22:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(오픈AI)\n키: openai-grad (끝 4자리 k_YQ)\n구간: 2026-12-16 21:00~22:00\n1시간 비용: 400원\n요청 수: 260건\n모델별: gpt-6-luna 400원\n오늘 누적 비용: 6,000원\n이번 달 누적 비용: 27,000원\n내 서버 요청 수(같은 구간): 40건",
+    "facts": {
+      "key_id": "openai-grad",
+      "window_start": "2026-12-16T21:00:00+09:00",
+      "hour_cost_krw": "400"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "rule_ids": [
+      "R10"
+    ],
+    "evidence": [
+      "1시간 비용: 400원",
+      "오늘 누적 비용: 6,000원"
+    ],
+    "metrics": {
+      "key_id": "openai-grad",
+      "hour_cost_krw": 400,
+      "usual_hour_krw": 150,
+      "ratio": 2.7,
+      "day_to_date_krw": 6000,
+      "usual_day_krw": 2000,
+      "day_ratio": 3.0,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 40,
+      "scheduled_job_now": false,
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "평소보다 늘었지만 즉시 알림 기준 아래, 아침 요약",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:openai-grad:2026-12-16T21",
+        "issue_key": "key:openai-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:openai-grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "cost_rising",
+        "evidence_quotes": [
+          "1시간 비용: 400원",
+          "오늘 누적 비용: 6,000원"
+        ],
+        "draft": "오픈AI openai-grad 키의 1시간 비용이 400원(평소 대비 2.7배), 오늘 누적 비용이 6,000원(평소 하루 대비 3배)으로 평소보다 늘어났으니 사용 내역과 월 예산 추이를 확인해 보세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "evidence_quotes": [
+      "1시간 비용: 400원",
+      "오늘 누적 비용: 6,000원"
+    ],
+    "draft": "오픈AI openai-grad 키의 1시간 비용이 400원(평소 대비 2.7배), 오늘 누적 비용이 6,000원(평소 하루 대비 3배)으로 평소보다 늘어났으니 사용 내역과 월 예산 추이를 확인해 보세요."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 400원",
+    "오늘 누적 비용: 6,000원"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "evidence_quotes": [
+      "1시간 비용: 400원",
+      "오늘 누적 비용: 6,000원"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "held_reason": "오픈AI openai-grad 키의 1시간 비용이 400원(평소 대비 2.7배), 오늘 누적 비용이 6,000원(평소 하루 대비 3배)으로 평소보다 늘어났으니 사용 내역과 월 예산 추이를 확인해 보세요."
+  },
+  "outcome": {
+    "hold_reason": "오픈AI openai-grad 키의 1시간 비용이 400원(평소 대비 2.7배), 오늘 누적 비용이 6,000원(평소 하루 대비 3배)으로 평소보다 늘어났으니 사용 내역과 월 예산 추이를 확인해 보세요."
+  },
+  "outputs": [
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(openai-grad)",
+      "path": "deliverables/E12_cost_openai-grad.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 30951
+}

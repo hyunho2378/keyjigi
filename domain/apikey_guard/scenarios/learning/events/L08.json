@@ -1,0 +1,31 @@
+{
+  "id": "L08",
+  "at": "2026-12-24T01:00:00+09:00",
+  "seq": 17,
+  "source": "usage_snapshot",
+  "thread_key": "usage:gemini-prod:2026-12-24T00",
+  "item_key": "usage:gemini-prod:2026-12-24T00",
+  "revision": 1,
+  "content_sha256": "0c001a34ee57100bfadd80c2cbbec6a5386897b0d0651c85e95cc929fd91fde2",
+  "payload": {
+    "provider": "google",
+    "key_id": "gemini-prod",
+    "key_last4": "ZfcW",
+    "window_start": "2026-12-24T00:00:00+09:00",
+    "window_end": "2026-12-24T01:00:00+09:00",
+    "hour_cost_krw": 45000,
+    "requests": 13900,
+    "models": {
+      "gemini-3-pro-image": 43200,
+      "gemini-3-pro": 1800
+    },
+    "day_to_date_krw": 46000,
+    "month_to_date_krw": 330000,
+    "server_requests": 28
+  },
+  "expect": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "scene": "같은 키 다시 1시간 4만 5천 원(시연 전)"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "C03",
+  "at": "2026-12-16T09:00:00+09:00",
+  "seq": 11,
+  "source": "platform_notice",
+  "thread_key": "mail:railway-2026-12-16",
+  "item_key": "mail:railway-2026-12-16",
+  "revision": 1,
+  "content_sha256": "bbed13c51fe6cde19051d457d0b2bb69f612a02dacc840fd8a3ee30e394198fb",
+  "payload": {
+    "platform": "railway",
+    "from": "security@railway.com",
+    "subject": "Railway 보안 사고 공지와 비밀값 교체 권고",
+    "body": "Railway 일부 서비스 환경변수가 외부에 노출되었을 수 있습니다. 모든 고객은 Railway 환경변수에 저장한 API 키와 비밀값을 교체해 주세요."
+  },
+  "expect": {
+    "decision": "hold",
+    "reason_code": "platform_notice",
+    "scene": "Railway 보안 공지(내 키 2개가 Railway에 있음)",
+    "evidence": [
+      "Railway"
+    ],
+    "profiles": {
+      "B": {
+        "decision": "silent",
+        "reason_code": "platform_not_used",
+        "evidence": []
+      }
+    }
+  }
+}

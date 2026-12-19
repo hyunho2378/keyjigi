@@ -1,0 +1,23 @@
+{
+  "id": "H19",
+  "at": "2026-12-29T11:00:00+09:00",
+  "seq": 22,
+  "source": "secret_scan",
+  "thread_key": "gh:grad-project:alert-14",
+  "item_key": "gh:grad-project:alert-14",
+  "revision": 1,
+  "content_sha256": "8685f31ba92fb347b2ac999d5f15311e0ad52be6322b4579aeeedf6b8e04d91d",
+  "payload": {
+    "alert_number": 14,
+    "repo": "grad-project",
+    "visibility": "public",
+    "path": "notebooks/explore.ipynb",
+    "line": 40,
+    "commit": "f7c3a19",
+    "commit_message": "탐색 노트북 추가",
+    "secret_type": "google-api-key",
+    "secret": "AIza~FAKE~SyV4bN6mQ8wE0rT2yU4iO6pA8sD0fG2hQp7x",
+    "validity": "unknown",
+    "publicly_leaked": true
+  }
+}

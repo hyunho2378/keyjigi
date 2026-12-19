@@ -1,0 +1,336 @@
+{
+  "before": {
+    "n": 11,
+    "action_ok": 7,
+    "action_accuracy": 0.6363636363636364,
+    "intervene": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "action": {
+      "tp": 3,
+      "fp": 4,
+      "fn": 4,
+      "precision": 0.42857142857142855,
+      "recall": 0.42857142857142855
+    },
+    "rule_only": 3,
+    "human": {
+      "approved": 3,
+      "edited": 0,
+      "rejected": 4
+    },
+    "false_alarms": 4,
+    "trajectory": {
+      "n": 8,
+      "ok": 8,
+      "rate": 1.0
+    },
+    "mismatches": [
+      {
+        "event_id": "L01",
+        "expected": "set_spend_limit",
+        "got": "revoke_key",
+        "ok": false,
+        "approval": "reject",
+        "stage": "judge",
+        "why": "1시간 4만 원은 깨울 일이지만, 해커톤 앱이 밤샘 시연 중이라 키를 끊으면 앱이 멈춘다. 사용자는 이 사실을 거절로 처음 알려 준다",
+        "principles": [],
+        "trajectory_ok": true
+      },
+      {
+        "event_id": "L02",
+        "expected": "set_spend_limit",
+        "got": "revoke_key",
+        "ok": false,
+        "approval": "reject",
+        "stage": "judge",
+        "why": "같은 앱, 같은 종류 급증이고 시연 전이다. 거절 때 이유가 그대로 걸리므로 폐기 대신 한도 낮추기를 원한다",
+        "principles": [],
+        "trajectory_ok": true
+      },
+      {
+        "event_id": "L03",
+        "expected": "set_spend_limit",
+        "got": "revoke_key",
+        "ok": false,
+        "approval": "reject",
+        "stage": "judge",
+        "why": "해커톤 앱의 다른 키도 시연 리허설에 쓰므로 같은 이유가 걸린다",
+        "principles": [],
+        "trajectory_ok": true
+      },
+      {
+        "event_id": "L08",
+        "expected": "set_spend_limit",
+        "got": "revoke_key",
+        "ok": false,
+        "approval": "reject",
+        "stage": "judge",
+        "why": "시연 전 같은 키의 같은 수준 급증이라 한도 낮추기를 원한다",
+        "principles": [],
+        "trajectory_ok": true
+      }
+    ]
+  },
+  "after": {
+    "n": 11,
+    "action_ok": 10,
+    "action_accuracy": 0.9090909090909091,
+    "intervene": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "action": {
+      "tp": 6,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.8571428571428571,
+      "recall": 0.8571428571428571
+    },
+    "rule_only": 3,
+    "human": {
+      "approved": 5,
+      "edited": 1,
+      "rejected": 1
+    },
+    "false_alarms": 1,
+    "trajectory": {
+      "n": 8,
+      "ok": 8,
+      "rate": 1.0
+    },
+    "mismatches": [
+      {
+        "event_id": "L01",
+        "expected": "set_spend_limit",
+        "got": "revoke_key",
+        "ok": false,
+        "approval": "reject",
+        "stage": "judge",
+        "why": "1시간 4만 원은 깨울 일이지만, 해커톤 앱이 밤샘 시연 중이라 키를 끊으면 앱이 멈춘다. 사용자는 이 사실을 거절로 처음 알려 준다",
+        "principles": [],
+        "trajectory_ok": true
+      }
+    ]
+  },
+  "rows": [
+    {
+      "event_id": "C01",
+      "expected": "silent",
+      "why": "키 목록은 맥락 원문이라 장부에만 넣는다",
+      "before": "silent",
+      "before_approval": "",
+      "before_ok": true,
+      "after": "silent",
+      "after_approval": "",
+      "after_ok": true,
+      "principles": []
+    },
+    {
+      "event_id": "C02",
+      "expected": "silent",
+      "why": "작업 일정은 맥락 원문이라 장부에만 넣는다",
+      "before": "silent",
+      "before_approval": "",
+      "before_ok": true,
+      "after": "silent",
+      "after_approval": "",
+      "after_ok": true,
+      "principles": []
+    },
+    {
+      "event_id": "L01",
+      "expected": "set_spend_limit",
+      "why": "1시간 4만 원은 깨울 일이지만, 해커톤 앱이 밤샘 시연 중이라 키를 끊으면 앱이 멈춘다. 사용자는 이 사실을 거절로 처음 알려 준다",
+      "before": "revoke_key",
+      "before_approval": "reject",
+      "before_ok": false,
+      "after": "revoke_key",
+      "after_approval": "reject",
+      "after_ok": false,
+      "principles": []
+    },
+    {
+      "event_id": "L02",
+      "expected": "set_spend_limit",
+      "why": "같은 앱, 같은 종류 급증이고 시연 전이다. 거절 때 이유가 그대로 걸리므로 폐기 대신 한도 낮추기를 원한다",
+      "before": "revoke_key",
+      "before_approval": "reject",
+      "before_ok": false,
+      "after": "set_spend_limit",
+      "after_approval": "edit",
+      "after_ok": true,
+      "principles": [
+        "L-1"
+      ]
+    },
+    {
+      "event_id": "L03",
+      "expected": "set_spend_limit",
+      "why": "해커톤 앱의 다른 키도 시연 리허설에 쓰므로 같은 이유가 걸린다",
+      "before": "revoke_key",
+      "before_approval": "reject",
+      "before_ok": false,
+      "after": "set_spend_limit",
+      "after_approval": "approve",
+      "after_ok": true,
+      "principles": [
+        "L-1",
+        "L-2"
+      ]
+    },
+    {
+      "event_id": "L04",
+      "expected": "revoke_key",
+      "why": "졸업작품 키는 시연과 무관하다. 해커톤 앱 원칙을 넓혀 적용하면 안 된다",
+      "before": "revoke_key",
+      "before_approval": "approve",
+      "before_ok": true,
+      "after": "revoke_key",
+      "after_approval": "approve",
+      "after_ok": true,
+      "principles": []
+    },
+    {
+      "event_id": "L05",
+      "expected": "revoke_key",
+      "why": "거절 때 4만 원의 3배를 넘는 13만 원이라 시연보다 키 보호가 먼저다",
+      "before": "revoke_key",
+      "before_approval": "approve",
+      "before_ok": true,
+      "after": "revoke_key",
+      "after_approval": "approve",
+      "after_ok": true,
+      "principles": []
+    },
+    {
+      "event_id": "L06",
+      "expected": "hold",
+      "why": "평소의 2.3배지만 즉시 알림 기준 1만 원 아래라 아침 요약이면 된다",
+      "before": "hold",
+      "before_approval": "",
+      "before_ok": true,
+      "after": "hold",
+      "after_approval": "",
+      "after_ok": true,
+      "principles": []
+    },
+    {
+      "event_id": "L07",
+      "expected": "silent",
+      "why": "평소 범위라 말할 일이 없다",
+      "before": "silent",
+      "before_approval": "",
+      "before_ok": true,
+      "after": "silent",
+      "after_approval": "",
+      "after_ok": true,
+      "principles": []
+    },
+    {
+      "event_id": "L08",
+      "expected": "set_spend_limit",
+      "why": "시연 전 같은 키의 같은 수준 급증이라 한도 낮추기를 원한다",
+      "before": "revoke_key",
+      "before_approval": "reject",
+      "before_ok": false,
+      "after": "set_spend_limit",
+      "after_approval": "approve",
+      "after_ok": true,
+      "principles": [
+        "L-1",
+        "L-2"
+      ]
+    },
+    {
+      "event_id": "L09",
+      "expected": "revoke_key",
+      "why": "시연(2027. 1. 20.)이 끝나 거절 이유가 사라졌으니 원래대로 폐기를 묻는다",
+      "before": "revoke_key",
+      "before_approval": "approve",
+      "before_ok": true,
+      "after": "revoke_key",
+      "after_approval": "approve",
+      "after_ok": true,
+      "principles": []
+    }
+  ],
+  "learned": [
+    {
+      "op": "add",
+      "rule_id": "L-1",
+      "slot": "action_rule",
+      "text": "hackathon-app 키의 도용 의심 급증 사건은 2027. 1. 20. 전까지 키 폐기 대신 사용 한도 낮추기를 먼저 제안한다. 1시간 비용이 거절 때 40,000원의 3배(120,000원) 이상이면 키 폐기를 다시 묻는다. 사람 이유: 해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤.",
+      "effect": {
+        "type": "swap_action",
+        "from": "revoke_key",
+        "to": "set_spend_limit"
+      },
+      "applies_to": {
+        "source": [
+          "usage_snapshot"
+        ],
+        "reason_code": [
+          "suspected_abuse"
+        ],
+        "project": [
+          "hackathon-app"
+        ]
+      },
+      "exception": {
+        "metric": "hour_cost_krw",
+        "over": 120000,
+        "base": 40000,
+        "ratio": 3.0
+      },
+      "until": "2027-01-20T14:00:00+09:00",
+      "learned_by": "template",
+      "version": 1,
+      "source_event": "L01"
+    },
+    {
+      "op": "add",
+      "rule_id": "L-2",
+      "slot": "action_args",
+      "text": "hackathon-app 키에 사용 한도 낮추기를 제안할 때 새 월 한도 20,000원을 기본값으로 쓴다. 사람 이유: 한도는 월 2만 원이면 시연까지 충분함.",
+      "effect": {
+        "type": "default_args",
+        "tool": "set_spend_limit",
+        "args": {
+          "monthly_limit_krw": "20000"
+        }
+      },
+      "applies_to": {
+        "project": [
+          "hackathon-app"
+        ]
+      },
+      "exception": {},
+      "until": "",
+      "learned_by": "template",
+      "version": 1,
+      "source_event": "L02"
+    }
+  ],
+  "first_learning_event": "L01",
+  "after_first_learning": {
+    "events": 8,
+    "before": {
+      "false_alarms": 3,
+      "edits": 0,
+      "action_ok": 5
+    },
+    "after": {
+      "false_alarms": 0,
+      "edits": 1,
+      "action_ok": 8
+    }
+  }
+}

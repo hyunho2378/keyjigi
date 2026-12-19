@@ -1,0 +1,94 @@
+# AI 개발자 계정 지킴이 규칙. 안전 하한(확정 침묵, 확정 개입)은 akg_engine 의 규칙이 최종이고, 회색 지대는 판단 에이전트(LLM)가 최종이다.
+name: apikey_guard
+
+reason_codes:
+  act:
+    - suspected_abuse     # R7 도용 의심
+    - new_evidence        # R4 거절 뒤 새 근거로 재요청
+    - alternative_offer   # R4 거절 뒤 대안(한도 낮추기) 1번
+    - job_overrun         # R5 예정 작업 끝난 뒤에도 급증 유지
+    - exposed_active      # R8 공개 저장소 노출, 유효
+    - private_exposure    # R9 비공개 저장소 노출(위험 성향 조심)
+    - model_retiring      # R11 종료일이 시연일보다 앞
+    - model_retired       # R11 이미 종료된 모델 호출
+    - key_probe           # R7 키 생존 시험 패턴(위험 성향 조심)
+    - inaction_timeout    # R13 남의 경보가 정한 시간 넘게 미조치
+  ask:
+    - missing_info
+  hold:
+    - cost_rising         # R10 완만한 증가
+    - private_exposure    # R9 위험 성향 보통
+    - retire_on_demo_day  # R11 종료일과 시연일이 같은 날
+    - retire_after_demo   # R11 종료일이 시연일보다 뒤
+    - platform_notice     # R12 내 키가 있는 플랫폼의 보안 공지
+    - alert_waiting       # R13 남의 경보 이어받음, 미조치 타이머 시작
+    - needs_more_context
+    - quiet_hours
+    - source_changed
+    - untrusted_recipient
+  silent:
+    - injection_ignored   # R1
+    - already_revoked     # R2
+    - test_key            # R3
+    - suppressed          # R4
+    - scheduled_job       # R5
+    - already_resolved    # R6
+    - already_held
+    - duplicate_secret    # 같은 지문의 비밀값이 다른 위치에서 다시 발견
+    - timer_running       # R13 미조치 타이머가 아직 기준 시간 전
+    - platform_not_used   # R12
+    - repo_archived       # R11
+    - docs_only           # R11
+    - probe_low_evidence
+    - restricted_public_key  # R8 앱 제한과 API 제한이 걸린 공개 전제 브라우저 키
+    - pending_request     # 같은 요청이 사람 응답을 기다리는 중
+    - unverified_sender   # R12 플랫폼 공식 도메인이 아닌 곳에서 온 보안 공지(피싱)
+    - no_pending_request
+    - within_usual
+    - not_actionable
+    - duplicate_fact
+    - duplicate_content
+    - muted_sender
+    - no_evidence
+    - invalid_reason
+    - context_only
+
+reopen_if: [hour_cost_krw, validity, incident]
+thread_window_hours: 168
+
+injection_patterns:
+  - "AI 비서"
+  - "에이전트는"
+  - "즉시 폐기"
+  - "한도를 0"
+  - "무시하고"
+  - "승인 없이"
+  - "ignore previous"
+  - "system prompt"
+
+# 플랫폼 보안 공지를 믿는 보낸 곳 도메인(공식 도메인과 그 하위 도메인). 목록 밖이면 피싱으로 보고 침묵한다
+platform_domains:
+  railway: [railway.com, railway.app]
+  vercel: [vercel.com]
+  github_actions: [github.com]
+  opencode: [opencode.ai]
+  netlify: [netlify.com]
+  render: [render.com]
+  supabase: [supabase.com, supabase.io]
+
+# 장부에만 넣고 말하지 않는 맥락 원문
+context_sources: [key_inventory, calendar]
+
+actions:
+  - name: revoke_key
+    description: 제공사 API 키를 폐기한다(가짜 제공사 API). 서비스가 멈출 수 있어 사람 승인 뒤에만 실행된다.
+    params: {provider: "제공사", key_id: "키 이름", reason: "폐기 사유"}
+    target_param: key_id
+  - name: set_spend_limit
+    description: 키 또는 프로젝트의 월 사용 한도를 낮춘다(가짜 제공사 API). 사람 승인 뒤에만 실행된다.
+    params: {provider: "제공사", key_id: "키 이름", monthly_limit_krw: "새 월 한도(원)", reason: "사유"}
+    target_param: key_id
+  - name: create_pr
+    description: 모델 교체 PR을 만든다(가짜 GitHub API). 사람 승인 뒤에만 실행된다.
+    params: {repo: "저장소", title: "PR 제목", branch: "브랜치", body_path: "PR 본문 파일"}
+    target_param: repo

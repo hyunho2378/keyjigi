@@ -1,0 +1,25 @@
+{
+  "id": "H40",
+  "at": "2027-01-15T21:00:00+09:00",
+  "seq": 42,
+  "source": "usage_snapshot",
+  "thread_key": "usage:openai-grad:2027-01-15T20",
+  "item_key": "usage:openai-grad:2027-01-15T20",
+  "revision": 1,
+  "content_sha256": "abbdc4915889e1264f75791b62becb7f96e670f00aa36f98d393a5e91453739b",
+  "payload": {
+    "provider": "openai",
+    "key_id": "openai-grad",
+    "key_last4": "k_YQ",
+    "window_start": "2027-01-15T20:00:00+09:00",
+    "window_end": "2027-01-15T21:00:00+09:00",
+    "hour_cost_krw": 900,
+    "requests": 410,
+    "models": {
+      "gpt-6-luna": 900
+    },
+    "day_to_date_krw": 3100,
+    "month_to_date_krw": 33000,
+    "server_requests": 410
+  }
+}

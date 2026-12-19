@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-19",
+  "contrast_min": {
+    "dark": 5.17,
+    "light": 4.83
+  },
+  "dull_total": 0,
+  "dull_rule": "non-gray (chroma>12) must equal a KnotPad tag primary at full opacity",
+  "runs": [
+    {
+      "theme": "dark",
+      "p": "/",
+      "dullN": 242,
+      "dull": [],
+      "cn": 44,
+      "cmin": 7.04,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "/approvals",
+      "dullN": 128,
+      "dull": [],
+      "cn": 51,
+      "cmin": 7.04,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "/compare",
+      "dullN": 192,
+      "dull": [],
+      "cn": 117,
+      "cmin": 7.04,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "/outputs",
+      "dullN": 155,
+      "dull": [],
+      "cn": 52,
+      "cmin": 7.04,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "/accuracy",
+      "dullN": 179,
+      "dull": [],
+      "cn": 66,
+      "cmin": 7.04,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "상세 거절",
+      "dullN": 249,
+      "dull": [],
+      "cn": 42,
+      "cmin": 7.8,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "상세 행동",
+      "dullN": 249,
+      "dull": [],
+      "cn": 41,
+      "cmin": 7.8,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "설정",
+      "dullN": 271,
+      "dull": [],
+      "cn": 29,
+      "cmin": 5.17,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/",
+      "dullN": 242,
+      "dull": [],
+      "cn": 44,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/approvals",
+      "dullN": 128,
+      "dull": [],
+      "cn": 51,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/compare",
+      "dullN": 192,
+      "dull": [],
+      "cn": 117,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/outputs",
+      "dullN": 155,
+      "dull": [],
+      "cn": 52,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/accuracy",
+      "dullN": 179,
+      "dull": [],
+      "cn": 66,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "상세 거절",
+      "dullN": 249,
+      "dull": [],
+      "cn": 42,
+      "cmin": 4.94,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "상세 행동",
+      "dullN": 249,
+      "dull": [],
+      "cn": 41,
+      "cmin": 4.94,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "설정",
+      "dullN": 271,
+      "dull": [],
+      "cn": 29,
+      "cmin": 4.94,
+      "cfails": []
+    }
+  ]
+}

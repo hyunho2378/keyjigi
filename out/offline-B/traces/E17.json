@@ -1,0 +1,219 @@
+{
+  "event_id": "E17",
+  "run_id": "offline-B",
+  "at": "2026-12-17T17:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(오픈AI)\n키: openai-grad (끝 4자리 k_YQ)\n구간: 2026-12-17 16:00~17:00\n1시간 비용: 1,200원\n요청 수: 830건\n모델별: gpt-6-luna 1,200원\n오늘 누적 비용: 5,400원\n이번 달 누적 비용: 33,000원\n내 서버 요청 수(같은 구간): 10건",
+    "facts": {
+      "key_id": "openai-grad",
+      "window_start": "2026-12-17T16:00:00+09:00",
+      "hour_cost_krw": "1200"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "job_overrun",
+    "rule_ids": [
+      "R5",
+      "R7"
+    ],
+    "evidence": [
+      "1시간 비용: 1,200원",
+      "구간: 2026-12-17 16:00~17:00"
+    ],
+    "metrics": {
+      "key_id": "openai-grad",
+      "hour_cost_krw": 1200,
+      "usual_hour_krw": 150,
+      "ratio": 8.0,
+      "day_to_date_krw": 5400,
+      "usual_day_krw": 2000,
+      "day_ratio": 2.7,
+      "immediate_krw": 100000,
+      "max_budget_krw": 500000,
+      "budget_alerts": [],
+      "server_requests": 10,
+      "job": "평가셋 500건 2차",
+      "job_end": "2026-12-17T15:30:00+09:00",
+      "after_job_end": true,
+      "risk": "cautious"
+    },
+    "action_kind": "set_spend_limit",
+    "outputs": [
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "'평가셋 500건 2차' 끝(15:30) 뒤에도 8배 유지",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:openai-grad:2026-12-17T16",
+        "issue_key": "key:openai-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:openai-grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "cost_rising",
+        "evidence_quotes": [
+          "1시간 비용: 1,200원",
+          "오늘 누적 비용: 5,400원"
+        ],
+        "draft": "아침 요약: 1시간 비용: 1,200원 / 오늘 누적 비용: 5,400원"
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "evidence_quotes": [
+      "1시간 비용: 1,200원",
+      "오늘 누적 비용: 5,400원"
+    ],
+    "draft": "아침 요약: 1시간 비용: 1,200원 / 오늘 누적 비용: 5,400원"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 1,200원",
+    "오늘 누적 비용: 5,400원",
+    "구간: 2026-12-17 16:00~17:00"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "job_overrun",
+    "evidence_quotes": [
+      "1시간 비용: 1,200원",
+      "오늘 누적 비용: 5,400원",
+      "구간: 2026-12-17 16:00~17:00"
+    ],
+    "evidence_source": "mixed",
+    "draft": "'평가셋 500건 2차' 끝(15:30) 뒤에도 8배 유지. 근거: 1시간 비용: 1,200원 / 구간: 2026-12-17 16:00~17:00. 사용 한도 낮추기 승인을 요청합니다."
+  },
+  "outcome": {
+    "action": "set_spend_limit",
+    "approval": "edit",
+    "executed": [
+      {
+        "status": "sent",
+        "tool": "set_spend_limit",
+        "idempotency_key": "key:openai-grad:set_spend_limit:b20e814ebe57",
+        "args": {
+          "provider": "오픈AI",
+          "key_id": "openai-grad",
+          "monthly_limit_krw": "20000",
+          "reason": "예정 작업이 끝났는데 평소보다 많은 사용이 계속됨"
+        }
+      }
+    ],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(openai-grad)",
+      "path": "deliverables/E17_cost_openai-grad.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 33,
+  "principles_applied": [],
+  "similar_cases": [
+    {
+      "event_id": "E18",
+      "at": "2026-12-17T10:00:00+09:00",
+      "summary": "모델 폐기 공지(앤트로픽)",
+      "reason_code": "model_retired",
+      "tool": "create_pr",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    },
+    {
+      "event_id": "E08",
+      "at": "2026-12-16T11:00:00+09:00",
+      "summary": "깃허브 비밀값 경보 #5",
+      "reason_code": "exposed_active",
+      "tool": "revoke_key",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    }
+  ],
+  "learning": {
+    "feedback": "edit",
+    "slots": [
+      "action_args"
+    ],
+    "ops": [
+      {
+        "op": "add",
+        "rule_id": "L-1",
+        "slot": "action_args",
+        "text": "grad-project 키에 사용 한도 낮추기를 제안할 때 새 월 한도 20,000원을 기본값으로 쓴다.",
+        "effect": {
+          "type": "default_args",
+          "tool": "set_spend_limit",
+          "args": {
+            "monthly_limit_krw": "20000"
+          }
+        },
+        "applies_to": {
+          "project": [
+            "grad-project"
+          ]
+        },
+        "exception": {},
+        "until": "",
+        "learned_by": "template",
+        "version": 1,
+        "source_event": "E17"
+      }
+    ]
+  },
+  "threads": {
+    "case": "1a572030-4c88-5537-ae14-0f8f22c162af",
+    "act": "00db0bd1-7548-5d09-b4f5-d12029551fc0"
+  }
+}

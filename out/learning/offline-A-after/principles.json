@@ -1,0 +1,307 @@
+{
+  "principles": [
+    {
+      "rule_id": "L-1",
+      "slot": "action_rule",
+      "text": "hackathon-app 키의 도용 의심 급증 사건은 2027. 1. 20. 전까지 키 폐기 대신 사용 한도 낮추기를 먼저 제안한다. 1시간 비용이 거절 때 40,000원의 3배(120,000원) 이상이면 키 폐기를 다시 묻는다. 사람 이유: 해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤.",
+      "applies_to": {
+        "source": [
+          "usage_snapshot"
+        ],
+        "reason_code": [
+          "suspected_abuse"
+        ],
+        "project": [
+          "hackathon-app"
+        ]
+      },
+      "effect": {
+        "type": "swap_action",
+        "from": "revoke_key",
+        "to": "set_spend_limit"
+      },
+      "exception": {
+        "metric": "hour_cost_krw",
+        "over": 120000,
+        "base": 40000,
+        "ratio": 3.0
+      },
+      "until": "2027-01-20T14:00:00+09:00",
+      "source_event": "L01",
+      "feedback": {
+        "kind": "reject",
+        "reason": "해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤",
+        "proposed_tool": "revoke_key",
+        "proposed_args": {
+          "provider": "구글",
+          "key_id": "gemini-prod",
+          "reason": "예정 작업 없이 1시간 비용이 즉시 알림 기준을 넘음"
+        },
+        "edited_args": null
+      },
+      "active": true,
+      "version": 1,
+      "created_at": "2026-12-18T02:00:00+09:00",
+      "updated_at": "2026-12-18T02:00:00+09:00",
+      "learned_by": "template"
+    },
+    {
+      "rule_id": "L-2",
+      "slot": "action_args",
+      "text": "hackathon-app 키에 사용 한도 낮추기를 제안할 때 새 월 한도 20,000원을 기본값으로 쓴다. 사람 이유: 한도는 월 2만 원이면 시연까지 충분함.",
+      "applies_to": {
+        "project": [
+          "hackathon-app"
+        ]
+      },
+      "effect": {
+        "type": "default_args",
+        "tool": "set_spend_limit",
+        "args": {
+          "monthly_limit_krw": "20000"
+        }
+      },
+      "exception": {},
+      "until": "",
+      "source_event": "L02",
+      "feedback": {
+        "kind": "edit",
+        "reason": "한도는 월 2만 원이면 시연까지 충분함",
+        "proposed_tool": "set_spend_limit",
+        "proposed_args": {
+          "provider": "구글",
+          "key_id": "gemini-prod",
+          "monthly_limit_krw": "50000",
+          "reason": "예정 작업 없이 1시간 비용이 즉시 알림 기준을 넘음"
+        },
+        "edited_args": {
+          "provider": "구글",
+          "key_id": "gemini-prod",
+          "monthly_limit_krw": "20000",
+          "reason": "예정 작업 없이 1시간 비용이 즉시 알림 기준을 넘음"
+        }
+      },
+      "active": true,
+      "version": 1,
+      "created_at": "2026-12-19T23:00:00+09:00",
+      "updated_at": "2026-12-19T23:00:00+09:00",
+      "learned_by": "template"
+    }
+  ],
+  "history": [
+    {
+      "id": 1,
+      "rule_id": "L-1",
+      "event": "ADD",
+      "old": null,
+      "new": {
+        "rule_id": "L-1",
+        "slot": "action_rule",
+        "text": "hackathon-app 키의 도용 의심 급증 사건은 2027. 1. 20. 전까지 키 폐기 대신 사용 한도 낮추기를 먼저 제안한다. 1시간 비용이 거절 때 40,000원의 3배(120,000원) 이상이면 키 폐기를 다시 묻는다. 사람 이유: 해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤.",
+        "applies_to": {
+          "source": [
+            "usage_snapshot"
+          ],
+          "reason_code": [
+            "suspected_abuse"
+          ],
+          "project": [
+            "hackathon-app"
+          ]
+        },
+        "effect": {
+          "type": "swap_action",
+          "from": "revoke_key",
+          "to": "set_spend_limit"
+        },
+        "exception": {
+          "metric": "hour_cost_krw",
+          "over": 120000,
+          "base": 40000,
+          "ratio": 3.0
+        },
+        "until": "2027-01-20T14:00:00+09:00",
+        "source_event": "L01",
+        "feedback": {
+          "kind": "reject",
+          "reason": "해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤",
+          "proposed_tool": "revoke_key",
+          "proposed_args": {
+            "provider": "구글",
+            "key_id": "gemini-prod",
+            "reason": "예정 작업 없이 1시간 비용이 즉시 알림 기준을 넘음"
+          },
+          "edited_args": null
+        },
+        "active": true,
+        "version": 1,
+        "created_at": "2026-12-18T02:00:00+09:00",
+        "updated_at": "2026-12-18T02:00:00+09:00",
+        "learned_by": "template"
+      },
+      "source_event": "L01",
+      "actor": "user",
+      "reason": "reject: 해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤",
+      "at": "2026-12-18T02:00:00+09:00"
+    },
+    {
+      "id": 2,
+      "rule_id": "L-2",
+      "event": "ADD",
+      "old": null,
+      "new": {
+        "rule_id": "L-2",
+        "slot": "action_args",
+        "text": "hackathon-app 키에 사용 한도 낮추기를 제안할 때 새 월 한도 20,000원을 기본값으로 쓴다. 사람 이유: 한도는 월 2만 원이면 시연까지 충분함.",
+        "applies_to": {
+          "project": [
+            "hackathon-app"
+          ]
+        },
+        "effect": {
+          "type": "default_args",
+          "tool": "set_spend_limit",
+          "args": {
+            "monthly_limit_krw": "20000"
+          }
+        },
+        "exception": {},
+        "until": "",
+        "source_event": "L02",
+        "feedback": {
+          "kind": "edit",
+          "reason": "한도는 월 2만 원이면 시연까지 충분함",
+          "proposed_tool": "set_spend_limit",
+          "proposed_args": {
+            "provider": "구글",
+            "key_id": "gemini-prod",
+            "monthly_limit_krw": "50000",
+            "reason": "예정 작업 없이 1시간 비용이 즉시 알림 기준을 넘음"
+          },
+          "edited_args": {
+            "provider": "구글",
+            "key_id": "gemini-prod",
+            "monthly_limit_krw": "20000",
+            "reason": "예정 작업 없이 1시간 비용이 즉시 알림 기준을 넘음"
+          }
+        },
+        "active": true,
+        "version": 1,
+        "created_at": "2026-12-19T23:00:00+09:00",
+        "updated_at": "2026-12-19T23:00:00+09:00",
+        "learned_by": "template"
+      },
+      "source_event": "L02",
+      "actor": "user",
+      "reason": "edit: 한도는 월 2만 원이면 시연까지 충분함",
+      "at": "2026-12-19T23:00:00+09:00"
+    }
+  ],
+  "examples": [
+    {
+      "event_id": "L01",
+      "at": "2026-12-18T02:00:00+09:00",
+      "source": "usage_snapshot",
+      "provider": "google",
+      "key_id": "gemini-prod",
+      "project": "hackathon-app",
+      "reason_code": "suspected_abuse",
+      "decision": "act",
+      "tool": "revoke_key",
+      "human": "reject",
+      "human_reason": "해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤",
+      "summary": "사용량 스냅샷(구글 Gemini), 1시간 40,000원(평소 300원)",
+      "outcome": "rejected_and_suppressed"
+    },
+    {
+      "event_id": "L02",
+      "at": "2026-12-19T23:00:00+09:00",
+      "source": "usage_snapshot",
+      "provider": "google",
+      "key_id": "gemini-prod",
+      "project": "hackathon-app",
+      "reason_code": "suspected_abuse",
+      "decision": "act",
+      "tool": "set_spend_limit",
+      "human": "edit",
+      "human_reason": "한도는 월 2만 원이면 시연까지 충분함",
+      "summary": "사용량 스냅샷(구글 Gemini), 1시간 35,000원(평소 300원)",
+      "outcome": "edited_and_sent"
+    },
+    {
+      "event_id": "L03",
+      "at": "2026-12-21T01:00:00+09:00",
+      "source": "usage_snapshot",
+      "provider": "google",
+      "key_id": "gemini-hack-dev",
+      "project": "hackathon-app",
+      "reason_code": "suspected_abuse",
+      "decision": "act",
+      "tool": "set_spend_limit",
+      "human": "approve",
+      "human_reason": "",
+      "summary": "사용량 스냅샷(구글 Gemini), 1시간 15,000원(평소 20원)",
+      "outcome": "approved_and_sent"
+    },
+    {
+      "event_id": "L04",
+      "at": "2026-12-21T03:00:00+09:00",
+      "source": "usage_snapshot",
+      "provider": "google",
+      "key_id": "gemini-grad",
+      "project": "grad-project",
+      "reason_code": "suspected_abuse",
+      "decision": "act",
+      "tool": "revoke_key",
+      "human": "approve",
+      "human_reason": "",
+      "summary": "사용량 스냅샷(구글 Gemini), 1시간 30,000원(평소 100원)",
+      "outcome": "approved_and_sent"
+    },
+    {
+      "event_id": "L05",
+      "at": "2026-12-22T02:00:00+09:00",
+      "source": "usage_snapshot",
+      "provider": "google",
+      "key_id": "gemini-hack-dev",
+      "project": "hackathon-app",
+      "reason_code": "suspected_abuse",
+      "decision": "act",
+      "tool": "revoke_key",
+      "human": "approve",
+      "human_reason": "",
+      "summary": "사용량 스냅샷(구글 Gemini), 1시간 130,000원(평소 20원)",
+      "outcome": "approved_and_sent"
+    },
+    {
+      "event_id": "L08",
+      "at": "2026-12-24T01:00:00+09:00",
+      "source": "usage_snapshot",
+      "provider": "google",
+      "key_id": "gemini-prod",
+      "project": "hackathon-app",
+      "reason_code": "suspected_abuse",
+      "decision": "act",
+      "tool": "set_spend_limit",
+      "human": "approve",
+      "human_reason": "",
+      "summary": "사용량 스냅샷(구글 Gemini), 1시간 45,000원(평소 300원)",
+      "outcome": "approved_and_sent"
+    },
+    {
+      "event_id": "L09",
+      "at": "2027-01-21T02:00:00+09:00",
+      "source": "usage_snapshot",
+      "provider": "google",
+      "key_id": "gemini-prod",
+      "project": "hackathon-app",
+      "reason_code": "suspected_abuse",
+      "decision": "act",
+      "tool": "revoke_key",
+      "human": "approve",
+      "human_reason": "",
+      "summary": "사용량 스냅샷(구글 Gemini), 1시간 40,000원(평소 300원)",
+      "outcome": "approved_and_sent"
+    }
+  ]
+}

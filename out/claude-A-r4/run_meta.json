@@ -1,0 +1,73 @@
+{
+  "run_id": "claude-A-r4",
+  "profile": "A",
+  "profile_name": "민준",
+  "mode": "claude",
+  "model": "anthropic:claude-opus-5-5",
+  "judge_mode": "combined",
+  "domain": "apikey_guard",
+  "events": 28,
+  "tracing": false,
+  "started_at": "2026-12-19T19:07:18+09:00",
+  "finished_at": "2026-12-19T19:11:57+09:00",
+  "elapsed_s": 279.7,
+  "events_dir": "domain/apikey_guard/events",
+  "learning": {
+    "enabled": true,
+    "reflect_model": "anthropic:claude-opus-5-5",
+    "principles": 2,
+    "active": 2,
+    "history": 2,
+    "examples": 8
+  },
+  "threads": {
+    "act": "uuid5(run|issue_key|act)",
+    "case": "uuid5(run|issue_key|case|event)",
+    "checkpointer": "SqliteSaver(checkpoints.sqlite)"
+  },
+  "usage": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "calls": 63,
+    "input_tokens": 426375,
+    "output_tokens": 26473,
+    "cache_read_tokens": 297260,
+    "cache_write_tokens": 0,
+    "cost_usd": 1.1648,
+    "price_usd_per_mtok": {
+      "input": 4.0,
+      "output": 20.0
+    },
+    "by_stage": {
+      "judge": {
+        "calls": 33,
+        "input_tokens": 350640,
+        "output_tokens": 15964,
+        "cost_usd": 0.651711
+      },
+      "case": {
+        "calls": 28,
+        "input_tokens": 70326,
+        "output_tokens": 9516,
+        "cost_usd": 0.471624
+      },
+      "reflect": {
+        "calls": 2,
+        "input_tokens": 5409,
+        "output_tokens": 993,
+        "cost_usd": 0.041496
+      }
+    },
+    "blocked_calls": 0,
+    "budget": {
+      "run_cap_usd": 2.0,
+      "total_cap_usd": 20.376,
+      "total_spent_before_usd": 14.376,
+      "total_spent_after_usd": 15.5408,
+      "run_alerts": [],
+      "total_alerts": [
+        "soft_budget_crossed"
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "run_id": "combined-local-A-r3",
+  "profile": "A",
+  "profile_name": "민준",
+  "mode": "local",
+  "model": "ollama:gpt-oss:20b",
+  "judge_mode": "combined",
+  "domain": "apikey_guard",
+  "events": 42,
+  "tracing": false,
+  "started_at": "2026-12-19T18:26:34+09:00",
+  "finished_at": "2026-12-19T19:02:18+09:00",
+  "elapsed_s": 2144.5,
+  "events_dir": "domain/apikey_guard/holdout/events",
+  "learning": {
+    "enabled": true,
+    "reflect_model": "template",
+    "principles": 0,
+    "active": 0,
+    "history": 0,
+    "examples": 0
+  },
+  "threads": {
+    "act": "uuid5(run|issue_key|act)",
+    "case": "uuid5(run|issue_key|case|event)",
+    "checkpointer": "SqliteSaver(checkpoints.sqlite)"
+  }
+}

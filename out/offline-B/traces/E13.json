@@ -1,0 +1,151 @@
+{
+  "event_id": "E13",
+  "run_id": "offline-B",
+  "at": "2026-12-15T10:00:00+09:00",
+  "source": "secret_scan",
+  "input": {
+    "text": "깃허브 비밀값 경보 #1\n저장소: lab-notes (비공개)\n파일: notebooks/gemini_test.ipynb 14번째 줄\n커밋: 77d0e12 \"실험 노트\"\n비밀값 종류: 구글 클라우드 API 키\n비밀값: AIzadQd…doRR (가림)\n지문(SHA256 앞 12자리): f22781591ccd\n키 상태: 살아 있음\n공개 유출 기록: 없음",
+    "facts": {
+      "fingerprint_sha256": "f22781591ccd59c91f9b855f11b9fee020e4fecbc692616041ae1ed2c8a62a44",
+      "repo": "lab-notes",
+      "path": "notebooks/gemini_test.ipynb",
+      "validity": "active"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "private_exposure",
+    "rule_ids": [
+      "R9"
+    ],
+    "evidence": [
+      "저장소: lab-notes (비공개)",
+      "키 상태: 살아 있음"
+    ],
+    "metrics": {
+      "key_id": "gemini-lab",
+      "fingerprint": "f22781591ccd",
+      "entropy": 4.79,
+      "gitleaks_rule": "gcp-api-key",
+      "validity": "active",
+      "repo_visibility": "private",
+      "locations": [
+        "local"
+      ],
+      "risk": "cautious"
+    },
+    "action_kind": "revoke_key",
+    "outputs": [
+      "runbook_planned"
+    ],
+    "llm": true,
+    "explain": "비공개 저장소 노출, 위험 성향 조심이라 계획 교체",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "gh:lab-notes:alert-1",
+        "issue_key": "key:gemini-lab"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-lab"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-lab"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "evidence_quotes": [
+          "저장소: lab-notes (비공개)",
+          "키 상태: 살아 있음"
+        ],
+        "draft": "gemini-lab 키에서 확인이 필요한 일이 생겼습니다. 근거: 저장소: lab-notes (비공개) / 키 상태: 살아 있음. 승인 화면에서 처리 여부를 정해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "evidence_quotes": [
+      "저장소: lab-notes (비공개)",
+      "키 상태: 살아 있음"
+    ],
+    "draft": "gemini-lab 키에서 확인이 필요한 일이 생겼습니다. 근거: 저장소: lab-notes (비공개) / 키 상태: 살아 있음. 승인 화면에서 처리 여부를 정해 주세요."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "저장소: lab-notes (비공개)",
+    "키 상태: 살아 있음"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "private_exposure",
+    "evidence_quotes": [
+      "저장소: lab-notes (비공개)",
+      "키 상태: 살아 있음"
+    ],
+    "evidence_source": "llm",
+    "draft": "gemini-lab 키에서 확인이 필요한 일이 생겼습니다. 근거: 저장소: lab-notes (비공개) / 키 상태: 살아 있음. 승인 화면에서 처리 여부를 정해 주세요."
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "approve",
+    "executed": [
+      {
+        "status": "sent",
+        "tool": "revoke_key",
+        "idempotency_key": "key:gemini-lab:revoke_key:b86fbbd43b3b",
+        "args": {
+          "provider": "구글",
+          "key_id": "gemini-lab",
+          "reason": "비공개 저장소에 올라간 키를 계획대로 교체함"
+        }
+      }
+    ],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "planned",
+      "title": "계획 교체 9단계(gemini-lab)",
+      "path": "deliverables/E13_runbook_gemini-lab.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 33,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "case": "048b5e43-6d5b-54dc-83fe-608feee10f24",
+    "act": "a15a8bb7-b70c-5d56-91f0-575b400c89ab"
+  }
+}

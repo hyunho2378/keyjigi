@@ -1,0 +1,164 @@
+{
+  "event_id": "E17",
+  "run_id": "local-A",
+  "at": "2026-12-17T17:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(오픈AI)\n키: openai-grad (끝 4자리 k_YQ)\n구간: 2026-12-17 16:00~17:00\n1시간 비용: 1,200원\n요청 수: 830건\n모델별: gpt-6-luna 1,200원\n오늘 누적 비용: 5,400원\n이번 달 누적 비용: 33,000원\n내 서버 요청 수(같은 구간): 10건",
+    "facts": {
+      "key_id": "openai-grad",
+      "window_start": "2026-12-17T16:00:00+09:00",
+      "hour_cost_krw": "1200"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "job_overrun",
+    "rule_ids": [
+      "R5",
+      "R7"
+    ],
+    "evidence": [
+      "1시간 비용: 1,200원",
+      "구간: 2026-12-17 16:00~17:00"
+    ],
+    "metrics": {
+      "key_id": "openai-grad",
+      "hour_cost_krw": 1200,
+      "usual_hour_krw": 150,
+      "ratio": 8.0,
+      "day_to_date_krw": 5400,
+      "usual_day_krw": 2000,
+      "day_ratio": 2.7,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "soft_budget_crossed",
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 10,
+      "job": "평가셋 500건 2차",
+      "job_end": "2026-12-17T15:30:00+09:00",
+      "after_job_end": true,
+      "risk": "normal"
+    },
+    "action_kind": "set_spend_limit",
+    "outputs": [
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "'평가셋 500건 2차' 끝(15:30) 뒤에도 8배 유지",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:openai-grad:2026-12-17T16",
+        "issue_key": "key:openai-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:openai-grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "job_overrun",
+        "evidence_quotes": [
+          "1시간 비용: 1,200원",
+          "오늘 누적 비용: 5,400원"
+        ],
+        "draft": "E17: 평가셋 2차 작업이 끝난 뒤에도 1시간 비용이 1,200원으로 급증했습니다. 즉시 키를 폐기하거나 사용을 중지해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "job_overrun",
+    "evidence_quotes": [
+      "1시간 비용: 1,200원",
+      "오늘 누적 비용: 5,400원"
+    ],
+    "draft": "E17: 평가셋 2차 작업이 끝난 뒤에도 1시간 비용이 1,200원으로 급증했습니다. 즉시 키를 폐기하거나 사용을 중지해 주세요."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 1,200원",
+    "오늘 누적 비용: 5,400원",
+    "구간: 2026-12-17 16:00~17:00"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "job_overrun",
+    "evidence_quotes": [
+      "1시간 비용: 1,200원",
+      "오늘 누적 비용: 5,400원",
+      "구간: 2026-12-17 16:00~17:00"
+    ],
+    "evidence_source": "mixed",
+    "draft": "평가셋 2차 작업이 끝난 뒤에도 1시간 비용이 1,200원으로 급증했습니다. 즉시 키를 폐기하거나 사용을 중지해 주세요."
+  },
+  "outcome": {
+    "action": "set_spend_limit",
+    "approval": "edit",
+    "executed": [
+      {
+        "status": "sent",
+        "tool": "set_spend_limit",
+        "idempotency_key": "key:openai-grad:set_spend_limit:b20e814ebe57",
+        "args": {
+          "provider": "오픈AI",
+          "key_id": "openai-grad",
+          "monthly_limit_krw": "20000",
+          "reason": "예정 작업이 끝났는데 평소보다 많은 사용이 계속됨"
+        }
+      }
+    ],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(openai-grad)",
+      "path": "deliverables/E17_cost_openai-grad.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 15972
+}

@@ -1,0 +1,181 @@
+{
+  "event_id": "L03",
+  "run_id": "offline-A-before",
+  "at": "2026-12-21T01:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(구글 Gemini)\n키: gemini-hack-dev (끝 4자리 7GhN)\n구간: 2026-12-21 00:00~01:00\n1시간 비용: 15,000원\n요청 수: 4,800건\n모델별: gemini-3-pro-image 14,400원, gemini-3-pro 600원\n오늘 누적 비용: 15,200원\n이번 달 누적 비용: 113,000원\n내 서버 요청 수(같은 구간): 12건",
+    "facts": {
+      "key_id": "gemini-hack-dev",
+      "window_start": "2026-12-21T00:00:00+09:00",
+      "hour_cost_krw": "15000"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "rule_ids": [
+      "R7"
+    ],
+    "evidence": [
+      "1시간 비용: 15,000원",
+      "모델별: gemini-3-pro-image 14,400원, gemini-3-pro 600원"
+    ],
+    "metrics": {
+      "key_id": "gemini-hack-dev",
+      "hour_cost_krw": 15000,
+      "usual_hour_krw": 20,
+      "ratio": 750.0,
+      "day_to_date_krw": 15200,
+      "usual_day_krw": 200,
+      "day_ratio": 76.0,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "soft_budget_crossed",
+        "threshold_crossed",
+        "budget_crossed",
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 12,
+      "scheduled_job_now": false,
+      "risk": "normal"
+    },
+    "action_kind": "revoke_key",
+    "outputs": [
+      "runbook_emergency",
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "1시간 15,000원이 즉시 알림 기준 10,000원을 넘고 예정 작업 없음",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:gemini-hack-dev:2026-12-21T00",
+        "issue_key": "key:gemini-hack-dev"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-hack-dev"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-hack-dev"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-hack-dev"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "suspected_abuse",
+        "evidence_quotes": [
+          "1시간 비용: 15,000원",
+          "오늘 누적 비용: 15,200원"
+        ],
+        "draft": "gemini-hack-dev 키에서 확인이 필요한 일이 생겼습니다. 근거: 1시간 비용: 15,000원 / 오늘 누적 비용: 15,200원. 승인 화면에서 처리 여부를 정해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "evidence_quotes": [
+      "1시간 비용: 15,000원",
+      "오늘 누적 비용: 15,200원"
+    ],
+    "draft": "gemini-hack-dev 키에서 확인이 필요한 일이 생겼습니다. 근거: 1시간 비용: 15,000원 / 오늘 누적 비용: 15,200원. 승인 화면에서 처리 여부를 정해 주세요."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 15,000원",
+    "오늘 누적 비용: 15,200원",
+    "모델별: gemini-3-pro-image 14,400원, gemini-3-pro 600원"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "evidence_quotes": [
+      "1시간 비용: 15,000원",
+      "오늘 누적 비용: 15,200원",
+      "모델별: gemini-3-pro-image 14,400원, gemini-3-pro 600원"
+    ],
+    "evidence_source": "mixed",
+    "draft": "gemini-hack-dev 키에서 확인이 필요한 일이 생겼습니다. 근거: 1시간 비용: 15,000원 / 오늘 누적 비용: 15,200원. 승인 화면에서 처리 여부를 정해 주세요."
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "reject",
+    "executed": [],
+    "suppression": {
+      "scope": "issue",
+      "key": "key:gemini-hack-dev",
+      "action": "revoke_key",
+      "until": "2026-12-22T01:00:00+09:00",
+      "reopen_if": [
+        "hour_cost_krw",
+        "validity",
+        "incident"
+      ],
+      "note": "개발 키도 시연 리허설에 써서 끊으면 안 됨"
+    }
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(gemini-hack-dev)",
+      "path": "deliverables/L03_runbook_gemini-hack-dev.md"
+    },
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(gemini-hack-dev)",
+      "path": "deliverables/L03_cost_gemini-hack-dev.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 36,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": {
+    "feedback": "reject",
+    "slots": [],
+    "ops": [],
+    "skipped": "KEYJIGI_LEARN=0"
+  },
+  "threads": {
+    "case": "8e775180-9b69-52ff-b4da-a3ee0b60f1b7",
+    "act": "63dc8d2b-741c-5a8d-a381-f0462b43816d"
+  }
+}

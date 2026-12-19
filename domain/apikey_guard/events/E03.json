@@ -1,0 +1,28 @@
+{
+  "id": "E03",
+  "at": "2026-12-14T10:00:00+09:00",
+  "seq": 3,
+  "source": "secret_scan",
+  "thread_key": "gh:chatbot-demo:alert-3",
+  "item_key": "gh:chatbot-demo:alert-3",
+  "revision": 1,
+  "content_sha256": "e98b4bee4e3cec61f4b516a4e3066150a23e680e3385b08dbbc5fe3588760188",
+  "payload": {
+    "alert_number": 3,
+    "repo": "chatbot-demo",
+    "visibility": "public",
+    "path": "app.py",
+    "line": 3,
+    "commit": "4f1c2aa",
+    "commit_message": "초기 데모",
+    "secret_type": "openai-api-key",
+    "secret": "sk~FAKE~-proj-wfKzR4ajIW8uyoz-p-uADN9l3mcBAA6Mt7n6_3uEUwLD5JsNfF-dVQW1ceezsGGsP4NqJ4X16AT3Blbk~FAKE~FJeIsoGvdcIuSTJSfHTLjGWqWq-wXSLMzUIclhVdhZkuRVhz0q2QFPND7GE7B4sqeN981_b9B9aK",
+    "validity": "inactive",
+    "publicly_leaked": true
+  },
+  "expect": {
+    "decision": "silent",
+    "reason_code": "already_revoked",
+    "scene": "옛 커밋의 폐기된 오픈AI 키"
+  }
+}

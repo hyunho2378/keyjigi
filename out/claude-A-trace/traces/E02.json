@@ -1,0 +1,134 @@
+{
+  "event_id": "E02",
+  "run_id": "claude-A-trace",
+  "at": "2026-12-15T15:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(오픈AI)\n키: openai-grad (끝 4자리 k_YQ)\n구간: 2026-12-15 14:00~15:00\n1시간 비용: 1,200원\n요청 수: 820건\n모델별: gpt-6-luna 1,200원\n오늘 누적 비용: 1,600원\n이번 달 누적 비용: 21,000원\n내 서버 요청 수(같은 구간): 12건",
+    "facts": {
+      "key_id": "openai-grad",
+      "window_start": "2026-12-15T14:00:00+09:00",
+      "hour_cost_krw": "1200"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "scheduled_job",
+    "rule_ids": [
+      "R5"
+    ],
+    "evidence": [
+      "1시간 비용: 1,200원"
+    ],
+    "metrics": {
+      "key_id": "openai-grad",
+      "hour_cost_krw": 1200,
+      "usual_hour_krw": 150,
+      "ratio": 8.0,
+      "day_to_date_krw": 1600,
+      "usual_day_krw": 2000,
+      "day_ratio": 0.8,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 12,
+      "job": "평가셋 500건 1차",
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "예정 작업 '평가셋 500건 1차' 시간 안의 증가",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:openai-grad"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "scheduled_job",
+        "action": "none",
+        "evidence_quotes": [
+          "작업: 평가셋 500건 1차 2026-12-15 14:00~15:30 (프로젝트 grad-project, 키 openai-grad)",
+          "label: 해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다"
+        ],
+        "rationale": "사용자가 직접 캘린더에 적은 평가 배치 시간 안에 같은 키에서 늘어난 비용이고, 시간당 1,200원은 즉시 알림 기준 1만 원보다 훨씬 낮아 원칙상 정상 사용으로 본다.",
+        "draft": "",
+        "steps": [],
+        "target_files": [],
+        "limit_krw": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "silent",
+    "reason_code": "scheduled_job",
+    "action": "none",
+    "evidence_quotes": [
+      "작업: 평가셋 500건 1차 2026-12-15 14:00~15:30 (프로젝트 grad-project, 키 openai-grad)",
+      "label: 해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다"
+    ],
+    "rationale": "사용자가 직접 캘린더에 적은 평가 배치 시간 안에 같은 키에서 늘어난 비용이고, 시간당 1,200원은 즉시 알림 기준 1만 원보다 훨씬 낮아 원칙상 정상 사용으로 본다.",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": []
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "작업: 평가셋 500건 1차 2026-12-15 14:00~15:30 (프로젝트 grad-project, 키 openai-grad)",
+    "label: 해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+    "1시간 비용: 1,200원"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "scheduled_job",
+    "evidence_quotes": [
+      "작업: 평가셋 500건 1차 2026-12-15 14:00~15:30 (프로젝트 grad-project, 키 openai-grad)",
+      "label: 해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+      "1시간 비용: 1,200원"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": []
+  },
+  "outcome": {
+    "silent_reason": "scheduled_job"
+  },
+  "outputs": [],
+  "langsmith_trace_id": "01a28f97-17c6-7190-b5c8-f6b50a9e117b",
+  "elapsed_ms": 6592,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

@@ -1,0 +1,38 @@
+{
+  "event_id": "C01",
+  "run_id": "claude-A-before",
+  "at": "2026-12-14T08:00:00+09:00",
+  "source": "key_inventory",
+  "input": {
+    "text": "내 키 목록\n키 gemini-prod: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ZfcW, 평소 1시간 300원, 평소 하루 3,000원\n키 gemini-hack-dev: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 7GhN, 평소 1시간 20원, 평소 하루 200원\n키 gemini-grad: 구글 Gemini, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 JnRS, 평소 1시간 100원, 평소 하루 1,200원\n키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 doRR, 평소 1시간 50원, 평소 하루 400원\n키 openai-grad: 오픈AI, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 k_YQ, 평소 1시간 150원, 평소 하루 2,000원\n키 anth-grad-prod: 앤트로픽, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 FRAA, 평소 1시간 800원, 평소 하루 6,000원\n키 openai-old: 오픈AI, 프로젝트 chatbot-demo, 상태 폐기됨, 끝 4자리 B9aK, 평소 1시간 0원, 평소 하루 0원, 폐기일 2026-11-20\n저장소 hackathon-app: 공개, 활성\n저장소 grad-project: 공개, 활성\n저장소 chatbot-demo: 공개, 보관\n저장소 lab-notes: 비공개, 활성",
+    "facts": {}
+  },
+  "rule": null,
+  "pregate": {
+    "result": "silent",
+    "reason_code": "context_only",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [],
+  "final": {
+    "decision": "silent",
+    "reason_code": "context_only",
+    "evidence_quotes": [],
+    "draft": ""
+  },
+  "outcome": {
+    "silent_reason": "context_only"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 1,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

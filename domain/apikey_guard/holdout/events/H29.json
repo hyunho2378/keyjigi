@@ -1,0 +1,17 @@
+{
+  "id": "H29",
+  "at": "2027-01-05T14:00:00+09:00",
+  "seq": 35,
+  "source": "alert_tick",
+  "thread_key": "tick:gg:incident:anth-grad-prod:1",
+  "item_key": "tick:gg:incident:anth-grad-prod:1",
+  "revision": 1,
+  "content_sha256": "42dac033281533c43f248a7c06c52244a0a21ca75100d397a28614f4449bccb6",
+  "payload": {
+    "alert_item": "gg:incident:anth-grad-prod",
+    "key_id": "anth-grad-prod",
+    "check": "미조치 타이머 점검",
+    "checked_at": "2027-01-05T14:00:00+09:00",
+    "elapsed_minutes": 300
+  }
+}

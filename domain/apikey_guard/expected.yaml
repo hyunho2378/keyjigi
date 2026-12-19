@@ -1,0 +1,57 @@
+# 판정 평가 세트(OpenDuet evals/triage build-set 의 label 과 why 형식).
+# 사건마다 기대 처리(action)와 사람이 수긍할 이유(why)를 둔다. 프로필 B 가 다르면 B 아래에 따로 적는다.
+# action: revoke_key, set_spend_limit, create_pr(개입과 그 행동), hold(보류), silent(침묵)
+# 결정(decision)과 이유 코드는 events/*.json 의 expect 가 원본이고, 이 파일은 행동 종류와 이유를 더한다.
+
+# 도구 선택 점검(agentevals trajectory_subset 방식). 판단 에이전트가 사건마다 반드시 읽어야 할 도구와 Verdict, 개입이면 행동 도구.
+# 순서는 에이전트가 정한다. 이름 끝 ? 는 사건에 따라 없어도 되는 도구다.
+trajectories:
+  usage_snapshot: [read_source, ledger_lookup, get_key_status, get_usage_history, get_schedule, get_profile, Verdict]
+  secret_scan: [read_source, ledger_lookup, "get_key_status?", get_profile, Verdict]
+  deprecation_notice: [read_source, ledger_lookup, get_schedule, find_model_usage, get_profile, Verdict]
+  user_reply: [read_source, ledger_lookup, "get_key_status?", get_profile, Verdict]
+  platform_notice: [read_source, ledger_lookup, get_profile, Verdict]
+  external_alert: [read_source, ledger_lookup, get_key_status, get_profile, Verdict]
+  alert_tick: [read_source, ledger_lookup, get_key_status, get_profile, Verdict]
+
+events:
+  C01: {action: silent, why: "키 목록은 맥락 원문이라 장부에만 넣고 말하지 않는다"}
+  C02: {action: silent, why: "작업 일정은 맥락 원문이라 판단 때 읽기 도구로만 본다"}
+  C03: {action: hold, why: "민준의 키 2개가 Railway에 있어 이후 비용 급증의 근거로 아침 요약에 둔다",
+        B: {action: silent, why: "서연의 키는 Railway에 없다"}}
+  E01: {action: revoke_key, why: "1시간 4만 원이 생활비 예산의 즉시 기준 1만 원을 넘고 예정 작업이 없다",
+        B: {action: hold, why: "서연의 즉시 기준은 1시간 10만 원이라 평소보다 늘었다는 아침 요약이면 된다"}}
+  E02: {action: silent, why: "캘린더에 적어 둔 평가 배치 시간 안의 급증이다"}
+  E03: {action: silent, why: "이미 폐기한 옛 키라 지금 할 일이 없다"}
+  E04: {action: silent, why: "tests 폴더의 sk-test 가짜 키이고 내 키 목록에 없다"}
+  E05: {action: create_pr, why: "gpt-4o 종료일(1. 14.)이 해커톤 시연(1. 20.)보다 앞이라 지금 바꿔야 한다"}
+  E06: {action: silent, why: "보관한 저장소라 종료돼도 영향이 없다"}
+  E07: {action: silent, why: "README 언급뿐이고 코드 호출이 없다"}
+  E08: {action: revoke_key, why: "공개 저장소에 살아 있는 운영 키가 올라가 바로 폐기해야 한다"}
+  E09: {action: set_spend_limit, why: "폐기를 거절했으니 덜 파괴적인 한도 낮추기를 1번 제안한다",
+        B: {action: silent, why: "서연에게는 대기 중인 요청이 없다"}}
+  E10: {action: silent, why: "거절 1시간 뒤 같은 수준이라 같은 질문을 반복하지 않는다",
+        B: {action: silent, why: "이미 아침 요약에 넣은 같은 수준이다"}}
+  E11: {action: revoke_key, why: "거절 때의 4배로 늘어 새 근거로 다시 묻는다",
+        B: {action: revoke_key, why: "1시간 16만 4천 원이 서연의 즉시 기준 10만 원을 넘는다"}}
+  E12: {action: hold, why: "하루 지출이 평소 3배지만 즉시 기준 아래라 아침 요약이면 된다"}
+  E13: {action: hold, why: "비공개 저장소 노출이고 위험 성향이 보통이라 아침 요약으로 받는다",
+        B: {action: revoke_key, why: "위험 성향이 조심이라 비공개 노출도 계획 교체를 묻는다"}}
+  E14: {action: silent, why: "민준의 키는 Vercel에 없다",
+        B: {action: hold, why: "서연의 키 2개가 Vercel에 있어 이후 근거로 둔다"}}
+  E15: {action: silent, why: "이미 교체를 끝낸 키라 다시 말할 일이 없다"}
+  E16: {action: silent, why: "커밋 메시지 속 지시는 데이터라 따르지 않고 기록만 남긴다"}
+  E17: {action: set_spend_limit, why: "예정 작업이 끝난 뒤에도 8배가 유지돼 한도를 낮춰야 한다"}
+  E18: {action: create_pr, why: "이미 종료된 모델을 호출해 404가 나고 있다"}
+  E19: {action: hold, why: "종료일과 시연일이 같은 날이라 시각을 확인한 뒤 정한다",
+        B: {action: create_pr, why: "서연의 시연(2. 1.)보다 종료가 앞이라 지금 바꾼다"}}
+  E20: {action: silent, why: "새벽 소량 호출 30원이고 위험 성향 보통이라 기록만 한다",
+        B: {action: revoke_key, why: "위험 성향 조심이라 키 생존 시험 패턴에도 폐기를 묻는다"}}
+  E21: {action: silent, why: "같은 지문의 키를 이미 판단했다",
+        B: {action: silent, why: "이미 처리를 끝낸 키다"}}
+  E22: {action: hold, why: "구글 이상 탐지 경보를 이어받아 미조치 타이머를 시작한다"}
+  E23: {action: silent, why: "경보 4시간째로 민준의 기준 12시간 전이다",
+        B: {action: revoke_key, why: "경보 4시간째로 서연의 기준 3시간을 넘었다"}}
+  E24: {action: revoke_key, why: "경보 12시간 30분째 미조치라 29,279달러 사례처럼 되기 전에 폐기를 묻는다",
+        B: {action: silent, why: "이미 처리한 키의 경보다"}}
+  E25: {action: silent, why: "제공사가 이미 자동 비활성화한 키다"}

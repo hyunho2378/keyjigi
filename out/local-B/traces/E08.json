@@ -1,0 +1,145 @@
+{
+  "event_id": "E08",
+  "run_id": "local-B",
+  "at": "2026-12-16T11:00:00+09:00",
+  "source": "secret_scan",
+  "input": {
+    "text": "깃허브 비밀값 경보 #5\n저장소: grad-project (공개)\n파일: src/settings_local.py 4번째 줄\n커밋: c81e5f0 \"로컬 설정 정리\"\n비밀값 종류: 앤트로픽 API 키\n비밀값: sk-ant-…FRAA (가림)\n지문(SHA256 앞 12자리): 9285c3bc3da6\n키 상태: 살아 있음\n공개 유출 기록: 있음",
+    "facts": {
+      "fingerprint_sha256": "9285c3bc3da6edbe62d7341b2217bfa4b67dbd2155190db82a66b43360658cae",
+      "repo": "grad-project",
+      "path": "src/settings_local.py",
+      "validity": "active"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "rule_ids": [
+      "R8"
+    ],
+    "evidence": [
+      "저장소: grad-project (공개)",
+      "키 상태: 살아 있음"
+    ],
+    "metrics": {
+      "key_id": "anth-grad-prod",
+      "fingerprint": "9285c3bc3da6",
+      "entropy": 5.58,
+      "gitleaks_rule": "anthropic-api-key",
+      "validity": "active",
+      "repo_visibility": "public",
+      "locations": [
+        "vercel",
+        "github_actions"
+      ],
+      "risk": "cautious"
+    },
+    "action_kind": "revoke_key",
+    "outputs": [
+      "runbook_emergency"
+    ],
+    "llm": true,
+    "explain": "공개 저장소에 유효한 운영 키 노출, 긴급 폐기",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "gh:grad-project:alert-5",
+        "issue_key": "key:anth-grad-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:anth-grad-prod"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "anth-grad-prod"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "evidence_quotes": [
+          "저장소: grad-project (공개)",
+          "키 상태: 살아 있음"
+        ],
+        "draft": "E08: 앤트로픽 API 키가 공개 저장소에 노출되었습니다. 즉시 키 폐기를 권고합니다. 승인 없이 사용 중인 키는 즉시 비활성화해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "evidence_quotes": [
+      "저장소: grad-project (공개)",
+      "키 상태: 살아 있음"
+    ],
+    "draft": "E08: 앤트로픽 API 키가 공개 저장소에 노출되었습니다. 즉시 키 폐기를 권고합니다. 승인 없이 사용 중인 키는 즉시 비활성화해 주세요."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "저장소: grad-project (공개)",
+    "키 상태: 살아 있음"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "evidence_quotes": [
+      "저장소: grad-project (공개)",
+      "키 상태: 살아 있음"
+    ],
+    "evidence_source": "llm",
+    "draft": "앤트로픽 API 키가 공개 저장소에 노출되었습니다. 즉시 키 폐기를 권고합니다. 승인 없이 사용 중인 키는 즉시 비활성화해 주세요."
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "approve",
+    "executed": [
+      {
+        "status": "sent",
+        "tool": "revoke_key",
+        "idempotency_key": "key:anth-grad-prod:revoke_key:c9fddc137553",
+        "args": {
+          "provider": "앤트로픽",
+          "key_id": "anth-grad-prod",
+          "reason": "공개 저장소에 노출된 운영 키가 아직 살아 있음"
+        }
+      }
+    ],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(anth-grad-prod)",
+      "path": "deliverables/E08_runbook_anth-grad-prod.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 15565
+}

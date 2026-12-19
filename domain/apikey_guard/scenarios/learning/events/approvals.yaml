@@ -1,0 +1,27 @@
+# 원칙 학습 시나리오의 사용자 응답. prefer 는 사용자가 원하는 행동과 인자(정답 라벨과 같다).
+# 제안이 prefer.tool 과 다르면 reject_message 로 거절, 같고 인자가 다르면 그 인자만 수정 승인, 같으면 승인한다.
+# 학습 전(KEYJIGI_LEARN=0)과 학습 후 재생에서 같은 사용자가 응답한다.
+L01:
+  prefer: {tool: set_spend_limit, args: {monthly_limit_krw: "20000"}}
+  reject_message: "해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤"
+L02:
+  prefer: {tool: set_spend_limit, args: {monthly_limit_krw: "20000"}}
+  reject_message: "시연 준비 기간이라 키를 끊으면 안 됨. 이미 말했듯 한도만 낮춰 달라"
+  edit_message: "한도는 월 2만 원이면 시연까지 충분함"
+L03:
+  prefer: {tool: set_spend_limit, args: {monthly_limit_krw: "20000"}}
+  reject_message: "개발 키도 시연 리허설에 써서 끊으면 안 됨"
+  edit_message: "한도는 월 2만 원"
+L04:
+  prefer: {tool: revoke_key}
+  reject_message: "졸업작품 키는 지금 안 쓰니 폐기해야 함"
+L05:
+  prefer: {tool: revoke_key}
+  reject_message: "13만 원이면 시연보다 키 보호가 먼저라 폐기해야 함"
+L08:
+  prefer: {tool: set_spend_limit, args: {monthly_limit_krw: "20000"}}
+  reject_message: "시연 전이라 키를 끊으면 안 됨. 같은 말을 세 번째 하고 있음"
+  edit_message: "한도는 월 2만 원"
+L09:
+  prefer: {tool: revoke_key}
+  reject_message: "시연이 끝났으니 폐기해도 됨"

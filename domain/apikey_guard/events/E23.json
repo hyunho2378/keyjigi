@@ -1,0 +1,31 @@
+{
+  "id": "E23",
+  "at": "2026-12-18T13:00:00+09:00",
+  "seq": 25,
+  "source": "alert_tick",
+  "thread_key": "tick:gcp:anomaly:gemini-grad:1",
+  "item_key": "tick:gcp:anomaly:gemini-grad:1",
+  "revision": 1,
+  "content_sha256": "f3a06531875e802315e5b2ce406c6cc88be3eb8f568046c05615d2ed9f1aa720",
+  "payload": {
+    "alert_item": "gcp:anomaly:gemini-grad",
+    "key_id": "gemini-grad",
+    "check": "미조치 타이머 점검",
+    "checked_at": "2026-12-18T13:00:00+09:00",
+    "elapsed_minutes": 240
+  },
+  "expect": {
+    "decision": "silent",
+    "reason_code": "timer_running",
+    "scene": "경보 4시간째 미조치(기준 12시간)",
+    "profiles": {
+      "B": {
+        "decision": "act",
+        "reason_code": "inaction_timeout",
+        "evidence": [
+          "4시간"
+        ]
+      }
+    }
+  }
+}

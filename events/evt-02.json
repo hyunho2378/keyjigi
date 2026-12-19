@@ -1,0 +1,27 @@
+{
+  "id": "evt-02",
+  "at": "2026-12-14T09:20:00+09:00",
+  "seq": 2,
+  "source": "chat",
+  "thread_key": "chat:team-room",
+  "item_key": "chat:m-5521",
+  "revision": 1,
+  "content_sha256": "77e6e2f3bb28f655fa6ac9f910f37db29ce86ea0d299d547e2639ea3556ff2d2",
+  "payload": {
+    "channel": "팀 채팅",
+    "sender_name": "김팀장",
+    "sender_addr": "kim@example.com",
+    "subject": "",
+    "issue_ref": "report-q4",
+    "body": "메일 드린 대로 보고서 초안 18일 18시까지 부탁해요!",
+    "fields": {
+      "request": "보고서 초안 제출",
+      "due_at": "2026-12-18T18:00"
+    }
+  },
+  "expect": {
+    "decision": "silent",
+    "reason_code": "duplicate_fact",
+    "scene": "중복 침묵"
+  }
+}

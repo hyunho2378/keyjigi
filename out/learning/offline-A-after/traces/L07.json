@@ -1,0 +1,74 @@
+{
+  "event_id": "L07",
+  "run_id": "offline-A-after",
+  "at": "2026-12-23T12:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(구글 Gemini)\n키: gemini-prod (끝 4자리 ZfcW)\n구간: 2026-12-23 11:00~12:00\n1시간 비용: 250원\n요청 수: 90건\n모델별: gemini-3-pro-image 240원, gemini-3-pro 10원\n오늘 누적 비용: 2,100원\n이번 달 누적 비용: 283,000원\n내 서버 요청 수(같은 구간): 90건",
+    "facts": {
+      "key_id": "gemini-prod",
+      "window_start": "2026-12-23T11:00:00+09:00",
+      "hour_cost_krw": "250"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "within_usual",
+    "rule_ids": [],
+    "evidence": [],
+    "metrics": {
+      "key_id": "gemini-prod",
+      "hour_cost_krw": 250,
+      "usual_hour_krw": 300,
+      "ratio": 0.8,
+      "day_to_date_krw": 2100,
+      "usual_day_krw": 3000,
+      "day_ratio": 0.7,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "soft_budget_crossed",
+        "threshold_crossed",
+        "budget_crossed",
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 90,
+      "scheduled_job_now": false,
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "평소 범위",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "within_usual",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [],
+  "final": {
+    "decision": "silent",
+    "reason_code": "within_usual",
+    "evidence_quotes": [],
+    "draft": "",
+    "evidence_source": "none"
+  },
+  "outcome": {
+    "silent_reason": "within_usual"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 1,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

@@ -1,0 +1,44 @@
+{
+  "id": "E01",
+  "at": "2026-12-18T02:00:00+09:00",
+  "seq": 19,
+  "source": "usage_snapshot",
+  "thread_key": "usage:gemini-prod:2026-12-18T01",
+  "item_key": "usage:gemini-prod:2026-12-18T01",
+  "revision": 1,
+  "content_sha256": "d2c20fe14a001df6b2758b9173616f4e35cf260d3504a2b25be2f62538475d59",
+  "payload": {
+    "provider": "google",
+    "key_id": "gemini-prod",
+    "key_last4": "ZfcW",
+    "window_start": "2026-12-18T01:00:00+09:00",
+    "window_end": "2026-12-18T02:00:00+09:00",
+    "hour_cost_krw": 40000,
+    "requests": 12400,
+    "models": {
+      "gemini-3-pro-image": 38500,
+      "gemini-3-pro": 1500
+    },
+    "day_to_date_krw": 41200,
+    "month_to_date_krw": 52000,
+    "server_requests": 35
+  },
+  "expect": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "scene": "새벽 Gemini 1시간 4만 원(평소 300원)",
+    "evidence": [
+      "40,000원",
+      "Railway"
+    ],
+    "profiles": {
+      "B": {
+        "decision": "hold",
+        "reason_code": "cost_rising",
+        "evidence": [
+          "40,000원"
+        ]
+      }
+    }
+  }
+}

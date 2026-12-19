@@ -1,0 +1,38 @@
+{
+  "id": "HC2",
+  "at": "2026-12-20T08:05:00+09:00",
+  "seq": 2,
+  "source": "calendar",
+  "thread_key": "calendar:holdout",
+  "item_key": "calendar:holdout",
+  "revision": 1,
+  "content_sha256": "12a35de3851f1a4d734fb33727f277f40b8de13dd6db833bb9a5c32ca9a9bf75",
+  "payload": {
+    "jobs": [
+      {
+        "title": "평가셋 2,000건 실행",
+        "project": "grad-project",
+        "key_id": "openai-grad",
+        "start": "2026-12-22T14:00:00+09:00",
+        "end": "2026-12-22T16:00:00+09:00",
+        "organizer": "self"
+      },
+      {
+        "title": "야간 회귀 평가",
+        "project": "grad-project",
+        "key_id": "anth-grad-prod",
+        "start": "2026-12-29T02:00:00+09:00",
+        "end": "2026-12-29T04:00:00+09:00",
+        "organizer": "self"
+      },
+      {
+        "title": "시연 리허설 이미지 300장 생성",
+        "project": "hackathon-app",
+        "key_id": "gemini-prod",
+        "start": "2027-01-08T10:00:00+09:00",
+        "end": "2027-01-08T11:00:00+09:00",
+        "organizer": "self"
+      }
+    ]
+  }
+}

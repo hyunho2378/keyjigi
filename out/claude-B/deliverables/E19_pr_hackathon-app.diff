@@ -1,0 +1,9 @@
+--- a/src/voice.ts
++++ b/src/voice.ts
+@@ -3,5 +3,5 @@
+ const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+ 
+ export function openVoiceSession() {
+-  return client.realtime.connect({ model: "gpt-realtime" });
++  return client.realtime.connect({ model: "gpt-realtime-2" });
+ }

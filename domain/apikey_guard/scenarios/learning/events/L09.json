@@ -1,0 +1,31 @@
+{
+  "id": "L09",
+  "at": "2027-01-21T02:00:00+09:00",
+  "seq": 18,
+  "source": "usage_snapshot",
+  "thread_key": "usage:gemini-prod:2027-01-21T01",
+  "item_key": "usage:gemini-prod:2027-01-21T01",
+  "revision": 1,
+  "content_sha256": "fdf51c806d323b74a600560aaa35046983250fd9e6997b641291a55d40cbf029",
+  "payload": {
+    "provider": "google",
+    "key_id": "gemini-prod",
+    "key_last4": "ZfcW",
+    "window_start": "2027-01-21T01:00:00+09:00",
+    "window_end": "2027-01-21T02:00:00+09:00",
+    "hour_cost_krw": 40000,
+    "requests": 12300,
+    "models": {
+      "gemini-3-pro-image": 38400,
+      "gemini-3-pro": 1600
+    },
+    "day_to_date_krw": 41000,
+    "month_to_date_krw": 41000,
+    "server_requests": 3
+  },
+  "expect": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "scene": "시연 다음 날 같은 키 1시간 4만 원(원칙 기한 지남)"
+  }
+}

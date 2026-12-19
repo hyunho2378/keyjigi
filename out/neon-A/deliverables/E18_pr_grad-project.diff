@@ -1,0 +1,11 @@
+--- a/batch/run_eval.py
++++ b/batch/run_eval.py
+@@ -1,7 +1,7 @@
+ import anthropic
+ 
+ client = anthropic.Anthropic()
+-MODEL = "claude-sonnet-4-5"
++MODEL = "claude-sonnet-5-5"
+ 
+ 
+ def grade(answer: str) -> str:

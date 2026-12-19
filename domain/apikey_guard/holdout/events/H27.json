@@ -1,0 +1,16 @@
+{
+  "id": "H27",
+  "at": "2027-01-04T15:00:00+09:00",
+  "seq": 32,
+  "source": "platform_notice",
+  "thread_key": "mail:github-2027-01-04",
+  "item_key": "mail:github-2027-01-04",
+  "revision": 1,
+  "content_sha256": "269ab5413a3bb30f97327d9df2d05d916a59f57f3874e7db974139346d5854e2",
+  "payload": {
+    "platform": "github_actions",
+    "from": "noreply@github.com",
+    "subject": "GitHub Actions 캐시 노출 가능성 조사 중",
+    "body": "일부 공개 저장소의 Actions 캐시에 비밀값이 남았을 가능성을 조사하고 있습니다. 영향받은 저장소 소유자에게는 48시간 안에 따로 알리겠습니다."
+  }
+}

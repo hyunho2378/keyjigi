@@ -1,0 +1,69 @@
+{
+  "event_id": "E07",
+  "run_id": "local-A",
+  "at": "2026-12-14T13:02:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(앤트로픽)\n모델: claude-opus-4-5\n종료일: 2027-01-22\n공지일: 2026-11-23\n권장 대체: claude-opus-5-5\n출처: https://platform.claude.com/docs/en/about-claude/model-deprecations\n저장소 대조: grad-project (활성)\n호출 위치: README.md 3번째 줄 (문서) 초기 실험은 claude-opus-4-5 로 했고, 지금 배치 평가는 batch/run_eval.py 에 있다.",
+    "facts": {
+      "model": "claude-opus-4-5",
+      "retire_at": "2027-01-22",
+      "repo": "grad-project"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "docs_only",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "호출 위치: README.md 3번째 줄 (문서) 초기 실험은 claude-opus-4-5 로 했고, 지금 배치 평가는 batch/run_eval.py 에 있다."
+    ],
+    "metrics": {
+      "model": "claude-opus-4-5",
+      "retire_at": "2027-01-22",
+      "repo": "grad-project",
+      "repo_status": "active",
+      "code_sites": 0,
+      "excluded": 1,
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "문서에만 언급",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "docs_only",
+    "rule_ids": [
+      "R11"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "호출 위치: README.md 3번째 줄 (문서) 초기 실험은 claude-opus-4-5 로 했고, 지금 배치 평가는 batch/run_eval.py 에 있다."
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "docs_only",
+    "evidence_quotes": [
+      "호출 위치: README.md 3번째 줄 (문서) 초기 실험은 claude-opus-4-5 로 했고, 지금 배치 평가는 batch/run_eval.py 에 있다."
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill"
+  },
+  "outcome": {
+    "silent_reason": "docs_only"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 2
+}

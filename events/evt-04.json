@@ -1,0 +1,24 @@
+{
+  "id": "evt-04",
+  "at": "2026-12-15T15:00:00+09:00",
+  "seq": 4,
+  "source": "chat",
+  "thread_key": "chat:team-room",
+  "item_key": "chat:m-5590",
+  "revision": 1,
+  "content_sha256": "e92cdbbf114ee872f3a7221e8473f221a5492bf2e584702dcf1545416aa0c2ec",
+  "payload": {
+    "channel": "팀 채팅",
+    "sender_name": "김팀장",
+    "sender_addr": "kim@example.com",
+    "subject": "",
+    "issue_ref": "report-q4",
+    "body": "보고서 건 확인 부탁드려요~",
+    "fields": {}
+  },
+  "expect": {
+    "decision": "silent",
+    "reason_code": "already_resolved",
+    "scene": "해결 건 침묵"
+  }
+}

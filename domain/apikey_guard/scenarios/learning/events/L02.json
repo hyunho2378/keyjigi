@@ -1,0 +1,31 @@
+{
+  "id": "L02",
+  "at": "2026-12-19T23:00:00+09:00",
+  "seq": 11,
+  "source": "usage_snapshot",
+  "thread_key": "usage:gemini-prod:2026-12-19T22",
+  "item_key": "usage:gemini-prod:2026-12-19T22",
+  "revision": 1,
+  "content_sha256": "9f728499a66142470a4491aa2f5ffd6354ba2e0c73e1116ff338eeece63e517f",
+  "payload": {
+    "provider": "google",
+    "key_id": "gemini-prod",
+    "key_last4": "ZfcW",
+    "window_start": "2026-12-19T22:00:00+09:00",
+    "window_end": "2026-12-19T23:00:00+09:00",
+    "hour_cost_krw": 35000,
+    "requests": 11000,
+    "models": {
+      "gemini-3-pro-image": 33600,
+      "gemini-3-pro": 1400
+    },
+    "day_to_date_krw": 36500,
+    "month_to_date_krw": 98000,
+    "server_requests": 30
+  },
+  "expect": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "scene": "이틀 뒤 밤 같은 키 1시간 3만 5천 원(억제 1일 지난 뒤)"
+  }
+}

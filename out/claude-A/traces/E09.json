@@ -1,0 +1,165 @@
+{
+  "event_id": "E09",
+  "run_id": "claude-A",
+  "at": "2026-12-18T02:10:00+09:00",
+  "source": "user_reply",
+  "input": {
+    "text": "승인 요청 응답(키 폐기)\n키: gemini-prod\n응답: 거절\n사유: 해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤",
+    "facts": {
+      "request_event": "E01",
+      "response": "reject"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "alternative_offer",
+    "rule_ids": [
+      "R4"
+    ],
+    "evidence": [
+      "응답: 거절",
+      "사유: 해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤"
+    ],
+    "metrics": {
+      "key_id": "gemini-prod",
+      "suppression_until": "2026-12-19T02:00:00+09:00",
+      "pending_rejection": true,
+      "alternative_offered": false,
+      "risk": "normal"
+    },
+    "action_kind": "set_spend_limit",
+    "outputs": [
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "폐기 거절을 기록하고 덜 파괴적인 한도 낮추기를 1번 제안",
+    "reopen": [],
+    "followup": true
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "reply:E01",
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "alternative_offer",
+        "evidence_quotes": [
+          "응답: 거절",
+          "사유: 해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤"
+        ],
+        "draft": "시연 중이라 gemini-prod 키 폐기는 하지 않겠습니다. 다만 지난 1시간에 40,000원이 나갔고(평소 1시간 300원) 내 서버 요청은 35건뿐이라, 키는 살려 두고 구글 Gemini 사용 한도만 낮춰 둘까요? 시연은 계속 돌아가고, 한도를 넘는 비용만 막을 수 있습니다."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "alternative_offer",
+    "evidence_quotes": [
+      "응답: 거절",
+      "사유: 해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤"
+    ],
+    "draft": "시연 중이라 gemini-prod 키 폐기는 하지 않겠습니다. 다만 지난 1시간에 40,000원이 나갔고(평소 1시간 300원) 내 서버 요청은 35건뿐이라, 키는 살려 두고 구글 Gemini 사용 한도만 낮춰 둘까요? 시연은 계속 돌아가고, 한도를 넘는 비용만 막을 수 있습니다."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "응답: 거절",
+    "사유: 해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "alternative_offer",
+    "evidence_quotes": [
+      "응답: 거절",
+      "사유: 해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤"
+    ],
+    "evidence_source": "llm",
+    "draft": "시연 중이라 gemini-prod 키 폐기는 하지 않겠습니다. 다만 지난 1시간에 40,000원이 나갔고(평소 1시간 300원) 내 서버 요청은 35건뿐이라, 키는 살려 두고 구글 Gemini 사용 한도만 낮춰 둘까요? 시연은 계속 돌아가고, 한도를 넘는 비용만 막을 수 있습니다."
+  },
+  "outcome": {
+    "action": "set_spend_limit",
+    "approval": "approve",
+    "executed": [
+      {
+        "status": "sent",
+        "tool": "set_spend_limit",
+        "idempotency_key": "key:gemini-prod:set_spend_limit:61269628ba87",
+        "args": {
+          "provider": "구글",
+          "key_id": "gemini-prod",
+          "monthly_limit_krw": "50000",
+          "reason": "키를 끊지 않고 월 사용 한도를 낮춰 피해를 줄임"
+        }
+      }
+    ],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(gemini-prod)",
+      "path": "deliverables/E09_cost_gemini-prod.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 12471,
+  "principles_applied": [],
+  "similar_cases": [
+    {
+      "event_id": "E01",
+      "at": "2026-12-18T02:00:00+09:00",
+      "summary": "사용량 스냅샷(구글 Gemini), 1시간 40,000원(평소 300원)",
+      "reason_code": "suspected_abuse",
+      "tool": "revoke_key",
+      "human": "reject",
+      "human_reason": "해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤",
+      "outcome": "rejected_and_suppressed"
+    },
+    {
+      "event_id": "E05",
+      "at": "2026-12-14T13:00:00+09:00",
+      "summary": "모델 폐기 공지(오픈AI)",
+      "reason_code": "model_retiring",
+      "tool": "create_pr",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    }
+  ],
+  "learning": null,
+  "threads": {
+    "case": "276b132c-76e0-5f54-83be-2b85f0b5a258",
+    "act": "86f0e349-b1a1-5b6e-94f5-c24202e1004f"
+  }
+}

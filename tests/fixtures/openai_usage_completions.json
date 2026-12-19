@@ -1,0 +1,7 @@
+{"object": "page", "has_more": false, "next_page": null, "data": [
+ {"object": "bucket", "start_time": 1797616800, "end_time": 1797620400, "results": [
+   {"object": "organization.usage.completions.result", "input_tokens": 4000000, "output_tokens": 1500000, "input_cached_tokens": 0,
+    "num_model_requests": 12400, "project_id": "proj_grad", "model": "gpt-4o-2024-08-06"}]},
+ {"object": "bucket", "start_time": 1797620400, "end_time": 1797624000, "results": [
+   {"object": "organization.usage.completions.result", "input_tokens": 20000, "output_tokens": 5000, "input_cached_tokens": 0,
+    "num_model_requests": 40, "project_id": "proj_grad", "model": "gpt-4o-2024-08-06"}]}]}

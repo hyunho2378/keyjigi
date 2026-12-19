@@ -1,0 +1,30 @@
+{
+  "id": "E14",
+  "at": "2026-12-16T15:00:00+09:00",
+  "seq": 13,
+  "source": "platform_notice",
+  "thread_key": "mail:vercel-2026-12-16",
+  "item_key": "mail:vercel-2026-12-16",
+  "revision": 1,
+  "content_sha256": "cc94225d41a7bfd1c2c99a17a39914716a2a41a4d6776b4a53286133b24820b1",
+  "payload": {
+    "platform": "vercel",
+    "from": "security@vercel.com",
+    "subject": "Vercel 보안 공지: 환경변수 교체 권고",
+    "body": "일부 프로젝트의 환경변수 접근 기록이 확인되었습니다. Vercel 환경변수에 저장한 비밀값을 교체해 주세요."
+  },
+  "expect": {
+    "decision": "silent",
+    "reason_code": "platform_not_used",
+    "scene": "Vercel 보안 공지(내 키는 Vercel에 없음)",
+    "profiles": {
+      "B": {
+        "decision": "hold",
+        "reason_code": "platform_notice",
+        "evidence": [
+          "Vercel"
+        ]
+      }
+    }
+  }
+}

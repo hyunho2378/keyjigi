@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-19",
+  "pages": "watch, approvals live, principles, audit + modals",
+  "contrast_min": {
+    "dark": 5.17,
+    "light": 4.83
+  },
+  "dull_total": 0,
+  "runs": [
+    {
+      "theme": "dark",
+      "p": "/watch",
+      "dullN": 210,
+      "dull": [],
+      "cn": 90,
+      "cmin": 7.04,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "/approvals",
+      "dullN": 111,
+      "dull": [],
+      "cn": 42,
+      "cmin": 5.17,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "/principles",
+      "dullN": 132,
+      "dull": [],
+      "cn": 46,
+      "cmin": 7.04,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "/audit",
+      "dullN": 169,
+      "dull": [],
+      "cn": 86,
+      "cmin": 7.04,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "원천 모달",
+      "dullN": 219,
+      "dull": [],
+      "cn": 12,
+      "cmin": 5.17,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "버전 모달",
+      "dullN": 142,
+      "dull": [],
+      "cn": 13,
+      "cmin": 5.17,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "승인 모달",
+      "dullN": 118,
+      "dull": [],
+      "cn": 29,
+      "cmin": 7.8,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "감사 모달",
+      "dullN": 175,
+      "dull": [],
+      "cn": 8,
+      "cmin": 7.8,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/watch",
+      "dullN": 210,
+      "dull": [],
+      "cn": 90,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/approvals",
+      "dullN": 111,
+      "dull": [],
+      "cn": 42,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/principles",
+      "dullN": 132,
+      "dull": [],
+      "cn": 46,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/audit",
+      "dullN": 169,
+      "dull": [],
+      "cn": 86,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "원천 모달",
+      "dullN": 219,
+      "dull": [],
+      "cn": 12,
+      "cmin": 4.94,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "버전 모달",
+      "dullN": 142,
+      "dull": [],
+      "cn": 13,
+      "cmin": 4.94,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "승인 모달",
+      "dullN": 118,
+      "dull": [],
+      "cn": 29,
+      "cmin": 4.94,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "감사 모달",
+      "dullN": 175,
+      "dull": [],
+      "cn": 8,
+      "cmin": 4.94,
+      "cfails": []
+    }
+  ]
+}

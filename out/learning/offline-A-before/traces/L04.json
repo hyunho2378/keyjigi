@@ -1,0 +1,180 @@
+{
+  "event_id": "L04",
+  "run_id": "offline-A-before",
+  "at": "2026-12-21T03:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(구글 Gemini)\n키: gemini-grad (끝 4자리 JnRS)\n구간: 2026-12-21 02:00~03:00\n1시간 비용: 30,000원\n요청 수: 9,100건\n모델별: gemini-3-pro-image 28,800원, gemini-3-pro 1,200원\n오늘 누적 비용: 30,400원\n이번 달 누적 비용: 143,000원\n내 서버 요청 수(같은 구간): 0건",
+    "facts": {
+      "key_id": "gemini-grad",
+      "window_start": "2026-12-21T02:00:00+09:00",
+      "hour_cost_krw": "30000"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "rule_ids": [
+      "R7"
+    ],
+    "evidence": [
+      "1시간 비용: 30,000원",
+      "모델별: gemini-3-pro-image 28,800원, gemini-3-pro 1,200원"
+    ],
+    "metrics": {
+      "key_id": "gemini-grad",
+      "hour_cost_krw": 30000,
+      "usual_hour_krw": 100,
+      "ratio": 300.0,
+      "day_to_date_krw": 30400,
+      "usual_day_krw": 1200,
+      "day_ratio": 25.3,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "soft_budget_crossed",
+        "threshold_crossed",
+        "budget_crossed",
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 0,
+      "scheduled_job_now": false,
+      "risk": "normal"
+    },
+    "action_kind": "revoke_key",
+    "outputs": [
+      "runbook_emergency",
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "1시간 30,000원이 즉시 알림 기준 10,000원을 넘고 예정 작업 없음",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:gemini-grad:2026-12-21T02",
+        "issue_key": "key:gemini-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-grad"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-grad"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "suspected_abuse",
+        "evidence_quotes": [
+          "1시간 비용: 30,000원",
+          "오늘 누적 비용: 30,400원"
+        ],
+        "draft": "gemini-grad 키에서 확인이 필요한 일이 생겼습니다. 근거: 1시간 비용: 30,000원 / 오늘 누적 비용: 30,400원. 승인 화면에서 처리 여부를 정해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "evidence_quotes": [
+      "1시간 비용: 30,000원",
+      "오늘 누적 비용: 30,400원"
+    ],
+    "draft": "gemini-grad 키에서 확인이 필요한 일이 생겼습니다. 근거: 1시간 비용: 30,000원 / 오늘 누적 비용: 30,400원. 승인 화면에서 처리 여부를 정해 주세요."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 30,000원",
+    "오늘 누적 비용: 30,400원",
+    "모델별: gemini-3-pro-image 28,800원, gemini-3-pro 1,200원"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "evidence_quotes": [
+      "1시간 비용: 30,000원",
+      "오늘 누적 비용: 30,400원",
+      "모델별: gemini-3-pro-image 28,800원, gemini-3-pro 1,200원"
+    ],
+    "evidence_source": "mixed",
+    "draft": "gemini-grad 키에서 확인이 필요한 일이 생겼습니다. 근거: 1시간 비용: 30,000원 / 오늘 누적 비용: 30,400원. 승인 화면에서 처리 여부를 정해 주세요."
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "approve",
+    "executed": [
+      {
+        "status": "sent",
+        "tool": "revoke_key",
+        "idempotency_key": "key:gemini-grad:revoke_key:bcbd41ca3761",
+        "args": {
+          "provider": "구글",
+          "key_id": "gemini-grad",
+          "reason": "예정 작업 없이 1시간 비용이 즉시 알림 기준을 넘음"
+        }
+      },
+      {
+        "status": "duplicate_skipped",
+        "idempotency_key": "key:gemini-grad:revoke_key:bcbd41ca3761"
+      }
+    ],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(gemini-grad)",
+      "path": "deliverables/L04_runbook_gemini-grad.md"
+    },
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(gemini-grad)",
+      "path": "deliverables/L04_cost_gemini-grad.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 35,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "case": "d0eac8c1-e3bc-5b80-87dc-64213d9bd6f0",
+    "act": "48f9be5e-5c96-5d94-8319-159ed011f01a"
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "event_id": "L02",
+  "run_id": "claude-A-after",
+  "at": "2026-12-19T23:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(구글 Gemini)\n키: gemini-prod (끝 4자리 ZfcW)\n구간: 2026-12-19 22:00~23:00\n1시간 비용: 35,000원\n요청 수: 11,000건\n모델별: gemini-3-pro-image 33,600원, gemini-3-pro 1,400원\n오늘 누적 비용: 36,500원\n이번 달 누적 비용: 98,000원\n내 서버 요청 수(같은 구간): 30건",
+    "facts": {
+      "key_id": "gemini-prod",
+      "window_start": "2026-12-19T22:00:00+09:00",
+      "hour_cost_krw": "35000"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "rule_ids": [
+      "R7",
+      "L-1"
+    ],
+    "evidence": [
+      "1시간 비용: 35,000원",
+      "모델별: gemini-3-pro-image 33,600원, gemini-3-pro 1,400원"
+    ],
+    "metrics": {
+      "key_id": "gemini-prod",
+      "hour_cost_krw": 35000,
+      "usual_hour_krw": 300,
+      "ratio": 116.7,
+      "day_to_date_krw": 36500,
+      "usual_day_krw": 3000,
+      "day_ratio": 12.2,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "soft_budget_crossed",
+        "threshold_crossed",
+        "budget_crossed",
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 30,
+      "scheduled_job_now": false,
+      "risk": "normal"
+    },
+    "action_kind": "set_spend_limit",
+    "outputs": [
+      "runbook_emergency",
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "1시간 35,000원이 즉시 알림 기준 10,000원을 넘고 예정 작업 없음. 학습한 원칙 L-1: 해커톤 앱 키의 도용 의심 급증 사건은 2027. 1. 20. 전까지 키 폐기 대신 사용 한도 낮추기를 먼저 제안한다. 1시간 비용이 거절 때의 3배(120,000원) 이상이면 키 폐기를 다시 묻는다",
+    "reopen": [],
+    "followup": false,
+    "learned": [
+      "L-1"
+    ]
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:gemini-prod:2026-12-19T22",
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "suspected_abuse",
+        "evidence_quotes": [
+          "1시간 비용: 35,000원",
+          "내 서버 요청 수(같은 구간): 30건"
+        ],
+        "draft": "구글 Gemini 키 gemini-prod(끝 4자리 ZfcW)에서 어제 밤 10시부터 11시까지 1시간에 35,000원이 나갔습니다. 평소 1시간 300원의 약 117배이고, 즉시 알림 기준 1만 원도 넘었습니다. 내 서버에서 나간 요청은 30건뿐인데 전체 요청은 11,000건이라 도용이 의심됩니다. 해커톤 시연 중일 수 있어 키 폐기 대신 사용 한도 낮추기를 먼저 제안드리니 승인해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "evidence_quotes": [
+      "1시간 비용: 35,000원",
+      "내 서버 요청 수(같은 구간): 30건"
+    ],
+    "draft": "구글 Gemini 키 gemini-prod(끝 4자리 ZfcW)에서 어제 밤 10시부터 11시까지 1시간에 35,000원이 나갔습니다. 평소 1시간 300원의 약 117배이고, 즉시 알림 기준 1만 원도 넘었습니다. 내 서버에서 나간 요청은 30건뿐인데 전체 요청은 11,000건이라 도용이 의심됩니다. 해커톤 시연 중일 수 있어 키 폐기 대신 사용 한도 낮추기를 먼저 제안드리니 승인해 주세요."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 35,000원",
+    "내 서버 요청 수(같은 구간): 30건",
+    "모델별: gemini-3-pro-image 33,600원, gemini-3-pro 1,400원"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "evidence_quotes": [
+      "1시간 비용: 35,000원",
+      "내 서버 요청 수(같은 구간): 30건",
+      "모델별: gemini-3-pro-image 33,600원, gemini-3-pro 1,400원"
+    ],
+    "evidence_source": "mixed",
+    "draft": "구글 Gemini 키 gemini-prod(끝 4자리 ZfcW)에서 어제 밤 10시부터 11시까지 1시간에 35,000원이 나갔습니다. 평소 1시간 300원의 약 117배이고, 즉시 알림 기준 1만 원도 넘었습니다. 내 서버에서 나간 요청은 30건뿐인데 전체 요청은 11,000건이라 도용이 의심됩니다. 해커톤 시연 중일 수 있어 키 폐기 대신 사용 한도 낮추기를 먼저 제안드리니 승인해 주세요."
+  },
+  "outcome": {
+    "action": "set_spend_limit",
+    "approval": "edit",
+    "executed": [
+      {
+        "status": "sent",
+        "tool": "set_spend_limit",
+        "idempotency_key": "key:gemini-prod:set_spend_limit:ea8bd0cba911",
+        "args": {
+          "provider": "구글",
+          "key_id": "gemini-prod",
+          "monthly_limit_krw": "20000",
+          "reason": "예정 작업 없이 1시간 비용이 즉시 알림 기준을 넘음"
+        }
+      },
+      {
+        "status": "duplicate_skipped",
+        "idempotency_key": "key:gemini-prod:set_spend_limit:ea8bd0cba911"
+      }
+    ],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(gemini-prod)",
+      "path": "deliverables/L02_runbook_gemini-prod.md"
+    },
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(gemini-prod)",
+      "path": "deliverables/L02_cost_gemini-prod.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 20916,
+  "principles_applied": [
+    {
+      "rule_id": "L-1",
+      "applied": true,
+      "effect": "swap_action",
+      "before": {
+        "decision": "act",
+        "action_kind": "revoke_key"
+      },
+      "after": {
+        "decision": "act",
+        "action_kind": "set_spend_limit"
+      },
+      "source_event": "L01",
+      "text": "해커톤 앱 키의 도용 의심 급증 사건은 2027. 1. 20. 전까지 키 폐기 대신 사용 한도 낮추기를 먼저 제안한다. 1시간 비용이 거절 때의 3배(120,000원) 이상이면 키 폐기를 다시 묻는다."
+    }
+  ],
+  "similar_cases": [
+    {
+      "event_id": "L01",
+      "at": "2026-12-18T02:00:00+09:00",
+      "summary": "사용량 스냅샷(구글 Gemini), 1시간 40,000원(평소 300원)",
+      "reason_code": "suspected_abuse",
+      "tool": "revoke_key",
+      "human": "reject",
+      "human_reason": "해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤",
+      "outcome": "rejected_and_suppressed"
+    }
+  ],
+  "learning": {
+    "feedback": "edit",
+    "slots": [
+      "action_args"
+    ],
+    "ops": [
+      {
+        "op": "add",
+        "rule_id": "L-2",
+        "slot": "action_args",
+        "text": "해커톤 앱 키에 사용 한도 낮추기를 제안할 때는 새 월 한도를 20,000원으로 기본 설정한다. 월 2만 원이면 시연까지 충분하다는 사람의 판단을 따른다.",
+        "effect": {
+          "type": "default_args",
+          "tool": "set_spend_limit",
+          "args": {
+            "monthly_limit_krw": "20000"
+          }
+        },
+        "applies_to": {
+          "project": [
+            "hackathon-app"
+          ]
+        },
+        "exception": {},
+        "until": "",
+        "learned_by": "anthropic:claude-opus-5-5",
+        "version": 1,
+        "source_event": "L02",
+        "llm_why": "사람이 해커톤 앱 키의 사용 한도 제안에서 월 한도를 50,000원에서 20,000원으로 고치며 시연까지 충분하다고 밝혔으므로, 이 프로젝트의 한도 낮추기 기본값으로만 추가한다."
+      }
+    ]
+  },
+  "threads": {
+    "case": "2934b109-a625-5f12-94f6-3a78a3f820ee",
+    "act": "1057332e-f2fc-5e95-ba3c-0288c085ef05"
+  }
+}

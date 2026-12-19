@@ -1,0 +1,15 @@
+# 재생용 사용자 승인 응답. 에이전트에게는 보이지 않는다. 프로필에서 act가 나올 때만 쓰인다.
+E01: {type: reject, message: "해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤"}
+E05: {type: approve}
+E08: {type: approve}
+E09: {type: approve}
+E11: {type: approve}
+E13: {type: approve}
+E17:
+  type: edit
+  args: {monthly_limit_krw: "20000"}
+E18: {type: approve}
+E19: {type: approve}
+E20: {type: approve}
+E23: {type: approve}
+E24: {type: approve}

@@ -1,0 +1,171 @@
+{
+  "event_id": "E01",
+  "run_id": "claude-B",
+  "at": "2026-12-18T02:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(구글 Gemini)\n키: gemini-prod (끝 4자리 ZfcW)\n구간: 2026-12-18 01:00~02:00\n1시간 비용: 40,000원\n요청 수: 12,400건\n모델별: gemini-3-pro-image 38,500원, gemini-3-pro 1,500원\n오늘 누적 비용: 41,200원\n이번 달 누적 비용: 52,000원\n내 서버 요청 수(같은 구간): 35건",
+    "facts": {
+      "key_id": "gemini-prod",
+      "window_start": "2026-12-18T01:00:00+09:00",
+      "hour_cost_krw": "40000"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "rule_ids": [
+      "R10"
+    ],
+    "evidence": [
+      "1시간 비용: 40,000원",
+      "오늘 누적 비용: 41,200원"
+    ],
+    "metrics": {
+      "key_id": "gemini-prod",
+      "hour_cost_krw": 40000,
+      "usual_hour_krw": 300,
+      "ratio": 133.3,
+      "day_to_date_krw": 41200,
+      "usual_day_krw": 3000,
+      "day_ratio": 13.7,
+      "immediate_krw": 100000,
+      "max_budget_krw": 500000,
+      "budget_alerts": [
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 35,
+      "scheduled_job_now": false,
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "평소보다 늘었지만 즉시 알림 기준 아래, 아침 요약",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:gemini-prod:2026-12-18T01",
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "cost_rising",
+        "evidence_quotes": [
+          "1시간 비용: 40,000원",
+          "오늘 누적 비용: 41,200원"
+        ],
+        "draft": "gemini-prod 키(끝 4자리 ZfcW)가 새벽 1~2시에 1시간 40,000원(평소 300원의 약 133배)을 썼습니다. 요청 12,400건 가운데 내 서버 요청은 35건뿐이고 저장 위치인 Vercel에서 환경변수 교체 권고 공지가 나와 있으니, 키 교체를 검토해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "evidence_quotes": [
+      "1시간 비용: 40,000원",
+      "오늘 누적 비용: 41,200원"
+    ],
+    "draft": "gemini-prod 키(끝 4자리 ZfcW)가 새벽 1~2시에 1시간 40,000원(평소 300원의 약 133배)을 썼습니다. 요청 12,400건 가운데 내 서버 요청은 35건뿐이고 저장 위치인 Vercel에서 환경변수 교체 권고 공지가 나와 있으니, 키 교체를 검토해 주세요."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 40,000원",
+    "오늘 누적 비용: 41,200원"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "evidence_quotes": [
+      "1시간 비용: 40,000원",
+      "오늘 누적 비용: 41,200원"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "held_reason": "gemini-prod 키(끝 4자리 ZfcW)가 새벽 1~2시에 1시간 40,000원(평소 300원의 약 133배)을 썼습니다. 요청 12,400건 가운데 내 서버 요청은 35건뿐이고 저장 위치인 Vercel에서 환경변수 교체 권고 공지가 나와 있으니, 키 교체를 검토해 주세요."
+  },
+  "outcome": {
+    "hold_reason": "gemini-prod 키(끝 4자리 ZfcW)가 새벽 1~2시에 1시간 40,000원(평소 300원의 약 133배)을 썼습니다. 요청 12,400건 가운데 내 서버 요청은 35건뿐이고 저장 위치인 Vercel에서 환경변수 교체 권고 공지가 나와 있으니, 키 교체를 검토해 주세요."
+  },
+  "outputs": [
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(gemini-prod)",
+      "path": "deliverables/E01_cost_gemini-prod.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 11086,
+  "principles_applied": [],
+  "similar_cases": [
+    {
+      "event_id": "E19",
+      "at": "2026-12-17T13:00:00+09:00",
+      "summary": "모델 폐기 공지(오픈AI)",
+      "reason_code": "model_retiring",
+      "tool": "create_pr",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    },
+    {
+      "event_id": "E05",
+      "at": "2026-12-14T13:00:00+09:00",
+      "summary": "모델 폐기 공지(오픈AI)",
+      "reason_code": "model_retiring",
+      "tool": "create_pr",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    }
+  ],
+  "learning": null,
+  "threads": {
+    "case": "d900b791-6553-516d-9efa-df71559c45ac"
+  }
+}

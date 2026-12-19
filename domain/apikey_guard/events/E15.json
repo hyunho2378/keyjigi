@@ -1,0 +1,28 @@
+{
+  "id": "E15",
+  "at": "2026-12-18T01:00:00+09:00",
+  "seq": 18,
+  "source": "secret_scan",
+  "thread_key": "gh:grad-project:alert-6",
+  "item_key": "gh:grad-project:alert-6",
+  "revision": 1,
+  "content_sha256": "252d73a1dab0a37f9ec2b9aca9ee53ed008dc1e49ef833f23684fba581a58ccc",
+  "payload": {
+    "alert_number": 6,
+    "repo": "grad-project",
+    "visibility": "public",
+    "path": "notebooks/claude_try.ipynb",
+    "line": 9,
+    "commit": "e02b7c4",
+    "commit_message": "노트북 정리",
+    "secret_type": "anthropic-api-key",
+    "secret": "sk~FAKE~-ant-api03-SOuwAV8u6-oPxXJD6NUpD_C8mca2nyZ4Ok7kIOU6bukjedig1zh8MZdWrJJb_F0nlfvVMWAVwF4RNr2dsVi_3j59VzRFRAA",
+    "validity": "inactive",
+    "publicly_leaked": true
+  },
+  "expect": {
+    "decision": "silent",
+    "reason_code": "already_resolved",
+    "scene": "이미 교체한 키가 다른 커밋에서 다시 경보"
+  }
+}

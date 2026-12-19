@@ -1,0 +1,133 @@
+{
+  "event_id": "E23",
+  "run_id": "local-B",
+  "at": "2026-12-18T13:00:00+09:00",
+  "source": "alert_tick",
+  "input": {
+    "text": "미조치 타이머 점검: gemini-grad 키 비용 경보\n키: gemini-grad\n경보 받은 지: 4시간\n점검 시각: 2026-12-18 13:00",
+    "facts": {
+      "alert_item": "gcp:anomaly:gemini-grad",
+      "checked_at": "2026-12-18T13:00:00+09:00"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "inaction_timeout",
+    "rule_ids": [
+      "R13",
+      "R7"
+    ],
+    "evidence": [
+      "경보 받은 지: 4시간"
+    ],
+    "metrics": {
+      "key_id": "gemini-grad",
+      "inaction_hours": 3,
+      "opened_at": "2026-12-18T09:00:00+09:00",
+      "elapsed_hours": 4.0,
+      "risk": "cautious"
+    },
+    "action_kind": "revoke_key",
+    "outputs": [
+      "runbook_emergency"
+    ],
+    "llm": true,
+    "explain": "경보 4.0시간째 미조치(기준 3시간)",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "tick:gcp:anomaly:gemini-grad:1",
+        "issue_key": "key:gemini-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-grad"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "inaction_timeout",
+        "evidence_quotes": [
+          "경보 받은 지: 4시간"
+        ],
+        "draft": "E23 – gemini-grad 키에 대한 경보가 4시간 동안 미조치 상태입니다. 3시간 초과 시키지 않으면 자동 폐기를 요청합니다. 즉시 키 폐기를 승인해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "inaction_timeout",
+    "evidence_quotes": [
+      "경보 받은 지: 4시간"
+    ],
+    "draft": "E23 – gemini-grad 키에 대한 경보가 4시간 동안 미조치 상태입니다. 3시간 초과 시키지 않으면 자동 폐기를 요청합니다. 즉시 키 폐기를 승인해 주세요."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "경보 받은 지: 4시간"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "inaction_timeout",
+    "evidence_quotes": [
+      "경보 받은 지: 4시간"
+    ],
+    "evidence_source": "llm",
+    "draft": "– gemini-grad 키에 대한 경보가 4시간 동안 미조치 상태입니다. 3시간 초과 시키지 않으면 자동 폐기를 요청합니다. 즉시 키 폐기를 승인해 주세요."
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "approve",
+    "executed": [
+      {
+        "status": "sent",
+        "tool": "revoke_key",
+        "idempotency_key": "key:gemini-grad:revoke_key:1e3f82d1705f",
+        "args": {
+          "provider": "구글",
+          "key_id": "gemini-grad",
+          "reason": "다른 도구가 낸 비용 경보가 기준 시간 넘게 조치되지 않음"
+        }
+      }
+    ],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(gemini-grad)",
+      "path": "deliverables/E23_runbook_gemini-grad.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 17859
+}

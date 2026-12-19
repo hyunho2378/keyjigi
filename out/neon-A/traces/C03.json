@@ -1,0 +1,105 @@
+{
+  "event_id": "C03",
+  "run_id": "neon-A",
+  "at": "2026-12-16T09:00:00+09:00",
+  "source": "platform_notice",
+  "input": {
+    "text": "메일: Railway 보안 공지\n보낸 곳: security@railway.com\n제목: Railway 보안 사고 공지와 비밀값 교체 권고\n\nRailway 일부 서비스 환경변수가 외부에 노출되었을 수 있습니다. 모든 고객은 Railway 환경변수에 저장한 API 키와 비밀값을 교체해 주세요.",
+    "facts": {
+      "platform": "railway",
+      "subject": "Railway 보안 사고 공지와 비밀값 교체 권고"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "platform_notice",
+    "rule_ids": [
+      "R12"
+    ],
+    "evidence": [
+      "제목: Railway 보안 사고 공지와 비밀값 교체 권고"
+    ],
+    "metrics": {
+      "platform": "railway",
+      "my_keys_there": [
+        "gemini-prod",
+        "anth-grad-prod"
+      ],
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "Railway에 내 키 2개, 비용 이상 시 개입 근거로 씀",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "mail:railway-2026-12-16",
+        "issue_key": "platform:railway"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "platform:railway"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "platform_notice",
+        "evidence_quotes": [
+          "제목: Railway 보안 사고 공지와 비밀값 교체 권고"
+        ],
+        "draft": "Railway에서 일부 환경변수 노출 가능성에 따른 보안 공지가 왔으므로, Railway에 저장된 gemini-prod와 anth-grad-prod 키의 교체를 권장합니다."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "platform_notice",
+    "evidence_quotes": [
+      "제목: Railway 보안 사고 공지와 비밀값 교체 권고"
+    ],
+    "draft": "Railway에서 일부 환경변수 노출 가능성에 따른 보안 공지가 왔으므로, Railway에 저장된 gemini-prod와 anth-grad-prod 키의 교체를 권장합니다."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "제목: Railway 보안 사고 공지와 비밀값 교체 권고"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "platform_notice",
+    "evidence_quotes": [
+      "제목: Railway 보안 사고 공지와 비밀값 교체 권고"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "held_reason": "Railway에서 일부 환경변수 노출 가능성에 따른 보안 공지가 왔으므로, Railway에 저장된 gemini-prod와 anth-grad-prod 키의 교체를 권장합니다."
+  },
+  "outcome": {
+    "hold_reason": "Railway에서 일부 환경변수 노출 가능성에 따른 보안 공지가 왔으므로, Railway에 저장된 gemini-prod와 anth-grad-prod 키의 교체를 권장합니다."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 40965
+}

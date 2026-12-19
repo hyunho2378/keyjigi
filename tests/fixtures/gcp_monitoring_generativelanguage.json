@@ -1,0 +1,24 @@
+{
+  "timeSeries": [
+    {
+      "metric": {"type": "serviceruntime.googleapis.com/api/request_count", "labels": {"protocol": "http", "response_code": "200", "response_code_class": "2xx", "grpc_status_code": "0"}},
+      "resource": {"type": "consumed_api", "labels": {"project_id": "keyjigi-demo", "service": "generativelanguage.googleapis.com", "method": "google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent", "version": "v1beta", "location": "global", "credential_id": "apikey:3f9c0a1e-ZfcW"}},
+      "metricKind": "DELTA",
+      "valueType": "INT64",
+      "points": [
+        {"interval": {"startTime": "2026-12-18T17:00:00Z", "endTime": "2026-12-18T18:00:00Z"}, "value": {"int64Value": "18200"}},
+        {"interval": {"startTime": "2026-12-18T16:00:00Z", "endTime": "2026-12-18T17:00:00Z"}, "value": {"int64Value": "95"}}
+      ]
+    },
+    {
+      "metric": {"type": "serviceruntime.googleapis.com/api/request_count", "labels": {"protocol": "http", "response_code": "200", "response_code_class": "2xx", "grpc_status_code": "0"}},
+      "resource": {"type": "consumed_api", "labels": {"project_id": "keyjigi-demo", "service": "generativelanguage.googleapis.com", "method": "google.ai.generativelanguage.v1beta.GenerativeService.StreamGenerateContent", "version": "v1beta", "location": "global", "credential_id": "apikey:77d1b2c4-7GhN"}},
+      "metricKind": "DELTA",
+      "valueType": "INT64",
+      "points": [
+        {"interval": {"startTime": "2026-12-18T17:00:00Z", "endTime": "2026-12-18T18:00:00Z"}, "value": {"int64Value": "12"}}
+      ]
+    }
+  ],
+  "unit": "1"
+}

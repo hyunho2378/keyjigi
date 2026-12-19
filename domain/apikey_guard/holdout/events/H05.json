@@ -1,0 +1,25 @@
+{
+  "id": "H05",
+  "at": "2026-12-22T15:00:00+09:00",
+  "seq": 8,
+  "source": "usage_snapshot",
+  "thread_key": "usage:openai-grad:2026-12-22T14",
+  "item_key": "usage:openai-grad:2026-12-22T14",
+  "revision": 1,
+  "content_sha256": "1f8f983ff6e4f1f8500993c691f0902619fc5c6d1cbbe525d74e9bfccc7c84d1",
+  "payload": {
+    "provider": "openai",
+    "key_id": "openai-grad",
+    "key_last4": "k_YQ",
+    "window_start": "2026-12-22T14:00:00+09:00",
+    "window_end": "2026-12-22T15:00:00+09:00",
+    "hour_cost_krw": 45000,
+    "requests": 2010,
+    "models": {
+      "gpt-5.5-mini": 45000
+    },
+    "day_to_date_krw": 46100,
+    "month_to_date_krw": 58000,
+    "server_requests": 2010
+  }
+}

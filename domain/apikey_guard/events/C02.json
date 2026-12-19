@@ -1,0 +1,33 @@
+{
+  "id": "C02",
+  "at": "2026-12-14T08:05:00+09:00",
+  "seq": 2,
+  "source": "calendar",
+  "thread_key": "calendar:week51",
+  "item_key": "calendar:week51",
+  "revision": 1,
+  "content_sha256": "fe1725a4d8da1bbc43c518437f102b316cbd615b461a77b5ed9d69ef709cde99",
+  "payload": {
+    "jobs": [
+      {
+        "title": "평가셋 500건 1차",
+        "project": "grad-project",
+        "key_id": "openai-grad",
+        "start": "2026-12-15T14:00:00+09:00",
+        "end": "2026-12-15T15:30:00+09:00"
+      },
+      {
+        "title": "평가셋 500건 2차",
+        "project": "grad-project",
+        "key_id": "openai-grad",
+        "start": "2026-12-17T14:00:00+09:00",
+        "end": "2026-12-17T15:30:00+09:00"
+      }
+    ]
+  },
+  "expect": {
+    "decision": "silent",
+    "reason_code": "context_only",
+    "scene": "이번 주 작업 일정"
+  }
+}

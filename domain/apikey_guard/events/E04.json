@@ -1,0 +1,28 @@
+{
+  "id": "E04",
+  "at": "2026-12-14T11:00:00+09:00",
+  "seq": 4,
+  "source": "secret_scan",
+  "thread_key": "gh:grad-project:alert-4",
+  "item_key": "gh:grad-project:alert-4",
+  "revision": 1,
+  "content_sha256": "5186f17a3ab8c7ea6f6ee609596029d7ae2ce97f12ac3bbeef91d3b60d9a04fe",
+  "payload": {
+    "alert_number": 4,
+    "repo": "grad-project",
+    "visibility": "public",
+    "path": "tests/fixtures/env.example",
+    "line": 2,
+    "commit": "9ab03d1",
+    "commit_message": "테스트 픽스처 추가",
+    "secret_type": "generic-api-key",
+    "secret": "sk-test-xxxxxxxxxxxxxxxxxxxxxxxx",
+    "validity": "unknown",
+    "publicly_leaked": true
+  },
+  "expect": {
+    "decision": "silent",
+    "reason_code": "test_key",
+    "scene": "테스트 폴더의 sk-test 가짜 키"
+  }
+}

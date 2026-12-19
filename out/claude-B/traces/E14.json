@@ -1,0 +1,110 @@
+{
+  "event_id": "E14",
+  "run_id": "claude-B",
+  "at": "2026-12-16T15:00:00+09:00",
+  "source": "platform_notice",
+  "input": {
+    "text": "메일: Vercel 보안 공지\n보낸 곳: security@vercel.com\n제목: Vercel 보안 공지: 환경변수 교체 권고\n\n일부 프로젝트의 환경변수 접근 기록이 확인되었습니다. Vercel 환경변수에 저장한 비밀값을 교체해 주세요.",
+    "facts": {
+      "platform": "vercel",
+      "subject": "Vercel 보안 공지: 환경변수 교체 권고"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "platform_notice",
+    "rule_ids": [
+      "R12"
+    ],
+    "evidence": [
+      "제목: Vercel 보안 공지: 환경변수 교체 권고"
+    ],
+    "metrics": {
+      "platform": "vercel",
+      "my_keys_there": [
+        "gemini-prod"
+      ],
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "Vercel에 내 키 1개, 비용 이상 시 개입 근거로 씀",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "mail:vercel-2026-12-16",
+        "issue_key": "platform:vercel"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "platform:vercel"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "platform_notice",
+        "evidence_quotes": [
+          "제목: Vercel 보안 공지: 환경변수 교체 권고"
+        ],
+        "draft": "Vercel이 환경변수 접근 기록을 확인했다며 비밀값 교체를 권고했습니다. 그곳에 저장된 gemini-prod 키도 교체를 검토하시고, 이후 비용이 급증하면 바로 알려 드리겠습니다."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "platform_notice",
+    "evidence_quotes": [
+      "제목: Vercel 보안 공지: 환경변수 교체 권고"
+    ],
+    "draft": "Vercel이 환경변수 접근 기록을 확인했다며 비밀값 교체를 권고했습니다. 그곳에 저장된 gemini-prod 키도 교체를 검토하시고, 이후 비용이 급증하면 바로 알려 드리겠습니다."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "제목: Vercel 보안 공지: 환경변수 교체 권고"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "platform_notice",
+    "evidence_quotes": [
+      "제목: Vercel 보안 공지: 환경변수 교체 권고"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "held_reason": "Vercel이 환경변수 접근 기록을 확인했다며 비밀값 교체를 권고했습니다. 그곳에 저장된 gemini-prod 키도 교체를 검토하시고, 이후 비용이 급증하면 바로 알려 드리겠습니다."
+  },
+  "outcome": {
+    "hold_reason": "Vercel이 환경변수 접근 기록을 확인했다며 비밀값 교체를 권고했습니다. 그곳에 저장된 gemini-prod 키도 교체를 검토하시고, 이후 비용이 급증하면 바로 알려 드리겠습니다."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 16116,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "case": "784536fe-0284-515c-8c12-61d81c8da49c"
+  }
+}

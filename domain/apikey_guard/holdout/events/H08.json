@@ -1,0 +1,23 @@
+{
+  "id": "H08",
+  "at": "2026-12-23T11:00:00+09:00",
+  "seq": 11,
+  "source": "secret_scan",
+  "thread_key": "gh:hackathon-app:alert-7",
+  "item_key": "gh:hackathon-app:alert-7",
+  "revision": 1,
+  "content_sha256": "b111cfbec9b6c855a9ead138cf196e1e211780bf3a648c5211ec2111e8b4a897",
+  "payload": {
+    "alert_number": 7,
+    "repo": "hackathon-app",
+    "visibility": "public",
+    "path": "docs/setup.md",
+    "line": 22,
+    "commit": "5d0e3b1",
+    "commit_message": "설치 문서 보강",
+    "secret_type": "google-api-key",
+    "secret": "AIzaSyEXAMPLE~FAKE~-replace-with-your-key",
+    "validity": "inactive",
+    "publicly_leaked": false
+  }
+}

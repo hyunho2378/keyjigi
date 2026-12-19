@@ -1,0 +1,159 @@
+{
+  "event_id": "E05",
+  "run_id": "offline-B",
+  "at": "2026-12-14T13:00:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(오픈AI)\n모델: gpt-4o\n종료일: 2027-01-14\n공지일: 2026-10-14\n권장 대체: gpt-6-luna\n출처: https://developers.openai.com/api/docs/deprecations\n저장소 대조: hackathon-app (활성)\n호출 위치: README.md 3번째 줄 (문서) 요약은 gpt-4o, 음성 안내는 gpt-realtime 을 쓴다. 시연: 2027. 1. 20.\n호출 위치: src/llm.ts 5번째 줄 (주석) // 시연용 요약 기능. gpt-4o 응답 속도가 가장 안정적이었다\n호출 위치: src/llm.ts 8번째 줄 (코드) model: \"gpt-4o\",\n호출 위치: src/llm.ts 16번째 줄 (코드) model: \"gpt-4o\",",
+    "facts": {
+      "model": "gpt-4o",
+      "retire_at": "2027-01-14",
+      "repo": "hackathon-app"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "모델: gpt-4o",
+      "종료일: 2027-01-14"
+    ],
+    "metrics": {
+      "model": "gpt-4o",
+      "retire_at": "2027-01-14",
+      "repo": "hackathon-app",
+      "repo_status": "active",
+      "code_sites": 2,
+      "excluded": 2,
+      "already_retired": false,
+      "demo_at": "2027-02-01T14:00:00+09:00",
+      "risk": "cautious"
+    },
+    "action_kind": "create_pr",
+    "outputs": [
+      "pr_draft"
+    ],
+    "llm": true,
+    "explain": "종료 2027-01-14가 시연 2027-02-01보다 앞",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:openai:gpt-4o:hackathon-app",
+        "issue_key": "model:gpt-4o:hackathon-app"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "model:gpt-4o:hackathon-app"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "hackathon-app",
+        "model": "gpt-4o"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "model_retiring",
+        "evidence_quotes": [
+          "모델: gpt-4o",
+          "종료일: 2027-01-14"
+        ],
+        "draft": "hackathon-app 저장소의 gpt-4o에서 확인이 필요한 일이 생겼습니다. 근거: 모델: gpt-4o / 종료일: 2027-01-14. 승인 화면에서 처리 여부를 정해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "evidence_quotes": [
+      "모델: gpt-4o",
+      "종료일: 2027-01-14"
+    ],
+    "draft": "hackathon-app 저장소의 gpt-4o에서 확인이 필요한 일이 생겼습니다. 근거: 모델: gpt-4o / 종료일: 2027-01-14. 승인 화면에서 처리 여부를 정해 주세요."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "모델: gpt-4o",
+    "종료일: 2027-01-14"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "evidence_quotes": [
+      "모델: gpt-4o",
+      "종료일: 2027-01-14"
+    ],
+    "evidence_source": "llm",
+    "draft": "hackathon-app 저장소의 gpt-4o에서 확인이 필요한 일이 생겼습니다. 근거: 모델: gpt-4o / 종료일: 2027-01-14. 승인 화면에서 처리 여부를 정해 주세요."
+  },
+  "outcome": {
+    "action": "create_pr",
+    "approval": "approve",
+    "executed": [
+      {
+        "status": "sent",
+        "tool": "create_pr",
+        "idempotency_key": "model:gpt-4o:hackathon-app:create_pr:bfea58a22d8b",
+        "args": {
+          "repo": "hackathon-app",
+          "title": "gpt-4o 종료(2027-01-14) 대응, gpt-6-luna로 교체",
+          "branch": "agent/replace-gpt-4o",
+          "body_path": "deliverables/E05_pr_hackathon-app.md"
+        }
+      },
+      {
+        "status": "duplicate_skipped",
+        "idempotency_key": "model:gpt-4o:hackathon-app:create_pr:bfea58a22d8b"
+      }
+    ],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "pr_draft",
+      "title": "gpt-4o 종료(2027-01-14) 대응, gpt-6-luna로 교체",
+      "path": "deliverables/E05_pr_hackathon-app.md",
+      "diff_path": "deliverables/E05_pr_hackathon-app.diff"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 69,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "case": "62f8d225-1668-5a88-a1e8-ba46babbf350",
+    "act": "a84fe7b4-9c9c-532a-a20f-b94b8c60f003"
+  }
+}

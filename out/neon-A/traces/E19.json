@@ -1,0 +1,129 @@
+{
+  "event_id": "E19",
+  "run_id": "neon-A",
+  "at": "2026-12-17T13:00:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(오픈AI)\n모델: gpt-realtime\n종료일: 2027-01-20\n공지일: 2026-10-14\n권장 대체: gpt-realtime-2\n출처: https://developers.openai.com/api/docs/deprecations\n저장소 대조: hackathon-app (활성)\n호출 위치: README.md 3번째 줄 (문서) 요약은 gpt-4o, 음성 안내는 gpt-realtime 을 쓴다. 시연: 2027. 1. 20.\n호출 위치: src/voice.ts 6번째 줄 (코드) return client.realtime.connect({ model: \"gpt-realtime\" });",
+    "facts": {
+      "model": "gpt-realtime",
+      "retire_at": "2027-01-20",
+      "repo": "hackathon-app"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "retire_on_demo_day",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "모델: gpt-realtime",
+      "종료일: 2027-01-20"
+    ],
+    "metrics": {
+      "model": "gpt-realtime",
+      "retire_at": "2027-01-20",
+      "repo": "hackathon-app",
+      "repo_status": "active",
+      "code_sites": 1,
+      "excluded": 1,
+      "already_retired": false,
+      "demo_at": "2027-01-20T14:00:00+09:00",
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "종료일과 시연일이 같은 2027-01-20, 시각 확인 필요",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:openai:gpt-realtime:hackathon-app",
+        "issue_key": "model:gpt-realtime:hackathon-app"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "model:gpt-realtime:hackathon-app"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "hackathon-app",
+        "model": "gpt-realtime"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "retire_on_demo_day",
+        "evidence_quotes": [
+          "모델: gpt-realtime",
+          "종료일: 2027-01-20",
+          "호출 위치: src/voice.ts 6번째 줄 (코드) return client.realtime.connect({ model: \"gpt-realtime\" });"
+        ],
+        "draft": "hackathon-app에서 사용 중인 오픈AI gpt-realtime 모델의 종료일(2027년 1월 20일)이 해커톤 본선 시연일과 같은 날이므로, 시연 전에 권장 대체 모델인 gpt-realtime-2로 교체 계획을 세우시길 권합니다."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "retire_on_demo_day",
+    "evidence_quotes": [
+      "모델: gpt-realtime",
+      "종료일: 2027-01-20",
+      "호출 위치: src/voice.ts 6번째 줄 (코드) return client.realtime.connect({ model: \"gpt-realtime\" });"
+    ],
+    "draft": "hackathon-app에서 사용 중인 오픈AI gpt-realtime 모델의 종료일(2027년 1월 20일)이 해커톤 본선 시연일과 같은 날이므로, 시연 전에 권장 대체 모델인 gpt-realtime-2로 교체 계획을 세우시길 권합니다."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "모델: gpt-realtime",
+    "종료일: 2027-01-20",
+    "호출 위치: src/voice.ts 6번째 줄 (코드) return client.realtime.connect({ model: \"gpt-realtime\" });"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "retire_on_demo_day",
+    "evidence_quotes": [
+      "모델: gpt-realtime",
+      "종료일: 2027-01-20",
+      "호출 위치: src/voice.ts 6번째 줄 (코드) return client.realtime.connect({ model: \"gpt-realtime\" });"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "held_reason": "hackathon-app에서 사용 중인 오픈AI gpt-realtime 모델의 종료일(2027년 1월 20일)이 해커톤 본선 시연일과 같은 날이므로, 시연 전에 권장 대체 모델인 gpt-realtime-2로 교체 계획을 세우시길 권합니다."
+  },
+  "outcome": {
+    "hold_reason": "hackathon-app에서 사용 중인 오픈AI gpt-realtime 모델의 종료일(2027년 1월 20일)이 해커톤 본선 시연일과 같은 날이므로, 시연 전에 권장 대체 모델인 gpt-realtime-2로 교체 계획을 세우시길 권합니다."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 54768
+}

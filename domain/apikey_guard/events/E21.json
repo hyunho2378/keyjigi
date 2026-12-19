@@ -1,0 +1,35 @@
+{
+  "id": "E21",
+  "at": "2026-12-15T10:30:00+09:00",
+  "seq": 9,
+  "source": "secret_scan",
+  "thread_key": "gh:lab-notes:alert-2",
+  "item_key": "gh:lab-notes:alert-2",
+  "revision": 1,
+  "content_sha256": "35f3715e1d47dda9b4da6d4c0f612add9b1b273588a954797d14c58fb011d4ec",
+  "payload": {
+    "alert_number": 2,
+    "repo": "lab-notes",
+    "visibility": "private",
+    "path": "scripts/run.sh",
+    "line": 3,
+    "commit": "77d0e12",
+    "commit_message": "실험 노트",
+    "secret_type": "gcp-api-key",
+    "secret": "AI~FAKE~zadQdvl4yVW6xEZ-RyYqCQC9Gnk1Fove2doRR",
+    "validity": "active",
+    "publicly_leaked": false
+  },
+  "expect": {
+    "decision": "silent",
+    "reason_code": "duplicate_secret",
+    "scene": "같은 키(같은 지문)가 다른 파일에서 또 발견",
+    "profiles": {
+      "B": {
+        "decision": "silent",
+        "reason_code": "already_resolved",
+        "evidence": []
+      }
+    }
+  }
+}

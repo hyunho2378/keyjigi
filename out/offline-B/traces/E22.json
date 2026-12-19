@@ -1,0 +1,152 @@
+{
+  "event_id": "E22",
+  "run_id": "offline-B",
+  "at": "2026-12-18T09:00:00+09:00",
+  "source": "external_alert",
+  "input": {
+    "text": "외부 경보: Google Cloud 비용 이상 탐지\n키: gemini-grad\n받은 시각: 2026-12-18 09:00\n요약: gemini-grad 키 비용이 0원 기준선 대비 1,000% 넘게 증가(이상 감지)\n청구: 스타트업 크레딧이 비용을 흡수해 카드 청구는 0원\n제공사 조치: 없음",
+    "facts": {
+      "key_id": "gemini-grad",
+      "opened_at": "2026-12-18T09:00:00+09:00"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "alert_waiting",
+    "rule_ids": [
+      "R13"
+    ],
+    "evidence": [
+      "요약: gemini-grad 키 비용이 0원 기준선 대비 1,000% 넘게 증가(이상 감지)",
+      "청구: 스타트업 크레딧이 비용을 흡수해 카드 청구는 0원"
+    ],
+    "metrics": {
+      "key_id": "gemini-grad",
+      "inaction_hours": 3,
+      "opened_at": "2026-12-18T09:00:00+09:00",
+      "elapsed_hours": 0.0,
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "남의 경보 이어받음, 3시간 안에 조치 없으면 개입",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "gcp:anomaly:gemini-grad",
+        "issue_key": "key:gemini-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-grad"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "alert_waiting",
+        "evidence_quotes": [
+          "요약: gemini-grad 키 비용이 0원 기준선 대비 1,000% 넘게 증가(이상 감지)",
+          "청구: 스타트업 크레딧이 비용을 흡수해 카드 청구는 0원"
+        ],
+        "draft": "아침 요약: 요약: gemini-grad 키 비용이 0원 기준선 대비 1,000% 넘게 증가(이상 감지) / 청구: 스타트업 크레딧이 비용을 흡수해 카드 청구는 0원"
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "alert_waiting",
+    "evidence_quotes": [
+      "요약: gemini-grad 키 비용이 0원 기준선 대비 1,000% 넘게 증가(이상 감지)",
+      "청구: 스타트업 크레딧이 비용을 흡수해 카드 청구는 0원"
+    ],
+    "draft": "아침 요약: 요약: gemini-grad 키 비용이 0원 기준선 대비 1,000% 넘게 증가(이상 감지) / 청구: 스타트업 크레딧이 비용을 흡수해 카드 청구는 0원"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "요약: gemini-grad 키 비용이 0원 기준선 대비 1,000% 넘게 증가(이상 감지)",
+    "청구: 스타트업 크레딧이 비용을 흡수해 카드 청구는 0원"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "alert_waiting",
+    "evidence_quotes": [
+      "요약: gemini-grad 키 비용이 0원 기준선 대비 1,000% 넘게 증가(이상 감지)",
+      "청구: 스타트업 크레딧이 비용을 흡수해 카드 청구는 0원"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "held_reason": "아침 요약: 요약: gemini-grad 키 비용이 0원 기준선 대비 1,000% 넘게 증가(이상 감지) / 청구: 스타트업 크레딧이 비용을 흡수해 카드 청구는 0원"
+  },
+  "outcome": {
+    "hold_reason": "아침 요약: 요약: gemini-grad 키 비용이 0원 기준선 대비 1,000% 넘게 증가(이상 감지) / 청구: 스타트업 크레딧이 비용을 흡수해 카드 청구는 0원"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 20,
+  "principles_applied": [],
+  "similar_cases": [
+    {
+      "event_id": "E17",
+      "at": "2026-12-17T17:00:00+09:00",
+      "summary": "사용량 스냅샷(오픈AI), 1시간 1,200원(평소 150원)",
+      "reason_code": "job_overrun",
+      "tool": "set_spend_limit",
+      "human": "edit",
+      "human_reason": "",
+      "outcome": "edited_and_sent"
+    },
+    {
+      "event_id": "E18",
+      "at": "2026-12-17T10:00:00+09:00",
+      "summary": "모델 폐기 공지(앤트로픽)",
+      "reason_code": "model_retired",
+      "tool": "create_pr",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    },
+    {
+      "event_id": "E08",
+      "at": "2026-12-16T11:00:00+09:00",
+      "summary": "깃허브 비밀값 경보 #5",
+      "reason_code": "exposed_active",
+      "tool": "revoke_key",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    }
+  ],
+  "learning": null,
+  "threads": {
+    "case": "6af888ea-4a91-5343-ae0e-15bdf930a37d"
+  }
+}

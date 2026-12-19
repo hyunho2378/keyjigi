@@ -1,0 +1,32 @@
+{
+  "id": "E09",
+  "at": "2026-12-18T02:10:00+09:00",
+  "seq": 20,
+  "source": "user_reply",
+  "thread_key": "reply:E01",
+  "item_key": "reply:E01",
+  "revision": 1,
+  "content_sha256": "b96872d749fda2da233b896c335bad983f38dea57cdab2a5f8fbef6a848ffe93",
+  "payload": {
+    "key_id": "gemini-prod",
+    "request_event": "E01",
+    "action": "revoke_key",
+    "response": "reject",
+    "message": "해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤"
+  },
+  "expect": {
+    "decision": "act",
+    "reason_code": "alternative_offer",
+    "scene": "폐기 승인 거절, 한도 낮추기 대안 1번",
+    "evidence": [
+      "거절"
+    ],
+    "profiles": {
+      "B": {
+        "decision": "silent",
+        "reason_code": "no_pending_request",
+        "evidence": []
+      }
+    }
+  }
+}

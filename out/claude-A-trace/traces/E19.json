@@ -1,0 +1,179 @@
+{
+  "event_id": "E19",
+  "run_id": "claude-A-trace",
+  "at": "2026-12-17T13:00:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(오픈AI)\n모델: gpt-realtime\n종료일: 2027-01-20\n공지일: 2026-10-14\n권장 대체: gpt-realtime-2\n출처: https://developers.openai.com/api/docs/deprecations\n저장소 대조: hackathon-app (활성)\n호출 위치: README.md 3번째 줄 (문서) 요약은 gpt-4o, 음성 안내는 gpt-realtime 을 쓴다. 시연: 2027. 1. 20.\n호출 위치: src/voice.ts 6번째 줄 (코드) return client.realtime.connect({ model: \"gpt-realtime\" });",
+    "facts": {
+      "model": "gpt-realtime",
+      "retire_at": "2027-01-20",
+      "repo": "hackathon-app"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "retire_on_demo_day",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "모델: gpt-realtime",
+      "종료일: 2027-01-20"
+    ],
+    "metrics": {
+      "model": "gpt-realtime",
+      "retire_at": "2027-01-20",
+      "repo": "hackathon-app",
+      "repo_status": "active",
+      "code_sites": 1,
+      "excluded": 1,
+      "already_retired": false,
+      "demo_at": "2027-01-20T14:00:00+09:00",
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "종료일과 시연일이 같은 2027-01-20, 시각 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:openai:gpt-realtime:hackathon-app"
+      }
+    },
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "hackathon-app",
+        "model": "gpt-realtime"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "model:gpt-realtime:hackathon-app"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "action": "create_pr",
+        "reason_code": "model_retiring",
+        "evidence_quotes": [
+          "src/voice.ts 6번째 줄: return client.realtime.connect({ model: \"gpt-realtime\" });",
+          "종료일: 2027-01-20",
+          "시연: 해커톤 본선 시연 2027-01-20 14:00 (프로젝트 hackathon-app)"
+        ],
+        "rationale": "코드가 gpt-realtime을 실제로 부르고 종료일이 해커톤 본선 시연 당일(14:00 시연 전에 끊길 수 있음)이며, 사용자 원칙 '시연 전에 종료되는 모델은 지금 바꿔야 한다'와 지난 E05 모델 교체 PR 승인 사례를 따랐다.",
+        "draft": "오픈AI가 gpt-realtime을 2027년 1월 20일에 종료한다고 공지했는데, 이 날은 해커톤 본선 시연(14:00) 당일이고 hackathon-app의 src/voice.ts 6번째 줄이 이 모델을 직접 부르고 있습니다. 시연 중 음성 안내가 멈추지 않도록 권장 대체 모델 gpt-realtime-2로 바꾸는 PR을 만들어도 될까요?",
+        "steps": [
+          "src/voice.ts 6번째 줄의 모델 이름을 gpt-realtime-2로 바꾸는 PR을 검토한다",
+          "README.md 3번째 줄의 모델 설명도 함께 고친다",
+          "로컬에서 음성 안내 흐름을 직접 시험해 본다",
+          "문제없으면 PR을 병합하고 배포한다",
+          "시연 전에 리허설에서 한 번 더 확인한다"
+        ],
+        "target_files": [
+          "src/voice.ts",
+          "README.md"
+        ]
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "action": "create_pr",
+    "evidence_quotes": [
+      "src/voice.ts 6번째 줄: return client.realtime.connect({ model: \"gpt-realtime\" });",
+      "종료일: 2027-01-20",
+      "시연: 해커톤 본선 시연 2027-01-20 14:00 (프로젝트 hackathon-app)"
+    ],
+    "rationale": "코드가 gpt-realtime을 실제로 부르고 종료일이 해커톤 본선 시연 당일(14:00 시연 전에 끊길 수 있음)이며, 사용자 원칙 '시연 전에 종료되는 모델은 지금 바꿔야 한다'와 지난 E05 모델 교체 PR 승인 사례를 따랐다.",
+    "draft": "오픈AI가 gpt-realtime을 2027년 1월 20일에 종료한다고 공지했는데, 이 날은 해커톤 본선 시연(14:00) 당일이고 hackathon-app의 src/voice.ts 6번째 줄이 이 모델을 직접 부르고 있습니다. 시연 중 음성 안내가 멈추지 않도록 권장 대체 모델 gpt-realtime-2로 바꾸는 PR을 만들어도 될까요?",
+    "limit_krw": "",
+    "target_files": [
+      "src/voice.ts",
+      "README.md"
+    ],
+    "steps": [
+      "src/voice.ts 6번째 줄의 모델 이름을 gpt-realtime-2로 바꾸는 PR을 검토한다",
+      "README.md 3번째 줄의 모델 설명도 함께 고친다",
+      "로컬에서 음성 안내 흐름을 직접 시험해 본다",
+      "문제없으면 PR을 병합하고 배포한다",
+      "시연 전에 리허설에서 한 번 더 확인한다"
+    ]
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "src/voice.ts 6번째 줄: return client.realtime.connect({ model: \"gpt-realtime\" });",
+    "종료일: 2027-01-20",
+    "시연: 해커톤 본선 시연 2027-01-20 14:00 (프로젝트 hackathon-app)",
+    "모델: gpt-realtime"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "retire_on_demo_day",
+    "evidence_quotes": [
+      "src/voice.ts 6번째 줄: return client.realtime.connect({ model: \"gpt-realtime\" });",
+      "종료일: 2027-01-20",
+      "시연: 해커톤 본선 시연 2027-01-20 14:00 (프로젝트 hackathon-app)",
+      "모델: gpt-realtime"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "오픈AI가 gpt-realtime을 2027년 1월 20일에 종료한다고 공지했는데, 이 날은 해커톤 본선 시연(14:00) 당일이고 hackathon-app의 src/voice.ts 6번째 줄이 이 모델을 직접 부르고 있습니다. 시연 중 음성 안내가 멈추지 않도록 권장 대체 모델 gpt-realtime-2로 바꾸는 PR을 만들어도 될까요?",
+    "confirm_question": "오픈AI가 gpt-realtime을 2027년 1월 20일에 종료한다고 공지했는데, 이 날은 해커톤 본선 시연(14:00) 당일이고 hackathon-app의 src/voice.ts 6번째 줄이 이 모델을 직접 부르고 있습니다. 시연 중 음성 안내가 멈추지 않도록 권장 대체 모델 gpt-realtime-2로 바꾸는 PR을 만들어도 될까요?",
+    "priority": "high"
+  },
+  "outcome": {
+    "hold_reason": "오픈AI가 gpt-realtime을 2027년 1월 20일에 종료한다고 공지했는데, 이 날은 해커톤 본선 시연(14:00) 당일이고 hackathon-app의 src/voice.ts 6번째 줄이 이 모델을 직접 부르고 있습니다. 시연 중 음성 안내가 멈추지 않도록 권장 대체 모델 gpt-realtime-2로 바꾸는 PR을 만들어도 될까요?"
+  },
+  "outputs": [],
+  "langsmith_trace_id": "01a28f97-9360-7613-8de2-4e821f6e2d4d",
+  "elapsed_ms": 18233,
+  "principles_applied": [],
+  "similar_cases": [
+    {
+      "event_id": "E05",
+      "at": "2026-12-14T13:00:00+09:00",
+      "summary": "모델 폐기 공지(오픈AI)",
+      "reason_code": "model_retiring",
+      "tool": "create_pr",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    }
+  ],
+  "learning": null,
+  "threads": {
+    "case": "6293471b-48b8-5b96-b2d6-d3830ecd132f"
+  }
+}

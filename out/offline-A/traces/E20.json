@@ -1,0 +1,80 @@
+{
+  "event_id": "E20",
+  "run_id": "offline-A",
+  "at": "2026-12-19T04:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(구글 Gemini)\n키: gemini-hack-dev (끝 4자리 7GhN)\n구간: 2026-12-19 03:00~04:00\n1시간 비용: 30원\n요청 수: 37건\n모델별: gemini-3-flash 30원\n오늘 누적 비용: 30원\n이번 달 누적 비용: 2,100원\n내 서버 요청 수(같은 구간): 0건",
+    "facts": {
+      "key_id": "gemini-hack-dev",
+      "window_start": "2026-12-19T03:00:00+09:00",
+      "hour_cost_krw": "30"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "probe_low_evidence",
+    "rule_ids": [
+      "R7"
+    ],
+    "evidence": [
+      "요청 수: 37건"
+    ],
+    "metrics": {
+      "key_id": "gemini-hack-dev",
+      "hour_cost_krw": 30,
+      "usual_hour_krw": 20,
+      "ratio": 1.5,
+      "day_to_date_krw": 30,
+      "usual_day_krw": 200,
+      "day_ratio": 0.1,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [],
+      "server_requests": 0,
+      "scheduled_job_now": false,
+      "pattern": "key_probe",
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "키 생존 시험 패턴이지만 금액이 작아 기록만",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "probe_low_evidence",
+    "rule_ids": [
+      "R7"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "요청 수: 37건"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "probe_low_evidence",
+    "evidence_quotes": [
+      "요청 수: 37건"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill"
+  },
+  "outcome": {
+    "silent_reason": "probe_low_evidence"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 1,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

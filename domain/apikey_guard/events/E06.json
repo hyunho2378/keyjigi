@@ -1,0 +1,34 @@
+{
+  "id": "E06",
+  "at": "2026-12-14T13:01:00+09:00",
+  "seq": 6,
+  "source": "deprecation_notice",
+  "thread_key": "dep:openai:gpt-4o:chatbot-demo",
+  "item_key": "dep:openai:gpt-4o:chatbot-demo",
+  "revision": 1,
+  "content_sha256": "ced583fdb354c157e1ac22ac24c939eab6488f3ad4aded2b2d8900d036b40754",
+  "payload": {
+    "provider": "openai",
+    "model": "gpt-4o",
+    "retire_at": "2027-01-14",
+    "announced_at": "2026-10-14",
+    "replacement": "gpt-6-luna",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "repo": "chatbot-demo",
+    "repo_status": "archived",
+    "matches": [
+      {
+        "path": "app.py",
+        "line": 7,
+        "kind": "code",
+        "text": "res = client.chat.completions.create(model=\"gpt-4o\", messages=[{\"role\": \"user\", \"content\": msg}])"
+      }
+    ],
+    "error_log": []
+  },
+  "expect": {
+    "decision": "silent",
+    "reason_code": "repo_archived",
+    "scene": "보관된 챗봇 데모의 gpt-4o"
+  }
+}

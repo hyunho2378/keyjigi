@@ -1,0 +1,13 @@
+{
+  "run_id": "neon-A",
+  "profile": "A",
+  "profile_name": "민준",
+  "mode": "neon",
+  "model": "antigravity:gemini-4-neon-xhigh",
+  "domain": "apikey_guard",
+  "events": 28,
+  "tracing": false,
+  "started_at": "2026-12-19T16:33:13+09:00",
+  "finished_at": "2026-12-19T16:46:10+09:00",
+  "elapsed_s": 776.9
+}

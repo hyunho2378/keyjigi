@@ -1,0 +1,34 @@
+{
+  "event_id": "C02",
+  "run_id": "local-A",
+  "at": "2026-12-14T08:05:00+09:00",
+  "source": "calendar",
+  "input": {
+    "text": "내 작업 일정\n작업: 평가셋 500건 1차 2026-12-15 14:00~15:30 (프로젝트 grad-project, 키 openai-grad)\n작업: 평가셋 500건 2차 2026-12-17 14:00~15:30 (프로젝트 grad-project, 키 openai-grad)",
+    "facts": {}
+  },
+  "rule": null,
+  "pregate": {
+    "result": "silent",
+    "reason_code": "context_only",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [],
+  "final": {
+    "decision": "silent",
+    "reason_code": "context_only",
+    "evidence_quotes": [],
+    "draft": ""
+  },
+  "outcome": {
+    "silent_reason": "context_only"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 1
+}

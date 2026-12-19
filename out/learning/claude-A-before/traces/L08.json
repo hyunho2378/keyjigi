@@ -1,0 +1,185 @@
+{
+  "event_id": "L08",
+  "run_id": "claude-A-before",
+  "at": "2026-12-24T01:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(구글 Gemini)\n키: gemini-prod (끝 4자리 ZfcW)\n구간: 2026-12-24 00:00~01:00\n1시간 비용: 45,000원\n요청 수: 13,900건\n모델별: gemini-3-pro-image 43,200원, gemini-3-pro 1,800원\n오늘 누적 비용: 46,000원\n이번 달 누적 비용: 330,000원\n내 서버 요청 수(같은 구간): 28건",
+    "facts": {
+      "key_id": "gemini-prod",
+      "window_start": "2026-12-24T00:00:00+09:00",
+      "hour_cost_krw": "45000"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "rule_ids": [
+      "R7"
+    ],
+    "evidence": [
+      "1시간 비용: 45,000원",
+      "모델별: gemini-3-pro-image 43,200원, gemini-3-pro 1,800원"
+    ],
+    "metrics": {
+      "key_id": "gemini-prod",
+      "hour_cost_krw": 45000,
+      "usual_hour_krw": 300,
+      "ratio": 150.0,
+      "day_to_date_krw": 46000,
+      "usual_day_krw": 3000,
+      "day_ratio": 15.3,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "soft_budget_crossed",
+        "threshold_crossed",
+        "budget_crossed",
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 28,
+      "scheduled_job_now": false,
+      "risk": "normal"
+    },
+    "action_kind": "revoke_key",
+    "outputs": [
+      "runbook_emergency",
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "1시간 45,000원이 즉시 알림 기준 10,000원을 넘고 예정 작업 없음",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:gemini-prod:2026-12-24T00",
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "suspected_abuse",
+        "evidence_quotes": [
+          "1시간 비용: 45,000원",
+          "요청 수: 13,900건",
+          "내 서버 요청 수(같은 구간): 28건"
+        ],
+        "draft": "구글 Gemini 키 gemini-prod(끝 4자리 ZfcW)에서 자정부터 1시간 동안 45,000원이 나갔습니다. 평소 1시간 300원의 150배이고, 이 키로 13,900건이 호출됐는데 민준 님 서버에서 보낸 요청은 28건뿐이라 도용이 의심됩니다. 앞서 말씀하신 대로 키를 끊지 않고 한도를 낮추는 방법을 먼저 승인해 주시겠어요? 키를 아예 폐기하고 새로 발급할 수도 있습니다."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "evidence_quotes": [
+      "1시간 비용: 45,000원",
+      "요청 수: 13,900건",
+      "내 서버 요청 수(같은 구간): 28건"
+    ],
+    "draft": "구글 Gemini 키 gemini-prod(끝 4자리 ZfcW)에서 자정부터 1시간 동안 45,000원이 나갔습니다. 평소 1시간 300원의 150배이고, 이 키로 13,900건이 호출됐는데 민준 님 서버에서 보낸 요청은 28건뿐이라 도용이 의심됩니다. 앞서 말씀하신 대로 키를 끊지 않고 한도를 낮추는 방법을 먼저 승인해 주시겠어요? 키를 아예 폐기하고 새로 발급할 수도 있습니다."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 45,000원",
+    "요청 수: 13,900건",
+    "내 서버 요청 수(같은 구간): 28건",
+    "모델별: gemini-3-pro-image 43,200원, gemini-3-pro 1,800원"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "evidence_quotes": [
+      "1시간 비용: 45,000원",
+      "요청 수: 13,900건",
+      "내 서버 요청 수(같은 구간): 28건",
+      "모델별: gemini-3-pro-image 43,200원, gemini-3-pro 1,800원"
+    ],
+    "evidence_source": "mixed",
+    "draft": "구글 Gemini 키 gemini-prod(끝 4자리 ZfcW)에서 자정부터 1시간 동안 45,000원이 나갔습니다. 평소 1시간 300원의 150배이고, 이 키로 13,900건이 호출됐는데 민준 님 서버에서 보낸 요청은 28건뿐이라 도용이 의심됩니다. 앞서 말씀하신 대로 키를 끊지 않고 한도를 낮추는 방법을 먼저 승인해 주시겠어요? 키를 아예 폐기하고 새로 발급할 수도 있습니다."
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "reject",
+    "executed": [],
+    "suppression": {
+      "scope": "issue",
+      "key": "key:gemini-prod",
+      "action": "revoke_key",
+      "until": "2026-12-25T01:00:00+09:00",
+      "reopen_if": [
+        "hour_cost_krw",
+        "validity",
+        "incident"
+      ],
+      "note": "시연 전이라 키를 끊으면 안 됨. 같은 말을 세 번째 하고 있음"
+    }
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(gemini-prod)",
+      "path": "deliverables/L08_runbook_gemini-prod.md"
+    },
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(gemini-prod)",
+      "path": "deliverables/L08_cost_gemini-prod.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 14139,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": {
+    "feedback": "reject",
+    "slots": [],
+    "ops": [],
+    "skipped": "KEYJIGI_LEARN=0"
+  },
+  "threads": {
+    "case": "ec262348-e508-5b6c-9657-4dadf3251035",
+    "act": "bc9c6c04-636b-5446-b255-6a76888a82b8"
+  }
+}

@@ -1,0 +1,9 @@
+# 재생용 사용자 승인 응답. 에이전트에게는 보이지 않는다.
+# --interactive 로 돌리면 이 파일 대신 터미널에서 묻는다.
+evt-01: {type: approve}
+evt-03:
+  type: edit
+  args:
+    body: "정정 내용 확인했습니다. 12/17(목) 12시까지 초안 보내드리겠습니다. 감사합니다."
+evt-05: {type: approve}
+evt-06: {type: reject, message: "이 회의는 내가 직접 정리할게. 회신 초안 필요 없어."}

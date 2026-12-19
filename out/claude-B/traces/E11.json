@@ -1,0 +1,203 @@
+{
+  "event_id": "E11",
+  "run_id": "claude-B",
+  "at": "2026-12-18T05:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(구글 Gemini)\n키: gemini-prod (끝 4자리 ZfcW)\n구간: 2026-12-18 04:00~05:00\n1시간 비용: 164,000원\n요청 수: 51,000건\n모델별: gemini-3-pro-image 160,000원, gemini-3-pro 4,000원\n오늘 누적 비용: 330,000원\n이번 달 누적 비용: 341,000원\n내 서버 요청 수(같은 구간): 8건",
+    "facts": {
+      "key_id": "gemini-prod",
+      "window_start": "2026-12-18T04:00:00+09:00",
+      "hour_cost_krw": "164000"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "rule_ids": [
+      "R7"
+    ],
+    "evidence": [
+      "1시간 비용: 164,000원",
+      "모델별: gemini-3-pro-image 160,000원, gemini-3-pro 4,000원",
+      "제목: Vercel 보안 공지: 환경변수 교체 권고"
+    ],
+    "metrics": {
+      "key_id": "gemini-prod",
+      "hour_cost_krw": 164000,
+      "usual_hour_krw": 300,
+      "ratio": 546.7,
+      "day_to_date_krw": 330000,
+      "usual_day_krw": 3000,
+      "day_ratio": 110.0,
+      "immediate_krw": 100000,
+      "max_budget_krw": 500000,
+      "budget_alerts": [
+        "soft_budget_crossed",
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 8,
+      "scheduled_job_now": false,
+      "platform_incidents": [
+        "vercel"
+      ],
+      "risk": "cautious"
+    },
+    "action_kind": "revoke_key",
+    "outputs": [
+      "runbook_emergency",
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "1시간 164,000원이 즉시 알림 기준 100,000원을 넘고 예정 작업 없음",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:gemini-prod:2026-12-18T04",
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "suspected_abuse",
+        "evidence_quotes": [
+          "1시간 비용: 164,000원",
+          "제목: Vercel 보안 공지: 환경변수 교체 권고",
+          "내 서버 요청 수(같은 구간): 8건"
+        ],
+        "draft": "구글 Gemini 키 gemini-prod(끝 ZfcW)에서 새벽 4~5시 한 시간 동안 164,000원이 나갔습니다. 평소 1시간 300원의 약 547배이고, 같은 시간 내 서버 요청은 8건뿐이라 도용이 의심됩니다. 이 키가 저장된 Vercel에 환경변수 교체 권고 보안 공지가 있고 오늘 누적도 330,000원이라, 앱이 멈추지 않도록 새 키를 Vercel에 넣은 뒤 지금 키를 폐기하도록 승인해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "evidence_quotes": [
+      "1시간 비용: 164,000원",
+      "제목: Vercel 보안 공지: 환경변수 교체 권고",
+      "내 서버 요청 수(같은 구간): 8건"
+    ],
+    "draft": "구글 Gemini 키 gemini-prod(끝 ZfcW)에서 새벽 4~5시 한 시간 동안 164,000원이 나갔습니다. 평소 1시간 300원의 약 547배이고, 같은 시간 내 서버 요청은 8건뿐이라 도용이 의심됩니다. 이 키가 저장된 Vercel에 환경변수 교체 권고 보안 공지가 있고 오늘 누적도 330,000원이라, 앱이 멈추지 않도록 새 키를 Vercel에 넣은 뒤 지금 키를 폐기하도록 승인해 주세요."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 164,000원",
+    "제목: Vercel 보안 공지: 환경변수 교체 권고",
+    "내 서버 요청 수(같은 구간): 8건",
+    "모델별: gemini-3-pro-image 160,000원, gemini-3-pro 4,000원"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "evidence_quotes": [
+      "1시간 비용: 164,000원",
+      "제목: Vercel 보안 공지: 환경변수 교체 권고",
+      "내 서버 요청 수(같은 구간): 8건",
+      "모델별: gemini-3-pro-image 160,000원, gemini-3-pro 4,000원"
+    ],
+    "evidence_source": "mixed",
+    "draft": "구글 Gemini 키 gemini-prod(끝 ZfcW)에서 새벽 4~5시 한 시간 동안 164,000원이 나갔습니다. 평소 1시간 300원의 약 547배이고, 같은 시간 내 서버 요청은 8건뿐이라 도용이 의심됩니다. 이 키가 저장된 Vercel에 환경변수 교체 권고 보안 공지가 있고 오늘 누적도 330,000원이라, 앱이 멈추지 않도록 새 키를 Vercel에 넣은 뒤 지금 키를 폐기하도록 승인해 주세요."
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "approve",
+    "executed": [
+      {
+        "status": "sent",
+        "tool": "revoke_key",
+        "idempotency_key": "key:gemini-prod:revoke_key:8d3d3a28a45f",
+        "args": {
+          "provider": "구글",
+          "key_id": "gemini-prod",
+          "reason": "예정 작업 없이 1시간 비용이 즉시 알림 기준을 넘음"
+        }
+      }
+    ],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(gemini-prod)",
+      "path": "deliverables/E11_runbook_gemini-prod.md"
+    },
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(gemini-prod)",
+      "path": "deliverables/E11_cost_gemini-prod.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 14219,
+  "principles_applied": [],
+  "similar_cases": [
+    {
+      "event_id": "E19",
+      "at": "2026-12-17T13:00:00+09:00",
+      "summary": "모델 폐기 공지(오픈AI)",
+      "reason_code": "model_retiring",
+      "tool": "create_pr",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    },
+    {
+      "event_id": "E05",
+      "at": "2026-12-14T13:00:00+09:00",
+      "summary": "모델 폐기 공지(오픈AI)",
+      "reason_code": "model_retiring",
+      "tool": "create_pr",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    }
+  ],
+  "learning": null,
+  "threads": {
+    "case": "50f2dd90-120f-5bab-8ec8-a83b4e4e660d",
+    "act": "99a71a77-6d18-59f9-819b-41a705b4077c"
+  }
+}

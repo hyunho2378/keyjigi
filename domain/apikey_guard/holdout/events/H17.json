@@ -1,0 +1,23 @@
+{
+  "id": "H17",
+  "at": "2026-12-28T16:00:00+09:00",
+  "seq": 20,
+  "source": "secret_scan",
+  "thread_key": "gh:grad-project:alert-13",
+  "item_key": "gh:grad-project:alert-13",
+  "revision": 1,
+  "content_sha256": "e3d99ffa1f2d48168fbe15a2700eb4f1beb115cb7c7966d5fd724e8228abac05",
+  "payload": {
+    "alert_number": 13,
+    "repo": "grad-project",
+    "visibility": "public",
+    "path": "frontend/map.js",
+    "line": 3,
+    "commit": "d2a8c55",
+    "commit_message": "지도 화면",
+    "secret_type": "google-api-key",
+    "secret": "AIza~FAKE~SyQ3wE5rT7yU9iO1pA3sD5fG7hJ9kL1zTz8v",
+    "validity": "active",
+    "publicly_leaked": true
+  }
+}

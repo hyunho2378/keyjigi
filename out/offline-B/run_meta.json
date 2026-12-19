@@ -1,0 +1,27 @@
+{
+  "run_id": "offline-B",
+  "profile": "B",
+  "profile_name": "서연",
+  "mode": "offline",
+  "model": "offline-judge(fake)",
+  "domain": "apikey_guard",
+  "events": 28,
+  "tracing": false,
+  "started_at": "2026-12-19T17:23:31+09:00",
+  "finished_at": "2026-12-19T17:23:32+09:00",
+  "elapsed_s": 0.5,
+  "events_dir": "domain/apikey_guard/events",
+  "learning": {
+    "enabled": true,
+    "reflect_model": "template",
+    "principles": 1,
+    "active": 1,
+    "history": 1,
+    "examples": 9
+  },
+  "threads": {
+    "act": "uuid5(run|issue_key|act)",
+    "case": "uuid5(run|issue_key|case|event)",
+    "checkpointer": "SqliteSaver(checkpoints.sqlite)"
+  }
+}

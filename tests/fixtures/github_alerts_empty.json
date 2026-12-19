@@ -1,0 +1,1 @@
+{"status": 200, "headers": {"ETag": "\"33b2b7020bddde479c4c9315ec99b772775e14c6282bd7a5b6c69bfc982074a6\"", "X-RateLimit-Remaining": "4998", "X-OAuth-Scopes": "gist, read:org, repo, workflow", "X-Accepted-OAuth-Scopes": "public_repo, repo, security_events"}, "body": [], "note": "2026-12-19 hyunho2378/ai-usage-island 실제 응답(gh api -i) 녹화"}

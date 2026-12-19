@@ -1,0 +1,64 @@
+{
+  "event_id": "C03",
+  "run_id": "local-B",
+  "at": "2026-12-16T09:00:00+09:00",
+  "source": "platform_notice",
+  "input": {
+    "text": "메일: Railway 보안 공지\n보낸 곳: security@railway.com\n제목: Railway 보안 사고 공지와 비밀값 교체 권고\n\nRailway 일부 서비스 환경변수가 외부에 노출되었을 수 있습니다. 모든 고객은 Railway 환경변수에 저장한 API 키와 비밀값을 교체해 주세요.",
+    "facts": {
+      "platform": "railway",
+      "subject": "Railway 보안 사고 공지와 비밀값 교체 권고"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "platform_not_used",
+    "rule_ids": [
+      "R12"
+    ],
+    "evidence": [
+      "제목: Railway 보안 사고 공지와 비밀값 교체 권고"
+    ],
+    "metrics": {
+      "platform": "railway",
+      "my_keys_there": [],
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "Railway에 내 키 없음",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "platform_not_used",
+    "rule_ids": [
+      "R12"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "제목: Railway 보안 사고 공지와 비밀값 교체 권고"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "platform_not_used",
+    "evidence_quotes": [
+      "제목: Railway 보안 사고 공지와 비밀값 교체 권고"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill"
+  },
+  "outcome": {
+    "silent_reason": "platform_not_used"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 3
+}

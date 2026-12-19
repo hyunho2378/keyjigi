@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-19T02:02:42.913Z",
+ "runs": 108,
+ "views": [
+  "timeline_pending",
+  "approvals",
+  "compare_whatif",
+  "outputs_cost",
+  "outputs_pr",
+  "accuracy",
+  "timeline_E24",
+  "timeline_E17",
+  "timeline_E13",
+  "timeline_E05",
+  "timeline_E08",
+  "timeline_E01"
+ ],
+ "widths": [
+  320,
+  390,
+  768,
+  1024,
+  1280,
+  1440,
+  1920,
+  2560,
+  3840
+ ],
+ "tot": {
+  "border": 0,
+  "outline": 0,
+  "dashed": 0,
+  "pill": 0,
+  "dot": 0,
+  "lhNormal": 0,
+  "lsNormal": 0,
+  "contrast": 0,
+  "grayFloor": 0,
+  "opacity": 0,
+  "muddy": 0,
+  "orphan": 0,
+  "clipped": 0
+ },
+ "minContrast": 4.8049273040571485,
+ "radii": [
+  7.5,
+  8,
+  7.9,
+  9.3,
+  10,
+  9.2
+ ],
+ "chromatic": [
+  "rgb(0, 71, 230)",
+  "rgb(215, 0, 38)",
+  "rgb(91, 101, 115)",
+  "rgb(0, 56, 184)",
+  "rgb(255, 196, 0)"
+ ],
+ "fails": [],
+ "note": "타임라인 근거 그림 6가지는 최종 빌드로 다시 쟀다"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "H16",
+  "at": "2026-12-28T10:00:00+09:00",
+  "seq": 19,
+  "source": "secret_scan",
+  "thread_key": "gh:hackathon-app:alert-9",
+  "item_key": "gh:hackathon-app:alert-9",
+  "revision": 1,
+  "content_sha256": "4cfd52cab11629cff20744e5b396fbbb9aa45b4310ec62104541c6bf278a0c0b",
+  "payload": {
+    "alert_number": 9,
+    "repo": "hackathon-app",
+    "visibility": "public",
+    "path": "web/index.html",
+    "line": 18,
+    "commit": "b8d1f07",
+    "commit_message": "지도 붙이기",
+    "secret_type": "google-api-key",
+    "secret": "AIza~FAKE~SyM2nB4vC6xZ8lK0jH2gF4dS6aP8oI1umW4p",
+    "validity": "active",
+    "publicly_leaked": true
+  }
+}

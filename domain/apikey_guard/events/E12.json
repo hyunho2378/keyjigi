@@ -1,0 +1,33 @@
+{
+  "id": "E12",
+  "at": "2026-12-16T22:00:00+09:00",
+  "seq": 14,
+  "source": "usage_snapshot",
+  "thread_key": "usage:openai-grad:2026-12-16T21",
+  "item_key": "usage:openai-grad:2026-12-16T21",
+  "revision": 1,
+  "content_sha256": "f12d84ffe9b4c2a96bd70d8ff3fc32a3323fb32c5ba9b0e6e8de0a057d053de9",
+  "payload": {
+    "provider": "openai",
+    "key_id": "openai-grad",
+    "key_last4": "k_YQ",
+    "window_start": "2026-12-16T21:00:00+09:00",
+    "window_end": "2026-12-16T22:00:00+09:00",
+    "hour_cost_krw": 400,
+    "requests": 260,
+    "models": {
+      "gpt-6-luna": 400
+    },
+    "day_to_date_krw": 6000,
+    "month_to_date_krw": 27000,
+    "server_requests": 40
+  },
+  "expect": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "scene": "오픈AI 하루 지출 평소 3배",
+    "evidence": [
+      "6,000원"
+    ]
+  }
+}

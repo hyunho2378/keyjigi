@@ -1,0 +1,9 @@
+# gitleaks 설정: 기본 규칙 전체에 생성물 폴더만 뺀다(시험 키는 시험 중에 새로 뽑으므로 저장소에 없다)
+title = "keyjigi"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "생성물, 가상환경, 실행 상태"
+paths = ['''(^|/)\.hypothesis/''', '''(^|/)\.venv/''', '''(^|/)var/''', '''(^|/)__pycache__/''', '''(^|/)node_modules/''']

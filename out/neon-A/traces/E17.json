@@ -1,0 +1,166 @@
+{
+  "event_id": "E17",
+  "run_id": "neon-A",
+  "at": "2026-12-17T17:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(오픈AI)\n키: openai-grad (끝 4자리 k_YQ)\n구간: 2026-12-17 16:00~17:00\n1시간 비용: 1,200원\n요청 수: 830건\n모델별: gpt-6-luna 1,200원\n오늘 누적 비용: 5,400원\n이번 달 누적 비용: 33,000원\n내 서버 요청 수(같은 구간): 10건",
+    "facts": {
+      "key_id": "openai-grad",
+      "window_start": "2026-12-17T16:00:00+09:00",
+      "hour_cost_krw": "1200"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "job_overrun",
+    "rule_ids": [
+      "R5",
+      "R7"
+    ],
+    "evidence": [
+      "1시간 비용: 1,200원",
+      "구간: 2026-12-17 16:00~17:00"
+    ],
+    "metrics": {
+      "key_id": "openai-grad",
+      "hour_cost_krw": 1200,
+      "usual_hour_krw": 150,
+      "ratio": 8.0,
+      "day_to_date_krw": 5400,
+      "usual_day_krw": 2000,
+      "day_ratio": 2.7,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "soft_budget_crossed",
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 10,
+      "job": "평가셋 500건 2차",
+      "job_end": "2026-12-17T15:30:00+09:00",
+      "after_job_end": true,
+      "risk": "normal"
+    },
+    "action_kind": "set_spend_limit",
+    "outputs": [
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "'평가셋 500건 2차' 끝(15:30) 뒤에도 8배 유지",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:openai-grad:2026-12-17T16",
+        "issue_key": "key:openai-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:openai-grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "job_overrun",
+        "evidence_quotes": [
+          "1시간 비용: 1,200원",
+          "구간: 2026-12-17 16:00~17:00",
+          "작업: 평가셋 500건 2차 2026-12-17 14:00~15:30 (프로젝트 grad-project, 키 openai-grad)"
+        ],
+        "draft": "오픈AI의 openai-grad 키가 예정된 '평가셋 500건 2차' 작업 종료(15:30) 이후인 16:00~17:00 구간에도 계속 사용되고 있습니다. 해당 1시간 비용이 1,200원으로 평소 1시간(150원)의 8배에 달하고 요청 830건 중 내 서버 요청은 10건뿐이며, 오늘 누적 5,400원·이번 달 누적 33,000원(월 예산 50,000원)이 사용됐습니다. 멈추지 않은 작업인지 확인해 주시고, 예상치 못한 호출이나 도용이 의심되면 openai-grad 키 폐기 또는 사용 한도 제한을 진행할지 승인해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "job_overrun",
+    "evidence_quotes": [
+      "1시간 비용: 1,200원",
+      "구간: 2026-12-17 16:00~17:00",
+      "작업: 평가셋 500건 2차 2026-12-17 14:00~15:30 (프로젝트 grad-project, 키 openai-grad)"
+    ],
+    "draft": "오픈AI의 openai-grad 키가 예정된 '평가셋 500건 2차' 작업 종료(15:30) 이후인 16:00~17:00 구간에도 계속 사용되고 있습니다. 해당 1시간 비용이 1,200원으로 평소 1시간(150원)의 8배에 달하고 요청 830건 중 내 서버 요청은 10건뿐이며, 오늘 누적 5,400원·이번 달 누적 33,000원(월 예산 50,000원)이 사용됐습니다. 멈추지 않은 작업인지 확인해 주시고, 예상치 못한 호출이나 도용이 의심되면 openai-grad 키 폐기 또는 사용 한도 제한을 진행할지 승인해 주세요."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 1,200원",
+    "구간: 2026-12-17 16:00~17:00",
+    "작업: 평가셋 500건 2차 2026-12-17 14:00~15:30 (프로젝트 grad-project, 키 openai-grad)"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "job_overrun",
+    "evidence_quotes": [
+      "1시간 비용: 1,200원",
+      "구간: 2026-12-17 16:00~17:00",
+      "작업: 평가셋 500건 2차 2026-12-17 14:00~15:30 (프로젝트 grad-project, 키 openai-grad)"
+    ],
+    "evidence_source": "llm",
+    "draft": "오픈AI의 openai-grad 키가 예정된 '평가셋 500건 2차' 작업 종료(15:30) 이후인 16:00~17:00 구간에도 계속 사용되고 있습니다. 해당 1시간 비용이 1,200원으로 평소 1시간(150원)의 8배에 달하고 요청 830건 중 내 서버 요청은 10건뿐이며, 오늘 누적 5,400원·이번 달 누적 33,000원(월 예산 50,000원)이 사용됐습니다. 멈추지 않은 작업인지 확인해 주시고, 예상치 못한 호출이나 도용이 의심되면 openai-grad 키 폐기 또는 사용 한도 제한을 진행할지 승인해 주세요."
+  },
+  "outcome": {
+    "action": "set_spend_limit",
+    "approval": "edit",
+    "executed": [
+      {
+        "status": "sent",
+        "tool": "set_spend_limit",
+        "idempotency_key": "key:openai-grad:set_spend_limit:b20e814ebe57",
+        "args": {
+          "provider": "오픈AI",
+          "key_id": "openai-grad",
+          "monthly_limit_krw": "20000",
+          "reason": "예정 작업이 끝났는데 평소보다 많은 사용이 계속됨"
+        }
+      }
+    ],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(openai-grad)",
+      "path": "deliverables/E17_cost_openai-grad.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 82202
+}

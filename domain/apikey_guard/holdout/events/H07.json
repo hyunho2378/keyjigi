@@ -1,0 +1,23 @@
+{
+  "id": "H07",
+  "at": "2026-12-23T10:00:00+09:00",
+  "seq": 10,
+  "source": "secret_scan",
+  "thread_key": "gh:grad-project:alert-11",
+  "item_key": "gh:grad-project:alert-11",
+  "revision": 1,
+  "content_sha256": "189e75e652c79b1a272f5046b8978c8d2f6217cdaae9971b6b11a2af813140f4",
+  "payload": {
+    "alert_number": 11,
+    "repo": "grad-project",
+    "visibility": "public",
+    "path": "tests/fixtures/mock_keys.py",
+    "line": 4,
+    "commit": "a91c0de",
+    "commit_message": "테스트 고정값 추가",
+    "secret_type": "openai-api-key",
+    "secret": "sk-proj-EXAMPLE~FAKE~0000000000000000000000000000T3BlbkFJEXAMPLE",
+    "validity": "unknown",
+    "publicly_leaked": false
+  }
+}

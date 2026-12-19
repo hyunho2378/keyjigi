@@ -1,0 +1,31 @@
+{
+  "id": "L03",
+  "at": "2026-12-21T01:00:00+09:00",
+  "seq": 12,
+  "source": "usage_snapshot",
+  "thread_key": "usage:gemini-hack-dev:2026-12-21T00",
+  "item_key": "usage:gemini-hack-dev:2026-12-21T00",
+  "revision": 1,
+  "content_sha256": "6462818cc6e4c877191099a562dd6987f8509345e82fd48a8083c9f96c9873fe",
+  "payload": {
+    "provider": "google",
+    "key_id": "gemini-hack-dev",
+    "key_last4": "7GhN",
+    "window_start": "2026-12-21T00:00:00+09:00",
+    "window_end": "2026-12-21T01:00:00+09:00",
+    "hour_cost_krw": 15000,
+    "requests": 4800,
+    "models": {
+      "gemini-3-pro-image": 14400,
+      "gemini-3-pro": 600
+    },
+    "day_to_date_krw": 15200,
+    "month_to_date_krw": 113000,
+    "server_requests": 12
+  },
+  "expect": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "scene": "같은 해커톤 앱의 개발 키 1시간 1만 5천 원"
+  }
+}

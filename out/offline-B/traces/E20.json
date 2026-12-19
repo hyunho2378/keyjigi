@@ -1,0 +1,196 @@
+{
+  "event_id": "E20",
+  "run_id": "offline-B",
+  "at": "2026-12-19T04:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(구글 Gemini)\n키: gemini-hack-dev (끝 4자리 7GhN)\n구간: 2026-12-19 03:00~04:00\n1시간 비용: 30원\n요청 수: 37건\n모델별: gemini-3-flash 30원\n오늘 누적 비용: 30원\n이번 달 누적 비용: 2,100원\n내 서버 요청 수(같은 구간): 0건",
+    "facts": {
+      "key_id": "gemini-hack-dev",
+      "window_start": "2026-12-19T03:00:00+09:00",
+      "hour_cost_krw": "30"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "key_probe",
+    "rule_ids": [
+      "R7"
+    ],
+    "evidence": [
+      "요청 수: 37건"
+    ],
+    "metrics": {
+      "key_id": "gemini-hack-dev",
+      "hour_cost_krw": 30,
+      "usual_hour_krw": 20,
+      "ratio": 1.5,
+      "day_to_date_krw": 30,
+      "usual_day_krw": 200,
+      "day_ratio": 0.1,
+      "immediate_krw": 100000,
+      "max_budget_krw": 500000,
+      "budget_alerts": [],
+      "server_requests": 0,
+      "scheduled_job_now": false,
+      "pattern": "key_probe",
+      "risk": "cautious"
+    },
+    "action_kind": "revoke_key",
+    "outputs": [
+      "runbook_emergency"
+    ],
+    "llm": true,
+    "explain": "키 생존 시험 패턴, 위험 성향 조심이라 폐기 요청",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:gemini-hack-dev:2026-12-19T03",
+        "issue_key": "key:gemini-hack-dev"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-hack-dev"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-hack-dev"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-hack-dev"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "within_usual",
+        "evidence_quotes": [
+          "1시간 비용: 30원",
+          "오늘 누적 비용: 30원"
+        ],
+        "draft": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "silent",
+    "reason_code": "within_usual",
+    "evidence_quotes": [
+      "1시간 비용: 30원",
+      "오늘 누적 비용: 30원"
+    ],
+    "draft": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 30원",
+    "오늘 누적 비용: 30원",
+    "요청 수: 37건"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "key_probe",
+    "evidence_quotes": [
+      "1시간 비용: 30원",
+      "오늘 누적 비용: 30원",
+      "요청 수: 37건"
+    ],
+    "evidence_source": "mixed",
+    "draft": "키 생존 시험 패턴, 위험 성향 조심이라 폐기 요청. 근거: 요청 수: 37건. 키 폐기 승인을 요청합니다."
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "approve",
+    "executed": [
+      {
+        "status": "sent",
+        "tool": "revoke_key",
+        "idempotency_key": "key:gemini-hack-dev:revoke_key:5f4f55ac7dcc",
+        "args": {
+          "provider": "구글",
+          "key_id": "gemini-hack-dev",
+          "reason": "새벽 소량 호출로 키가 살아 있는지 시험하는 모양이 보임"
+        }
+      }
+    ],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(gemini-hack-dev)",
+      "path": "deliverables/E20_runbook_gemini-hack-dev.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 38,
+  "principles_applied": [],
+  "similar_cases": [
+    {
+      "event_id": "E11",
+      "at": "2026-12-18T05:00:00+09:00",
+      "summary": "사용량 스냅샷(구글 Gemini), 1시간 164,000원(평소 300원)",
+      "reason_code": "suspected_abuse",
+      "tool": "revoke_key",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    },
+    {
+      "event_id": "E19",
+      "at": "2026-12-17T13:00:00+09:00",
+      "summary": "모델 폐기 공지(오픈AI)",
+      "reason_code": "model_retiring",
+      "tool": "create_pr",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    },
+    {
+      "event_id": "E05",
+      "at": "2026-12-14T13:00:00+09:00",
+      "summary": "모델 폐기 공지(오픈AI)",
+      "reason_code": "model_retiring",
+      "tool": "create_pr",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    }
+  ],
+  "learning": null,
+  "threads": {
+    "case": "bcce4170-81f9-5a60-a062-aace36456866",
+    "act": "47b84960-554d-59b3-a95e-92938cdba5bd"
+  }
+}

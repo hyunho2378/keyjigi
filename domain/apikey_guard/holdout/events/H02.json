@@ -1,0 +1,17 @@
+{
+  "id": "H02",
+  "at": "2026-12-21T03:20:00+09:00",
+  "seq": 4,
+  "source": "user_reply",
+  "thread_key": "reply:H01",
+  "item_key": "reply:H01",
+  "revision": 1,
+  "content_sha256": "73344773c1b97133c9739ed185a6abea3c46297905a397ec692c421b9887de5c",
+  "payload": {
+    "key_id": "gemini-prod",
+    "request_event": "H01",
+    "action": "revoke_key",
+    "response": "reject",
+    "message": "해커톤 리허설로 밤새 앱을 돌리는 중이라 지금 키를 끊으면 시연 준비가 멈춤"
+  }
+}

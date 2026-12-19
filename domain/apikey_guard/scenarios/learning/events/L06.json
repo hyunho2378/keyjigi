@@ -1,0 +1,31 @@
+{
+  "id": "L06",
+  "at": "2026-12-22T10:00:00+09:00",
+  "seq": 15,
+  "source": "usage_snapshot",
+  "thread_key": "usage:gemini-prod:2026-12-22T09",
+  "item_key": "usage:gemini-prod:2026-12-22T09",
+  "revision": 1,
+  "content_sha256": "37371b9803ddf6ef3b68a42657c8520dbd5f0135eaea37085697ed2ccdec6733",
+  "payload": {
+    "provider": "google",
+    "key_id": "gemini-prod",
+    "key_last4": "ZfcW",
+    "window_start": "2026-12-22T09:00:00+09:00",
+    "window_end": "2026-12-22T10:00:00+09:00",
+    "hour_cost_krw": 700,
+    "requests": 240,
+    "models": {
+      "gemini-3-pro-image": 672,
+      "gemini-3-pro": 28
+    },
+    "day_to_date_krw": 2600,
+    "month_to_date_krw": 281000,
+    "server_requests": 240
+  },
+  "expect": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "scene": "같은 키 평소의 2.3배(즉시 기준 아래)"
+  }
+}

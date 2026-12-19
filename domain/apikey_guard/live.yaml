@@ -1,0 +1,74 @@
+# 키지기 실시간 감시 설정(agent-core watch). 상태는 state_dir 한 곳에 모인다.
+profile: A
+# 판단 모델: offline(모델 없음), ollama:gpt-oss:20b, antigravity:gemini-4-neon-xhigh. KEYJIGI_MODEL 환경변수가 이기다.
+model: offline
+state_dir: var/live
+backoff_base_s: 30
+
+# 외부 행동 대상 허용 목록(키 ID, 저장소 이름). 목록 밖 대상은 승인 요청도 만들지 않는다.
+allowlist: [gemini-prod, gemini-hack-dev, gemini-grad, gemini-lab, openai-grad, anth-grad-prod, hackathon-app, grad-project]
+
+# 실제 행동(KEYJIGI_REAL_ACTIONS=1 일 때만). 모델 교체 PR은 허용 목록의 저장소에만 draft 로 연다.
+# 키 폐기와 한도 변경은 실제로 실행하지 않고 제공사 콘솔 바로가기와 절차서를 돌려준다.
+real_actions:
+  github_pr:
+    enabled: true
+    allowlist: [hyunho2378/keyjigi-sandbox]
+    repo_map: {hackathon-app: hyunho2378/keyjigi-sandbox}
+    base: main
+
+connectors:
+  github_secret_scanning:      # GET /repos/{owner}/{repo}/secret-scanning/alerts (gh 로그인 토큰 재사용, 읽기 전용)
+    enabled: true
+    interval_s: 900
+    rate_per_min: 30
+    repos: [hyunho2378/ai-usage-island]
+  git_commits:                 # 로컬 저장소 새 커밋 diff 를 gitleaks 규칙으로 검사
+    enabled: true
+    interval_s: 120
+    initial_depth: 40
+    repos:
+      - {name: agent-core, path: ., visibility: private}
+  openai_usage:                # OPENAI_ADMIN_KEY 가 있을 때만 켜진다
+    enabled: true
+    interval_s: 3600
+    krw_per_usd: 1400
+    prices: {gpt-4o: {input: 2.5, output: 10.0}, gpt-4.1: {input: 2.0, output: 8.0}}
+  anthropic_usage:             # ANTHROPIC_ADMIN_KEY 가 있을 때만 켜진다
+    enabled: true
+    interval_s: 3600
+    krw_per_usd: 1400
+    prices: {claude-sonnet: {input: 3.0, output: 15.0}, claude-opus: {input: 5.0, output: 25.0}, claude-haiku: {input: 1.0, output: 5.0}}
+  gemini_usage:                # Cloud Monitoring 사용량(서비스 계정 키와 프로젝트 ID 가 있을 때만 켜진다. 없으면 꺼짐과 이유 표시)
+    enabled: true
+    interval_s: 3600
+    rate_per_min: 10
+    krw_per_request: 3.0
+    krw_per_usd: 1400
+    key_map: {}
+  deprecations:                # 공개 폐기 공지 페이지(조건부 요청, 표 행 해시로 변경 감지)
+    enabled: true
+    interval_s: 21600
+    rate_per_min: 6
+    pages:
+      - {provider: openai, url: "https://developers.openai.com/api/docs/deprecations"}
+      - {provider: anthropic, url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"}
+    scan_repos:
+      - {name: hackathon-app, path: domain/apikey_guard/data/repos/hackathon-app}
+      - {name: grad-project, path: domain/apikey_guard/data/repos/grad-project}
+      - {name: agent-core, path: ., exclude: [domain/, tests/, docs/, app/, README.md, out/, src/agent_core/live/connectors/]}
+  calendar_ics:
+    enabled: true
+    interval_s: 300
+    path: domain/apikey_guard/data/calendar.ics
+
+# 내 키 목록과 저장소(key_inventory 맥락 원문). 지문(fingerprint_sha256)을 넣으면 비밀값 경보를 내 키와 묶는다.
+inventory:
+  keys:
+    - {key_id: gemini-prod, provider: google, project: hackathon-app, status: active, last4: "-", usual_hour_krw: 300, usual_day_krw: 3000}
+    - {key_id: openai-grad, provider: openai, project: grad-project, status: active, last4: "-", usual_hour_krw: 150, usual_day_krw: 1500}
+    - {key_id: anth-grad-prod, provider: anthropic, project: grad-project, status: active, last4: "-", usual_hour_krw: 200, usual_day_krw: 2000}
+  repos:
+    - {repo: hackathon-app, visibility: public, status: active}
+    - {repo: grad-project, visibility: public, status: active}
+    - {repo: agent-core, visibility: private, status: active}

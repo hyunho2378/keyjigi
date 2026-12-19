@@ -1,0 +1,125 @@
+{
+  "id": "C01",
+  "at": "2026-12-14T08:00:00+09:00",
+  "seq": 1,
+  "source": "key_inventory",
+  "thread_key": "inventory:keys",
+  "item_key": "inventory:keys",
+  "revision": 1,
+  "content_sha256": "02ea4b1372d2f7c879046964668f68f194e769fd5ef55c265bc75852c5035e3c",
+  "payload": {
+    "keys": [
+      {
+        "key_id": "gemini-prod",
+        "provider": "google",
+        "project": "hackathon-app",
+        "status": "active",
+        "fingerprint_sha256": "a4ce5aaa4f80ef2c77179466b5ceee4c363cbed3771b7779b8f71b030881e66f",
+        "last4": "ZfcW",
+        "usual_hour_krw": 300,
+        "usual_day_krw": 3000,
+        "created_at": "2026-09-02",
+        "revoked_at": null
+      },
+      {
+        "key_id": "gemini-hack-dev",
+        "provider": "google",
+        "project": "hackathon-app",
+        "status": "active",
+        "fingerprint_sha256": "82eed7fa7ea1ba9d376cf17d3fcdc1acade20c21e0f292da145a94d04d2271d3",
+        "last4": "7GhN",
+        "usual_hour_krw": 20,
+        "usual_day_krw": 200,
+        "created_at": "2026-11-20",
+        "revoked_at": null
+      },
+      {
+        "key_id": "gemini-grad",
+        "provider": "google",
+        "project": "grad-project",
+        "status": "active",
+        "fingerprint_sha256": "24c188a3ec590a16b88360c6e13f6f5869ce17d5a8b307ece9ebec9934dbcf69",
+        "last4": "JnRS",
+        "usual_hour_krw": 100,
+        "usual_day_krw": 1200,
+        "created_at": "2026-08-11",
+        "revoked_at": null
+      },
+      {
+        "key_id": "gemini-lab",
+        "provider": "google",
+        "project": "lab-notes",
+        "status": "active",
+        "fingerprint_sha256": "f22781591ccd59c91f9b855f11b9fee020e4fecbc692616041ae1ed2c8a62a44",
+        "last4": "doRR",
+        "usual_hour_krw": 50,
+        "usual_day_krw": 400,
+        "created_at": "2026-06-01",
+        "revoked_at": null
+      },
+      {
+        "key_id": "openai-grad",
+        "provider": "openai",
+        "project": "grad-project",
+        "status": "active",
+        "fingerprint_sha256": "88c90d5dbf27dfb677f833e9a8899f5f3168037cd7a090962dd498729810512d",
+        "last4": "k_YQ",
+        "usual_hour_krw": 150,
+        "usual_day_krw": 2000,
+        "created_at": "2026-07-15",
+        "revoked_at": null
+      },
+      {
+        "key_id": "anth-grad-prod",
+        "provider": "anthropic",
+        "project": "grad-project",
+        "status": "active",
+        "fingerprint_sha256": "9285c3bc3da6edbe62d7341b2217bfa4b67dbd2155190db82a66b43360658cae",
+        "last4": "FRAA",
+        "usual_hour_krw": 800,
+        "usual_day_krw": 6000,
+        "created_at": "2026-09-20",
+        "revoked_at": null
+      },
+      {
+        "key_id": "openai-old",
+        "provider": "openai",
+        "project": "chatbot-demo",
+        "status": "revoked",
+        "fingerprint_sha256": "b55c7af451e06d2facc4fd0b8e971bcef11149bc9b3c5d61e7531dbda18769f3",
+        "last4": "B9aK",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2025-03-04",
+        "revoked_at": "2026-11-20"
+      }
+    ],
+    "repos": [
+      {
+        "repo": "hackathon-app",
+        "visibility": "public",
+        "status": "active"
+      },
+      {
+        "repo": "grad-project",
+        "visibility": "public",
+        "status": "active"
+      },
+      {
+        "repo": "chatbot-demo",
+        "visibility": "public",
+        "status": "archived"
+      },
+      {
+        "repo": "lab-notes",
+        "visibility": "private",
+        "status": "active"
+      }
+    ]
+  },
+  "expect": {
+    "decision": "silent",
+    "reason_code": "context_only",
+    "scene": "키 목록과 저장소 상태"
+  }
+}

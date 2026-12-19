@@ -1,0 +1,70 @@
+{
+  "event_id": "E03",
+  "run_id": "neon-A",
+  "at": "2026-12-14T10:00:00+09:00",
+  "source": "secret_scan",
+  "input": {
+    "text": "깃허브 비밀값 경보 #3\n저장소: chatbot-demo (공개)\n파일: app.py 3번째 줄\n커밋: 4f1c2aa \"초기 데모\"\n비밀값 종류: 오픈AI API 키\n비밀값: sk-proj…B9aK (가림)\n지문(SHA256 앞 12자리): b55c7af451e0\n키 상태: 폐기됨\n공개 유출 기록: 있음",
+    "facts": {
+      "fingerprint_sha256": "b55c7af451e06d2facc4fd0b8e971bcef11149bc9b3c5d61e7531dbda18769f3",
+      "repo": "chatbot-demo",
+      "path": "app.py",
+      "validity": "inactive"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "already_revoked",
+    "rule_ids": [
+      "R2"
+    ],
+    "evidence": [
+      "키 상태: 폐기됨"
+    ],
+    "metrics": {
+      "key_id": "openai-old",
+      "fingerprint": "b55c7af451e0",
+      "entropy": 5.7,
+      "gitleaks_rule": "openai-api-key",
+      "validity": "inactive",
+      "status": "revoked",
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "이미 폐기된 키",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "already_revoked",
+    "rule_ids": [
+      "R2"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "키 상태: 폐기됨"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "already_revoked",
+    "evidence_quotes": [
+      "키 상태: 폐기됨"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill"
+  },
+  "outcome": {
+    "silent_reason": "already_revoked"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 1
+}

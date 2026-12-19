@@ -1,0 +1,73 @@
+{
+  "event_id": "E21",
+  "run_id": "offline-B",
+  "at": "2026-12-15T10:30:00+09:00",
+  "source": "secret_scan",
+  "input": {
+    "text": "깃허브 비밀값 경보 #2\n저장소: lab-notes (비공개)\n파일: scripts/run.sh 3번째 줄\n커밋: 77d0e12 \"실험 노트\"\n비밀값 종류: 구글 클라우드 API 키\n비밀값: AIzadQd…doRR (가림)\n지문(SHA256 앞 12자리): f22781591ccd\n키 상태: 살아 있음\n공개 유출 기록: 없음",
+    "facts": {
+      "fingerprint_sha256": "f22781591ccd59c91f9b855f11b9fee020e4fecbc692616041ae1ed2c8a62a44",
+      "repo": "lab-notes",
+      "path": "scripts/run.sh",
+      "validity": "active"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "already_resolved",
+    "rule_ids": [
+      "R6"
+    ],
+    "evidence": [
+      "저장소: lab-notes (비공개)"
+    ],
+    "metrics": {
+      "key_id": "gemini-lab",
+      "fingerprint": "f22781591ccd",
+      "entropy": 4.79,
+      "gitleaks_rule": "gcp-api-key",
+      "validity": "active",
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "같은 키는 이미 교체와 폐기를 끝냈음",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "already_resolved",
+    "rule_ids": [
+      "R6"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "저장소: lab-notes (비공개)"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "already_resolved",
+    "evidence_quotes": [
+      "저장소: lab-notes (비공개)"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill"
+  },
+  "outcome": {
+    "silent_reason": "already_resolved"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 0,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

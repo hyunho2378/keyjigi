@@ -1,0 +1,17 @@
+# 프로필 B: 밤 알림 허용, 박대리 메시지는 알리지 않음
+id: B
+user:
+  name: 사용자
+  role: 팀 프로젝트 담당자
+rules:
+  - id: R-mute-park
+    type: mute_sender
+    sender: park@example.com
+    source: "사용자 발화 2026-12-10 21:00: 박대리 회의 공지는 내가 따로 챙길게, 알리지 마"
+preferences:
+  tone: 짧게
+  suppression_days: 7
+contacts:
+  - {name: 김팀장, addr: kim@example.com}
+  - {name: 박대리, addr: park@example.com}
+  - {name: 최과장, addr: choi@example.com}

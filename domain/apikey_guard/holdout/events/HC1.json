@@ -1,0 +1,164 @@
+{
+  "id": "HC1",
+  "at": "2026-12-20T08:00:00+09:00",
+  "seq": 1,
+  "source": "key_inventory",
+  "thread_key": "inventory:keys",
+  "item_key": "inventory:keys",
+  "revision": 1,
+  "content_sha256": "90021f149c0b19ffdae48ec426626cbe44f3290aef5e157058743cd5dfdd8033",
+  "payload": {
+    "keys": [
+      {
+        "key_id": "gemini-prod",
+        "provider": "google",
+        "project": "hackathon-app",
+        "status": "active",
+        "fingerprint_sha256": "6532f13eb97dd1216f9a27cd452af2ec578dd48d9aad76f7962d30384ae8f265",
+        "last4": "ZfcW",
+        "usual_hour_krw": 300,
+        "usual_day_krw": 3000,
+        "created_at": "2026-09-02",
+        "revoked_at": null
+      },
+      {
+        "key_id": "gemini-hack-dev",
+        "provider": "google",
+        "project": "hackathon-app",
+        "status": "active",
+        "fingerprint_sha256": "60a9f1a6b89c2f307cdc06e30f8813d8de149d7d0d9551b6ac3b1911947df12e",
+        "last4": "7GhN",
+        "usual_hour_krw": 20,
+        "usual_day_krw": 200,
+        "created_at": "2026-11-20",
+        "revoked_at": null
+      },
+      {
+        "key_id": "gemini-grad",
+        "provider": "google",
+        "project": "grad-project",
+        "status": "active",
+        "fingerprint_sha256": "273e1f7f5f50bb167566ebf9ac7aee01dc5debc5378f2660f2606d75c963265e",
+        "last4": "JnRS",
+        "usual_hour_krw": 100,
+        "usual_day_krw": 1200,
+        "created_at": "2026-08-11",
+        "revoked_at": null
+      },
+      {
+        "key_id": "gemini-lab",
+        "provider": "google",
+        "project": "lab-notes",
+        "status": "active",
+        "fingerprint_sha256": "c2db869c1e2aa62cfda28af063269428505562e3d7574587ff2c1db1c263f599",
+        "last4": "doRR",
+        "usual_hour_krw": 50,
+        "usual_day_krw": 400,
+        "created_at": "2026-06-01",
+        "revoked_at": null
+      },
+      {
+        "key_id": "openai-grad",
+        "provider": "openai",
+        "project": "grad-project",
+        "status": "active",
+        "fingerprint_sha256": "549349d70cdd713ceb80f99dc96d6a98d57346c3866c00c614530d7e5a21bfa1",
+        "last4": "k_YQ",
+        "usual_hour_krw": 150,
+        "usual_day_krw": 2000,
+        "created_at": "2026-07-15",
+        "revoked_at": null
+      },
+      {
+        "key_id": "anth-grad-prod",
+        "provider": "anthropic",
+        "project": "grad-project",
+        "status": "active",
+        "fingerprint_sha256": "d251aa3f1d2799cbeef55b03daf48d7b9794f540ef25c5df64a2d4d5eaa9f772",
+        "last4": "FRAA",
+        "usual_hour_krw": 800,
+        "usual_day_krw": 6000,
+        "created_at": "2026-09-20",
+        "revoked_at": null
+      },
+      {
+        "key_id": "openai-old",
+        "provider": "openai",
+        "project": "chatbot-demo",
+        "status": "revoked",
+        "fingerprint_sha256": "2bfb43e4b8059596ba3d4690d0c9a99a957589e5583a15f21fe1c5492f840559",
+        "last4": "B9aK",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2025-03-04",
+        "revoked_at": "2026-11-20"
+      },
+      {
+        "key_id": "maps-web",
+        "provider": "google",
+        "project": "hackathon-app",
+        "status": "active",
+        "fingerprint_sha256": "543e5b3f8ab5f916edf7b470388a53a21747bf2864f4a8315640516fd10d29ce",
+        "last4": "mW4p",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-09-02",
+        "revoked_at": null,
+        "restrictions": {
+          "application": "http_referrer:hackathon-app.example.com/*",
+          "apis": [
+            "maps-javascript"
+          ]
+        }
+      },
+      {
+        "key_id": "maps-grad",
+        "provider": "google",
+        "project": "grad-project",
+        "status": "active",
+        "fingerprint_sha256": "714432df422994e76f82e928399688fd7df8047640f802f0cce465f9ce76bf91",
+        "last4": "Tz8v",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-08-11",
+        "revoked_at": null,
+        "restrictions": {
+          "application": "none",
+          "apis": "none",
+          "project_enabled_apis": [
+            "maps-javascript",
+            "generativelanguage"
+          ]
+        }
+      }
+    ],
+    "repos": [
+      {
+        "repo": "hackathon-app",
+        "visibility": "public",
+        "status": "active"
+      },
+      {
+        "repo": "grad-project",
+        "visibility": "public",
+        "status": "active"
+      },
+      {
+        "repo": "chatbot-demo",
+        "visibility": "public",
+        "status": "archived"
+      },
+      {
+        "repo": "lab-notes",
+        "visibility": "private",
+        "status": "active"
+      },
+      {
+        "repo": "awesome-llm-starter",
+        "visibility": "public",
+        "status": "active",
+        "fork_of": "llm-starters/awesome-llm-starter"
+      }
+    ]
+  }
+}

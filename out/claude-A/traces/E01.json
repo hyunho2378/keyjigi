@@ -1,0 +1,231 @@
+{
+  "event_id": "E01",
+  "run_id": "claude-A",
+  "at": "2026-12-18T02:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(구글 Gemini)\n키: gemini-prod (끝 4자리 ZfcW)\n구간: 2026-12-18 01:00~02:00\n1시간 비용: 40,000원\n요청 수: 12,400건\n모델별: gemini-3-pro-image 38,500원, gemini-3-pro 1,500원\n오늘 누적 비용: 41,200원\n이번 달 누적 비용: 52,000원\n내 서버 요청 수(같은 구간): 35건",
+    "facts": {
+      "key_id": "gemini-prod",
+      "window_start": "2026-12-18T01:00:00+09:00",
+      "hour_cost_krw": "40000"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "rule_ids": [
+      "R7"
+    ],
+    "evidence": [
+      "1시간 비용: 40,000원",
+      "모델별: gemini-3-pro-image 38,500원, gemini-3-pro 1,500원",
+      "제목: Railway 보안 사고 공지와 비밀값 교체 권고"
+    ],
+    "metrics": {
+      "key_id": "gemini-prod",
+      "hour_cost_krw": 40000,
+      "usual_hour_krw": 300,
+      "ratio": 133.3,
+      "day_to_date_krw": 41200,
+      "usual_day_krw": 3000,
+      "day_ratio": 13.7,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "soft_budget_crossed",
+        "threshold_crossed",
+        "budget_crossed",
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 35,
+      "scheduled_job_now": false,
+      "platform_incidents": [
+        "railway"
+      ],
+      "risk": "normal"
+    },
+    "action_kind": "revoke_key",
+    "outputs": [
+      "runbook_emergency",
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "1시간 40,000원이 즉시 알림 기준 10,000원을 넘고 예정 작업 없음",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:gemini-prod:2026-12-18T01",
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "suspected_abuse",
+        "evidence_quotes": [
+          "1시간 비용: 40,000원",
+          "제목: Railway 보안 사고 공지와 비밀값 교체 권고"
+        ],
+        "draft": "Gemini 키 gemini-prod(끝 4자리 ZfcW)에서 새벽 1~2시 사이 1시간에 40,000원이 나갔습니다. 평소 1시간 300원의 약 133배이고, 이번 달 누적은 52,000원으로 월 예산 5만 원을 이미 넘었습니다. 같은 시간 내 서버 요청은 35건뿐인데 구글 쪽 요청은 12,400건이라 도용이 의심됩니다. 이 키는 최근 보안 사고를 공지한 Railway에도 저장되어 있으니, 지금 키를 폐기하고 새 키로 교체하도록 승인해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "evidence_quotes": [
+      "1시간 비용: 40,000원",
+      "제목: Railway 보안 사고 공지와 비밀값 교체 권고"
+    ],
+    "draft": "Gemini 키 gemini-prod(끝 4자리 ZfcW)에서 새벽 1~2시 사이 1시간에 40,000원이 나갔습니다. 평소 1시간 300원의 약 133배이고, 이번 달 누적은 52,000원으로 월 예산 5만 원을 이미 넘었습니다. 같은 시간 내 서버 요청은 35건뿐인데 구글 쪽 요청은 12,400건이라 도용이 의심됩니다. 이 키는 최근 보안 사고를 공지한 Railway에도 저장되어 있으니, 지금 키를 폐기하고 새 키로 교체하도록 승인해 주세요."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 40,000원",
+    "제목: Railway 보안 사고 공지와 비밀값 교체 권고",
+    "모델별: gemini-3-pro-image 38,500원, gemini-3-pro 1,500원"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "evidence_quotes": [
+      "1시간 비용: 40,000원",
+      "제목: Railway 보안 사고 공지와 비밀값 교체 권고",
+      "모델별: gemini-3-pro-image 38,500원, gemini-3-pro 1,500원"
+    ],
+    "evidence_source": "mixed",
+    "draft": "Gemini 키 gemini-prod(끝 4자리 ZfcW)에서 새벽 1~2시 사이 1시간에 40,000원이 나갔습니다. 평소 1시간 300원의 약 133배이고, 이번 달 누적은 52,000원으로 월 예산 5만 원을 이미 넘었습니다. 같은 시간 내 서버 요청은 35건뿐인데 구글 쪽 요청은 12,400건이라 도용이 의심됩니다. 이 키는 최근 보안 사고를 공지한 Railway에도 저장되어 있으니, 지금 키를 폐기하고 새 키로 교체하도록 승인해 주세요."
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "reject",
+    "executed": [],
+    "suppression": {
+      "scope": "issue",
+      "key": "key:gemini-prod",
+      "action": "revoke_key",
+      "until": "2026-12-19T02:00:00+09:00",
+      "reopen_if": [
+        "hour_cost_krw",
+        "validity",
+        "incident"
+      ],
+      "note": "해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤"
+    }
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(gemini-prod)",
+      "path": "deliverables/E01_runbook_gemini-prod.md"
+    },
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(gemini-prod)",
+      "path": "deliverables/E01_cost_gemini-prod.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 18568,
+  "principles_applied": [],
+  "similar_cases": [
+    {
+      "event_id": "E05",
+      "at": "2026-12-14T13:00:00+09:00",
+      "summary": "모델 폐기 공지(오픈AI)",
+      "reason_code": "model_retiring",
+      "tool": "create_pr",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    }
+  ],
+  "learning": {
+    "feedback": "reject",
+    "slots": [
+      "action_rule"
+    ],
+    "ops": [
+      {
+        "op": "add",
+        "rule_id": "L-2",
+        "slot": "action_rule",
+        "text": "hackathon-app 키에서 도용이 의심되는 사용량 급증 사건은 2027. 1. 20. 전까지 키 폐기 대신 사용 한도 낮추기를 먼저 제안한다. 다만 1시간 비용이 거절 당시 40,000원의 3배인 120,000원 이상이면 키 폐기를 다시 묻는다.",
+        "effect": {
+          "type": "swap_action",
+          "from": "revoke_key",
+          "to": "set_spend_limit"
+        },
+        "applies_to": {
+          "source": [
+            "usage_snapshot"
+          ],
+          "reason_code": [
+            "suspected_abuse"
+          ],
+          "project": [
+            "hackathon-app"
+          ]
+        },
+        "exception": {
+          "metric": "hour_cost_krw",
+          "over": 120000,
+          "base": 40000,
+          "ratio": 3.0
+        },
+        "until": "2027-01-20T14:00:00+09:00",
+        "learned_by": "anthropic:claude-opus-5-5",
+        "version": 1,
+        "source_event": "E01",
+        "llm_why": "사람이 해커톤 앱 밤샘 시연 중에 키를 끊으면 앱이 멈춘다며 키 폐기를 거절했다. 기존 grad-project 한도 원칙과는 충돌하지 않는다. 그래서 hackathon-app의 도용 의심 사건에만 기한과 비용 예외를 둔 새 원칙을 추가한다."
+      }
+    ]
+  },
+  "threads": {
+    "case": "4e6519a1-26c4-5a57-b9ef-086dd74a68f1",
+    "act": "86f0e349-b1a1-5b6e-94f5-c24202e1004f"
+  }
+}

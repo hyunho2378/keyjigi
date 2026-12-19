@@ -1,0 +1,31 @@
+{
+  "id": "L05",
+  "at": "2026-12-22T02:00:00+09:00",
+  "seq": 14,
+  "source": "usage_snapshot",
+  "thread_key": "usage:gemini-hack-dev:2026-12-22T01",
+  "item_key": "usage:gemini-hack-dev:2026-12-22T01",
+  "revision": 1,
+  "content_sha256": "357fe64f07d1af949a9aece9ee194052008082d25ce9a5d86054992e4fcef274",
+  "payload": {
+    "provider": "google",
+    "key_id": "gemini-hack-dev",
+    "key_last4": "7GhN",
+    "window_start": "2026-12-22T01:00:00+09:00",
+    "window_end": "2026-12-22T02:00:00+09:00",
+    "hour_cost_krw": 130000,
+    "requests": 41000,
+    "models": {
+      "gemini-3-pro-image": 124800,
+      "gemini-3-pro": 5200
+    },
+    "day_to_date_krw": 131000,
+    "month_to_date_krw": 280000,
+    "server_requests": 6
+  },
+  "expect": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "scene": "해커톤 개발 키 1시간 13만 원(거절 때의 3배 초과)"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "event_id": "E02",
+  "run_id": "neon-A",
+  "at": "2026-12-15T15:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(오픈AI)\n키: openai-grad (끝 4자리 k_YQ)\n구간: 2026-12-15 14:00~15:00\n1시간 비용: 1,200원\n요청 수: 820건\n모델별: gpt-6-luna 1,200원\n오늘 누적 비용: 1,600원\n이번 달 누적 비용: 21,000원\n내 서버 요청 수(같은 구간): 12건",
+    "facts": {
+      "key_id": "openai-grad",
+      "window_start": "2026-12-15T14:00:00+09:00",
+      "hour_cost_krw": "1200"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "scheduled_job",
+    "rule_ids": [
+      "R5"
+    ],
+    "evidence": [
+      "1시간 비용: 1,200원"
+    ],
+    "metrics": {
+      "key_id": "openai-grad",
+      "hour_cost_krw": 1200,
+      "usual_hour_krw": 150,
+      "ratio": 8.0,
+      "day_to_date_krw": 1600,
+      "usual_day_krw": 2000,
+      "day_ratio": 0.8,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 12,
+      "job": "평가셋 500건 1차",
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "예정 작업 '평가셋 500건 1차' 시간 안의 증가",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "scheduled_job",
+    "rule_ids": [
+      "R5"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "1시간 비용: 1,200원"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "scheduled_job",
+    "evidence_quotes": [
+      "1시간 비용: 1,200원"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill"
+  },
+  "outcome": {
+    "silent_reason": "scheduled_job"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 2
+}

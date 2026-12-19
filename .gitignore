@@ -1,0 +1,35 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# 비밀값: .env 는 올리지 않는다(.env.example 만 올린다)
+.env
+.env.*
+!.env.example
+
+# 실행 결과: 제출에 쓰는 기록만 올린다
+out/*
+!out/local-A/
+!out/local-B/
+!out/offline-A/
+!out/offline-B/
+!out/neon-A/
+!out/claude-A/
+!out/claude-B/
+!out/claude-A-check3/
+!out/claude-A-trace/
+!out/learning/
+!out/scores.json
+
+# 실시간 감시 상태(장부, 체크포인트, 토큰)
+var/
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+out/**/checkpoints.sqlite
+
+# 시험 생성물
+.hypothesis/
+.tools/

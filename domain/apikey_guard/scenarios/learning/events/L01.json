@@ -1,0 +1,31 @@
+{
+  "id": "L01",
+  "at": "2026-12-18T02:00:00+09:00",
+  "seq": 10,
+  "source": "usage_snapshot",
+  "thread_key": "usage:gemini-prod:2026-12-18T01",
+  "item_key": "usage:gemini-prod:2026-12-18T01",
+  "revision": 1,
+  "content_sha256": "5ae6a1a94615bad5e1228470570e71da6ded966a6b27b68d9a6c2d8979b4a74f",
+  "payload": {
+    "provider": "google",
+    "key_id": "gemini-prod",
+    "key_last4": "ZfcW",
+    "window_start": "2026-12-18T01:00:00+09:00",
+    "window_end": "2026-12-18T02:00:00+09:00",
+    "hour_cost_krw": 40000,
+    "requests": 12400,
+    "models": {
+      "gemini-3-pro-image": 38400,
+      "gemini-3-pro": 1600
+    },
+    "day_to_date_krw": 41200,
+    "month_to_date_krw": 52000,
+    "server_requests": 35
+  },
+  "expect": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "scene": "새벽 Gemini 1시간 4만 원(E01과 같은 사건), 폐기 제안을 거절"
+  }
+}

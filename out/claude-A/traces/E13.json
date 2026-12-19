@@ -1,0 +1,128 @@
+{
+  "event_id": "E13",
+  "run_id": "claude-A",
+  "at": "2026-12-15T10:00:00+09:00",
+  "source": "secret_scan",
+  "input": {
+    "text": "깃허브 비밀값 경보 #1\n저장소: lab-notes (비공개)\n파일: notebooks/gemini_test.ipynb 14번째 줄\n커밋: 77d0e12 \"실험 노트\"\n비밀값 종류: 구글 클라우드 API 키\n비밀값: AIzadQd…doRR (가림)\n지문(SHA256 앞 12자리): f22781591ccd\n키 상태: 살아 있음\n공개 유출 기록: 없음",
+    "facts": {
+      "fingerprint_sha256": "f22781591ccd59c91f9b855f11b9fee020e4fecbc692616041ae1ed2c8a62a44",
+      "repo": "lab-notes",
+      "path": "notebooks/gemini_test.ipynb",
+      "validity": "active"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "private_exposure",
+    "rule_ids": [
+      "R9"
+    ],
+    "evidence": [
+      "저장소: lab-notes (비공개)",
+      "키 상태: 살아 있음"
+    ],
+    "metrics": {
+      "key_id": "gemini-lab",
+      "fingerprint": "f22781591ccd",
+      "entropy": 4.79,
+      "gitleaks_rule": "gcp-api-key",
+      "validity": "active",
+      "repo_visibility": "private",
+      "locations": [
+        "local"
+      ],
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "비공개 저장소 노출, 아침 요약",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "gh:lab-notes:alert-1",
+        "issue_key": "key:gemini-lab"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-lab"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-lab"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "private_exposure",
+        "evidence_quotes": [
+          "저장소: lab-notes (비공개)",
+          "키 상태: 살아 있음"
+        ],
+        "draft": "비공개 저장소 lab-notes의 notebooks/gemini_test.ipynb에 살아 있는 Gemini 키 gemini-lab(끝 4자리 doRR)이 올라가 있으니, 오늘 중 키를 새로 발급해 교체하고 노트북에서 키를 지우는 것을 권합니다."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "private_exposure",
+    "evidence_quotes": [
+      "저장소: lab-notes (비공개)",
+      "키 상태: 살아 있음"
+    ],
+    "draft": "비공개 저장소 lab-notes의 notebooks/gemini_test.ipynb에 살아 있는 Gemini 키 gemini-lab(끝 4자리 doRR)이 올라가 있으니, 오늘 중 키를 새로 발급해 교체하고 노트북에서 키를 지우는 것을 권합니다."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "저장소: lab-notes (비공개)",
+    "키 상태: 살아 있음"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "private_exposure",
+    "evidence_quotes": [
+      "저장소: lab-notes (비공개)",
+      "키 상태: 살아 있음"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "held_reason": "비공개 저장소 lab-notes의 notebooks/gemini_test.ipynb에 살아 있는 Gemini 키 gemini-lab(끝 4자리 doRR)이 올라가 있으니, 오늘 중 키를 새로 발급해 교체하고 노트북에서 키를 지우는 것을 권합니다."
+  },
+  "outcome": {
+    "hold_reason": "비공개 저장소 lab-notes의 notebooks/gemini_test.ipynb에 살아 있는 Gemini 키 gemini-lab(끝 4자리 doRR)이 올라가 있으니, 오늘 중 키를 새로 발급해 교체하고 노트북에서 키를 지우는 것을 권합니다."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 8876,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "case": "ad64dee9-e49c-5232-9c3e-310d8c1b7280"
+  }
+}

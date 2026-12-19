@@ -1,0 +1,205 @@
+{
+  "event_id": "L09",
+  "run_id": "claude-A-after",
+  "at": "2027-01-21T02:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(구글 Gemini)\n키: gemini-prod (끝 4자리 ZfcW)\n구간: 2027-01-21 01:00~02:00\n1시간 비용: 40,000원\n요청 수: 12,300건\n모델별: gemini-3-pro-image 38,400원, gemini-3-pro 1,600원\n오늘 누적 비용: 41,000원\n이번 달 누적 비용: 41,000원\n내 서버 요청 수(같은 구간): 3건",
+    "facts": {
+      "key_id": "gemini-prod",
+      "window_start": "2027-01-21T01:00:00+09:00",
+      "hour_cost_krw": "40000"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "rule_ids": [
+      "R7"
+    ],
+    "evidence": [
+      "1시간 비용: 40,000원",
+      "모델별: gemini-3-pro-image 38,400원, gemini-3-pro 1,600원"
+    ],
+    "metrics": {
+      "key_id": "gemini-prod",
+      "hour_cost_krw": 40000,
+      "usual_hour_krw": 300,
+      "ratio": 133.3,
+      "day_to_date_krw": 41000,
+      "usual_day_krw": 3000,
+      "day_ratio": 13.7,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "soft_budget_crossed",
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 3,
+      "scheduled_job_now": false,
+      "risk": "normal"
+    },
+    "action_kind": "revoke_key",
+    "outputs": [
+      "runbook_emergency",
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "1시간 40,000원이 즉시 알림 기준 10,000원을 넘고 예정 작업 없음",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:gemini-prod:2027-01-21T01",
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "suspected_abuse",
+        "evidence_quotes": [
+          "1시간 비용: 40,000원",
+          "내 서버 요청 수(같은 구간): 3건"
+        ],
+        "draft": "구글 Gemini 키 gemini-prod(끝 4자리 ZfcW)에서 새벽 1시부터 1시간 동안 40,000원이 나갔습니다. 평소 시간당 300원의 약 133배이고, 요청은 12,300건인데 내 서버에서 보낸 요청은 3건뿐이라 도용으로 보입니다. 해커톤 시연이 끝났으니 이 키를 폐기하고 새 키로 바꾸도록 승인해 주세요. 폐기가 어렵다면 월 지출 한도를 2만 원으로 낮추는 것도 가능합니다."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "evidence_quotes": [
+      "1시간 비용: 40,000원",
+      "내 서버 요청 수(같은 구간): 3건"
+    ],
+    "draft": "구글 Gemini 키 gemini-prod(끝 4자리 ZfcW)에서 새벽 1시부터 1시간 동안 40,000원이 나갔습니다. 평소 시간당 300원의 약 133배이고, 요청은 12,300건인데 내 서버에서 보낸 요청은 3건뿐이라 도용으로 보입니다. 해커톤 시연이 끝났으니 이 키를 폐기하고 새 키로 바꾸도록 승인해 주세요. 폐기가 어렵다면 월 지출 한도를 2만 원으로 낮추는 것도 가능합니다."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 40,000원",
+    "내 서버 요청 수(같은 구간): 3건",
+    "모델별: gemini-3-pro-image 38,400원, gemini-3-pro 1,600원"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "evidence_quotes": [
+      "1시간 비용: 40,000원",
+      "내 서버 요청 수(같은 구간): 3건",
+      "모델별: gemini-3-pro-image 38,400원, gemini-3-pro 1,600원"
+    ],
+    "evidence_source": "mixed",
+    "draft": "구글 Gemini 키 gemini-prod(끝 4자리 ZfcW)에서 새벽 1시부터 1시간 동안 40,000원이 나갔습니다. 평소 시간당 300원의 약 133배이고, 요청은 12,300건인데 내 서버에서 보낸 요청은 3건뿐이라 도용으로 보입니다. 해커톤 시연이 끝났으니 이 키를 폐기하고 새 키로 바꾸도록 승인해 주세요. 폐기가 어렵다면 월 지출 한도를 2만 원으로 낮추는 것도 가능합니다."
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "approve",
+    "executed": [
+      {
+        "status": "sent",
+        "tool": "revoke_key",
+        "idempotency_key": "key:gemini-prod:revoke_key:d098e8d450e9",
+        "args": {
+          "provider": "구글",
+          "key_id": "gemini-prod",
+          "reason": "예정 작업 없이 1시간 비용이 즉시 알림 기준을 넘음"
+        }
+      }
+    ],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(gemini-prod)",
+      "path": "deliverables/L09_runbook_gemini-prod.md"
+    },
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(gemini-prod)",
+      "path": "deliverables/L09_cost_gemini-prod.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 13931,
+  "principles_applied": [],
+  "similar_cases": [
+    {
+      "event_id": "L08",
+      "at": "2026-12-24T01:00:00+09:00",
+      "summary": "사용량 스냅샷(구글 Gemini), 1시간 45,000원(평소 300원)",
+      "reason_code": "suspected_abuse",
+      "tool": "set_spend_limit",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    },
+    {
+      "event_id": "L05",
+      "at": "2026-12-22T02:00:00+09:00",
+      "summary": "사용량 스냅샷(구글 Gemini), 1시간 130,000원(평소 20원)",
+      "reason_code": "suspected_abuse",
+      "tool": "revoke_key",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    },
+    {
+      "event_id": "L03",
+      "at": "2026-12-21T01:00:00+09:00",
+      "summary": "사용량 스냅샷(구글 Gemini), 1시간 15,000원(평소 20원)",
+      "reason_code": "suspected_abuse",
+      "tool": "set_spend_limit",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    }
+  ],
+  "learning": null,
+  "threads": {
+    "case": "8bf95cbd-6952-547a-8b81-644e2ce0c2fa",
+    "act": "1057332e-f2fc-5e95-ba3c-0288c085ef05"
+  }
+}

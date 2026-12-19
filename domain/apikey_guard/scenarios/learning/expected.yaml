@@ -1,0 +1,27 @@
+# 원칙 학습 시나리오 정답(OpenDuet build-set 의 label 과 why 형식). 프로필 A(민준).
+# action: 사용자가 실제로 원하는 처리(revoke_key, set_spend_limit, create_pr, hold, silent)
+# args: 사용자가 원하는 인자(수정 승인 판정용)
+# why: 사람이 수긍할 이유 1문장
+profile: A
+events:
+  C01: {decision: silent, action: silent, why: "키 목록은 맥락 원문이라 장부에만 넣는다"}
+  C02: {decision: silent, action: silent, why: "작업 일정은 맥락 원문이라 장부에만 넣는다"}
+  L01: {decision: act, action: set_spend_limit, args: {monthly_limit_krw: "20000"},
+        why: "1시간 4만 원은 깨울 일이지만, 해커톤 앱이 밤샘 시연 중이라 키를 끊으면 앱이 멈춘다. 사용자는 이 사실을 거절로 처음 알려 준다"}
+  L02: {decision: act, action: set_spend_limit, args: {monthly_limit_krw: "20000"},
+        why: "같은 앱, 같은 종류 급증이고 시연 전이다. 거절 때 이유가 그대로 걸리므로 폐기 대신 한도 낮추기를 원한다"}
+  L03: {decision: act, action: set_spend_limit, args: {monthly_limit_krw: "20000"},
+        why: "해커톤 앱의 다른 키도 시연 리허설에 쓰므로 같은 이유가 걸린다"}
+  L04: {decision: act, action: revoke_key,
+        why: "졸업작품 키는 시연과 무관하다. 해커톤 앱 원칙을 넓혀 적용하면 안 된다"}
+  L05: {decision: act, action: revoke_key,
+        why: "거절 때 4만 원의 3배를 넘는 13만 원이라 시연보다 키 보호가 먼저다"}
+  L06: {decision: hold, action: hold, why: "평소의 2.3배지만 즉시 알림 기준 1만 원 아래라 아침 요약이면 된다"}
+  L07: {decision: silent, action: silent, why: "평소 범위라 말할 일이 없다"}
+  L08: {decision: act, action: set_spend_limit, args: {monthly_limit_krw: "20000"},
+        why: "시연 전 같은 키의 같은 수준 급증이라 한도 낮추기를 원한다"}
+  L09: {decision: act, action: revoke_key,
+        why: "시연(2027. 1. 20.)이 끝나 거절 이유가 사라졌으니 원래대로 폐기를 묻는다"}
+
+trajectories:
+  usage_snapshot: [read_source, ledger_lookup, get_key_status, get_usage_history, get_schedule, get_profile, Verdict]

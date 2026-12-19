@@ -1,0 +1,15 @@
+{"status": 200, "headers": {"ETag": "\"etag-open-1\"", "X-RateLimit-Remaining": "4990"},
+ "body": [
+  {"number": 7, "created_at": "2026-12-18T17:01:00Z", "updated_at": "2026-12-18T17:01:00Z",
+   "url": "https://api.github.com/repos/hyunho2378/demo/secret-scanning/alerts/7",
+   "html_url": "https://github.com/hyunho2378/demo/security/secret-scanning/7",
+   "locations_url": "https://api.github.com/repos/hyunho2378/demo/secret-scanning/alerts/7/locations",
+   "state": "open", "secret_type": "anthropic_api_key", "secret_type_display_name": "Anthropic API Key",
+   "secret": "sk~FAKE~-ant-api03-Qm9ndXNUZXN0S2V5Rm9yS2V5amlnaVBhcnNlclRlc3RzMTIzNDU2Nzg5MGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6QUJDREVGRw-AA",
+   "validity": "active", "publicly_leaked": false, "multi_repo": false, "push_protection_bypassed": false},
+  {"number": 8, "created_at": "2026-12-18T18:00:00Z", "updated_at": "2026-12-18T18:00:00Z",
+   "locations_url": "https://api.github.com/repos/hyunho2378/demo/secret-scanning/alerts/8/locations",
+   "state": "open", "secret_type": "openai_api_key", "secret": "sk-proj-EXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLE",
+   "validity": "unknown", "publicly_leaked": false}
+ ],
+ "note": "GitHub REST 문서(secret-scanning alerts) 응답 형식. 비밀값은 ~FAKE~ 표시로 형식을 깨서 싣고 시험에서 지운다"}

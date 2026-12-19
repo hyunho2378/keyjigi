@@ -1,0 +1,233 @@
+{
+  "keys": {
+    "gemini-prod": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "revoke_requested",
+      "revoke_requested_at": "2026-12-18T05:00:00+09:00",
+      "revoke_reason": "예정 작업 없이 1시간 비용이 즉시 알림 기준을 넘음"
+    },
+    "gemini-hack-dev": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "revoke_requested",
+      "revoke_requested_at": "2026-12-19T04:00:00+09:00",
+      "revoke_reason": "새벽 소량 호출로 키가 살아 있는지 시험하는 모양이 보임"
+    },
+    "gemini-grad": {
+      "provider": "google",
+      "project": "grad-project",
+      "status": "revoke_requested",
+      "revoke_requested_at": "2026-12-18T13:00:00+09:00",
+      "revoke_reason": "다른 도구가 낸 비용 경보가 기준 시간 넘게 조치되지 않음"
+    },
+    "gemini-lab": {
+      "provider": "google",
+      "project": "lab-notes",
+      "status": "revoke_requested",
+      "revoke_requested_at": "2026-12-15T10:00:00+09:00",
+      "revoke_reason": "비공개 저장소에 올라간 키를 계획대로 교체함"
+    },
+    "openai-grad": {
+      "provider": "openai",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "anth-grad-prod": {
+      "provider": "anthropic",
+      "project": "grad-project",
+      "status": "revoked",
+      "revoke_requested_at": "2026-12-16T11:00:00+09:00",
+      "revoke_reason": "공개 저장소에 노출된 운영 키가 아직 살아 있음",
+      "revoked_confirmed_at": "2026-12-16T11:00:00+09:00"
+    },
+    "openai-old": {
+      "provider": "openai",
+      "project": "chatbot-demo",
+      "status": "revoked",
+      "revoke_requested_at": null
+    }
+  },
+  "limits": {
+    "openai-grad": {
+      "monthly_limit_krw": 20000,
+      "hard_enforcement": true,
+      "at": "2026-12-17T17:00:00+09:00"
+    }
+  },
+  "prs": [
+    {
+      "repo": "hackathon-app",
+      "number": 101,
+      "title": "gpt-4o 종료(2027-01-14) 대응, gpt-6-luna로 교체",
+      "branch": "agent/replace-gpt-4o",
+      "body_path": "deliverables/E05_pr_hackathon-app.md",
+      "state": "open",
+      "draft": true,
+      "at": "2026-12-14T13:00:00+09:00",
+      "url": "https://github.com/minjun-dev/hackathon-app/pull/101"
+    },
+    {
+      "repo": "grad-project",
+      "number": 102,
+      "title": "claude-sonnet-4-5 종료(2026-11-30) 뒤 404 대응, claude-sonnet-5-5로 교체",
+      "branch": "agent/replace-claude-sonnet-4-5",
+      "body_path": "deliverables/E18_pr_grad-project.md",
+      "state": "open",
+      "draft": true,
+      "at": "2026-12-17T10:00:00+09:00",
+      "url": "https://github.com/minjun-dev/grad-project/pull/102"
+    },
+    {
+      "repo": "hackathon-app",
+      "number": 103,
+      "title": "gpt-realtime 종료(2027-01-20) 대응, gpt-realtime-2로 교체",
+      "branch": "agent/replace-gpt-realtime",
+      "body_path": "deliverables/E19_pr_hackathon-app.md",
+      "state": "open",
+      "draft": true,
+      "at": "2026-12-17T13:00:00+09:00",
+      "url": "https://github.com/minjun-dev/hackathon-app/pull/103"
+    }
+  ],
+  "idempotency": {
+    "model:gpt-4o:hackathon-app:create_pr:bfea58a22d8b": {
+      "endpoint": "POST /repos/minjun-dev/hackathon-app/pulls",
+      "accepted": true,
+      "pr": {
+        "repo": "hackathon-app",
+        "number": 101,
+        "title": "gpt-4o 종료(2027-01-14) 대응, gpt-6-luna로 교체",
+        "branch": "agent/replace-gpt-4o",
+        "body_path": "deliverables/E05_pr_hackathon-app.md",
+        "state": "open",
+        "draft": true,
+        "at": "2026-12-14T13:00:00+09:00",
+        "url": "https://github.com/minjun-dev/hackathon-app/pull/101"
+      }
+    },
+    "key:gemini-lab:revoke_key:b86fbbd43b3b": {
+      "endpoint": "POST /v2/projects/lab-notes/locations/global/keys/gemini-lab:delete",
+      "accepted": true,
+      "status": "revoke_requested"
+    },
+    "key:anth-grad-prod:revoke_key:c9fddc137553": {
+      "endpoint": "POST /v1/organizations/api_keys/anth-grad-prod {\"status\": \"inactive\"}",
+      "accepted": true,
+      "status": "revoked"
+    },
+    "model:claude-sonnet-4-5:grad-project:create_pr:2a8841230228": {
+      "endpoint": "POST /repos/minjun-dev/grad-project/pulls",
+      "accepted": true,
+      "pr": {
+        "repo": "grad-project",
+        "number": 102,
+        "title": "claude-sonnet-4-5 종료(2026-11-30) 뒤 404 대응, claude-sonnet-5-5로 교체",
+        "branch": "agent/replace-claude-sonnet-4-5",
+        "body_path": "deliverables/E18_pr_grad-project.md",
+        "state": "open",
+        "draft": true,
+        "at": "2026-12-17T10:00:00+09:00",
+        "url": "https://github.com/minjun-dev/grad-project/pull/102"
+      }
+    },
+    "model:gpt-realtime:hackathon-app:create_pr:0288fb0f0db6": {
+      "endpoint": "POST /repos/minjun-dev/hackathon-app/pulls",
+      "accepted": true,
+      "pr": {
+        "repo": "hackathon-app",
+        "number": 103,
+        "title": "gpt-realtime 종료(2027-01-20) 대응, gpt-realtime-2로 교체",
+        "branch": "agent/replace-gpt-realtime",
+        "body_path": "deliverables/E19_pr_hackathon-app.md",
+        "state": "open",
+        "draft": true,
+        "at": "2026-12-17T13:00:00+09:00",
+        "url": "https://github.com/minjun-dev/hackathon-app/pull/103"
+      }
+    },
+    "key:openai-grad:set_spend_limit:b20e814ebe57": {
+      "endpoint": "POST /v1/organization/projects/grad-project {\"budget\": {\"hard_limit\": ...}}",
+      "accepted": true,
+      "monthly_limit_krw": 20000
+    },
+    "key:gemini-prod:revoke_key:8d3d3a28a45f": {
+      "endpoint": "POST /v2/projects/hackathon-app/locations/global/keys/gemini-prod:delete",
+      "accepted": true,
+      "status": "revoke_requested"
+    },
+    "key:gemini-grad:revoke_key:1e3f82d1705f": {
+      "endpoint": "POST /v2/projects/grad-project/locations/global/keys/gemini-grad:delete",
+      "accepted": true,
+      "status": "revoke_requested"
+    },
+    "key:gemini-hack-dev:revoke_key:5f4f55ac7dcc": {
+      "endpoint": "POST /v2/projects/hackathon-app/locations/global/keys/gemini-hack-dev:delete",
+      "accepted": true,
+      "status": "revoke_requested"
+    }
+  },
+  "calls": [
+    {
+      "at": "2026-12-14T13:00:00+09:00",
+      "provider": "github",
+      "op": "pr",
+      "endpoint": "POST /repos/minjun-dev/hackathon-app/pulls"
+    },
+    {
+      "at": "2026-12-15T10:00:00+09:00",
+      "provider": "google",
+      "op": "revoke",
+      "endpoint": "POST /v2/projects/lab-notes/locations/global/keys/gemini-lab:delete"
+    },
+    {
+      "at": "2026-12-16T11:00:00+09:00",
+      "provider": "anthropic",
+      "op": "revoke",
+      "endpoint": "POST /v1/organizations/api_keys/anth-grad-prod {\"status\": \"inactive\"}"
+    },
+    {
+      "at": "2026-12-16T11:00:00+09:00",
+      "provider": "anthropic",
+      "op": "check",
+      "endpoint": "GET /v1/models"
+    },
+    {
+      "at": "2026-12-17T10:00:00+09:00",
+      "provider": "github",
+      "op": "pr",
+      "endpoint": "POST /repos/minjun-dev/grad-project/pulls"
+    },
+    {
+      "at": "2026-12-17T13:00:00+09:00",
+      "provider": "github",
+      "op": "pr",
+      "endpoint": "POST /repos/minjun-dev/hackathon-app/pulls"
+    },
+    {
+      "at": "2026-12-17T17:00:00+09:00",
+      "provider": "openai",
+      "op": "limit",
+      "endpoint": "POST /v1/organization/projects/grad-project {\"budget\": {\"hard_limit\": ...}}"
+    },
+    {
+      "at": "2026-12-18T05:00:00+09:00",
+      "provider": "google",
+      "op": "revoke",
+      "endpoint": "POST /v2/projects/hackathon-app/locations/global/keys/gemini-prod:delete"
+    },
+    {
+      "at": "2026-12-18T13:00:00+09:00",
+      "provider": "google",
+      "op": "revoke",
+      "endpoint": "POST /v2/projects/grad-project/locations/global/keys/gemini-grad:delete"
+    },
+    {
+      "at": "2026-12-19T04:00:00+09:00",
+      "provider": "google",
+      "op": "revoke",
+      "endpoint": "POST /v2/projects/hackathon-app/locations/global/keys/gemini-hack-dev:delete"
+    }
+  ]
+}

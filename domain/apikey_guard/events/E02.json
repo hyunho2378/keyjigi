@@ -1,0 +1,30 @@
+{
+  "id": "E02",
+  "at": "2026-12-15T15:00:00+09:00",
+  "seq": 10,
+  "source": "usage_snapshot",
+  "thread_key": "usage:openai-grad:2026-12-15T14",
+  "item_key": "usage:openai-grad:2026-12-15T14",
+  "revision": 1,
+  "content_sha256": "3e8ca3235d0b9d1502376fd9f688e6f36201228eddcbbf95a25d8a784f479c59",
+  "payload": {
+    "provider": "openai",
+    "key_id": "openai-grad",
+    "key_last4": "k_YQ",
+    "window_start": "2026-12-15T14:00:00+09:00",
+    "window_end": "2026-12-15T15:00:00+09:00",
+    "hour_cost_krw": 1200,
+    "requests": 820,
+    "models": {
+      "gpt-6-luna": 1200
+    },
+    "day_to_date_krw": 1600,
+    "month_to_date_krw": 21000,
+    "server_requests": 12
+  },
+  "expect": {
+    "decision": "silent",
+    "reason_code": "scheduled_job",
+    "scene": "예정된 평가 배치 시간의 8배 사용량"
+  }
+}

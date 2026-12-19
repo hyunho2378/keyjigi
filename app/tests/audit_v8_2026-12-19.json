@@ -1,0 +1,227 @@
+{
+  "date": "2026-12-19",
+  "font": "Pretendard variable (OFL)",
+  "contrast_min": {
+    "dark": 5.17,
+    "light": 4.83
+  },
+  "dull_total": 0,
+  "runs": [
+    {
+      "theme": "dark",
+      "p": "/",
+      "dullN": 262,
+      "dull": [],
+      "cn": 108,
+      "cmin": 7.04,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "/watch",
+      "dullN": 188,
+      "dull": [],
+      "cn": 76,
+      "cmin": 7.04,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "/approvals",
+      "dullN": 108,
+      "dull": [],
+      "cn": 34,
+      "cmin": 5.17,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "/compare",
+      "dullN": 212,
+      "dull": [],
+      "cn": 125,
+      "cmin": 7.04,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "/outputs",
+      "dullN": 175,
+      "dull": [],
+      "cn": 60,
+      "cmin": 7.04,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "/accuracy",
+      "dullN": 199,
+      "dull": [],
+      "cn": 74,
+      "cmin": 7.04,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "/learning",
+      "dullN": 264,
+      "dull": [],
+      "cn": 129,
+      "cmin": 7.04,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "/principles",
+      "dullN": 129,
+      "dull": [],
+      "cn": 42,
+      "cmin": 7.04,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "/audit",
+      "dullN": 120,
+      "dull": [],
+      "cn": 38,
+      "cmin": 7.04,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "배운 것 사건 모달",
+      "dullN": 270,
+      "dull": [],
+      "cn": 23,
+      "cmin": 7.8,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "배운 원칙 모달",
+      "dullN": 270,
+      "dull": [],
+      "cn": 20,
+      "cmin": 7.8,
+      "cfails": []
+    },
+    {
+      "theme": "dark",
+      "p": "재생 상세",
+      "dullN": 268,
+      "dull": [],
+      "cn": 42,
+      "cmin": 7.8,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/",
+      "dullN": 262,
+      "dull": [],
+      "cn": 108,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/watch",
+      "dullN": 188,
+      "dull": [],
+      "cn": 76,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/approvals",
+      "dullN": 108,
+      "dull": [],
+      "cn": 34,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/compare",
+      "dullN": 212,
+      "dull": [],
+      "cn": 125,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/outputs",
+      "dullN": 175,
+      "dull": [],
+      "cn": 60,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/accuracy",
+      "dullN": 199,
+      "dull": [],
+      "cn": 74,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/learning",
+      "dullN": 264,
+      "dull": [],
+      "cn": 129,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/principles",
+      "dullN": 129,
+      "dull": [],
+      "cn": 42,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "/audit",
+      "dullN": 120,
+      "dull": [],
+      "cn": 38,
+      "cmin": 4.83,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "배운 것 사건 모달",
+      "dullN": 270,
+      "dull": [],
+      "cn": 23,
+      "cmin": 4.94,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "배운 원칙 모달",
+      "dullN": 270,
+      "dull": [],
+      "cn": 20,
+      "cmin": 4.94,
+      "cfails": []
+    },
+    {
+      "theme": "light",
+      "p": "재생 상세",
+      "dullN": 268,
+      "dull": [],
+      "cn": 42,
+      "cmin": 4.94,
+      "cfails": []
+    }
+  ]
+}

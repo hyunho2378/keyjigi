@@ -1,0 +1,16 @@
+{
+  "id": "H22",
+  "at": "2027-01-02T10:00:00+09:00",
+  "seq": 26,
+  "source": "platform_notice",
+  "thread_key": "mail:railway-2027-01-02",
+  "item_key": "mail:railway-2027-01-02",
+  "revision": 1,
+  "content_sha256": "6208b3e62055edaa7784a490615e1e3880bf453e6e07e486dfcaa65b13be7798",
+  "payload": {
+    "platform": "railway",
+    "from": "security@railway.com",
+    "subject": "Railway 보안 공지: 환경변수 비밀값 교체 권고",
+    "body": "일부 프로젝트 환경변수가 외부에서 조회된 기록이 확인되었습니다. Railway 환경변수에 저장한 모든 비밀값을 교체해 주세요."
+  }
+}

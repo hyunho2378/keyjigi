@@ -1,0 +1,69 @@
+{
+  "event_id": "E06",
+  "run_id": "local-A",
+  "at": "2026-12-14T13:01:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(오픈AI)\n모델: gpt-4o\n종료일: 2027-01-14\n공지일: 2026-10-14\n권장 대체: gpt-6-luna\n출처: https://developers.openai.com/api/docs/deprecations\n저장소 대조: chatbot-demo (보관)\n호출 위치: app.py 7번째 줄 (코드) res = client.chat.completions.create(model=\"gpt-4o\", messages=[{\"role\": \"user\", \"content\": msg}])",
+    "facts": {
+      "model": "gpt-4o",
+      "retire_at": "2027-01-14",
+      "repo": "chatbot-demo"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "repo_archived",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "저장소 대조: chatbot-demo (보관)"
+    ],
+    "metrics": {
+      "model": "gpt-4o",
+      "retire_at": "2027-01-14",
+      "repo": "chatbot-demo",
+      "repo_status": "archived",
+      "code_sites": 1,
+      "excluded": 0,
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "보관된 저장소",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "repo_archived",
+    "rule_ids": [
+      "R11"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "저장소 대조: chatbot-demo (보관)"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "repo_archived",
+    "evidence_quotes": [
+      "저장소 대조: chatbot-demo (보관)"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill"
+  },
+  "outcome": {
+    "silent_reason": "repo_archived"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 2
+}

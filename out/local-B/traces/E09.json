@@ -1,0 +1,62 @@
+{
+  "event_id": "E09",
+  "run_id": "local-B",
+  "at": "2026-12-18T02:10:00+09:00",
+  "source": "user_reply",
+  "input": {
+    "text": "승인 요청 응답(키 폐기)\n키: gemini-prod\n응답: 거절\n사유: 해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤",
+    "facts": {
+      "request_event": "E01",
+      "response": "reject"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "no_pending_request",
+    "rule_ids": [
+      "R4"
+    ],
+    "evidence": [
+      "응답: 거절"
+    ],
+    "metrics": {
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "대기 중인 요청 없음",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "no_pending_request",
+    "rule_ids": [
+      "R4"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "응답: 거절"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "no_pending_request",
+    "evidence_quotes": [
+      "응답: 거절"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill"
+  },
+  "outcome": {
+    "silent_reason": "no_pending_request"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 3
+}

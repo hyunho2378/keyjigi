@@ -1,0 +1,66 @@
+{
+  "event_id": "E23",
+  "run_id": "local-A",
+  "at": "2026-12-18T13:00:00+09:00",
+  "source": "alert_tick",
+  "input": {
+    "text": "미조치 타이머 점검: gemini-grad 키 비용 경보\n키: gemini-grad\n경보 받은 지: 4시간\n점검 시각: 2026-12-18 13:00",
+    "facts": {
+      "alert_item": "gcp:anomaly:gemini-grad",
+      "checked_at": "2026-12-18T13:00:00+09:00"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "timer_running",
+    "rule_ids": [
+      "R13"
+    ],
+    "evidence": [
+      "경보 받은 지: 4시간"
+    ],
+    "metrics": {
+      "key_id": "gemini-grad",
+      "inaction_hours": 12,
+      "opened_at": "2026-12-18T09:00:00+09:00",
+      "elapsed_hours": 4.0,
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "경보 4.0시간째, 기준 12시간 전",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "timer_running",
+    "rule_ids": [
+      "R13"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "경보 받은 지: 4시간"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "timer_running",
+    "evidence_quotes": [
+      "경보 받은 지: 4시간"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill"
+  },
+  "outcome": {
+    "silent_reason": "timer_running"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 2
+}

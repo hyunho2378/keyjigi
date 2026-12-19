@@ -1,0 +1,87 @@
+{
+  "event_id": "E10",
+  "run_id": "offline-A",
+  "at": "2026-12-18T03:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(구글 Gemini)\n키: gemini-prod (끝 4자리 ZfcW)\n구간: 2026-12-18 02:00~03:00\n1시간 비용: 41,000원\n요청 수: 12,700건\n모델별: gemini-3-pro-image 39,400원, gemini-3-pro 1,600원\n오늘 누적 비용: 82,200원\n이번 달 누적 비용: 93,000원\n내 서버 요청 수(같은 구간): 30건",
+    "facts": {
+      "key_id": "gemini-prod",
+      "window_start": "2026-12-18T02:00:00+09:00",
+      "hour_cost_krw": "41000"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "suppressed",
+    "rule_ids": [
+      "R4"
+    ],
+    "evidence": [
+      "1시간 비용: 41,000원"
+    ],
+    "metrics": {
+      "key_id": "gemini-prod",
+      "hour_cost_krw": 41000,
+      "usual_hour_krw": 300,
+      "ratio": 136.7,
+      "day_to_date_krw": 82200,
+      "usual_day_krw": 3000,
+      "day_ratio": 27.4,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "soft_budget_crossed",
+        "threshold_crossed",
+        "budget_crossed",
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 30,
+      "rejected_at_cost_krw": 40000,
+      "since_reject_ratio": 1.02,
+      "rejected_action": "revoke_key",
+      "reopen_ratio": 3.0,
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "거절 뒤 같은 수준(1.0배), 다시 묻지 않음",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "suppressed",
+    "rule_ids": [
+      "R4"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "1시간 비용: 41,000원"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "suppressed",
+    "evidence_quotes": [
+      "1시간 비용: 41,000원"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill"
+  },
+  "outcome": {
+    "silent_reason": "suppressed"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 1,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

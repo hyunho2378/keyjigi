@@ -1,0 +1,153 @@
+{
+  "event_id": "L06",
+  "run_id": "offline-A-before",
+  "at": "2026-12-22T10:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(구글 Gemini)\n키: gemini-prod (끝 4자리 ZfcW)\n구간: 2026-12-22 09:00~10:00\n1시간 비용: 700원\n요청 수: 240건\n모델별: gemini-3-pro-image 672원, gemini-3-pro 28원\n오늘 누적 비용: 2,600원\n이번 달 누적 비용: 281,000원\n내 서버 요청 수(같은 구간): 240건",
+    "facts": {
+      "key_id": "gemini-prod",
+      "window_start": "2026-12-22T09:00:00+09:00",
+      "hour_cost_krw": "700"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "rule_ids": [
+      "R10"
+    ],
+    "evidence": [
+      "1시간 비용: 700원",
+      "오늘 누적 비용: 2,600원"
+    ],
+    "metrics": {
+      "key_id": "gemini-prod",
+      "hour_cost_krw": 700,
+      "usual_hour_krw": 300,
+      "ratio": 2.3,
+      "day_to_date_krw": 2600,
+      "usual_day_krw": 3000,
+      "day_ratio": 0.9,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "soft_budget_crossed",
+        "threshold_crossed",
+        "budget_crossed",
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 240,
+      "scheduled_job_now": false,
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "평소보다 늘었지만 즉시 알림 기준 아래, 아침 요약",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:gemini-prod:2026-12-22T09",
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "cost_rising",
+        "evidence_quotes": [
+          "1시간 비용: 700원",
+          "오늘 누적 비용: 2,600원"
+        ],
+        "draft": "아침 요약: 1시간 비용: 700원 / 오늘 누적 비용: 2,600원"
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "evidence_quotes": [
+      "1시간 비용: 700원",
+      "오늘 누적 비용: 2,600원"
+    ],
+    "draft": "아침 요약: 1시간 비용: 700원 / 오늘 누적 비용: 2,600원"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 700원",
+    "오늘 누적 비용: 2,600원"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "evidence_quotes": [
+      "1시간 비용: 700원",
+      "오늘 누적 비용: 2,600원"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "held_reason": "아침 요약: 1시간 비용: 700원 / 오늘 누적 비용: 2,600원"
+  },
+  "outcome": {
+    "hold_reason": "아침 요약: 1시간 비용: 700원 / 오늘 누적 비용: 2,600원"
+  },
+  "outputs": [
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(gemini-prod)",
+      "path": "deliverables/L06_cost_gemini-prod.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 25,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "case": "67d6d251-c80e-583b-a672-bac1ce80fd7f"
+  }
+}

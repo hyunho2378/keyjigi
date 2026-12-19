@@ -1,0 +1,71 @@
+# 키지기 자체 규칙. 비밀값과 아웃바운드, 서명 비교, 프로세스 실행의 약속을 코드로 지킨다.
+rules:
+  - id: keyjigi-no-direct-urlopen
+    message: 아웃바운드는 security.egress.safe_transport(허용 호스트, 공인 IP 고정, 리다이렉트 재검사)만 쓴다
+    severity: ERROR
+    languages: [python]
+    paths:
+      exclude: [src/agent_core/security/egress.py]
+    pattern-either:
+      - pattern: urllib.request.urlopen(...)
+      - pattern: requests.$M(...)
+      - pattern: httpx.$M(...)
+
+  - id: keyjigi-signature-compare-constant-time
+    message: 서명과 토큰은 hmac.compare_digest 로만 비교한다
+    severity: ERROR
+    languages: [python]
+    pattern-either:
+      - pattern: $A == hmac.new(...).hexdigest()
+      - pattern: hmac.new(...).hexdigest() == $A
+      - pattern: $A == sign(...)
+      - pattern: sign(...) == $A
+      - pattern: $TOKEN == $SVC.token
+      - pattern: $SVC.token == $TOKEN
+
+  - id: keyjigi-yaml-safe-load-only
+    message: yaml.load 대신 yaml.safe_load 를 쓴다
+    severity: ERROR
+    languages: [python]
+    patterns:
+      - pattern: yaml.load(...)
+      - pattern-not: yaml.load(..., Loader=yaml.SafeLoader)
+
+  - id: keyjigi-no-shell-true
+    message: 외부 명령은 shell=True 없이 인자 목록으로 부른다
+    severity: ERROR
+    languages: [python]
+    pattern-either:
+      - pattern: subprocess.$F(..., shell=True, ...)
+      - pattern: os.system(...)
+      - pattern: os.popen(...)
+
+  - id: keyjigi-secret-value-not-logged
+    message: 꺼낸 비밀값(reveal)은 출력, 로그, 예외 글에 넣지 않는다
+    severity: ERROR
+    languages: [python]
+    pattern-either:
+      - pattern: print(..., $X.reveal(), ...)
+      - pattern: logging.$L(..., $X.reveal(), ...)
+      - pattern: $LOG.$L(..., $X.reveal(), ...)
+      - pattern: raise $E(..., $X.reveal(), ...)
+      - pattern: f"...{$X.reveal()}..."
+
+  - id: keyjigi-no-tls-verify-off
+    message: TLS 검증을 끄지 않는다
+    severity: ERROR
+    languages: [python]
+    pattern-either:
+      - pattern: ssl._create_unverified_context(...)
+      - pattern: $C.check_hostname = False
+      - pattern: $C.verify_mode = ssl.CERT_NONE
+
+  - id: keyjigi-secret-file-private-write
+    message: 토큰과 비밀 파일은 0600 원자 쓰기(security.vault._write_private)로만 만든다
+    severity: WARNING
+    languages: [python]
+    patterns:
+      - pattern: $P.write_text(...)
+      - metavariable-regex:
+          metavariable: $P
+          regex: (?i).*(token|secret|api_key).*

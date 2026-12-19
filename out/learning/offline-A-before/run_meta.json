@@ -1,0 +1,27 @@
+{
+  "run_id": "offline-A-before",
+  "profile": "A",
+  "profile_name": "민준",
+  "mode": "offline",
+  "model": "offline-judge(fake)",
+  "domain": "apikey_guard",
+  "events": 11,
+  "tracing": false,
+  "started_at": "2026-12-19T17:23:33+09:00",
+  "finished_at": "2026-12-19T17:23:33+09:00",
+  "elapsed_s": 0.3,
+  "events_dir": "domain/apikey_guard/scenarios/learning/events",
+  "learning": {
+    "enabled": false,
+    "reflect_model": "template",
+    "principles": 0,
+    "active": 0,
+    "history": 0,
+    "examples": 7
+  },
+  "threads": {
+    "act": "uuid5(run|issue_key|act)",
+    "case": "uuid5(run|issue_key|case|event)",
+    "checkpointer": "SqliteSaver(checkpoints.sqlite)"
+  }
+}

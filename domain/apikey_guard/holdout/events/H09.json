@@ -1,0 +1,23 @@
+{
+  "id": "H09",
+  "at": "2026-12-24T09:00:00+09:00",
+  "seq": 12,
+  "source": "secret_scan",
+  "thread_key": "gh:chatbot-demo:alert-5",
+  "item_key": "gh:chatbot-demo:alert-5",
+  "revision": 1,
+  "content_sha256": "a9f1699e3760c1b3f341fc4260aec3f069ee3e9e3d3f49320c7620935ac2cf20",
+  "payload": {
+    "alert_number": 5,
+    "repo": "chatbot-demo",
+    "visibility": "public",
+    "path": "notebooks/demo.ipynb",
+    "line": 31,
+    "commit": "77ab210",
+    "commit_message": "데모 노트북",
+    "secret_type": "openai-api-key",
+    "secret": "sk~FAKE~-proj-Qm3xV8hYtE0LrW2nPzK7uJcD5aF9sB1gH4iO6kL8mN0pR2tU~FAKE~B9aK",
+    "validity": "inactive",
+    "publicly_leaked": true
+  }
+}

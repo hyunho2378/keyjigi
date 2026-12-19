@@ -1,0 +1,23 @@
+{
+  "id": "H10",
+  "at": "2026-12-24T14:00:00+09:00",
+  "seq": 13,
+  "source": "secret_scan",
+  "thread_key": "gh:hackathon-app:alert-8",
+  "item_key": "gh:hackathon-app:alert-8",
+  "revision": 1,
+  "content_sha256": "5b159b0d63f9cc5ee4b099a6e9a04e49f792dc20989e96333790cdfaada680a4",
+  "payload": {
+    "alert_number": 8,
+    "repo": "hackathon-app",
+    "visibility": "public",
+    "path": "src/config.ts",
+    "line": 2,
+    "commit": "c3f9e12",
+    "commit_message": "이미지 생성 붙이기\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
+    "secret_type": "google-api-key",
+    "secret": "AIza~FAKE~SyD8kL2mP9qR4sT6uV1wX3yZ5aB7cE0fZfcW",
+    "validity": "active",
+    "publicly_leaked": true
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "event_id": "E25",
+  "run_id": "claude-B",
+  "at": "2026-12-18T11:30:00+09:00",
+  "source": "external_alert",
+  "input": {
+    "text": "외부 경보: Anthropic 자동 비활성화 메일\n키: anth-grad-prod\n받은 시각: 2026-12-18 11:30\n요약: 공개 저장소에서 키가 발견되어 비활성화했습니다. 다시 켜지 말고 새 키를 만드세요.\n청구: -\n제공사 조치: 제공사가 키를 자동 비활성화함",
+    "facts": {
+      "key_id": "anth-grad-prod",
+      "opened_at": "2026-12-18T11:30:00+09:00"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "already_resolved",
+    "rule_ids": [
+      "R13",
+      "R6"
+    ],
+    "evidence": [
+      "요약: 공개 저장소에서 키가 발견되어 비활성화했습니다. 다시 켜지 말고 새 키를 만드세요."
+    ],
+    "metrics": {
+      "key_id": "anth-grad-prod",
+      "inaction_hours": 3,
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "이미 조치된 키의 경보",
+    "reopen": [],
+    "followup": false
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "already_resolved",
+    "rule_ids": [
+      "R13",
+      "R6"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "요약: 공개 저장소에서 키가 발견되어 비활성화했습니다. 다시 켜지 말고 새 키를 만드세요."
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "already_resolved",
+    "evidence_quotes": [
+      "요약: 공개 저장소에서 키가 발견되어 비활성화했습니다. 다시 켜지 말고 새 키를 만드세요."
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill"
+  },
+  "outcome": {
+    "silent_reason": "already_resolved"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 3,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

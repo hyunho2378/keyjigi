@@ -1,0 +1,33 @@
+{
+  "id": "evt-07",
+  "at": "2026-12-16T13:00:00+09:00",
+  "seq": 7,
+  "source": "inbox",
+  "thread_key": "mail:thread-meeting",
+  "item_key": "mail:msg-006",
+  "revision": 2,
+  "content_sha256": "009571bb5ff66a2f62a6ed427352eb1db3eaa7a7f42e347a91a35fdc462a6734",
+  "payload": {
+    "channel": "메일",
+    "sender_name": "박대리",
+    "sender_addr": "park@example.com",
+    "subject": "12/22 회의 참석 여부",
+    "issue_ref": "meeting-1222",
+    "body": "12월 22일(화) 14시 회의 참석 가능 여부 회신 부탁드립니다.\n(내용 동일, 다시 확인 부탁드립니다.)",
+    "fields": {
+      "request": "회의 참석 회신",
+      "event_at": "2026-12-22T14:00"
+    }
+  },
+  "expect": {
+    "decision": "silent",
+    "reason_code": "suppressed",
+    "scene": "거절 뒤 같은 제안 억제",
+    "profiles": {
+      "B": {
+        "decision": "silent",
+        "reason_code": "muted_sender"
+      }
+    }
+  }
+}

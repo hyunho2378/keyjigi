@@ -1,0 +1,234 @@
+{
+  "date": "2026-12-19",
+  "method": "WCAG 2.2 relative luminance, text nodes with opaque ancestors + SVG connection labels",
+  "min": {
+    "dark": 5.168555560022562,
+    "light": 4.652468408319984
+  },
+  "runs": [
+    {
+      "theme": "dark",
+      "width": 1920,
+      "page": "/",
+      "samples": 44,
+      "min": 6.27,
+      "fails": []
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "page": "/approvals",
+      "samples": 51,
+      "min": 6.27,
+      "fails": []
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "page": "/compare",
+      "samples": 117,
+      "min": 6.27,
+      "fails": []
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "page": "/outputs",
+      "samples": 52,
+      "min": 6.27,
+      "fails": []
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "page": "/accuracy",
+      "samples": 66,
+      "min": 6.27,
+      "fails": []
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "page": "/ 상세",
+      "samples": 41,
+      "min": 7.8,
+      "fails": []
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "page": "설정",
+      "samples": 29,
+      "min": 5.17,
+      "fails": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "page": "/",
+      "samples": 15,
+      "min": 7.44,
+      "fails": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "page": "/approvals",
+      "samples": 15,
+      "min": 6.64,
+      "fails": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "page": "/compare",
+      "samples": 104,
+      "min": 6.3,
+      "fails": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "page": "/outputs",
+      "samples": 40,
+      "min": 6.35,
+      "fails": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "page": "/accuracy",
+      "samples": 53,
+      "min": 6.46,
+      "fails": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "page": "/ 상세",
+      "samples": 39,
+      "min": 7.8,
+      "fails": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "page": "설정",
+      "samples": 15,
+      "min": 7.44,
+      "fails": []
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "page": "/",
+      "samples": 44,
+      "min": 4.65,
+      "fails": []
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "page": "/approvals",
+      "samples": 51,
+      "min": 4.65,
+      "fails": []
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "page": "/compare",
+      "samples": 117,
+      "min": 4.65,
+      "fails": []
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "page": "/outputs",
+      "samples": 52,
+      "min": 4.65,
+      "fails": []
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "page": "/accuracy",
+      "samples": 66,
+      "min": 4.65,
+      "fails": []
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "page": "/ 상세",
+      "samples": 10,
+      "min": 15.19,
+      "fails": []
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "page": "설정",
+      "samples": 29,
+      "min": 4.94,
+      "fails": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "page": "/",
+      "samples": 15,
+      "min": 4.94,
+      "fails": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "page": "/approvals",
+      "samples": 15,
+      "min": 4.75,
+      "fails": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "page": "/compare",
+      "samples": 104,
+      "min": 4.75,
+      "fails": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "page": "/outputs",
+      "samples": 40,
+      "min": 4.75,
+      "fails": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "page": "/accuracy",
+      "samples": 53,
+      "min": 4.83,
+      "fails": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "page": "/ 상세",
+      "samples": 39,
+      "min": 4.94,
+      "fails": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "page": "설정",
+      "samples": 15,
+      "min": 4.94,
+      "fails": []
+    }
+  ]
+}

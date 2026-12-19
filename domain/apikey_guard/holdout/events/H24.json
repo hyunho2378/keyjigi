@@ -1,0 +1,29 @@
+{
+  "id": "H24",
+  "at": "2027-01-02T15:00:00+09:00",
+  "seq": 28,
+  "source": "deprecation_notice",
+  "thread_key": "dep:anthropic:claude-opus-4-5:hackathon-app",
+  "item_key": "dep:anthropic:claude-opus-4-5:hackathon-app",
+  "revision": 1,
+  "content_sha256": "a16b84e7b4ca0b5f8cdce97a9a7e8ef01e727adc4ecaf7022caaa4b21d195feb",
+  "payload": {
+    "provider": "anthropic",
+    "model": "claude-opus-4-5",
+    "retire_at": "2027-01-22",
+    "announced_at": "2026-11-23",
+    "replacement": "claude-opus-5-5",
+    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "repo": "hackathon-app",
+    "repo_status": "active",
+    "matches": [
+      {
+        "path": "server/plan.py",
+        "line": 21,
+        "kind": "code",
+        "text": "model=\"claude-opus-4-5\","
+      }
+    ],
+    "error_log": []
+  }
+}

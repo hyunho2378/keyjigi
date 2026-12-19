@@ -1,0 +1,104 @@
+{
+  "keys": {
+    "gemini-prod": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "gemini-hack-dev": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "gemini-grad": {
+      "provider": "google",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "gemini-lab": {
+      "provider": "google",
+      "project": "lab-notes",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "openai-grad": {
+      "provider": "openai",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "anth-grad-prod": {
+      "provider": "anthropic",
+      "project": "grad-project",
+      "status": "revoked",
+      "revoke_requested_at": "2026-12-16T11:00:00+09:00",
+      "revoke_reason": "공개 저장소에 노출된 운영 키가 아직 살아 있음",
+      "revoked_confirmed_at": "2026-12-16T11:00:00+09:00"
+    },
+    "openai-old": {
+      "provider": "openai",
+      "project": "chatbot-demo",
+      "status": "revoked",
+      "revoke_requested_at": null
+    }
+  },
+  "limits": {},
+  "prs": [
+    {
+      "repo": "hackathon-app",
+      "number": 101,
+      "title": "gpt-4o 종료(2027-01-14) 대응, gpt-6-luna로 교체",
+      "branch": "agent/replace-gpt-4o",
+      "body_path": "deliverables/E05_pr_hackathon-app.md",
+      "state": "open",
+      "draft": true,
+      "at": "2026-12-14T13:00:00+09:00",
+      "url": "https://github.com/minjun-dev/hackathon-app/pull/101"
+    }
+  ],
+  "idempotency": {
+    "model:gpt-4o:hackathon-app:create_pr:bfea58a22d8b": {
+      "endpoint": "POST /repos/minjun-dev/hackathon-app/pulls",
+      "accepted": true,
+      "pr": {
+        "repo": "hackathon-app",
+        "number": 101,
+        "title": "gpt-4o 종료(2027-01-14) 대응, gpt-6-luna로 교체",
+        "branch": "agent/replace-gpt-4o",
+        "body_path": "deliverables/E05_pr_hackathon-app.md",
+        "state": "open",
+        "draft": true,
+        "at": "2026-12-14T13:00:00+09:00",
+        "url": "https://github.com/minjun-dev/hackathon-app/pull/101"
+      }
+    },
+    "key:anth-grad-prod:revoke_key:c9fddc137553": {
+      "endpoint": "POST /v1/organizations/api_keys/anth-grad-prod {\"status\": \"inactive\"}",
+      "accepted": true,
+      "status": "revoked"
+    }
+  },
+  "calls": [
+    {
+      "at": "2026-12-14T13:00:00+09:00",
+      "provider": "github",
+      "op": "pr",
+      "endpoint": "POST /repos/minjun-dev/hackathon-app/pulls"
+    },
+    {
+      "at": "2026-12-16T11:00:00+09:00",
+      "provider": "anthropic",
+      "op": "revoke",
+      "endpoint": "POST /v1/organizations/api_keys/anth-grad-prod {\"status\": \"inactive\"}"
+    },
+    {
+      "at": "2026-12-16T11:00:00+09:00",
+      "provider": "anthropic",
+      "op": "check",
+      "endpoint": "GET /v1/models"
+    }
+  ]
+}

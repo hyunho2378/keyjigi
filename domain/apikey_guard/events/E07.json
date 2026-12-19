@@ -1,0 +1,34 @@
+{
+  "id": "E07",
+  "at": "2026-12-14T13:02:00+09:00",
+  "seq": 7,
+  "source": "deprecation_notice",
+  "thread_key": "dep:anthropic:claude-opus-4-5:grad-project",
+  "item_key": "dep:anthropic:claude-opus-4-5:grad-project",
+  "revision": 1,
+  "content_sha256": "ffcc47d0b84548c44742a1a7b13db53a252057c317ca2a9a0a7224cb80fcda0b",
+  "payload": {
+    "provider": "anthropic",
+    "model": "claude-opus-4-5",
+    "retire_at": "2027-01-22",
+    "announced_at": "2026-11-23",
+    "replacement": "claude-opus-5-5",
+    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "repo": "grad-project",
+    "repo_status": "active",
+    "matches": [
+      {
+        "path": "README.md",
+        "line": 3,
+        "kind": "doc",
+        "text": "초기 실험은 claude-opus-4-5 로 했고, 지금 배치 평가는 batch/run_eval.py 에 있다."
+      }
+    ],
+    "error_log": []
+  },
+  "expect": {
+    "decision": "silent",
+    "reason_code": "docs_only",
+    "scene": "README에만 있는 claude-opus-4-5"
+  }
+}

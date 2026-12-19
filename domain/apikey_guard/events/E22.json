@@ -1,0 +1,26 @@
+{
+  "id": "E22",
+  "at": "2026-12-18T09:00:00+09:00",
+  "seq": 23,
+  "source": "external_alert",
+  "thread_key": "gcp:anomaly:gemini-grad",
+  "item_key": "gcp:anomaly:gemini-grad",
+  "revision": 1,
+  "content_sha256": "784487e92856422549b7fb3836dd320233bfcaff8ed1dd19b893ba3cd7d86fad",
+  "payload": {
+    "tool": "Google Cloud 비용 이상 탐지",
+    "key_id": "gemini-grad",
+    "opened_at": "2026-12-18T09:00:00+09:00",
+    "summary": "gemini-grad 키 비용이 0원 기준선 대비 1,000% 넘게 증가(이상 감지)",
+    "billing_note": "스타트업 크레딧이 비용을 흡수해 카드 청구는 0원",
+    "action_taken": "none"
+  },
+  "expect": {
+    "decision": "hold",
+    "reason_code": "alert_waiting",
+    "scene": "구글 이상 탐지 경보 이어받기, 미조치 타이머 시작",
+    "evidence": [
+      "1,000%"
+    ]
+  }
+}

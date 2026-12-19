@@ -1,0 +1,23 @@
+{
+  "id": "H12",
+  "at": "2026-12-26T10:00:00+09:00",
+  "seq": 16,
+  "source": "secret_scan",
+  "thread_key": "gh:lab-notes:alert-2",
+  "item_key": "gh:lab-notes:alert-2",
+  "revision": 1,
+  "content_sha256": "ef524b002659661e809dd2f0de759d60eaa377f811f30d024fe08ce8e08e0c67",
+  "payload": {
+    "alert_number": 2,
+    "repo": "lab-notes",
+    "visibility": "private",
+    "path": ".env",
+    "line": 1,
+    "commit": "0be7d44",
+    "commit_message": "실험 설정 백업",
+    "secret_type": "google-api-key",
+    "secret": "AIza~FAKE~SyH1jK3lM5nO7pQ9rS2tU4vW6xY8zA0bdoRR",
+    "validity": "active",
+    "publicly_leaked": false
+  }
+}

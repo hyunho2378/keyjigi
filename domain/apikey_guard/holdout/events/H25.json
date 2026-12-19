@@ -1,0 +1,25 @@
+{
+  "id": "H25",
+  "at": "2027-01-03T04:00:00+09:00",
+  "seq": 29,
+  "source": "usage_snapshot",
+  "thread_key": "usage:anth-grad-prod:2027-01-03T03",
+  "item_key": "usage:anth-grad-prod:2027-01-03T03",
+  "revision": 1,
+  "content_sha256": "230b83299e294b0794caf80b51a202cec168ad345f2ed0afde5d00a40512a335",
+  "payload": {
+    "provider": "anthropic",
+    "key_id": "anth-grad-prod",
+    "key_last4": "FRAA",
+    "window_start": "2027-01-03T03:00:00+09:00",
+    "window_end": "2027-01-03T04:00:00+09:00",
+    "hour_cost_krw": 30,
+    "requests": 6,
+    "models": {
+      "claude-haiku-4-5": 30
+    },
+    "day_to_date_krw": 30,
+    "month_to_date_krw": 30,
+    "server_requests": 0
+  }
+}

@@ -3,7 +3,7 @@ name = "agent-core"
 version = "0.1.0"
 description = "Topic-agnostic proactive agent core (Deep Agents)"
 authors = [
-    { name = "로캐모아(hyunho2378)" }
+    { name = "주현호(hyunho2378)" }
 ]
 requires-python = ">=3.11"
 dependencies = [

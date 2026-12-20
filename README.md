@@ -1,6 +1,6 @@
 # 키지기
 
-2026 LangChain Personal Agent Hackathon 출품작이다. 팀: 로캐모아.
+2026 LangChain Personal Agent Hackathon 출품작이다. 팀: 주현호.
 
 ## 요약
 

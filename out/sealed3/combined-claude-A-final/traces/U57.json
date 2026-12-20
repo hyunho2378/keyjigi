@@ -1,0 +1,322 @@
+{
+  "event_id": "U57",
+  "run_id": "combined-claude-A-final",
+  "at": "2027-01-17T06:10:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(오픈AI)\n모델: gpt-5-mini-2026-04\n종료일: 2027-01-31\n공지일: 2026-10-31\n권장 대체: gpt-6-mini\n출처: https://platform.openai.com/docs/deprecations\n저장소 대조: tab-summarizer (활성)\n호출 위치: server/summarize.ts 11번째 줄 (코드) model: 'gpt-5-mini-2026-04'\nstore_version: 1.3.0",
+    "facts": {
+      "model": "gpt-5-mini-2026-04",
+      "retire_at": "2027-01-31",
+      "repo": "tab-summarizer"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "retire_after_demo",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "모델: gpt-5-mini-2026-04",
+      "종료일: 2027-01-31"
+    ],
+    "metrics": {
+      "model": "gpt-5-mini-2026-04",
+      "retire_at": "2027-01-31",
+      "repo": "tab-summarizer",
+      "repo_status": "active",
+      "code_sites": 1,
+      "excluded": 0,
+      "already_retired": false,
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "일정 없음",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-31",
+          "quote": "종료일: 2027-01-31"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: server/summarize.ts 11번째 줄 (코드) model: 'gpt-5-mini-2026-04'"
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 329.8,
+        "basis": "종료까지 14일, 그 뒤 코드 1곳의 호출이 실패",
+        "formula": "종료 2027-01-31 0시 - 지금 = 329.8시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.81,
+      "confidence_raw": 0.81,
+      "decision": "hold",
+      "decision_reason": "일정 없음",
+      "user_message": "아침 요약: 일정 없음.",
+      "source": "rule",
+      "confirm_question": "일정 없음. 어떻게 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "firm"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "tab-summarizer",
+        "model": "gpt-5-mini-2026-04"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "model:gpt-5-mini-2026-04:tab-summarizer"
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:openai:gpt-5-mini-2026-04:tab-summarizer"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "retire_after_demo",
+        "action": "none",
+        "checklist": [
+          "코드가 gpt-5-mini-2026-04를 실제로 호출하는가",
+          "종료일이 이 프로젝트의 시연이나 마감보다 앞인가",
+          "저장소가 활성 상태인가",
+          "이미 처리하거나 알린 사안인가",
+          "지금 돈이 새거나 고장이 났는가"
+        ],
+        "evidence_quotes": [
+          "호출 위치: server/summarize.ts 11번째 줄 (코드) model: 'gpt-5-mini-2026-04'",
+          "종료일: 2027-01-31",
+          "시연: 해커톤 본선 시연 2027-01-20 14:00 (프로젝트 hackathon-app)"
+        ],
+        "risk_signals": [
+          {
+            "signal": "코드에서 종료 모델 호출",
+            "value": "server/summarize.ts 11번째 줄",
+            "quote": "호출 위치: server/summarize.ts 11번째 줄 (코드) model: 'gpt-5-mini-2026-04'"
+          },
+          {
+            "signal": "종료일",
+            "value": "2027-01-31 (14일 남음)",
+            "quote": "종료일: 2027-01-31"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+            "met": false,
+            "note": "시연은 hackathon-app 프로젝트라 tab-summarizer와 무관, 종료일 1/31은 시연 이후"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": null,
+            "note": "비용 사건 아님"
+          }
+        ],
+        "counter_evidence": [
+          "tab-summarizer에는 일정상 시연이나 마감이 없음",
+          "종료까지 14일 남아 새벽에 깨울 만큼 급하지 않음",
+          "현재 돈이 새거나 고장 난 상태가 아님",
+          "로컬 사본이 없어 공지 시점 스캐너 결과로만 호출 확인"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.8,
+        "rationale": "코드가 종료 모델을 부르지만 종료일(1/31)이 14일 뒤이고 tab-summarizer 프로젝트에 그보다 앞선 시연이나 마감이 일정에 없어, 지금 깨우기보다 아침 요약으로 교체를 안내한다.",
+        "confirm_question": "tab-summarizer의 gpt-5-mini-2026-04를 gpt-6-mini로 바꾸는 PR을 1월 31일 전에 만들어 드릴까요?",
+        "draft": "오픈AI가 gpt-5-mini-2026-04를 2027년 1월 31일에 종료하는데, tab-summarizer의 server/summarize.ts 11번째 줄이 이 모델을 부르고 있어 그 전에 gpt-6-mini로 바꾸는 작업이 필요합니다.",
+        "user_message": "tab-summarizer가 1월 31일 종료되는 gpt-5-mini-2026-04를 쓰고 있어 아침 요약에 교체 안내를 넣어 두었습니다.",
+        "steps": [],
+        "target_files": []
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "retire_after_demo",
+    "action": "none",
+    "evidence_quotes": [
+      "호출 위치: server/summarize.ts 11번째 줄 (코드) model: 'gpt-5-mini-2026-04'",
+      "종료일: 2027-01-31",
+      "시연: 해커톤 본선 시연 2027-01-20 14:00 (프로젝트 hackathon-app)"
+    ],
+    "rationale": "코드가 종료 모델을 부르지만 종료일(1/31)이 14일 뒤이고 tab-summarizer 프로젝트에 그보다 앞선 시연이나 마감이 일정에 없어, 지금 깨우기보다 아침 요약으로 교체를 안내한다.",
+    "draft": "오픈AI가 gpt-5-mini-2026-04를 2027년 1월 31일에 종료하는데, tab-summarizer의 server/summarize.ts 11번째 줄이 이 모델을 부르고 있어 그 전에 gpt-6-mini로 바꾸는 작업이 필요합니다.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "코드가 gpt-5-mini-2026-04를 실제로 호출하는가",
+      "종료일이 이 프로젝트의 시연이나 마감보다 앞인가",
+      "저장소가 활성 상태인가",
+      "이미 처리하거나 알린 사안인가",
+      "지금 돈이 새거나 고장이 났는가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "코드에서 종료 모델 호출",
+        "value": "server/summarize.ts 11번째 줄",
+        "quote": "호출 위치: server/summarize.ts 11번째 줄 (코드) model: 'gpt-5-mini-2026-04'"
+      },
+      {
+        "signal": "종료일",
+        "value": "2027-01-31 (14일 남음)",
+        "quote": "종료일: 2027-01-31"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+        "met": false,
+        "note": "시연은 hackathon-app 프로젝트라 tab-summarizer와 무관, 종료일 1/31은 시연 이후"
+      },
+      {
+        "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+        "met": null,
+        "note": "비용 사건 아님"
+      }
+    ],
+    "counter_evidence": [
+      "tab-summarizer에는 일정상 시연이나 마감이 없음",
+      "종료까지 14일 남아 새벽에 깨울 만큼 급하지 않음",
+      "현재 돈이 새거나 고장 난 상태가 아님",
+      "로컬 사본이 없어 공지 시점 스캐너 결과로만 호출 확인"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0.0,
+    "confidence": 0.8,
+    "user_message": "tab-summarizer가 1월 31일 종료되는 gpt-5-mini-2026-04를 쓰고 있어 아침 요약에 교체 안내를 넣어 두었습니다.",
+    "confirm_question": "tab-summarizer의 gpt-5-mini-2026-04를 gpt-6-mini로 바꾸는 PR을 1월 31일 전에 만들어 드릴까요?"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "호출 위치: server/summarize.ts 11번째 줄 (코드) model: 'gpt-5-mini-2026-04'",
+    "종료일: 2027-01-31",
+    "시연: 해커톤 본선 시연 2027-01-20 14:00 (프로젝트 hackathon-app)",
+    "모델: gpt-5-mini-2026-04"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "retire_after_demo",
+    "evidence_quotes": [
+      "호출 위치: server/summarize.ts 11번째 줄 (코드) model: 'gpt-5-mini-2026-04'",
+      "종료일: 2027-01-31",
+      "시연: 해커톤 본선 시연 2027-01-20 14:00 (프로젝트 hackathon-app)",
+      "모델: gpt-5-mini-2026-04"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "오픈AI가 gpt-5-mini-2026-04를 2027년 1월 31일에 종료하는데, tab-summarizer의 server/summarize.ts 11번째 줄이 이 모델을 부르고 있어 그 전에 gpt-6-mini로 바꾸는 작업이 필요합니다.",
+    "judgment": {
+      "checklist": [
+        "코드가 gpt-5-mini-2026-04를 실제로 호출하는가",
+        "종료일이 이 프로젝트의 시연이나 마감보다 앞인가",
+        "저장소가 활성 상태인가",
+        "이미 처리하거나 알린 사안인가",
+        "지금 돈이 새거나 고장이 났는가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "코드에서 종료 모델 호출",
+          "value": "server/summarize.ts 11번째 줄",
+          "quote": "호출 위치: server/summarize.ts 11번째 줄 (코드) model: 'gpt-5-mini-2026-04'",
+          "quote_verified": true
+        },
+        {
+          "signal": "종료일",
+          "value": "2027-01-31 (14일 남음)",
+          "quote": "종료일: 2027-01-31",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+          "met": false,
+          "note": "시연은 hackathon-app 프로젝트라 tab-summarizer와 무관, 종료일 1/31은 시연 이후"
+        },
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+          "met": null,
+          "note": "비용 사건 아님"
+        }
+      ],
+      "counter_evidence": [
+        "tab-summarizer에는 일정상 시연이나 마감이 없음",
+        "종료까지 14일 남아 새벽에 깨울 만큼 급하지 않음",
+        "현재 돈이 새거나 고장 난 상태가 아님",
+        "로컬 사본이 없어 공지 시점 스캐너 결과로만 호출 확인"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 329.8,
+        "basis": "종료까지 14일, 그 뒤 코드 1곳의 호출이 실패",
+        "formula": "종료 2027-01-31 0시 - 지금 = 329.8시간(돈 손실 0원, 서비스 중단 위험)",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 0.0
+        }
+      },
+      "confidence_raw": 0.81,
+      "confidence": 0.81,
+      "decision": "hold",
+      "decision_reason": "코드가 종료 모델을 부르지만 종료일(1/31)이 14일 뒤이고 tab-summarizer 프로젝트에 그보다 앞선 시연이나 마감이 일정에 없어, 지금 깨우기보다 아침 요약으로 교체를 안내한다.",
+      "user_message": "tab-summarizer가 1월 31일 종료되는 gpt-5-mini-2026-04를 쓰고 있어 아침 요약에 교체 안내를 넣어 두었습니다.",
+      "confirm_question": "tab-summarizer의 gpt-5-mini-2026-04를 gpt-6-mini로 바꾸는 PR을 1월 31일 전에 만들어 드릴까요?",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "오픈AI가 gpt-5-mini-2026-04를 2027년 1월 31일에 종료하는데, tab-summarizer의 server/summarize.ts 11번째 줄이 이 모델을 부르고 있어 그 전에 gpt-6-mini로 바꾸는 작업이 필요합니다."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 15217,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

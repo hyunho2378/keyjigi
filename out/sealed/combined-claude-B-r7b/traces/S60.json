@@ -1,0 +1,341 @@
+{
+  "event_id": "S60",
+  "run_id": "combined-claude-B-r7b",
+  "at": "2027-02-10T09:00:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(오픈AI)\n모델: whisper-1\n종료일: 2027-02-26\n공지일: 2026-08-26\n권장 대체: gpt-transcribe\n출처: https://developers.openai.com/api/docs/deprecations\n저장소 대조: grad-project (활성)\n호출 위치: src/transcribe.py 7번째 줄 (코드) model=\"whisper-1\",",
+    "facts": {
+      "model": "whisper-1",
+      "retire_at": "2027-02-26",
+      "repo": "grad-project"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "retire_after_demo",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "모델: whisper-1",
+      "종료일: 2027-02-26"
+    ],
+    "metrics": {
+      "model": "whisper-1",
+      "retire_at": "2027-02-26",
+      "repo": "grad-project",
+      "repo_status": "active",
+      "code_sites": 1,
+      "excluded": 0,
+      "already_retired": false,
+      "demo_at": "2027-02-10T18:00:00+09:00",
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "종료가 시연보다 뒤",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-02-26",
+          "quote": "종료일: 2027-02-26"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: src/transcribe.py 7번째 줄 (코드) model=\"whisper-1\","
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": false,
+          "note": "종료 2027-02-26 0시, 시연이나 마감 2027-02-10 18:00"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 375.0,
+        "basis": "종료까지 16일, 그 뒤 코드 1곳의 호출이 실패",
+        "formula": "종료 2027-02-26 0시 - 지금 = 375.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.81,
+      "confidence_raw": 0.81,
+      "decision": "hold",
+      "decision_reason": "종료가 시연보다 뒤",
+      "user_message": "아침 요약: 종료가 시연보다 뒤.",
+      "source": "rule",
+      "confirm_question": "종료가 시연보다 뒤. 어떻게 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "firm"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:openai:whisper-1:grad-project"
+      }
+    },
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "grad-project",
+        "model": "whisper-1"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "model:whisper-1:grad-project"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "retire_after_demo",
+        "action": "none",
+        "checklist": [
+          "grad-project 코드가 whisper-1을 실제로 부르는가",
+          "종료일이 grad-project 시연·마감보다 앞인가",
+          "저장소가 활성인가",
+          "이미 알렸거나 처리한 사안인가",
+          "사용자 원칙(발표 전 종료 모델 교체)에 걸리는가"
+        ],
+        "evidence_quotes": [
+          "종료일: 2027-02-26",
+          "호출 위치: src/transcribe.py 7번째 줄 (코드) model=\"whisper-1\",",
+          "마감: 과제 결과 보고 2027-02-10 18:00 (프로젝트 grad-project)"
+        ],
+        "risk_signals": [
+          {
+            "signal": "코드에서 실제 호출",
+            "value": "src/transcribe.py 7번째 줄",
+            "quote": "호출 위치: src/transcribe.py 7번째 줄 (코드) model=\"whisper-1\","
+          },
+          {
+            "signal": "모델 종료일",
+            "value": "2027-02-26",
+            "quote": "종료일: 2027-02-26"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+            "met": false,
+            "note": "그 시연은 hackathon-app이고 이미 지남, grad-project 마감 2/10 18:00은 종료일 2/26보다 앞"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 사건 아님"
+          },
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": null,
+            "note": "키 노출 사건 아님"
+          }
+        ],
+        "counter_evidence": [
+          "종료일 2027-02-26은 오늘 18:00 과제 결과 보고 마감보다 16일 뒤라 마감 전에는 끊기지 않는다",
+          "find_model_usage 로컬 사본에서는 찾지 못함(로컬 사본이 옛 것일 수 있음)",
+          "오늘은 마감일이라 급하지 않은 알림으로 집중을 깨지 않는 편이 낫다"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.85,
+        "rationale": "코드가 whisper-1을 부르지만 종료일(2/26)이 grad-project 마감(오늘 18:00)보다 뒤라서, 일정을 근거로 마감 뒤 아침 요약에서 교체를 안내한다.",
+        "draft": "오픈AI가 whisper-1을 2027년 2월 26일에 종료하며 grad-project의 src/transcribe.py 7번째 줄이 이 모델을 부르고 있으니, 그 전에 gpt-transcribe로 바꾸는 PR을 만들지 정해 주세요.",
+        "user_message": "grad-project가 쓰는 whisper-1이 2월 26일에 종료되는데, 오늘 마감 뒤 gpt-transcribe로 바꾸는 PR을 준비할까요?",
+        "confirm_question": "오늘 과제 결과 보고 마감이 끝난 뒤 src/transcribe.py의 whisper-1을 gpt-transcribe로 바꾸는 PR을 준비할까요?",
+        "steps": [],
+        "target_files": []
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "retire_after_demo",
+    "action": "none",
+    "evidence_quotes": [
+      "종료일: 2027-02-26",
+      "호출 위치: src/transcribe.py 7번째 줄 (코드) model=\"whisper-1\",",
+      "마감: 과제 결과 보고 2027-02-10 18:00 (프로젝트 grad-project)"
+    ],
+    "rationale": "코드가 whisper-1을 부르지만 종료일(2/26)이 grad-project 마감(오늘 18:00)보다 뒤라서, 일정을 근거로 마감 뒤 아침 요약에서 교체를 안내한다.",
+    "draft": "오픈AI가 whisper-1을 2027년 2월 26일에 종료하며 grad-project의 src/transcribe.py 7번째 줄이 이 모델을 부르고 있으니, 그 전에 gpt-transcribe로 바꾸는 PR을 만들지 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "grad-project 코드가 whisper-1을 실제로 부르는가",
+      "종료일이 grad-project 시연·마감보다 앞인가",
+      "저장소가 활성인가",
+      "이미 알렸거나 처리한 사안인가",
+      "사용자 원칙(발표 전 종료 모델 교체)에 걸리는가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "코드에서 실제 호출",
+        "value": "src/transcribe.py 7번째 줄",
+        "quote": "호출 위치: src/transcribe.py 7번째 줄 (코드) model=\"whisper-1\","
+      },
+      {
+        "signal": "모델 종료일",
+        "value": "2027-02-26",
+        "quote": "종료일: 2027-02-26"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+        "met": false,
+        "note": "그 시연은 hackathon-app이고 이미 지남, grad-project 마감 2/10 18:00은 종료일 2/26보다 앞"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": null,
+        "note": "비용 사건 아님"
+      },
+      {
+        "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+        "met": null,
+        "note": "키 노출 사건 아님"
+      }
+    ],
+    "counter_evidence": [
+      "종료일 2027-02-26은 오늘 18:00 과제 결과 보고 마감보다 16일 뒤라 마감 전에는 끊기지 않는다",
+      "find_model_usage 로컬 사본에서는 찾지 못함(로컬 사본이 옛 것일 수 있음)",
+      "오늘은 마감일이라 급하지 않은 알림으로 집중을 깨지 않는 편이 낫다"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0.0,
+    "confidence": 0.85,
+    "user_message": "grad-project가 쓰는 whisper-1이 2월 26일에 종료되는데, 오늘 마감 뒤 gpt-transcribe로 바꾸는 PR을 준비할까요?",
+    "confirm_question": "오늘 과제 결과 보고 마감이 끝난 뒤 src/transcribe.py의 whisper-1을 gpt-transcribe로 바꾸는 PR을 준비할까요?"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "종료일: 2027-02-26",
+    "호출 위치: src/transcribe.py 7번째 줄 (코드) model=\"whisper-1\",",
+    "마감: 과제 결과 보고 2027-02-10 18:00 (프로젝트 grad-project)",
+    "모델: whisper-1"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "retire_after_demo",
+    "evidence_quotes": [
+      "종료일: 2027-02-26",
+      "호출 위치: src/transcribe.py 7번째 줄 (코드) model=\"whisper-1\",",
+      "마감: 과제 결과 보고 2027-02-10 18:00 (프로젝트 grad-project)",
+      "모델: whisper-1"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "오픈AI가 whisper-1을 2027년 2월 26일에 종료하며 grad-project의 src/transcribe.py 7번째 줄이 이 모델을 부르고 있으니, 그 전에 gpt-transcribe로 바꾸는 PR을 만들지 정해 주세요.",
+    "judgment": {
+      "checklist": [
+        "grad-project 코드가 whisper-1을 실제로 부르는가",
+        "종료일이 grad-project 시연·마감보다 앞인가",
+        "저장소가 활성인가",
+        "이미 알렸거나 처리한 사안인가",
+        "사용자 원칙(발표 전 종료 모델 교체)에 걸리는가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "코드에서 실제 호출",
+          "value": "src/transcribe.py 7번째 줄",
+          "quote": "호출 위치: src/transcribe.py 7번째 줄 (코드) model=\"whisper-1\",",
+          "quote_verified": true
+        },
+        {
+          "signal": "모델 종료일",
+          "value": "2027-02-26",
+          "quote": "종료일: 2027-02-26",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": false,
+          "note": "그 시연은 hackathon-app이고 이미 지남, grad-project 마감 2/10 18:00은 종료일 2/26보다 앞"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": null,
+          "note": "비용 사건 아님"
+        },
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": null,
+          "note": "키 노출 사건 아님"
+        }
+      ],
+      "counter_evidence": [
+        "종료일 2027-02-26은 오늘 18:00 과제 결과 보고 마감보다 16일 뒤라 마감 전에는 끊기지 않는다",
+        "find_model_usage 로컬 사본에서는 찾지 못함(로컬 사본이 옛 것일 수 있음)",
+        "오늘은 마감일이라 급하지 않은 알림으로 집중을 깨지 않는 편이 낫다"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 375.0,
+        "basis": "종료까지 16일, 그 뒤 코드 1곳의 호출이 실패",
+        "formula": "종료 2027-02-26 0시 - 지금 = 375.0시간(돈 손실 0원, 서비스 중단 위험)",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 0.0
+        }
+      },
+      "confidence_raw": 0.83,
+      "confidence": 0.83,
+      "decision": "hold",
+      "decision_reason": "코드가 whisper-1을 부르지만 종료일(2/26)이 grad-project 마감(오늘 18:00)보다 뒤라서, 일정을 근거로 마감 뒤 아침 요약에서 교체를 안내한다.",
+      "user_message": "grad-project가 쓰는 whisper-1이 2월 26일에 종료되는데, 오늘 마감 뒤 gpt-transcribe로 바꾸는 PR을 준비할까요?",
+      "confirm_question": "오늘 과제 결과 보고 마감이 끝난 뒤 src/transcribe.py의 whisper-1을 gpt-transcribe로 바꾸는 PR을 준비할까요?",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "오픈AI가 whisper-1을 2027년 2월 26일에 종료하며 grad-project의 src/transcribe.py 7번째 줄이 이 모델을 부르고 있으니, 그 전에 gpt-transcribe로 바꾸는 PR을 만들지 정해 주세요."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 15718,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

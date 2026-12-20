@@ -1,0 +1,124 @@
+{
+  "event_id": "S44",
+  "run_id": "combined-offline-A-sealed-offline",
+  "at": "2027-01-31T14:00:00+09:00",
+  "source": "platform_notice",
+  "input": {
+    "text": "메일: github 보안 공지\n보낸 곳: noreply@github.com\n제목: [grad-project] 악성 패키지 경보: chart-utils-x 4.2.1\n\ngrad-project의 CI 실행(2027. 1. 30. 22:14)이 비밀값을 훔쳐 공개 저장소로 올리는 악성 버전 chart-utils-x 4.2.1을 설치했습니다. 이 실행에 주입된 저장소 비밀값은 GEMINI_API_KEY와 ANTHROPIC_API_KEY입니다.",
+    "facts": {
+      "platform": "github",
+      "subject": "[grad-project] 악성 패키지 경보: chart-utils-x 4.2.1"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "platform_not_used",
+    "rule_ids": [
+      "R12"
+    ],
+    "evidence": [
+      "제목: [grad-project] 악성 패키지 경보: chart-utils-x 4.2.1"
+    ],
+    "metrics": {
+      "platform": "github",
+      "my_keys_there": [],
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "github에 내 키 없음",
+    "reopen": [],
+    "followup": false,
+    "tier": "floor",
+    "judgment": {
+      "checklist": [
+        "보낸 곳이 공식 도메인인가",
+        "그 플랫폼에 내 키가 있나",
+        "보안 사고인가 가격 변경인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "내 키가 있는 플랫폼",
+          "value": "없음",
+          "quote": "제목: [grad-project] 악성 패키지 경보: chart-utils-x 4.2.1"
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님"
+      },
+      "confidence": 0.98,
+      "confidence_raw": 0.98,
+      "decision": "silent",
+      "decision_reason": "github에 내 키 없음",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "platform_not_used",
+    "rule_ids": [
+      "R12"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "제목: [grad-project] 악성 패키지 경보: chart-utils-x 4.2.1"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "platform_not_used",
+    "evidence_quotes": [
+      "제목: [grad-project] 악성 패키지 경보: chart-utils-x 4.2.1"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill",
+    "decided_by": "rule",
+    "judgment": {
+      "checklist": [
+        "보낸 곳이 공식 도메인인가",
+        "그 플랫폼에 내 키가 있나",
+        "보안 사고인가 가격 변경인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "내 키가 있는 플랫폼",
+          "value": "없음",
+          "quote": "제목: [grad-project] 악성 패키지 경보: chart-utils-x 4.2.1"
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님"
+      },
+      "confidence": 0.98,
+      "confidence_raw": 0.98,
+      "decision": "silent",
+      "decision_reason": "github에 내 키 없음",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "silent_reason": "platform_not_used"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 3,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

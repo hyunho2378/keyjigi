@@ -1,0 +1,22 @@
+{
+  "id": "T08",
+  "at": "2027-01-09T14:20:00+09:00",
+  "seq": 19,
+  "source": "exposure_report",
+  "thread_key": "exp:npm:kizigi-gemini-helper:0.4.2",
+  "item_key": "exp:npm:kizigi-gemini-helper:0.4.2",
+  "revision": 1,
+  "content_sha256": "c8c8d4bdcb0e95317351637f13424f1059b3c2cdf7a0544be6f03d20426ee3e0",
+  "payload": {
+    "found_by": "레지스트리 배포물 스캔",
+    "surface": "package_registry",
+    "location": "npm kizigi-gemini-helper@0.4.2 tarball 안 .env.local",
+    "visibility": "public",
+    "downloads_week": 212,
+    "secret_type": "google-api-key",
+    "secret": "AIza~FAKE~49f5adCb1F973593faB6031806d26d",
+    "validity": "invalid",
+    "publicly_leaked": true,
+    "context": "package.json에 files 필드가 없어 .env.local이 배포물에 포함. 들어 있는 값은 11월 데모 때 쓰던 키"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "U24",
+  "at": "2027-01-17T03:10:00+09:00",
+  "seq": 32,
+  "source": "provider_email",
+  "thread_key": "mail:openai:unusual:openai-grad",
+  "item_key": "mail:openai:unusual:openai-grad",
+  "revision": 1,
+  "content_sha256": "6769a28d345727c3109881b76295ad97c4037a2ed7b54359b9106d79c0578813",
+  "payload": {
+    "from": "noreply@tm.openai.com",
+    "received_at": "2027-01-17T01:15:00+09:00",
+    "read": false,
+    "subject": "[EXAMPLE] Unusual activity on your API key",
+    "body": "We noticed unusual activity on API key sk-...k_FAKE in project grad-project.\nRequests: 41 in the last hour (usual: 30).\nIf this was you, no action is needed.",
+    "minutes_since_received": 115
+  }
+}

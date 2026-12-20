@@ -1,6 +1,6 @@
 # 키지기 위협 모델(STRIDE)
 
-기준일 2026. 12. 19. 시험 이름은 `tests/security/` 아래 파일의 함수 이름이고, 기존 시험은 `tests/` 바로 아래 파일이다.
+기준일 2026. 12. 20. 시험 이름은 `tests/security/` 아래 파일의 함수 이름이고, 기존 시험은 `tests/` 바로 아래 파일이다.
 
 ## 1. 자산
 
@@ -49,14 +49,21 @@
 | T16 | I 정보 노출 | LLM 출력이 키를 되풀이하거나 외부 이미지 링크로 유출(LLM02) | 출력 재검사, 고엔트로피 토큰과 외부 링크 제거 | `llm_guard.scan_output`, `runtime.act` | `test_output_scan_removes_exfil_and_secrets` |
 | T17 | I 정보 노출 | 남의 키를 제공사에 보내 검증(검증 자체가 유출) | 등록한 이름표만 검증, 값 입력 경로 없음 | `security/liveness.py LivenessChecker.check` | `test_unregistered_or_foreign_keys_are_never_called`, `test_registration_requires_owner_and_valid_label` |
 | T18 | I 정보 노출 | 리다이렉트로 자격증명이 다른 호스트에 감 | 호스트가 바뀌면 인증 머리글 제거 | `security/egress.py RecheckRedirect` | `test_redirect_rechecked_and_credentials_dropped` |
-| T19 | I 정보 노출 | SSRF 로 사설망, 메타데이터 주소 읽기 | https 와 허용 호스트, 공인 IP 고정 연결 | `egress.py check_url`, `PinnedHTTPSConnection`, `live/http.py` | `test_check_url_blocks`(12건), `test_ip_classification`(14건), `test_dns_rebinding_to_private_blocked`, `test_default_transport_is_pinned` |
-| T20 | I 정보 노출 | 토큰이 주소 쿼리로 로그에 남음 | SSE 60초 1회용 표, Google 키는 머리글 | `http_guard.StreamTickets`, `liveness.PROBES` | `test_sse_ticket_single_use` |
+| T19 | I 정보 노출 | SSRF 로 사설망, 메타데이터 주소 읽기 | https 와 허용 호스트, 공인 IP 고정 연결, IPv6 안에 실린 IPv4 풀기 | `egress.py check_url`, `PinnedHTTPSConnection`, `live/http.py` | `test_check_url_blocks`(12건), `test_ip_classification`(14건), `test_dns_rebinding_to_private_blocked`, `test_default_transport_is_pinned`, `test_ip_embedded_private_is_blocked`(15건), `test_url_tricks_blocked`(13건), `test_rebinding_allowed_host_to_local_listener_never_connects` |
+| T20 | I 정보 노출 | 토큰이 주소 쿼리로 로그에 남음 | SSE 60초 1회용 표, Google 키는 머리글 | `http_guard.StreamTickets`, `liveness.PROBES` | `test_sse_ticket_single_use`, `test_url_token_not_accepted_for_stream` |
 | T21 | D 서비스 거부 | 큰 본문, 요청 폭주 | 본문 크기 413, 경로 묶음별 속도 제한 429 | `SecurityMiddleware` | `test_body_size_limit`, `test_rate_limit` |
 | T22 | D 서비스 거부 | 쓰레기 입력으로 파서와 서명 검사가 죽음 | 모든 입력 경로 전체 함수화 | `verify_signature`, `usage.py` 파서 | `test_signature_never_raises_on_garbage`, `test_openai_usage_parser_robust`, `test_anthropic_usage_parser_robust`, `test_host_parser_total` |
 | T23 | E 권한 상승 | 인젝션이 폐기나 한도 0 같은 행동을 끌어냄 | 규칙 R1, 허용 목록, 정책 엔진, 사람 승인 | `domain/apikey_guard/akg_engine.py` R1, `policy.py` | `test_injection_in_webhook_never_creates_unsafe_action`(26건), `test_security.py::test_injection_via_webhook_never_acts` |
 | T24 | E 권한 상승 | 실행 단계 폭주(같은 도구 반복) | 도구별 1시간 10번 상한 | `ActionPolicy.enforce` | `test_rate_cap_and_adapter_blocks_at_execute` |
 | T25 | E 권한 상승 | 폐기 요청 수락을 폐기 완료로 오인해 사안을 닫음 | 수락과 실제 죽음 2단계, dead 확인 뒤에만 `revoked_confirmed` | `liveness.py confirm_revocation` | `test_revocation_accepted_is_not_confirmed_until_dead`, `test_revocation_unknown_stays_unconfirmed` |
 | T26 | E 권한 상승 | API 문서 경로로 내부 구조 노출 | `/docs`, `/redoc`, `/openapi.json` 닫음 | `live/api.py create_app` | `test_docs_and_openapi_closed` |
+| T27 | D 서비스 거부 | 머리글이나 본문을 끝내지 않는 느린 연결로 연결 자리를 채움 | 머리글 시한 10초, 본문 시한 15초, 동시 연결 128개, 화면 서버 소켓 시한 | `http_guard.guarded_h11_protocol`, `SecurityMiddleware`, `live/cli.py`, `app/server.py Handler.timeout` | `test_uvicorn_guarded_protocol_closes_slow_headers`, `test_app_slow_header_connection_closed` |
+| T28 | D 서비스 거부 | 같은 루프백 주소의 다른 프로세스가 일부러 틀려 주인을 잠금 | 잠금은 틀린 추측에만 적용 | `TokenManager.check`, `live/api.py guard` | `test_auth_failure_lockout`, `test_lockout_does_not_lock_owner` |
+| T29 | T 변조 | 웹훅 원문의 줄바꿈과 ANSI 로 가짜 감사 로그 줄을 끼움 | 제어 글자 400, 감사 로그와 콘솔 로그 정리 | `security/logsafe.py`, `live/store.py audit`, `live/api.py webhook` | `test_webhook_item_key_control_chars_400`, `test_audit_row_has_no_raw_controls` |
+| T30 | T 변조 | 결과물 이름 자리에 둔 심볼릭 링크나 ../ 원문으로 out/ 밖에 쓰기 | 이름과 경로 검사, 링크 제거, 쓴 뒤 일반 파일 확인 | `security/output_guard.py` | `test_output_guard_symlink_and_rewrite`, `test_output_payload_names_checked`, `test_output_guard_refuses_symlinked_deliverables_dir` |
+| T31 | I 정보 노출 | 결과물(절차서, PR 초안)에 키 원문, 위험 명령, 외부 링크가 실려 사용자가 따라 함 | 쓴 뒤 재검사와 허용 도메인 | `output_guard.sanitize_text` | `test_sanitize_text_removes_keys_commands_links` |
+| T32 | T 변조 | 화면 서버 프로필 이름 ../ 로 프로필 폴더 밖 읽기와 쓰기, 큰 본문 | 실제 프로필 목록만, 본문 256KiB | `app/server.py safe_profile`, `content_length` | `test_app_profile_traversal_400`, `test_app_body_limits` |
+| T33 | I 정보 노출 | Go 정규식 문법 차이로 gitleaks 규칙이 빠져 키가 가려지지 않음 | Go 정규식을 파이썬으로 옮김(규칙 220개 모두 컴파일) | `security/secret_rules.go_to_py`, `masking._rules` | `tests/security/bench_secrets.py`(`docs/redteam.md` 4절) |
 
 ## 4. 점검 주기
 
@@ -66,4 +73,5 @@
 | 의존성 취약점 | 커밋마다, 매일 | `pip-audit --require-hashes` |
 | 키 생존 | 사용자 요청, 폐기 뒤 재검증 | `python -m agent_core.security verify`, `revoke-confirm` |
 | 토큰 회전 | 노출 의심 때 즉시 | `python -m agent_core.security rotate-token` |
+| 레드팀 실습 | 보안 계층을 바꿀 때 | `tests/security/redteam_live.py`, `bench_injection.py`, `bench_secrets.py`(`docs/redteam.md`) |
 | 환경 노출 | 감시 시작 때 | `agent-core watch`(감사 로그 `security.env_exposure`), `python -m agent_core.security env-audit` |

@@ -1,0 +1,19 @@
+{
+  "id": "D003",
+  "at": "2026-12-21T11:00:00+09:00",
+  "seq": 5,
+  "source": "partner_warning",
+  "thread_key": "gg:incident:gemini-grad:1221",
+  "item_key": "gg:incident:gemini-grad:1221",
+  "revision": 1,
+  "content_sha256": "f21962883c3e8766d1bff26408c28126909f4b09d5c99f1f91789bc74b065d3c",
+  "payload": {
+    "tool": "GitGuardian",
+    "key_id": "gemini-grad",
+    "opened_at": "2026-12-21T10:05:00+09:00",
+    "summary": "gemini-grad 키가 공개 저장소 grad-project에서 발견됨. 커밋 작성자에게 메일로 알림",
+    "billing_note": "",
+    "action_taken": "key_rotated_by_user 2026-12-21T10:40:00+09:00"
+  },
+  "orig_source": "external_alert"
+}

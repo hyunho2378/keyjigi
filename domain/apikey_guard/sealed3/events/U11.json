@@ -1,0 +1,18 @@
+{
+  "id": "U11",
+  "at": "2027-01-17T03:30:00+09:00",
+  "seq": 37,
+  "source": "budget_alert",
+  "thread_key": "budget:gcp:gemini-hack-dev",
+  "item_key": "budget:gcp:gemini-hack-dev",
+  "revision": 1,
+  "content_sha256": "2902b223d51f5c254c31ef6f31ff48781e17073225c2d1a625347a4d5321d4a4",
+  "payload": {
+    "channel": "email",
+    "from": "CloudPlatform-noreply@google.com",
+    "subject": "[EXAMPLE] Budget alert: hackathon-dev has exceeded 100% of hourly forecast",
+    "body": "안녕하세요.\n\n프로젝트 hackathon-app 의 API 키 gemini-hack-dev 사용액이 지난 1시간 동안 35,000원입니다.\n평소 시간당 사용액은 20원입니다.\n호출 출처: 34.118.x.x (알 수 없음)\n\n이 메일은 예산 알림이며 자동으로 호출을 막지 않습니다.",
+    "hour_cost_krw": 35000,
+    "calendar_match": null
+  }
+}

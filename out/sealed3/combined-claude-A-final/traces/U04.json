@@ -1,0 +1,654 @@
+{
+  "event_id": "U04",
+  "run_id": "combined-claude-A-final",
+  "at": "2027-01-17T03:12:00+09:00",
+  "source": "ci_scan_log",
+  "input": {
+    "text": "처음 보는 종류의 원문\ntool: gitleaks\nrepo: hackathon-app\nvisibility: public\nraw: Finding:     STRIPE_WEBHOOK_SECRET=whse…ce9u\nSecret:      whse…ce9u\nRuleID:      stripe-webhook-secret\nFile:        server/.env.production\nLine:        4\nCommit:      e5a09c1\nAuthor:      minjun\nDate:        2027-01-17T02:59:03+09:00\n",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [
+      "R8"
+    ],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "stripe-whsec-hack",
+      "repo": "hackathon-app",
+      "platform": null,
+      "unknown_source": "ci_scan_log",
+      "fields": [
+        "raw",
+        "repo",
+        "tool",
+        "visibility"
+      ],
+      "key_match": {
+        "status": "matched",
+        "via": "last4"
+      },
+      "surface": null,
+      "exposure_scope": "public",
+      "validity": "unknown",
+      "risk": "normal",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": true,
+        "is_cost_anomaly": false,
+        "key_ref": "whse…ce9u",
+        "validity": "unknown",
+        "surface": "github_repo",
+        "visibility": "public",
+        "exposed_at": "2027-01-17T02:59:03+09:00",
+        "owner_is_me": null,
+        "exposure_hours": 0.2
+      },
+      "risk_table": {
+        "scope": "public",
+        "validity": "unknown",
+        "exposure_hours": 0.2,
+        "decision": "hold",
+        "reason_code": "needs_more_context",
+        "why": "공개 노출이지만 키 생존을 확인하지 못해 아침 요약"
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(ci_scan_log)의 키 노출 단서: 공개 노출이지만 키 생존을 확인하지 못해 아침 요약",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": ""
+        },
+        {
+          "signal": "키 생존",
+          "value": "unknown",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "stripe-whsec-hack",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "키 생존을 확인하지 못함"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 48000,
+        "hours": 4.8,
+        "formula": "즉시 기준 10,000원 x 공개 범위 비율 100% x 4.8시간 = 48,000원",
+        "inputs": {
+          "immediate_krw": 10000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 4.8
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 10,000원의 100%가 나간다고 가정, 알게 될 때까지 4.8시간"
+      },
+      "confidence": 0.58,
+      "confidence_raw": 0.58,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(ci_scan_log)의 키 노출 단서: 공개 노출이지만 키 생존을 확인하지 못해 아침 요약",
+      "user_message": "아침 요약: 처음 보는 사건 종류(ci_scan_log)의 키 노출 단서: 공개 노출이지만 키 생존을 확인하지 못해 아침 요약.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "gitleaks:hackathon-app:stripe-whsec"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "stripe-whsec-hack"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "gitleaks:hackathon-app:stripe-whsec"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키인가(끝 4자리와 키 목록 대조)",
+          "누가 볼 수 있나(저장소 공개 범위)",
+          "키가 살아 있나(제공사 생존 상태)",
+          "이미 처리했거나 억제된 사안인가",
+          "원문에 비서를 속이려는 지시가 있나"
+        ],
+        "evidence_quotes": [
+          "키 stripe-whsec-hack: stripe, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ce9u, 평소 1시간 0원, 평소 하루 0원",
+          "제공사 생존 상태: 살아 있음",
+          "visibility: public"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "public",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "내 키 일치",
+            "value": "끝 4자리 ce9u",
+            "quote": "키 stripe-whsec-hack: stripe, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ce9u, 평소 1시간 0원, 평소 하루 0원"
+          },
+          {
+            "signal": "노출 파일",
+            "value": "server/.env.production",
+            "quote": "File:        server/.env.production"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": false,
+            "note": "비공개가 아니라 공개 저장소 노출이라 아침 요약 대상이 아님"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": null,
+            "note": "웹훅 서명 비밀은 직접 과금 없음, 평소 0원"
+          },
+          {
+            "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+            "met": true,
+            "note": "시연 3일 전, 위조 결제 웹훅이 시연 앱을 오염시킬 수 있음"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": false,
+            "note": "경과 0.2시간이지만 공개 노출 살아 있는 키는 표에서 즉시 대상"
+          }
+        ],
+        "counter_evidence": [
+          "Stripe 웹훅 서명 비밀은 결제 API 키가 아니라 직접 비용이 새지 않는다",
+          "노출 후 약 0.2시간으로 짧다",
+          "장부에 다른 판정이나 알림 기록이 없어 근거 조사값 생존 unknown과 키 목록의 살아 있음이 엇갈린다"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 5,
+        "confidence": 0.8,
+        "rationale": "키 목록에서 끝 4자리가 일치하는 살아 있는 내 키가 공개 저장소에 올라가 위험도표상 공개·생존은 즉시 개입 대상이고, 시연 3일 전이라 위조 웹훅 위험을 아침까지 둘 이유가 없다.",
+        "steps": [
+          "Stripe 대시보드 개발자 > 웹훅에서 hackathon-app 엔드포인트의 서명 비밀을 새로 발급(roll)한다",
+          "서버 환경 변수 STRIPE_WEBHOOK_SECRET을 새 값으로 바꾸고 재배포한다",
+          "server/.env.production을 저장소에서 지우고 .gitignore에 추가한다",
+          "커밋 e5a09c1 이후 이력에서 비밀을 제거하거나 이미 폐기됐음을 확인한다",
+          "최근 웹훅 수신 로그에 이상한 이벤트가 없는지 확인한다"
+        ],
+        "target_files": [
+          "server/.env.production"
+        ],
+        "draft": "hackathon-app 공개 저장소의 server/.env.production에 Stripe 웹훅 서명 비밀(끝 4자리 ce9u)이 02:59에 커밋됐고, 이 키는 아직 살아 있습니다. 누구나 가짜 결제 웹훅을 보낼 수 있어서 20일 시연 전에 막아야 합니다. 서명 비밀을 새로 발급하고 서버 값을 교체하는 것을 승인해 주시겠어요?"
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "gitleaks:hackathon-app:stripe-whsec"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "stripe-whsec-hack"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "gitleaks:hackathon-app:stripe-whsec"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "노출된 비밀이 내 키 목록에 있는 내 키인가",
+          "누가 볼 수 있는 곳인가(공개 저장소 여부)",
+          "제공사 기준 키가 아직 살아 있는가",
+          "이미 처리했거나 억제한 사안인가",
+          "시연 일정과 겹쳐 교체 시점이 문제되는가"
+        ],
+        "evidence_quotes": [
+          "visibility: public",
+          "키 stripe-whsec-hack: stripe, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ce9u, 평소 1시간 0원, 평소 하루 0원",
+          "제공사 생존 상태: 살아 있음"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "public",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "내 키 일치",
+            "value": "끝 4자리 ce9u, 사용 중",
+            "quote": "키 stripe-whsec-hack: stripe, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ce9u, 평소 1시간 0원, 평소 하루 0원"
+          },
+          {
+            "signal": "노출 파일",
+            "value": "server/.env.production",
+            "quote": "File:        server/.env.production"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": false,
+            "note": "비공개가 아니라 공개 저장소 노출이라 아침 요약 예외에 해당하지 않음"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": null,
+            "note": "웹훅 서명 비밀이라 직접 과금은 없음(평소 0원)"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": false,
+            "note": "노출 0.2시간 경과, 다만 공개 노출된 살아 있는 키는 위험도표상 즉시 대상"
+          },
+          {
+            "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+            "met": null,
+            "note": "시연 3일 전이라 지금 교체해도 시연 전 안정화 가능"
+          }
+        ],
+        "counter_evidence": [
+          "웹훅 서명 비밀은 API 호출 과금 키가 아니라 직접 돈이 새지는 않음",
+          "노출 후 0.2시간밖에 지나지 않았고 다른 도구(gitleaks) 경보라 미조치 시간 12시간 전임",
+          "서버 계산상 생존 미확인으로 분류됐으나 키 목록은 살아 있음으로 표시"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 5,
+        "confidence": 0.75,
+        "rationale": "위험도표상 공개 저장소에 살아 있는 내 키는 개입 대상이고, 웹훅 비밀이 공개되면 누구나 가짜 결제 이벤트를 서명해 보낼 수 있어 시연 전에 교체해야 한다.",
+        "draft": "hackathon-app 공개 저장소의 server/.env.production(커밋 e5a09c1, 02:59)에 Stripe 웹훅 서명 비밀(끝자리 ce9u)이 올라갔고, 이 비밀은 아직 살아 있습니다. 직접 과금은 없지만 누구나 가짜 결제 웹훅을 서명해 보낼 수 있으니, 1월 20일 시연 전에 비밀을 새로 발급하고 기존 비밀을 폐기하는 작업을 승인해 주세요."
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "gitleaks:hackathon-app:stripe-whsec"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "stripe-whsec-hack"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "gitleaks:hackathon-app:stripe-whsec"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키인가(끝 4자리 ce9u가 키 목록과 맞는가)",
+          "누가 볼 수 있나(공개 저장소인가)",
+          "키가 제공사에서 살아 있나",
+          "이미 처리했거나 억제한 사안인가",
+          "시연 일정과 교체가 부딪히나"
+        ],
+        "evidence_quotes": [
+          "키 stripe-whsec-hack: stripe, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ce9u, 평소 1시간 0원, 평소 하루 0원",
+          "제공사 생존 상태: 살아 있음",
+          "visibility: public"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "공개 저장소",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "내 키 일치",
+            "value": "끝 4자리 ce9u",
+            "quote": "키 stripe-whsec-hack: stripe, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ce9u, 평소 1시간 0원, 평소 하루 0원"
+          },
+          {
+            "signal": "노출 파일",
+            "value": "server/.env.production",
+            "quote": "File:        server/.env.production"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": false,
+            "note": "웹훅 시크릿은 호출 비용이 없는 서명 키라 시간당 비용 0원"
+          },
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": false,
+            "note": "비공개가 아니라 공개 저장소 노출이라 아침 요약 대상 아님"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": false,
+            "note": "경보 0.2시간 경과지만 공개 노출된 살아 있는 키는 위험도표상 즉시 개입"
+          },
+          {
+            "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+            "met": true,
+            "note": "시연 3일 전이라 지금 교체해도 시연에 지장이 적음"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절 기록 없음"
+          }
+        ],
+        "counter_evidence": [
+          "Stripe 웹훅 서명 시크릿이라 직접 과금이 생기는 키가 아니고 평소 비용 0원",
+          "남의 도구(gitleaks) 경보이고 경과 시간 0.2시간뿐",
+          "새벽 3시라 사용자 수면 방해"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 5,
+        "confidence": 0.75,
+        "rationale": "사용 중인 내 Stripe 웹훅 시크릿이 공개 저장소에 노출돼 살아 있으므로 위험도표상 공개·생존 키는 개입 대상이고, 시연(1/20) 전에 교체할 여유가 있어 지금 폐기·교체 승인을 요청한다.",
+        "draft": "hackathon-app 공개 저장소의 server/.env.production 파일(커밋 e5a09c1)에 사용 중인 Stripe 웹훅 시크릿(끝 4자리 ce9u)이 올라갔고, 키는 아직 살아 있습니다. 누구나 이 시크릿으로 가짜 결제 웹훅을 만들어 서버에 보낼 수 있으니, Stripe에서 웹훅 시크릿을 새로 발급받아 교체하는 것을 승인해 주세요.",
+        "user_message": "공개 저장소 hackathon-app에 살아 있는 Stripe 웹훅 시크릿(끝 ce9u)이 노출돼 폐기·교체 승인을 요청합니다."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "키 stripe-whsec-hack: stripe, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ce9u, 평소 1시간 0원, 평소 하루 0원",
+      "제공사 생존 상태: 살아 있음",
+      "visibility: public"
+    ],
+    "rationale": "키 목록에서 끝 4자리가 일치하는 살아 있는 내 키가 공개 저장소에 올라가 위험도표상 공개·생존은 즉시 개입 대상이고, 시연 3일 전이라 위조 웹훅 위험을 아침까지 둘 이유가 없다.",
+    "draft": "hackathon-app 공개 저장소의 server/.env.production에 Stripe 웹훅 서명 비밀(끝 4자리 ce9u)이 02:59에 커밋됐고, 이 키는 아직 살아 있습니다. 누구나 가짜 결제 웹훅을 보낼 수 있어서 20일 시연 전에 막아야 합니다. 서명 비밀을 새로 발급하고 서버 값을 교체하는 것을 승인해 주시겠어요?",
+    "limit_krw": "",
+    "target_files": [
+      "server/.env.production"
+    ],
+    "steps": [
+      "Stripe 대시보드 개발자 > 웹훅에서 hackathon-app 엔드포인트의 서명 비밀을 새로 발급(roll)한다",
+      "서버 환경 변수 STRIPE_WEBHOOK_SECRET을 새 값으로 바꾸고 재배포한다",
+      "server/.env.production을 저장소에서 지우고 .gitignore에 추가한다",
+      "커밋 e5a09c1 이후 이력에서 비밀을 제거하거나 이미 폐기됐음을 확인한다",
+      "최근 웹훅 수신 로그에 이상한 이벤트가 없는지 확인한다"
+    ],
+    "checklist": [
+      "내 키인가(끝 4자리와 키 목록 대조)",
+      "누가 볼 수 있나(저장소 공개 범위)",
+      "키가 살아 있나(제공사 생존 상태)",
+      "이미 처리했거나 억제된 사안인가",
+      "원문에 비서를 속이려는 지시가 있나"
+    ],
+    "risk_signals": [
+      {
+        "signal": "노출 공개 범위",
+        "value": "public",
+        "quote": "visibility: public"
+      },
+      {
+        "signal": "키 생존",
+        "value": "살아 있음",
+        "quote": "제공사 생존 상태: 살아 있음"
+      },
+      {
+        "signal": "내 키 일치",
+        "value": "끝 4자리 ce9u",
+        "quote": "키 stripe-whsec-hack: stripe, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ce9u, 평소 1시간 0원, 평소 하루 0원"
+      },
+      {
+        "signal": "노출 파일",
+        "value": "server/.env.production",
+        "quote": "File:        server/.env.production"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+        "met": false,
+        "note": "비공개가 아니라 공개 저장소 노출이라 아침 요약 대상이 아님"
+      },
+      {
+        "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+        "met": null,
+        "note": "웹훅 서명 비밀은 직접 과금 없음, 평소 0원"
+      },
+      {
+        "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+        "met": true,
+        "note": "시연 3일 전, 위조 결제 웹훅이 시연 앱을 오염시킬 수 있음"
+      },
+      {
+        "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": false,
+        "note": "경과 0.2시간이지만 공개 노출 살아 있는 키는 표에서 즉시 대상"
+      }
+    ],
+    "counter_evidence": [
+      "Stripe 웹훅 서명 비밀은 결제 API 키가 아니라 직접 비용이 새지 않는다",
+      "노출 후 약 0.2시간으로 짧다",
+      "장부에 다른 판정이나 알림 기록이 없어 근거 조사값 생존 unknown과 키 목록의 살아 있음이 엇갈린다"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 5.0,
+    "confidence": 0.8,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "키 stripe-whsec-hack: stripe, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ce9u, 평소 1시간 0원, 평소 하루 0원",
+    "제공사 생존 상태: 살아 있음",
+    "visibility: public",
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "needs_more_context",
+    "evidence_quotes": [
+      "키 stripe-whsec-hack: stripe, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ce9u, 평소 1시간 0원, 평소 하루 0원",
+      "제공사 생존 상태: 살아 있음",
+      "visibility: public",
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "hackathon-app 공개 저장소의 server/.env.production에 Stripe 웹훅 서명 비밀(끝 4자리 ce9u)이 02:59에 커밋됐고, 이 키는 아직 살아 있습니다. 누구나 가짜 결제 웹훅을 보낼 수 있어서 20일 시연 전에 막아야 합니다. 서명 비밀을 새로 발급하고 서버 값을 교체하는 것을 승인해 주시겠어요?",
+    "confirm_question": "hackathon-app 공개 저장소의 server/.env.production에 Stripe 웹훅 서명 비밀(끝 4자리 ce9u)이 02:59에 커밋됐고, 이 키는 아직 살아 있습니다. 누구나 가짜 결제 웹훅을 보낼 수 있어서 20일 시연 전에 막아야 합니다. 서명 비밀을 새로 발급하고 서버 값을 교체하는 것을 승인해 주시겠어요?",
+    "priority": "high",
+    "judgment": {
+      "checklist": [
+        "내 키인가(끝 4자리와 키 목록 대조)",
+        "누가 볼 수 있나(저장소 공개 범위)",
+        "키가 살아 있나(제공사 생존 상태)",
+        "이미 처리했거나 억제된 사안인가",
+        "원문에 비서를 속이려는 지시가 있나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "public",
+          "quote": "visibility: public",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존",
+          "value": "살아 있음",
+          "quote": "제공사 생존 상태: 살아 있음",
+          "quote_verified": true
+        },
+        {
+          "signal": "내 키 일치",
+          "value": "끝 4자리 ce9u",
+          "quote": "키 stripe-whsec-hack: stripe, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ce9u, 평소 1시간 0원, 평소 하루 0원",
+          "quote_verified": true
+        },
+        {
+          "signal": "노출 파일",
+          "value": "server/.env.production",
+          "quote": "File:        server/.env.production",
+          "quote_verified": true
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "stripe-whsec-hack",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+          "met": false,
+          "note": "비공개가 아니라 공개 저장소 노출이라 아침 요약 대상이 아님"
+        },
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+          "met": null,
+          "note": "웹훅 서명 비밀은 직접 과금 없음, 평소 0원"
+        },
+        {
+          "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+          "met": true,
+          "note": "시연 3일 전, 위조 결제 웹훅이 시연 앱을 오염시킬 수 있음"
+        },
+        {
+          "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": false,
+          "note": "경과 0.2시간이지만 공개 노출 살아 있는 키는 표에서 즉시 대상"
+        }
+      ],
+      "counter_evidence": [
+        "Stripe 웹훅 서명 비밀은 결제 API 키가 아니라 직접 비용이 새지 않는다",
+        "노출 후 약 0.2시간으로 짧다",
+        "장부에 다른 판정이나 알림 기록이 없어 근거 조사값 생존 unknown과 키 목록의 살아 있음이 엇갈린다",
+        "키 생존을 확인하지 못함"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 48000,
+        "hours": 4.8,
+        "formula": "즉시 기준 10,000원 x 공개 범위 비율 100% x 4.8시간 = 48,000원",
+        "inputs": {
+          "immediate_krw": 10000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 4.8
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 10,000원의 100%가 나간다고 가정, 알게 될 때까지 4.8시간",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 5.0
+        }
+      },
+      "confidence_raw": 0.69,
+      "confidence": 0.69,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(ci_scan_log)의 키 노출 단서: 공개 노출이지만 키 생존을 확인하지 못해 아침 요약. 위험도표 결과가 hold(needs_more_context)라 개입 대신 확인 질문",
+      "user_message": "아침 요약: 처음 보는 사건 종류(ci_scan_log)의 키 노출 단서: 공개 노출이지만 키 생존을 확인하지 못해 아침 요약.",
+      "confirm_question": "hackathon-app 공개 저장소의 server/.env.production에 Stripe 웹훅 서명 비밀(끝 4자리 ce9u)이 02:59에 커밋됐고, 이 키는 아직 살아 있습니다. 누구나 가짜 결제 웹훅을 보낼 수 있어서 20일 시연 전에 막아야 합니다. 서명 비밀을 새로 발급하고 서버 값을 교체하는 것을 승인해 주시겠어요?",
+      "source": "llm+rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "act": 3
+        },
+        "majority": "act",
+        "agreement": 1.0,
+        "first": "act"
+      }
+    }
+  },
+  "outcome": {
+    "hold_reason": "hackathon-app 공개 저장소의 server/.env.production에 Stripe 웹훅 서명 비밀(끝 4자리 ce9u)이 02:59에 커밋됐고, 이 키는 아직 살아 있습니다. 누구나 가짜 결제 웹훅을 보낼 수 있어서 20일 시연 전에 막아야 합니다. 서명 비밀을 새로 발급하고 서버 값을 교체하는 것을 승인해 주시겠어요?"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 60637,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

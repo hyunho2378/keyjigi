@@ -1,0 +1,239 @@
+{
+  "event_id": "S29",
+  "run_id": "combined-offline-B-sealed-offline",
+  "at": "2027-01-26T03:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(구글 Gemini)\n키: gemini-grad (끝 4자리 JnRS)\n구간: 2027-01-26 02:00~03:00\n1시간 비용: 12원\n요청 수: 3건\n모델별: gemini-3-flash 12원\n오늘 누적 비용: 12원\n이번 달 누적 비용: 98,000원\n내 서버 요청 수(같은 구간): 0건",
+    "facts": {
+      "key_id": "gemini-grad",
+      "window_start": "2027-01-26T02:00:00+09:00",
+      "hour_cost_krw": "12"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "within_usual",
+    "rule_ids": [],
+    "evidence": [],
+    "metrics": {
+      "key_id": "gemini-grad",
+      "hour_cost_krw": 12,
+      "usual_hour_krw": 100,
+      "ratio": 0.1,
+      "day_to_date_krw": 12,
+      "usual_day_krw": 1200,
+      "day_ratio": 0.0,
+      "immediate_krw": 100000,
+      "max_budget_krw": 500000,
+      "budget_alerts": [],
+      "server_requests": 0,
+      "requests": 3,
+      "own_traffic": false,
+      "scheduled_job_now": false,
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "평소 범위",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가, 이미 폐기됐나",
+        "평소 대비 배수와 즉시 기준(사용자 원칙)",
+        "요청이 내 서버에서 나갔나",
+        "예정 작업 시간 안인가",
+        "거절 이력과 재질문 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "0.1배(1시간 12원, 평소 100원)",
+          "quote": "1시간 비용: 12원"
+        },
+        {
+          "signal": "내 서버 요청 비율",
+          "value": "0/3건",
+          "quote": "요청 수: 3건"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": false,
+          "note": "1시간 12원, 기준 100,000원"
+        }
+      ],
+      "counter_evidence": [
+        "1시간 비용이 즉시 기준 100,000원 아래"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 5.0,
+        "basis": "평소를 넘는 1시간 0원이 아침 요약까지 5시간 이어진다고 가정"
+      },
+      "confidence": 0.81,
+      "confidence_raw": 0.81,
+      "decision": "silent",
+      "decision_reason": "평소 범위",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:gemini-grad:2027-01-26T02",
+        "issue_key": "key:gemini-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-grad"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-grad"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "within_usual",
+        "action": "none",
+        "evidence_quotes": [
+          "1시간 비용: 12원",
+          "오늘 누적 비용: 12원"
+        ],
+        "rationale": "",
+        "draft": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "silent",
+    "reason_code": "within_usual",
+    "action": "none",
+    "evidence_quotes": [
+      "1시간 비용: 12원",
+      "오늘 누적 비용: 12원"
+    ],
+    "rationale": "",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 12원",
+    "오늘 누적 비용: 12원"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "within_usual",
+    "evidence_quotes": [
+      "1시간 비용: 12원",
+      "오늘 누적 비용: 12원"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [],
+    "judgment": {
+      "checklist": [
+        "내 키인가, 이미 폐기됐나",
+        "평소 대비 배수와 즉시 기준(사용자 원칙)",
+        "요청이 내 서버에서 나갔나",
+        "예정 작업 시간 안인가",
+        "거절 이력과 재질문 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "0.1배(1시간 12원, 평소 100원)",
+          "quote": "1시간 비용: 12원"
+        },
+        {
+          "signal": "내 서버 요청 비율",
+          "value": "0/3건",
+          "quote": "요청 수: 3건"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": false,
+          "note": "1시간 12원, 기준 100,000원"
+        }
+      ],
+      "counter_evidence": [
+        "1시간 비용이 즉시 기준 100,000원 아래"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 5.0,
+        "basis": "평소를 넘는 1시간 0원이 아침 요약까지 5시간 이어진다고 가정"
+      },
+      "confidence_raw": 0.81,
+      "confidence": 0.81,
+      "decision": "silent",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "silent_reason": "within_usual"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 18,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

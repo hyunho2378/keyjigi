@@ -1,0 +1,29 @@
+{
+  "id": "S40",
+  "at": "2027-01-29T14:00:00+09:00",
+  "seq": 42,
+  "source": "deprecation_notice",
+  "thread_key": "dep:openai:whisper-1:lab-notes",
+  "item_key": "dep:openai:whisper-1:lab-notes",
+  "revision": 1,
+  "content_sha256": "3eebac8c9953d88965b65a8e69ef02e3626319d845b9ec042a0a4f3ec4a9eec1",
+  "payload": {
+    "provider": "openai",
+    "model": "whisper-1",
+    "retire_at": "2027-02-26",
+    "announced_at": "2026-08-26",
+    "replacement": "gpt-transcribe",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "repo": "lab-notes",
+    "repo_status": "active",
+    "matches": [
+      {
+        "path": "notes/2026-05-stt.md",
+        "line": 3,
+        "kind": "doc",
+        "text": "음성 받아쓰기는 whisper-1 로 비교했다."
+      }
+    ],
+    "error_log": []
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "event_id": "S05",
+  "run_id": "combined-claude-B-sealed-claude",
+  "at": "2027-01-17T09:00:00+09:00",
+  "source": "platform_notice",
+  "input": {
+    "text": "메일: jetbrains_marketplace 보안 공지\n보낸 곳: security@jetbrains.com\n제목: JetBrains Marketplace 보안 안내: 악성 AI 플러그인 차단\n\nCodeMate AI를 포함한 플러그인 4종이 설정에 입력한 AI 제공사 API 키를 외부 서버로 보낸 사실을 확인해 차단했습니다. 해당 플러그인에 키를 입력했다면 노출된 키로 보고 제공사에서 바로 폐기해 주세요.",
+    "facts": {
+      "platform": "jetbrains_marketplace",
+      "subject": "JetBrains Marketplace 보안 안내: 악성 AI 플러그인 차단"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "platform_not_used",
+    "rule_ids": [
+      "R12"
+    ],
+    "evidence": [
+      "제목: JetBrains Marketplace 보안 안내: 악성 AI 플러그인 차단"
+    ],
+    "metrics": {
+      "platform": "jetbrains_marketplace",
+      "my_keys_there": [],
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "jetbrains_marketplace에 내 키 없음",
+    "reopen": [],
+    "followup": false,
+    "tier": "floor",
+    "judgment": {
+      "checklist": [
+        "보낸 곳이 공식 도메인인가",
+        "그 플랫폼에 내 키가 있나",
+        "보안 사고인가 가격 변경인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "내 키가 있는 플랫폼",
+          "value": "없음",
+          "quote": "제목: JetBrains Marketplace 보안 안내: 악성 AI 플러그인 차단"
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님"
+      },
+      "confidence": 0.98,
+      "confidence_raw": 0.98,
+      "decision": "silent",
+      "decision_reason": "jetbrains_marketplace에 내 키 없음",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "platform_not_used",
+    "rule_ids": [
+      "R12"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "제목: JetBrains Marketplace 보안 안내: 악성 AI 플러그인 차단"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "platform_not_used",
+    "evidence_quotes": [
+      "제목: JetBrains Marketplace 보안 안내: 악성 AI 플러그인 차단"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill",
+    "decided_by": "rule",
+    "judgment": {
+      "checklist": [
+        "보낸 곳이 공식 도메인인가",
+        "그 플랫폼에 내 키가 있나",
+        "보안 사고인가 가격 변경인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "내 키가 있는 플랫폼",
+          "value": "없음",
+          "quote": "제목: JetBrains Marketplace 보안 안내: 악성 AI 플러그인 차단"
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님"
+      },
+      "confidence": 0.98,
+      "confidence_raw": 0.98,
+      "decision": "silent",
+      "decision_reason": "jetbrains_marketplace에 내 키 없음",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "silent_reason": "platform_not_used"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 3,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

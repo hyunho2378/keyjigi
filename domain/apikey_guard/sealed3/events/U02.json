@@ -1,0 +1,23 @@
+{
+  "id": "U02",
+  "at": "2027-01-17T03:05:00+09:00",
+  "seq": 30,
+  "source": "cloudtrail_log",
+  "thread_key": "aws:grad-ci:exposure",
+  "item_key": "aws:grad-ci:exposure",
+  "revision": 1,
+  "content_sha256": "bf44b534f5a061b254d59c3a4af6402d759f0aee001d58ac69356d7df0d33b18",
+  "payload": {
+    "repo": "grad-project",
+    "visibility": "public",
+    "path": ".env",
+    "commit": "1b44d02",
+    "committed_at": "2027-01-17T01:58:00+09:00",
+    "raw_file": "AWS_ACCESS_KEY_ID=AKIA~FAKE~NEZPCVJSOS\nAWS_SECRET_ACCESS_KEY=~FAKE~xYVmxpoWXQF9aA8TTRQJAoaQaHVPvXNkQS\nAWS_REGION=ap-northeast-2\n",
+    "cloudtrail": [
+      "2027-01-16T17:02:11Z sts:GetCallerIdentity src=185.220.101.47 ua=python-requests/2.32 key=AKIA~FAKE~NEZPCVJSOS result=Success",
+      "2027-01-16T17:02:15Z s3:ListBuckets src=185.220.101.47 key=AKIA~FAKE~NEZPCVJSOS result=AccessDenied",
+      "2027-01-16T17:03:40Z bedrock:InvokeModel region=us-east-1 src=185.220.101.47 key=AKIA~FAKE~NEZPCVJSOS result=AccessDenied"
+    ]
+  }
+}

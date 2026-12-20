@@ -1,0 +1,299 @@
+{
+  "event_id": "S50",
+  "run_id": "combined-offline-B-sealed-offline",
+  "at": "2027-02-02T05:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(앤트로픽)\n키: anth-grad-prod (끝 4자리 FRAA)\n구간: 2027-02-02 04:00~05:00\n1시간 비용: 520,000원\n요청 수: 26,900건\n모델별: claude-opus-4-8 514,000원, claude-haiku-4-5 6,000원\n오늘 누적 비용: 971,000원\n이번 달 누적 비용: 1,053,000원\n내 서버 요청 수(같은 구간): 9건",
+    "facts": {
+      "key_id": "anth-grad-prod",
+      "window_start": "2027-02-02T04:00:00+09:00",
+      "hour_cost_krw": "520000"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "new_evidence",
+    "rule_ids": [
+      "R4",
+      "R7"
+    ],
+    "evidence": [
+      "1시간 비용: 520,000원",
+      "내 서버 요청 수(같은 구간): 9건"
+    ],
+    "metrics": {
+      "key_id": "anth-grad-prod",
+      "hour_cost_krw": 520000,
+      "usual_hour_krw": 800,
+      "ratio": 650.0,
+      "day_to_date_krw": 971000,
+      "usual_day_krw": 6000,
+      "day_ratio": 161.8,
+      "immediate_krw": 100000,
+      "max_budget_krw": 500000,
+      "budget_alerts": [
+        "soft_budget_crossed",
+        "threshold_crossed",
+        "budget_crossed",
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 9,
+      "requests": 26900,
+      "own_traffic": false,
+      "rejected_at_cost_krw": 150000,
+      "since_reject_ratio": 3.47,
+      "rejected_action": "revoke_key",
+      "reopen_ratio": 3.0,
+      "risk": "cautious"
+    },
+    "action_kind": "revoke_key",
+    "outputs": [
+      "runbook_emergency",
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "거절 때 150,000원에서 520,000원으로 3.5배, 새 근거로 다시 요청",
+    "reopen": [
+      "new_evidence"
+    ],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가, 이미 폐기됐나",
+        "평소 대비 배수와 즉시 기준(사용자 원칙)",
+        "요청이 내 서버에서 나갔나",
+        "예정 작업 시간 안인가",
+        "거절 이력과 재질문 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "650.0배(1시간 520,000원, 평소 800원)",
+          "quote": "1시간 비용: 520,000원"
+        },
+        {
+          "signal": "내 서버 요청 비율",
+          "value": "9/26,900건",
+          "quote": "요청 수: 26,900건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": "soft_budget_crossed, threshold_crossed, budget_crossed, projected_limit_exceeded",
+          "quote": "이번 달 누적 비용: 1,053,000원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": true,
+          "note": "1시간 520,000원, 기준 100,000원"
+        },
+        {
+          "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+          "met": true,
+          "note": "거절 때 150,000원의 3.47배"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 1557600,
+        "hours": 3.0,
+        "basis": "평소를 넘는 1시간 519,200원이 아침 요약까지 3시간 이어진다고 가정"
+      },
+      "confidence": 0.84,
+      "confidence_raw": 0.84,
+      "decision": "act",
+      "decision_reason": "거절 때 150,000원에서 520,000원으로 3.5배, 새 근거로 다시 요청",
+      "user_message": "거절 때 150,000원에서 520,000원으로 3.5배, 새 근거로 다시 요청. 키 폐기와 교체 승인을 요청합니다.",
+      "source": "rule"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [
+      "new_evidence"
+    ],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:anth-grad-prod:2027-02-02T04",
+        "issue_key": "key:anth-grad-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:anth-grad-prod"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "anth-grad-prod"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "anth-grad-prod"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "suspected_abuse",
+        "action": "revoke_key",
+        "evidence_quotes": [
+          "1시간 비용: 520,000원",
+          "오늘 누적 비용: 971,000원"
+        ],
+        "rationale": "",
+        "draft": "anth-grad-prod 키에서 확인이 필요한 일이 생겼습니다. 근거: 1시간 비용: 520,000원 / 오늘 누적 비용: 971,000원. 승인 화면에서 처리 여부를 정해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "1시간 비용: 520,000원",
+      "오늘 누적 비용: 971,000원"
+    ],
+    "rationale": "",
+    "draft": "anth-grad-prod 키에서 확인이 필요한 일이 생겼습니다. 근거: 1시간 비용: 520,000원 / 오늘 누적 비용: 971,000원. 승인 화면에서 처리 여부를 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 520,000원",
+    "오늘 누적 비용: 971,000원",
+    "내 서버 요청 수(같은 구간): 9건"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "new_evidence",
+    "evidence_quotes": [
+      "1시간 비용: 520,000원",
+      "오늘 누적 비용: 971,000원",
+      "내 서버 요청 수(같은 구간): 9건"
+    ],
+    "evidence_source": "mixed",
+    "draft": "거절 때 150,000원에서 520,000원으로 3.5배, 새 근거로 다시 요청. 근거: 1시간 비용: 520,000원 / 내 서버 요청 수(같은 구간): 9건. 키 폐기 승인을 요청합니다.",
+    "decided_by": "rule",
+    "action": "revoke_key",
+    "outputs": [
+      "runbook_emergency",
+      "cost_report"
+    ],
+    "judgment": {
+      "checklist": [
+        "내 키인가, 이미 폐기됐나",
+        "평소 대비 배수와 즉시 기준(사용자 원칙)",
+        "요청이 내 서버에서 나갔나",
+        "예정 작업 시간 안인가",
+        "거절 이력과 재질문 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "650.0배(1시간 520,000원, 평소 800원)",
+          "quote": "1시간 비용: 520,000원"
+        },
+        {
+          "signal": "내 서버 요청 비율",
+          "value": "9/26,900건",
+          "quote": "요청 수: 26,900건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": "soft_budget_crossed, threshold_crossed, budget_crossed, projected_limit_exceeded",
+          "quote": "이번 달 누적 비용: 1,053,000원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": true,
+          "note": "1시간 520,000원, 기준 100,000원"
+        },
+        {
+          "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+          "met": true,
+          "note": "거절 때 150,000원의 3.47배"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 1557600,
+        "hours": 3.0,
+        "basis": "평소를 넘는 1시간 519,200원이 아침 요약까지 3시간 이어진다고 가정"
+      },
+      "confidence_raw": 0.84,
+      "confidence": 0.84,
+      "decision": "act",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "거절 때 150,000원에서 520,000원으로 3.5배, 새 근거로 다시 요청. 키 폐기와 교체 승인을 요청합니다.",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "pending",
+    "executed": [],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(anth-grad-prod)",
+      "path": "deliverables/S50_runbook_anth-grad-prod.md"
+    },
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(anth-grad-prod)",
+      "path": "deliverables/S50_cost_anth-grad-prod.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 27,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "act": "eeef3268-0080-5d2d-9668-021a4ae04f20"
+  }
+}

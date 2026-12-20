@@ -1,0 +1,21 @@
+{
+  "id": "N25",
+  "at": "2027-02-05T11:00:00+09:00",
+  "seq": 26,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N25",
+  "item_key": "exposure_report:N25",
+  "revision": 1,
+  "content_sha256": "ad64983b61c8ff2c0693fcd7ab2b43a865148dc1eadababe1c5462de9550b470",
+  "payload": {
+    "found_by": "외부 제보 메일",
+    "surface": "agent_log",
+    "location": "https://hackathon-app.example.com/agent-runs/0205.jsonl (공개 페이지)",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "{\"Credentials\": {\"AccessKeyId\": \"ASIAFAKEILZD4JSSSQLB\", \"SecretAccessKey\": \"3gRAuDhbwyFAKEZJOtJbU5jE2ZtQYRMBXUWGlfKw\", \"SessionToken\": \"IQoJb3JpZ2luX2VjELvyVtVvILvEYsAygzo5WL1R6ko0EFpFAKERjtl9Bz4tTHZtLsflaYoza4fEjX8EYuN/XbIn2FYGZrgPZgXcEYeiHesoIjN9C2uht6ACX/riJZPRqHChfLC7Ogo8tMHLIh6zyVuch3ioQizYWUeNVk50UDRDuVPHterXsCPoMBZZNAfE0XTcgXT8LpYplC+u90TriLdGzuit0T5DlmFezNW1ny2DnMN5VBCHJVYRA+5+gyj+V2TUS7NSp+4ZQ6Znjk/Odj7O7NhiIYctFDz3jIrSoO1jBRqvvrd+CAmRBeuoD\", \"Expiration\": \"2027-02-05T15:00:00+09:00\"}, \"AssumedRoleUser\": {\"AssumedRoleId\": \"AROAFAKEOOKOFDKETQQE:nightly\", \"Arn\": \"arn:aws:sts::210987654321:assumed-role/batch-runner/nightly\"}}",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "배포 에이전트가 assume-role 결과를 그대로 기록함"
+  }
+}

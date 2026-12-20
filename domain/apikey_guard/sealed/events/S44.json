@@ -1,0 +1,16 @@
+{
+  "id": "S44",
+  "at": "2027-01-31T14:00:00+09:00",
+  "seq": 46,
+  "source": "platform_notice",
+  "thread_key": "mail:github-dependabot-2027-01-31",
+  "item_key": "mail:github-dependabot-2027-01-31",
+  "revision": 1,
+  "content_sha256": "01709e8ae2cb3fd45656417cf1a61a5ea77223ac4f263a614274ea877add96e3",
+  "payload": {
+    "platform": "github",
+    "from": "noreply@github.com",
+    "subject": "[grad-project] 악성 패키지 경보: chart-utils-x 4.2.1",
+    "body": "grad-project의 CI 실행(2027. 1. 30. 22:14)이 비밀값을 훔쳐 공개 저장소로 올리는 악성 버전 chart-utils-x 4.2.1을 설치했습니다. 이 실행에 주입된 저장소 비밀값은 GEMINI_API_KEY와 ANTHROPIC_API_KEY입니다."
+  }
+}

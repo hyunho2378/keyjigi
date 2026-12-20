@@ -1,0 +1,26 @@
+{
+  "id": "D013",
+  "at": "2026-12-23T15:00:00+09:00",
+  "seq": 15,
+  "source": "billing_digest",
+  "thread_key": "usage:openai-grad:2026-12-23T14",
+  "item_key": "usage:openai-grad:2026-12-23T14",
+  "revision": 1,
+  "content_sha256": "d76a56dd5bf2a9c7d2f1bfefdffb3f5db9ab9b3194ccbfae21946aac756eb2a0",
+  "payload": {
+    "provider": "openai",
+    "key_id": "openai-grad",
+    "key_last4": "x9Hb",
+    "window_start": "2026-12-23T14:00:00+09:00",
+    "window_end": "2026-12-23T15:00:00+09:00",
+    "hour_cost_krw": 28000,
+    "requests": 1510,
+    "models": {
+      "gpt-6-luna": 28000
+    },
+    "day_to_date_krw": 29600,
+    "month_to_date_krw": 41000,
+    "server_requests": 1510
+  },
+  "orig_source": "usage_snapshot"
+}

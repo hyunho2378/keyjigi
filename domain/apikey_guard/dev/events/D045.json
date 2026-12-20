@@ -1,0 +1,25 @@
+{
+  "id": "D045",
+  "at": "2026-12-30T10:00:00+09:00",
+  "seq": 47,
+  "source": "secret_scan",
+  "thread_key": "gh:hackathon-app:push-1",
+  "item_key": "gh:hackathon-app:push-1",
+  "revision": 1,
+  "content_sha256": "4fc3c0b711cf08f472dd558c53800e2e9391163fdc135b74775279c79107fda7",
+  "payload": {
+    "alert_number": 0,
+    "surface": "push_protection",
+    "repo": "hackathon-app",
+    "visibility": "public",
+    "path": "server/llm.ts",
+    "line": 4,
+    "commit": "(차단되어 저장 안 됨)",
+    "commit_message": "모델 호출 추가",
+    "secret_type": "openai-api-key",
+    "secret": "sk-proj-~FAKE~d8c9c4264fd95f28422668afx9Hb",
+    "validity": "active",
+    "publicly_leaked": false,
+    "push_result": "blocked"
+  }
+}

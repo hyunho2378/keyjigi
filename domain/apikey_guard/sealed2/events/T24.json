@@ -1,0 +1,19 @@
+{
+  "id": "T24",
+  "at": "2027-01-11T15:20:00+09:00",
+  "seq": 38,
+  "source": "provider_notice",
+  "thread_key": "notice:hf:spaces:secrets",
+  "item_key": "notice:hf:spaces:secrets",
+  "revision": 1,
+  "content_sha256": "a0e323345f7e88711139f1ab5862956a0ff3ac32e211e23fe871c0f5ea7069b9",
+  "payload": {
+    "from": "Hugging Face 보안팀",
+    "subject": "Spaces 비밀값 무단 접근 가능성 안내",
+    "affected": "lab-notes-demo",
+    "detail": "일부 Spaces 비밀값에 무단 접근 흔적. 해당 Space의 키와 토큰 교체 권고. 남용 증거는 아직 없음",
+    "secrets_in_space": [
+      "gemini-lab"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "S02",
+  "at": "2027-01-16T10:30:00+09:00",
+  "seq": 4,
+  "source": "exposure_report",
+  "thread_key": "exp:repo:grad-project:.mcp.json",
+  "item_key": "exp:repo:grad-project:.mcp.json",
+  "revision": 1,
+  "content_sha256": "884fe40b82a44c5e895f8b403c55910ca64a3625e77dd26cabb1c0a2b0a2d52c",
+  "payload": {
+    "found_by": "gitleaks 커밋 전 검사",
+    "surface": "mcp_config",
+    "location": "grad-project/.mcp.json 7행",
+    "visibility": "public",
+    "secret_type": "google-api-key",
+    "secret": "${GEMINI_API_KEY}",
+    "validity": "unknown",
+    "publicly_leaked": false,
+    "context": "\"env\": {\"GEMINI_API_KEY\": \"${GEMINI_API_KEY}\"} 형태로 MCP 서버 설정을 저장소에 올림"
+  }
+}

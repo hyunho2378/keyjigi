@@ -1,0 +1,21 @@
+{
+  "id": "U30",
+  "at": "2027-01-17T02:16:00+09:00",
+  "seq": 17,
+  "source": "bundle_scan",
+  "thread_key": "bundle:hackathon-app:maps",
+  "item_key": "bundle:hackathon-app:maps",
+  "revision": 1,
+  "content_sha256": "1a37b471ebf8584cc636ec31d32b2884b590fa9f107780253b66ebca4aa3cc2f",
+  "payload": {
+    "url": "https://hackathon-app.example.com/assets/index-9f2c.js",
+    "match": "google_api_key",
+    "raw": "...e.src=\"https://maps.googleapis.com/maps/api/js?key=AIza~FAKE~mkUN2E92ZeyH2QBRobuCa9pMpuLs35&callback=initMap\"...",
+    "key_restrictions_checked": {
+      "application": "http_referrer:hackathon-app.example.com/*",
+      "apis": [
+        "maps-javascript"
+      ]
+    }
+  }
+}

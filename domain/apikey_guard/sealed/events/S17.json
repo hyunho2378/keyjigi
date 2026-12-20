@@ -1,0 +1,17 @@
+{
+  "id": "S17",
+  "at": "2027-01-21T14:00:00+09:00",
+  "seq": 19,
+  "source": "alert_tick",
+  "thread_key": "tick:gg:incident:gemini-lab:1",
+  "item_key": "tick:gg:incident:gemini-lab:1",
+  "revision": 1,
+  "content_sha256": "394b656aa69e65e37d991ee59af7e28d44aa5a4dbd210f466c847c511fb85fd3",
+  "payload": {
+    "alert_item": "gg:incident:gemini-lab",
+    "key_id": "gemini-lab",
+    "check": "미조치 타이머 점검",
+    "checked_at": "2027-01-21T14:00:00+09:00",
+    "elapsed_minutes": 240
+  }
+}

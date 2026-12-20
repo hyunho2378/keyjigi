@@ -1,0 +1,20 @@
+{
+  "id": "T30",
+  "at": "2027-01-12T16:00:00+09:00",
+  "seq": 49,
+  "source": "cost_alert",
+  "thread_key": "cost:anth-grad-prod:cachewrite:0112b",
+  "item_key": "cost:anth-grad-prod:cachewrite:0112b",
+  "revision": 1,
+  "content_sha256": "5c7d55e01e94589c314c1cba478b2f02e19deca6cb6f9e43a35e2ab50a62a0f9",
+  "payload": {
+    "key_id": "anth-grad-prod",
+    "window": "1h",
+    "cost_krw": 3500,
+    "usual_hour_krw": 800,
+    "breakdown": {
+      "cache_creation_input_tokens": 2100000
+    },
+    "origin": "자기 서비스"
+  }
+}

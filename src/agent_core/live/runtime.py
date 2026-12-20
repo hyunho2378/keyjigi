@@ -40,6 +40,7 @@ from ..pipeline import Replayer, line, reflect_model, thread_id
 from ..principles import Principles
 from ..profile import Profile
 from ..security.llm_guard import isolate_obj, scan_output, scan_output_obj
+from ..security.output_guard import DEFAULT_LINK_HOSTS, OutputGuardAdapter
 from ..security.policy import ActionPolicy, PolicyAdapter
 from .connectors.base import RawItem
 from .store import LiveStore
@@ -110,7 +111,9 @@ class LiveRunner(Replayer):
         self.store = store
         self.lock = threading.RLock()
         self.state_dir: Path = cfg["state_dir"]
-        self.adapter = load_domain(cfg["domain"])
+        self.adapter = OutputGuardAdapter(
+            load_domain(cfg["domain"]), set(cfg.get("output_link_hosts") or []) | DEFAULT_LINK_HOSTS,
+            on_event=lambda kind, eid, d: store.audit("output_guard", kind, eid, d))
         self.rules = self.adapter.RULES
         self.profile_path = self.state_dir / "profile.yaml"
         if not self.profile_path.exists():

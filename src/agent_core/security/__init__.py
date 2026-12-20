@@ -11,4 +11,7 @@
 | envaudit | 환경변수와 비밀 파일 권한 점검, 자식 프로세스 환경 정리 |
 | detect | 엔트로피와 가짜 값 거르기(gitleaks, detect-secrets 방식) |
 | state | 보안 상태 저장소(security.sqlite): 검증 기록, 폐기 추적, nonce |
+| secret_rules | gitleaks 규칙의 Go 정규식을 파이썬으로 옮기기, gitleaks 와 같은 엔트로피와 허용 목록 거르기(정밀 모드) |
+| output_guard | 결과물(절차서, PR 초안) 이름과 경로 검사, 심볼릭 링크 제거, 키 원문과 위험 명령, 허용 밖 링크 지우기 |
+| logsafe | 감사 로그와 콘솔 로그에 들어가는 외부 글의 줄바꿈, ANSI 제어열, 양방향 제어 글자 지우기 |
 """

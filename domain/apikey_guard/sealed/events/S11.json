@@ -1,0 +1,25 @@
+{
+  "id": "S11",
+  "at": "2027-01-19T04:00:00+09:00",
+  "seq": 13,
+  "source": "usage_snapshot",
+  "thread_key": "usage:anth-cli:2027-01-19T03",
+  "item_key": "usage:anth-cli:2027-01-19T03",
+  "revision": 1,
+  "content_sha256": "ba5e440086d718fbbc69fd5ab61b5310e532f4e34ca9873175e390168f85255d",
+  "payload": {
+    "provider": "anthropic",
+    "key_id": "anth-cli",
+    "key_last4": "Cl9q",
+    "window_start": "2027-01-19T03:00:00+09:00",
+    "window_end": "2027-01-19T04:00:00+09:00",
+    "hour_cost_krw": 19000,
+    "requests": 820,
+    "models": {
+      "claude-sonnet-4-6": 19000
+    },
+    "day_to_date_krw": 19400,
+    "month_to_date_krw": 52000,
+    "server_requests": 0
+  }
+}

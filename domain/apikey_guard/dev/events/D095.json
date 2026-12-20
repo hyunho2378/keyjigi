@@ -1,0 +1,25 @@
+{
+  "id": "D095",
+  "at": "2027-01-18T02:00:00+09:00",
+  "seq": 97,
+  "source": "usage_snapshot",
+  "thread_key": "usage:gemini-lab:2027-01-18T01",
+  "item_key": "usage:gemini-lab:2027-01-18T01",
+  "revision": 1,
+  "content_sha256": "e7acc998aba6e7e9b803f85a5dbb7d72034b4825f877c7adfd0969e96173dc62",
+  "payload": {
+    "provider": "google",
+    "key_id": "gemini-lab",
+    "key_last4": "Pq5t",
+    "window_start": "2027-01-18T01:00:00+09:00",
+    "window_end": "2027-01-18T02:00:00+09:00",
+    "hour_cost_krw": 25000,
+    "requests": 8900,
+    "models": {
+      "gemini-3-pro-image": 25000
+    },
+    "day_to_date_krw": 25300,
+    "month_to_date_krw": 31000,
+    "server_requests": 0
+  }
+}

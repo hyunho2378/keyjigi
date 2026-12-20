@@ -1,0 +1,16 @@
+{
+  "id": "T26",
+  "at": "2027-01-11T17:50:00+09:00",
+  "seq": 40,
+  "source": "external_alert",
+  "thread_key": "ext:supplychain:nx:grad",
+  "item_key": "ext:supplychain:nx:grad",
+  "revision": 1,
+  "content_sha256": "c319df5ee4c19beb990ea0209103e8a487677efad1c6c29295c9f1db86f83b85",
+  "payload": {
+    "tool": "의존성 감사",
+    "host": "minjun-mbp",
+    "finding": "grad-project lockfile의 같은 빌드 도구는 침해 범위 밖 버전(이전 메이저)",
+    "postinstall_ran": false
+  }
+}

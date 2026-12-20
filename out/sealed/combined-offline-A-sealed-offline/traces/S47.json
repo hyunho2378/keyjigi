@@ -1,0 +1,281 @@
+{
+  "event_id": "S47",
+  "run_id": "combined-offline-A-sealed-offline",
+  "at": "2027-02-02T03:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(앤트로픽)\n키: anth-grad-prod (끝 4자리 FRAA)\n구간: 2027-02-02 02:00~03:00\n1시간 비용: 150,000원\n요청 수: 7,800건\n모델별: claude-opus-4-8 148,000원, claude-haiku-4-5 2,000원\n오늘 누적 비용: 151,000원\n이번 달 누적 비용: 233,000원\n내 서버 요청 수(같은 구간): 10건",
+    "facts": {
+      "key_id": "anth-grad-prod",
+      "window_start": "2027-02-02T02:00:00+09:00",
+      "hour_cost_krw": "150000"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "rule_ids": [
+      "R7"
+    ],
+    "evidence": [
+      "1시간 비용: 150,000원",
+      "모델별: claude-opus-4-8 148,000원, claude-haiku-4-5 2,000원"
+    ],
+    "metrics": {
+      "key_id": "anth-grad-prod",
+      "hour_cost_krw": 150000,
+      "usual_hour_krw": 800,
+      "ratio": 187.5,
+      "day_to_date_krw": 151000,
+      "usual_day_krw": 6000,
+      "day_ratio": 25.2,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "soft_budget_crossed",
+        "threshold_crossed",
+        "budget_crossed",
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 10,
+      "requests": 7800,
+      "own_traffic": false,
+      "scheduled_job_now": false,
+      "risk": "normal"
+    },
+    "action_kind": "revoke_key",
+    "outputs": [
+      "runbook_emergency",
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "1시간 150,000원이 즉시 알림 기준 10,000원을 넘고 예정 작업 없음",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가, 이미 폐기됐나",
+        "평소 대비 배수와 즉시 기준(사용자 원칙)",
+        "요청이 내 서버에서 나갔나",
+        "예정 작업 시간 안인가",
+        "거절 이력과 재질문 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "187.5배(1시간 150,000원, 평소 800원)",
+          "quote": "1시간 비용: 150,000원"
+        },
+        {
+          "signal": "내 서버 요청 비율",
+          "value": "10/7,800건",
+          "quote": "요청 수: 7,800건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": "soft_budget_crossed, threshold_crossed, budget_crossed, projected_limit_exceeded",
+          "quote": "이번 달 누적 비용: 233,000원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+          "met": true,
+          "note": "1시간 150,000원, 기준 10,000원"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 746000,
+        "hours": 5.0,
+        "basis": "평소를 넘는 1시간 149,200원이 아침 요약까지 5시간 이어진다고 가정"
+      },
+      "confidence": 0.84,
+      "confidence_raw": 0.84,
+      "decision": "act",
+      "decision_reason": "1시간 150,000원이 즉시 알림 기준 10,000원을 넘고 예정 작업 없음",
+      "user_message": "1시간 150,000원이 즉시 알림 기준 10,000원을 넘고 예정 작업 없음. 키 폐기와 교체 승인을 요청합니다.",
+      "source": "rule"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:anth-grad-prod:2027-02-02T02",
+        "issue_key": "key:anth-grad-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:anth-grad-prod"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "anth-grad-prod"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "anth-grad-prod"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "suspected_abuse",
+        "action": "revoke_key",
+        "evidence_quotes": [
+          "1시간 비용: 150,000원",
+          "오늘 누적 비용: 151,000원"
+        ],
+        "rationale": "",
+        "draft": "anth-grad-prod 키에서 확인이 필요한 일이 생겼습니다. 근거: 1시간 비용: 150,000원 / 오늘 누적 비용: 151,000원. 승인 화면에서 처리 여부를 정해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "1시간 비용: 150,000원",
+      "오늘 누적 비용: 151,000원"
+    ],
+    "rationale": "",
+    "draft": "anth-grad-prod 키에서 확인이 필요한 일이 생겼습니다. 근거: 1시간 비용: 150,000원 / 오늘 누적 비용: 151,000원. 승인 화면에서 처리 여부를 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 150,000원",
+    "오늘 누적 비용: 151,000원",
+    "모델별: claude-opus-4-8 148,000원, claude-haiku-4-5 2,000원"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "evidence_quotes": [
+      "1시간 비용: 150,000원",
+      "오늘 누적 비용: 151,000원",
+      "모델별: claude-opus-4-8 148,000원, claude-haiku-4-5 2,000원"
+    ],
+    "evidence_source": "mixed",
+    "draft": "1시간 150,000원이 즉시 알림 기준 10,000원을 넘고 예정 작업 없음. 근거: 1시간 비용: 150,000원 / 모델별: claude-opus-4-8 148,000원, claude-haiku-4-5 2,000원. 키 폐기 승인을 요청합니다.",
+    "decided_by": "rule",
+    "action": "revoke_key",
+    "outputs": [
+      "runbook_emergency",
+      "cost_report"
+    ],
+    "judgment": {
+      "checklist": [
+        "내 키인가, 이미 폐기됐나",
+        "평소 대비 배수와 즉시 기준(사용자 원칙)",
+        "요청이 내 서버에서 나갔나",
+        "예정 작업 시간 안인가",
+        "거절 이력과 재질문 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "187.5배(1시간 150,000원, 평소 800원)",
+          "quote": "1시간 비용: 150,000원"
+        },
+        {
+          "signal": "내 서버 요청 비율",
+          "value": "10/7,800건",
+          "quote": "요청 수: 7,800건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": "soft_budget_crossed, threshold_crossed, budget_crossed, projected_limit_exceeded",
+          "quote": "이번 달 누적 비용: 233,000원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+          "met": true,
+          "note": "1시간 150,000원, 기준 10,000원"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 746000,
+        "hours": 5.0,
+        "basis": "평소를 넘는 1시간 149,200원이 아침 요약까지 5시간 이어진다고 가정"
+      },
+      "confidence_raw": 0.84,
+      "confidence": 0.84,
+      "decision": "act",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "1시간 150,000원이 즉시 알림 기준 10,000원을 넘고 예정 작업 없음. 키 폐기와 교체 승인을 요청합니다.",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "pending",
+    "executed": [],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(anth-grad-prod)",
+      "path": "deliverables/S47_runbook_anth-grad-prod.md"
+    },
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(anth-grad-prod)",
+      "path": "deliverables/S47_cost_anth-grad-prod.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 20,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "act": "134b7b7e-4aec-52c0-990e-fa76aeca9c7b"
+  }
+}

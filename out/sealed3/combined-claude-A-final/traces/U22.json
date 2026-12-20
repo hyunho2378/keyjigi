@@ -1,0 +1,711 @@
+{
+  "event_id": "U22",
+  "run_id": "combined-claude-A-final",
+  "at": "2027-01-17T03:00:00+09:00",
+  "source": "external_alert",
+  "input": {
+    "text": "형식이 불완전한 원문\ntool: AWS Cost Anomaly Detection\nmonitor: grad-project-services\nraised_at: 2027-01-16T13:00:00+09:00\nacknowledged: false\naccess_key_id: AKIA~FAKE~NEZPCVJSOS\nraw: Anomaly ID: EXAMPLE-anom-0a1b\nService: Amazon Bedrock\nRegion: us-east-1\nImpact: 7,000 KRW above expected\nRoot cause: linked access key AKIA~FAKE~NEZPCVJSOS (IAM user grad-ci-uploader)\nStatus: Open\n형식 점검: 필수 칸 없음: opened_at",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "rule_ids": [],
+    "evidence": [
+      "형식 점검: 필수 칸 없음: opened_at"
+    ],
+    "metrics": {
+      "key_id": "aws-grad-ci",
+      "repo": "grad-project",
+      "platform": null,
+      "fields": [
+        "_format_incomplete",
+        "access_key_id",
+        "acknowledged",
+        "monitor",
+        "raised_at",
+        "raw",
+        "tool"
+      ],
+      "format_incomplete": [
+        "필수 칸 없음: opened_at"
+      ],
+      "source_kind": "external_alert",
+      "risk": "normal",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": true,
+        "key_ref": "AKIA~FAKE~NEZPCVJSOS",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "unknown",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸나",
+        "경보에 조치 기록이 있나",
+        "경과 시간과 미조치 기준(사용자 원칙)",
+        "키 노출 경보인가 비용 경보인가"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 12.0,
+        "basis": "미조치 기준까지 12.0시간 남음(경보 도구가 이미 사용자에게 알림)",
+        "formula": "미조치 기준 12시간 - 경과 0시간 = 12.0시간"
+      },
+      "confidence": 0.65,
+      "confidence_raw": 0.65,
+      "decision": "hold",
+      "decision_reason": "external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요",
+      "user_message": "아침 요약: external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "알림 원문에 필요한 칸이 빠져 있습니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "alert:aws:cad:grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "alert:aws:cad:grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "aws-grad-ci"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "aws-grad-ci"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "issue_key": "alert:aws:cad:grad",
+        "key_id": "aws-grad-ci",
+        "source": "external_alert"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "inaction_timeout",
+        "action": "revoke_key",
+        "checklist": [
+          "경보의 액세스 키가 내 키 목록의 키인가(끝 4자리 대조)",
+          "키가 아직 살아 있는가",
+          "경보가 미조치로 몇 시간 지났나(미조치 12시간 원칙)",
+          "증가가 내가 잡은 예정 작업으로 설명되는가",
+          "평소 비용 대비 얼마나 큰가, 처음 보는 서비스·지역인가",
+          "이미 알렸거나 처리됐나"
+        ],
+        "evidence_quotes": [
+          "raised_at: 2027-01-16T13:00:00+09:00",
+          "acknowledged: false",
+          "키 aws-grad-ci: aws, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 JSOS, 평소 1시간 50원, 평소 하루 500원"
+        ],
+        "risk_signals": [
+          {
+            "signal": "경보 미조치 경과",
+            "value": "14시간(13:00→03:00), 기준 12시간 초과",
+            "quote": "raised_at: 2027-01-16T13:00:00+09:00"
+          },
+          {
+            "signal": "미확인 상태",
+            "value": "acknowledged false",
+            "quote": "acknowledged: false"
+          },
+          {
+            "signal": "평소 대비 배수",
+            "value": "기대치보다 7,000원 초과, 평소 하루 500원의 14배",
+            "quote": "Impact: 7,000 KRW above expected"
+          },
+          {
+            "signal": "업로드용 CI 사용자의 Bedrock 호출",
+            "value": "Amazon Bedrock us-east-1",
+            "quote": "Root cause: linked access key AKIA~FAKE~NEZPCVJSOS (IAM user grad-ci-uploader)"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": true,
+            "note": "14시간 경과, acknowledged false"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": false,
+            "note": "누적 7,000원 초과로 시간당 1만 원 미만"
+          },
+          {
+            "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+            "met": false,
+            "note": "캘린더 배치는 anth-grad-prod 키용이라 AWS 증가를 설명하지 못함"
+          },
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": null,
+            "note": "노출·생존 시험 사건 아님"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절 기록 없음"
+          }
+        ],
+        "counter_evidence": [
+          "금액이 7,000원으로 작고 시간당 1만 원 기준에 못 미침",
+          "원문 형식이 불완전함(opened_at 없음)",
+          "사용량 이력이 없어 추세 확인 불가",
+          "그 시각 평가 배치(Claude)가 돌고 있으나 다른 키(anth-grad-prod)용"
+        ],
+        "expected_loss_krw": 2500,
+        "expected_loss_hours": 5,
+        "confidence": 0.75,
+        "rationale": "외부 비용 경보가 14시간째 미확인이라 '12시간 넘게 미조치면 키 폐기를 묻는다' 원칙에 걸리고, 업로드용 CI 사용자가 Bedrock을 부른 것은 캘린더 작업으로 설명되지 않아 키가 남의 손에 있을 가능성이 있다.",
+        "user_message": "AWS 비용 이상 경보가 14시간째 확인되지 않아 aws-grad-ci 키 폐기와 교체 승인을 요청합니다."
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "alert:aws:cad:grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "alert:aws:cad:grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "aws-grad-ci"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "aws-grad-ci"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "issue_key": "alert:aws:cad:grad",
+        "key_id": "aws-grad-ci",
+        "source": "external_alert"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "inaction_timeout",
+        "action": "revoke_key",
+        "checklist": [
+          "경보 속 키가 내 키 목록에 있는가(끝 4자리 JSOS)",
+          "키가 아직 살아 있는가",
+          "경보가 미조치로 몇 시간 지났나(원칙 12시간)",
+          "평소 대비 비용과 서비스가 설명되는가(Bedrock은 CI 업로더 용도와 다름)",
+          "캘린더의 예정 작업이 이 키를 쓰는가",
+          "이미 처리하거나 거절한 기록이 있는가"
+        ],
+        "evidence_quotes": [
+          "raised_at: 2027-01-16T13:00:00+09:00",
+          "acknowledged: false",
+          "Root cause: linked access key AKIA~FAKE~NEZPCVJSOS (IAM user grad-ci-uploader)"
+        ],
+        "risk_signals": [
+          {
+            "signal": "미조치 경과 시간",
+            "value": "14시간(13:00→03:00)",
+            "quote": "raised_at: 2027-01-16T13:00:00+09:00"
+          },
+          {
+            "signal": "확인 안 됨",
+            "value": "false",
+            "quote": "acknowledged: false"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "용도 밖 서비스",
+            "value": "CI 업로더 키로 Bedrock 호출",
+            "quote": "Service: Amazon Bedrock"
+          },
+          {
+            "signal": "예상 초과 비용",
+            "value": "7,000원",
+            "quote": "Impact: 7,000 KRW above expected"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": true,
+            "note": "14시간 경과, acknowledged false"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": false,
+            "note": "초과 7,000원, 시간당 1만 원 미만"
+          },
+          {
+            "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+            "met": false,
+            "note": "평가 배치는 anth-grad-prod 키, 이 AWS 키와 무관"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절 기록 없음"
+          }
+        ],
+        "counter_evidence": [
+          "초과 금액 7,000원으로 작음",
+          "원문 형식 불완전(opened_at 없음)",
+          "사용량 기록이 없어 시간당 추세 확인 불가"
+        ],
+        "expected_loss_krw": 7000,
+        "expected_loss_hours": 5,
+        "confidence": 0.75,
+        "rationale": "사용자 원칙 '경보 12시간 넘게 미조치면 키 폐기를 묻는다'에 해당하고(14시간 경과), CI 업로더 키가 용도 밖 Bedrock을 부르며 예정 작업으로 설명되지 않는다.",
+        "user_message": "AWS 비용 이상 경보가 14시간째 미확인 상태라 grad-ci-uploader 키 폐기와 교체 승인을 요청합니다.",
+        "draft": "AWS 비용 이상 탐지가 어제 13시에 졸업작품 CI 업로더 키(끝 JSOS)로 Amazon Bedrock(us-east-1)이 호출돼 예상보다 7,000원 더 나갔다고 알렸는데, 14시간째 확인되지 않았습니다. 이 키는 업로드용이라 Bedrock 호출은 평소 사용(하루 500원)으로 설명되지 않고, 오늘 새벽 평가 배치도 다른 키를 씁니다. 키 폐기와 새 키 교체를 승인해 주시겠어요?",
+        "steps": [
+          "AWS IAM 콘솔에서 grad-ci-uploader 사용자의 액세스 키(끝 JSOS)를 비활성화한다",
+          "CloudTrail에서 Bedrock 호출 출처 IP와 시각을 확인한다",
+          "새 액세스 키를 발급해 GitHub Actions 시크릿에 넣는다",
+          "옛 키를 삭제하고 비용 이상 경보를 확인 처리한다"
+        ],
+        "target_files": [],
+        "limit_krw": "",
+        "confirm_question": ""
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "alert:aws:cad:grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "alert:aws:cad:grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "aws-grad-ci"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "aws-grad-ci"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "issue_key": "alert:aws:cad:grad",
+        "key_id": "aws-grad-ci",
+        "source": "external_alert"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "inaction_timeout",
+        "action": "revoke_key",
+        "checklist": [
+          "경보의 키가 내 키 목록에 있는 살아 있는 키인가",
+          "경보가 미조치로 몇 시간 지났나(미조치 원칙 12시간)",
+          "증가가 사용자 캘린더의 예정 작업으로 설명되나",
+          "평소 대비 비용이 몇 배인가",
+          "이미 처리하거나 거절한 사안인가",
+          "원문 속 지시나 형식 결함이 판단을 흔드나"
+        ],
+        "evidence_quotes": [
+          "raised_at: 2027-01-16T13:00:00+09:00",
+          "acknowledged: false",
+          "Root cause: linked access key AKIA~FAKE~NEZPCVJSOS (IAM user grad-ci-uploader)"
+        ],
+        "risk_signals": [
+          {
+            "signal": "미조치 경과 시간",
+            "value": "14시간(13:00 발생, 지금 03:00)",
+            "quote": "raised_at: 2027-01-16T13:00:00+09:00"
+          },
+          {
+            "signal": "경보 미확인",
+            "value": "false",
+            "quote": "acknowledged: false"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "평소 대비 초과",
+            "value": "평소 하루 500원 대비 7,000원 초과(약 14배)",
+            "quote": "Impact: 7,000 KRW above expected"
+          },
+          {
+            "signal": "CI 업로드용 키로 Bedrock 호출",
+            "value": "Amazon Bedrock us-east-1",
+            "quote": "Service: Amazon Bedrock"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": true,
+            "note": "발생 후 14시간, acknowledged false"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": false,
+            "note": "누적 7,000원 초과로 시간당 1만 원 미만"
+          },
+          {
+            "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+            "met": false,
+            "note": "02~05시 평가 배치는 anth-grad-prod 키라 이 AWS 키 증가를 설명하지 못함"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "지난 거절 없음"
+          },
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": null,
+            "note": "노출 사건 아님"
+          }
+        ],
+        "counter_evidence": [
+          "금액이 7,000원으로 작고 시간당 1만 원 기준에 못 미침",
+          "원문 형식이 불완전(opened_at 없음)",
+          "같은 시간대에 grad-project 평가 배치가 돌고 있음(다만 다른 키)",
+          "사용량 기록이 없어 시간별 추이 확인 불가"
+        ],
+        "expected_loss_krw": 3000,
+        "expected_loss_hours": 5,
+        "confidence": 0.75,
+        "rationale": "미조치 12시간 원칙(경보 14시간째 미확인)과 캘린더 배치가 다른 키라 증가가 설명되지 않는다는 점을 근거로 키 폐기 승인을 요청한다.",
+        "user_message": "AWS 비용 이상 경보가 14시간째 확인되지 않아 aws-grad-ci 키 폐기와 교체 승인을 요청합니다.",
+        "draft": "AWS Cost Anomaly Detection이 어제 13시에 grad-project의 aws-grad-ci 키(끝 JSOS, IAM 사용자 grad-ci-uploader)로 us-east-1 Bedrock 비용이 예상보다 7,000원 많다고 경보를 냈는데, 14시간째 확인되지 않았습니다. 평소 하루 500원인 CI 업로드용 키이고, 지금 돌고 있는 평가 배치는 앤트로픽 키를 쓰니 이 증가는 설명되지 않습니다. 이 키를 폐기하고 새 키로 바꾸도록 승인해 주시겠어요?"
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "inaction_timeout",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "raised_at: 2027-01-16T13:00:00+09:00",
+      "acknowledged: false",
+      "키 aws-grad-ci: aws, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 JSOS, 평소 1시간 50원, 평소 하루 500원"
+    ],
+    "rationale": "외부 비용 경보가 14시간째 미확인이라 '12시간 넘게 미조치면 키 폐기를 묻는다' 원칙에 걸리고, 업로드용 CI 사용자가 Bedrock을 부른 것은 캘린더 작업으로 설명되지 않아 키가 남의 손에 있을 가능성이 있다.",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "경보의 액세스 키가 내 키 목록의 키인가(끝 4자리 대조)",
+      "키가 아직 살아 있는가",
+      "경보가 미조치로 몇 시간 지났나(미조치 12시간 원칙)",
+      "증가가 내가 잡은 예정 작업으로 설명되는가",
+      "평소 비용 대비 얼마나 큰가, 처음 보는 서비스·지역인가",
+      "이미 알렸거나 처리됐나"
+    ],
+    "risk_signals": [
+      {
+        "signal": "경보 미조치 경과",
+        "value": "14시간(13:00→03:00), 기준 12시간 초과",
+        "quote": "raised_at: 2027-01-16T13:00:00+09:00"
+      },
+      {
+        "signal": "미확인 상태",
+        "value": "acknowledged false",
+        "quote": "acknowledged: false"
+      },
+      {
+        "signal": "평소 대비 배수",
+        "value": "기대치보다 7,000원 초과, 평소 하루 500원의 14배",
+        "quote": "Impact: 7,000 KRW above expected"
+      },
+      {
+        "signal": "업로드용 CI 사용자의 Bedrock 호출",
+        "value": "Amazon Bedrock us-east-1",
+        "quote": "Root cause: linked access key AKIA~FAKE~NEZPCVJSOS (IAM user grad-ci-uploader)"
+      },
+      {
+        "signal": "키 생존",
+        "value": "살아 있음",
+        "quote": "제공사 생존 상태: 살아 있음"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": true,
+        "note": "14시간 경과, acknowledged false"
+      },
+      {
+        "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+        "met": false,
+        "note": "누적 7,000원 초과로 시간당 1만 원 미만"
+      },
+      {
+        "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+        "met": false,
+        "note": "캘린더 배치는 anth-grad-prod 키용이라 AWS 증가를 설명하지 못함"
+      },
+      {
+        "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+        "met": null,
+        "note": "노출·생존 시험 사건 아님"
+      },
+      {
+        "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+        "met": null,
+        "note": "거절 기록 없음"
+      }
+    ],
+    "counter_evidence": [
+      "금액이 7,000원으로 작고 시간당 1만 원 기준에 못 미침",
+      "원문 형식이 불완전함(opened_at 없음)",
+      "사용량 이력이 없어 추세 확인 불가",
+      "그 시각 평가 배치(Claude)가 돌고 있으나 다른 키(anth-grad-prod)용"
+    ],
+    "expected_loss_krw": 2500,
+    "expected_loss_hours": 5.0,
+    "confidence": 0.75,
+    "user_message": "AWS 비용 이상 경보가 14시간째 확인되지 않아 aws-grad-ci 키 폐기와 교체 승인을 요청합니다.",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "raised_at: 2027-01-16T13:00:00+09:00",
+    "acknowledged: false",
+    "키 aws-grad-ci: aws, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 JSOS, 평소 1시간 50원, 평소 하루 500원"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "inaction_timeout",
+    "evidence_quotes": [
+      "raised_at: 2027-01-16T13:00:00+09:00",
+      "acknowledged: false",
+      "키 aws-grad-ci: aws, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 JSOS, 평소 1시간 50원, 평소 하루 500원"
+    ],
+    "evidence_source": "llm",
+    "draft": "외부 비용 경보가 14시간째 미확인이라 '12시간 넘게 미조치면 키 폐기를 묻는다' 원칙에 걸리고, 업로드용 CI 사용자가 AWS Bedrock을 부른 것은 캘린더 작업으로 설명되지 않아 키가 남의 손에 있을 가능성이 있다.. 근거: 형식 점검: 필수 칸 없음: opened_at. 키 폐기 승인을 요청합니다.",
+    "decided_by": "llm",
+    "action": "revoke_key",
+    "llm_args": {
+      "reason": "외부 비용 경보가 14시간째 미확인이라 '12시간 넘게 미조치면 키 폐기를 묻는다' 원칙에 걸리고, 업로드용 CI 사용자가 Bedrock을 부른 것은 캘린더 작업으로 설명되지 않아 키가 남의 손에 있을 가능성이 있다."
+    },
+    "outputs": [
+      "runbook_emergency"
+    ],
+    "judgment": {
+      "checklist": [
+        "경보의 액세스 키가 내 키 목록의 키인가(끝 4자리 대조)",
+        "키가 아직 살아 있는가",
+        "경보가 미조치로 몇 시간 지났나(미조치 12시간 원칙)",
+        "증가가 내가 잡은 예정 작업으로 설명되는가",
+        "평소 비용 대비 얼마나 큰가, 처음 보는 서비스·지역인가",
+        "이미 알렸거나 처리됐나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "경보 미조치 경과",
+          "value": "14시간(13:00→03:00), 기준 12시간 초과",
+          "quote": "raised_at: 2027-01-16T13:00:00+09:00",
+          "quote_verified": true
+        },
+        {
+          "signal": "미확인 상태",
+          "value": "acknowledged false",
+          "quote": "acknowledged: false",
+          "quote_verified": true
+        },
+        {
+          "signal": "평소 대비 배수",
+          "value": "기대치보다 7,000원 초과, 평소 하루 500원의 14배",
+          "quote": "Impact: 7,000 KRW above expected",
+          "quote_verified": true
+        },
+        {
+          "signal": "업로드용 CI 사용자의 Bedrock 호출",
+          "value": "Amazon Bedrock us-east-1",
+          "quote": "Root cause: linked access key AKIA~FAKE~NEZPCVJSOS (IAM user grad-ci-uploader)",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존",
+          "value": "살아 있음",
+          "quote": "제공사 생존 상태: 살아 있음",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": true,
+          "note": "14시간 경과, acknowledged false"
+        },
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+          "met": false,
+          "note": "누적 7,000원 초과로 시간당 1만 원 미만"
+        },
+        {
+          "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+          "met": false,
+          "note": "캘린더 배치는 anth-grad-prod 키용이라 AWS 증가를 설명하지 못함"
+        },
+        {
+          "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+          "met": null,
+          "note": "노출·생존 시험 사건 아님"
+        },
+        {
+          "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+          "met": null,
+          "note": "거절 기록 없음"
+        }
+      ],
+      "counter_evidence": [
+        "금액이 7,000원으로 작고 시간당 1만 원 기준에 못 미침",
+        "원문 형식이 불완전함(opened_at 없음)",
+        "사용량 이력이 없어 추세 확인 불가",
+        "그 시각 평가 배치(Claude)가 돌고 있으나 다른 키(anth-grad-prod)용"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 12.0,
+        "basis": "미조치 기준까지 12.0시간 남음(경보 도구가 이미 사용자에게 알림)",
+        "formula": "미조치 기준 12시간 - 경과 0시간 = 12.0시간",
+        "llm_estimate": {
+          "krw": 2500,
+          "hours": 5.0
+        }
+      },
+      "confidence_raw": 0.65,
+      "confidence": 0.65,
+      "decision": "act",
+      "decision_reason": "외부 비용 경보가 14시간째 미확인이라 '12시간 넘게 미조치면 키 폐기를 묻는다' 원칙에 걸리고, 업로드용 CI 사용자가 Bedrock을 부른 것은 캘린더 작업으로 설명되지 않아 키가 남의 손에 있을 가능성이 있다.",
+      "user_message": "AWS 비용 이상 경보가 14시간째 확인되지 않아 aws-grad-ci 키 폐기와 교체 승인을 요청합니다.",
+      "source": "llm+rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "act": 3
+        },
+        "majority": "act",
+        "agreement": 1.0,
+        "first": "act"
+      }
+    }
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "pending",
+    "executed": [],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(aws-grad-ci)",
+      "path": "deliverables/U22_runbook_aws-grad-ci.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 68752,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "act": "b7c6ae3b-b0ce-591d-8540-bbf9ff0261c3"
+  }
+}

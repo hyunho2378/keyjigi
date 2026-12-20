@@ -1,0 +1,18 @@
+{
+  "id": "U38",
+  "at": "2027-01-17T06:30:00+09:00",
+  "seq": 63,
+  "source": "vendor_notice",
+  "thread_key": "vendor:notesync:oauth",
+  "item_key": "vendor:notesync:oauth",
+  "revision": 1,
+  "content_sha256": "dedfb3dcaa21baedac1a3b9c168ee26706a5cde4c655f3f33e9cd52a6265919b",
+  "payload": {
+    "from": "trust@notesync.example",
+    "subject": "[EXAMPLE] Incident: OAuth tokens for Google Workspace integrations",
+    "body": "A threat actor obtained OAuth refresh tokens issued to the NoteSync integration.\nAffected: workspaces that connected NoteSync before 2027-01-12.\nWorkspace administrators should revoke the NoteSync grant and review Drive/Gmail access logs.",
+    "workspace": "lab.example.ac.kr",
+    "your_role": "member",
+    "admin": "지도교수(워크스페이스 관리자)"
+  }
+}

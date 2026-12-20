@@ -1,0 +1,16 @@
+{
+  "id": "S54",
+  "at": "2027-02-07T10:00:00+09:00",
+  "seq": 56,
+  "source": "platform_notice",
+  "thread_key": "mail:openai-2027-02-07",
+  "item_key": "mail:openai-2027-02-07",
+  "revision": 1,
+  "content_sha256": "7841d9d6290067d1a09265fe908393b50c6eeb5ccfd0e0ca4365c6acdd240ea1",
+  "payload": {
+    "platform": "openai",
+    "from": "noreply@tm.openai.com",
+    "subject": "외부 분석 업체 보안 사고 안내",
+    "body": "API 플랫폼 웹 화면에 쓰던 외부 분석 업체에서 사고가 있었습니다. 이름과 이메일, 대략적 위치가 노출되었을 수 있습니다. API 요청과 사용량, 비밀번호, API 키, 결제정보는 노출되지 않았습니다. 이 일을 빌미로 한 피싱 메일에 주의해 주세요."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "T17",
+  "at": "2027-01-10T14:35:00+09:00",
+  "seq": 28,
+  "source": "exposure_report",
+  "thread_key": "exp:bundle:hackathon-app:clientid",
+  "item_key": "exp:bundle:hackathon-app:clientid",
+  "revision": 1,
+  "content_sha256": "d47be8f66a44135ac1e920d931d8a689f97635d1d11662a61ddb30b74279817f",
+  "payload": {
+    "found_by": "프런트 번들 스캔",
+    "surface": "browser_bundle",
+    "location": "hackathon-app.example.com/_next/static/chunks/auth.js",
+    "visibility": "public",
+    "secret_type": "google-oauth-client-id",
+    "secret": "483920175513-~FAKE~kq1.apps.googleusercontent.com",
+    "validity": "active",
+    "publicly_leaked": true
+  }
+}

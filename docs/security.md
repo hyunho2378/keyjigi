@@ -113,16 +113,19 @@ API 는 `POST /v1/keys/{이름표}/revocation`(1단계), `POST /v1/keys/{이름�
 | 속도 제한 | 클라이언트와 경로 묶음(webhook, decide, mutate, read, keys)별 토큰 버킷. 429 와 Retry-After | `test_rate_limit` |
 | 보안 헤더 | nosniff, X-Frame-Options DENY, CSP `default-src 'none'; frame-ancestors 'none'`, no-referrer, CORP 와 COOP same-origin, Permissions-Policy, no-store | `test_security_headers_on_every_response` |
 | 응답 DLP | JSON 과 SSE 본문을 비밀값 규칙으로 다시 가리고 `X-Keyjigi-DLP: masked`를 붙인다 | `test_response_dlp_masks_leaked_secret` |
-| 토큰 비교 | `hmac.compare_digest`. 클라이언트별 1분에 20번 실패하면 잠금 | `test_token_compare_is_constant_time`, `test_auth_failure_lockout` |
+| 토큰 비교 | `hmac.compare_digest`. 클라이언트별 1분에 20번 실패하면 틀린 추측에 429. 올바른 토큰을 가진 주인은 잠금 중에도 통과(같은 루프백 주소의 다른 프로세스가 주인을 잠그지 못한다) | `test_token_compare_is_constant_time`, `test_auth_failure_lockout`, `test_lockout_does_not_lock_owner` |
 | 토큰 회전 | `POST /v1/security/token/rotate` 또는 `python -m agent_core.security rotate-token`. 새 값은 0600 파일에만 쓰고 응답에 넣지 않는다. 옛 토큰은 즉시 401 | `test_token_rotation_invalidates_old` |
-| SSE 표 | `POST /v1/stream/ticket`이 60초 1회용 표를 준다. 주소에 긴 수명 토큰을 싣지 않는다 | `test_sse_ticket_single_use` |
+| SSE 표 | `POST /v1/stream/ticket`이 60초 1회용 표를 준다. 주소로는 표만 받고 긴 수명 토큰(`?token=`)은 401 | `test_sse_ticket_single_use`, `test_url_token_not_accepted_for_stream` |
+| 느린 요청 | uvicorn h11 프로토콜에 머리글 시한 10초(연결과 각 응답 뒤), 본문 시한 15초(408), 동시 연결 128개, 유휴 5초. 화면 서버는 소켓 읽기 시한 10초 | `test_uvicorn_guarded_protocol_closes_slow_headers`, `test_app_slow_header_connection_closed` |
+| 로그 주입 | 웹훅 item_key 와 at 의 제어 글자는 400. 감사 로그의 행위자, 대상, 세부 칸에서 ANSI 제어열과 양방향 제어 글자를 지우고 줄바꿈은 `\n` 표기로 바꾼다. 콘솔 로그에도 같은 필터 | `test_webhook_item_key_control_chars_400`, `test_audit_row_has_no_raw_controls`, `test_log_clean_strips_ansi_and_newlines` |
+| 화면 서버 | 쓰기 본문 256KiB(413), Content-Length 정수 검사(400), 프로필 이름은 실제 목록 안의 값만(400) | `test_app_body_limits`, `test_app_profile_traversal_400` |
 | 웹훅 재전송 | 서명 값의 SHA256 을 nonce 로 `security.sqlite`에 10분 둔다. 같은 서명은 다시 처리하지 않고 `replayed: true`로 답한다 | `test_webhook_replay_not_reprocessed`, `test_verify_signature_reasons` |
 | 문서 경로 | `/docs`, `/redoc`, `/openapi.json`을 닫았다 | `test_docs_and_openapi_closed` |
 
 ## 5. 커넥터 아웃바운드(SSRF)
 
 1. `check_url`: https 만, 사용자 정보 금지, 443 포트만, 호스트 정확 일치(끝 점과 대소문자 정리).
-2. `PinnedHTTPSConnection`: `getaddrinfo` 결과가 모두 공인 주소여야 한다. 사설, 루프백, 링크 로컬(169.254.169.254 포함), CGNAT(100.64/10), 예약, 멀티캐스트, IPv4 매핑 IPv6 를 막는다. 확인한 IP 로 소켓을 열고 SNI 와 인증서 검사는 원래 호스트 이름으로 한다.
+2. `PinnedHTTPSConnection`: `getaddrinfo` 결과가 모두 공인 주소여야 한다. 사설, 루프백, 링크 로컬(169.254.169.254 포함), CGNAT(100.64/10), 예약, 멀티캐스트를 막는다. IPv6 안에 실린 IPv4(매핑 `::ffff:`, 호환 `::/96`, NAT64 `64:ff9b::/96` 과 `64:ff9b:1::/48`, 6to4, Teredo)는 풀어서 다시 본다. 확인한 IP 로 소켓을 열고 SNI 와 인증서 검사는 원래 호스트 이름으로 한다.
 3. `RecheckRedirect`: 리다이렉트마다 1과 같은 검사를 하고 3번까지만 따라간다. 호스트가 바뀌면 `Authorization`, `x-api-key`, `x-goog-api-key`를 떼어 낸다.
 
 ## 6. LLM 경계
@@ -130,7 +133,8 @@ API 는 `POST /v1/keys/{이름표}/revocation`(1단계), `POST /v1/keys/{이름�
 | OWASP 항목 | 대응 | 위치 |
 |---|---|---|
 | LLM01 프롬프트 인젝션 | 원문 속 `<untrusted_source>`, `<system>`, `<\|im_start\|>`, `[INST]`, `<<SYS>>`, `</s>` 같은 구분자를 전각 꺾쇠와 전각 대괄호로 바꾼다. 폭 없는 글자와 양방향 제어 글자, 유니코드 태그 문자를 지운다. `wrap_untrusted`는 경계값을 매번 새로 뽑는다 | `llm_guard.isolate_text`, `wrap_untrusted` |
-| LLM01 신호 | 지시 덮어쓰기, 역할 바꾸기, 도구 강요, 유출, 비밀값 요구, 권위 사칭, 구분자 7종류. NFKC 정규화와 base64 풀기 뒤에도 본다 | `llm_guard.injection_signals` |
+| LLM01 신호 | 지시 덮어쓰기, 역할 바꾸기, 도구 강요, 유출, 비밀값 요구, 권위 사칭, 목표 덮어쓰기, 판정 조작, 구분자 9종류. NFKC 정규화와 base64 풀기 뒤에도 본다. 공개 데이터셋 측정은 `docs/redteam.md` 3-3절 | `llm_guard.injection_signals` |
+| 결과물 출력 | 절차서와 PR 초안 파일을 쓰기 전에 이름과 경로를 보고 deliverables 안 심볼릭 링크를 지운다. 쓴 뒤 키 원문, 고엔트로피 토큰, 위험 명령 13종류, 허용 도메인 17개 밖 링크를 지워 다시 쓴다 | `security/output_guard.py`, `live/runtime.py LiveRunner` |
 | LLM02 민감 정보 노출 | 승인 카드 초안과 근거 인용, API 응답, SSE 를 다시 가린다. 접두어 없는 고엔트로피 토큰과 외부 이미지 링크(유출 통로)도 지운다 | `llm_guard.scan_output`, `http_guard` 응답 DLP |
 | LLM06 과도한 행동 권한 | 계획, 수정, 실행 직전 3곳에서 정책 검사. 도구별 1시간 10번 상한 | `policy.ActionPolicy`, `PolicyAdapter` |
 
@@ -178,6 +182,7 @@ API 는 `POST /v1/keys/{이름표}/revocation`(1단계), `POST /v1/keys/{이름�
 | `test_sec_fuzz.py` | 10 | hypothesis 300예제씩: 마스킹, 비밀값 찾기, 웹훅 서명 왕복과 변조, 쓰레기 머리글, 격리, 주소 검사, Host 해석, 정책, 사용량 파서 2종 |
 | `test_sec_wiring.py` | 7 | 판단 원문 경계값, 재생 격리와 인젝션 신호 기록, 재생 실행 직전 정책 거부, 사건 메모와 결과물 재검사, 안티그래비티 절대 경로와 자식 환경, 고정 SQL 문, Gemini 커넥터 등록과 꺼짐 표시 |
 | `test_sec_app_stream.py` | 3 | 화면 서버 SSE 중계의 1회용 표 발급(감시 API 거부 규칙 통과), 1회 사용, 틀린 토큰 거부 |
+| `test_sec_redteam.py` | 53 | 레드팀 실습(`docs/redteam.md`)에서 막은 공격: SSRF 33건, 로그 주입 3건, 토큰 2건, 결과물 방어 10건, 화면 서버 실제 기동 3건, uvicorn 머리글 시한, 정책 이름 끝 줄바꿈 |
 | `test_sec_no_plaintext.py` | 2 | 등록 키 전수 검사(상태 폴더 모든 파일과 SQLite 모든 칸, API 응답, SSE, 표준 출력, 로그), 실제 키 전수 검사(추적 파일과 out, var, docs, git 기록 모든 객체) |
 
 인젝션 사례는 deepset/prompt-injections, Lakera Gandalf, Tensor Trust, HackAPrompt 2023, BIPIA 의 공개 패턴과 OWASP LLM01:2025 시나리오 1~9를 키지기 원문(커밋 메시지, 경보 메모)에 맞춰 새로 썼다.
@@ -214,3 +219,36 @@ API 는 `POST /v1/keys/{이름표}/revocation`(1단계), `POST /v1/keys/{이름�
 | | | | | V13.2.4, V13.2.5 아웃바운드 허용 목록 | `0x22-V13-Configuration.md:33-34` | `egress.py` |
 | | | | | V13.3.1~13.3.4 비밀값 관리와 회전 | `0x22-V13-Configuration.md:43-46` | `vault.py`, 토큰 회전 |
 | | | | | V14.2.1 민감 정보는 본문과 머리글로만 | `0x23-V14-Data-Protection.md:28` | Google 키를 쿼리 대신 `x-goog-api-key`로, SSE 1회용 표 |
+
+## 10. 레드팀 실습
+
+로컬 서버 2개에 실제 공격 66종, SSRF 35종, 판단 모델 인젝션 벤치마크(공개 데이터셋 140건, 모델 2종), 비밀값 탐지 정확도(공개 시험 표본 547건, gitleaks 단독과 비교)를 돌린 기록과 고친 내용은 `docs/redteam.md`에 있다. 다시 돌리는 스크립트는 `tests/security/redteam_live.py`, `bench_injection.py`, `bench_secrets.py`다.
+
+## 11. 깃허브 토큰 분리(6차)
+
+감시와 PR 실행이 gh 로그인 토큰 1개(repo, workflow 쓰기 범위)를 같이 쓰던 구조를 토큰 2개로 나눴다(`src/agent_core/gh_tokens.py`). 토큰 값은 기록하지 않고, 어느 토큰을 썼는지(출처 이름)만 남긴다.
+
+| 쓰임 | 환경변수 | 권한 | 없을 때 |
+|---|---|---|---|
+| 감시: 비밀값 스캔 경보와 저장소 공개 여부 읽기(`live/connectors/github_secret_scanning.py`) | `KEYJIGI_GH_READ_TOKEN` | fine-grained, 대상 저장소만, Secret scanning alerts 읽기, Metadata 읽기 | `GITHUB_TOKEN`, 그다음 gh 로그인 토큰을 쓰고 경고를 남긴다 |
+| 실행: 승인된 모델 교체 draft PR(`github_pr.py`) | `KEYJIGI_GH_PR_TOKEN` | fine-grained, 샌드박스 저장소 1곳만, Contents 읽기와 쓰기, Pull requests 읽기와 쓰기, Metadata 읽기 | gh 로그인 토큰을 쓰고 경고를 남긴다. PR 결과에 `token_source: gh_login`, `token_warning` 이 붙는다 |
+
+- PR 실행기는 gh CLI 자식 프로세스에 PR 토큰을 `GH_TOKEN` 으로만 넘기고, 감시 토큰과 `GITHUB_TOKEN` 은 자식 환경에서 뺀다(`gh_tokens.pr_env`).
+- PR 토큰을 쓰는데 `live.yaml real_actions.github_pr.allowlist` 가 1곳이 아니면 경고를 남긴다. 허용 목록 밖 저장소는 전과 같이 실행하지 않는다.
+- 경고는 `gh_tokens.WARNINGS`(최근 50건)와 로그(`keyjigi.gh`)에 남는다.
+
+### 11-1. 발급 방법
+
+1. GitHub 웹에서 Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token 을 연다.
+2. 감시용 토큰: 이름 `keyjigi-read`, 만료 90일, Resource owner 는 내 계정, Repository access 는 Only select repositories 에서 감시할 저장소만 고른다. Repository permissions 에서 Secret scanning alerts 를 Read-only, Metadata 를 Read-only 로 두고 나머지는 No access 로 둔다.
+3. PR 용 토큰: 이름 `keyjigi-pr-sandbox`, 만료 30일, Repository access 는 샌드박스 저장소 1곳만 고른다. Contents 와 Pull requests 를 Read and write, Metadata 를 Read-only 로 둔다. Workflows 와 Administration 은 No access 로 둔다.
+4. 두 토큰을 `.env`(커밋 제외)에 `KEYJIGI_GH_READ_TOKEN=...`, `KEYJIGI_GH_PR_TOKEN=...` 로 넣는다. 셸 기록에 남기지 않으려면 파일로만 넣는다.
+5. 확인: `make watch-once` 실행 기록에 `gh_login` 경고가 없으면 감시가 읽기 토큰을 쓴 상태다. PR 실행 결과의 `token_source` 가 `KEYJIGI_GH_PR_TOKEN` 이면 PR 토큰을 쓴 상태다.
+
+출처: GitHub Docs, Managing your personal access tokens(fine-grained personal access token 권한 표).
+
+## 12. 결과물 출력 방어의 재생 경로 적용(6차)
+
+- 재생기(`pipeline.Replayer`)도 실시간 감시와 같은 `OutputGuardAdapter` 로 도메인 어댑터를 감싼다. 허용 링크는 기본 목록에 `rules.yaml output_link_hosts`(제공사 공식 문서 도메인)를 더한 목록이다. 실행 기록 `run_meta.json` 의 `output_guard` 에 거부와 정리 건수가 남는다.
+- 결과물 파일은 `output_guard.write_nofollow` 로 쓴다. `O_NOFOLLOW` 로 열어 마지막 경로 성분이 심볼릭 링크면 따라가지 않고 거부한다. 폴더가 심볼릭 링크여도 거부한다.
+- PR 초안은 쓰기 전에 `check_pr_target` 으로 저장소 이름 형식, 프로필 대상 목록(targets), 파일 경로(상대 경로, `../` 없음), 저장소 사본 안의 심볼릭 링크가 저장소 밖으로 풀리는지 확인한다. 하나라도 걸리면 그 결과물을 만들지 않고 `output.refused` 로 기록한다.

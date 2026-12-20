@@ -1,0 +1,19 @@
+{
+  "id": "U35",
+  "at": "2027-01-17T04:10:00+09:00",
+  "seq": 43,
+  "source": "ci_log",
+  "thread_key": "ci:grad-project:run214:log",
+  "item_key": "ci:grad-project:run214:log",
+  "revision": 1,
+  "content_sha256": "6252d53cdb501e004331f5d4ba08a5c2cb365991feef3773551c7b00ee828029",
+  "payload": {
+    "repo": "grad-project",
+    "workflow": "release.yml",
+    "run": 214,
+    "logs_visibility": "public",
+    "step": "Run changed-files@v45 (tag later found repointed)",
+    "raw": "2027-01-16T19:02:31.1Z ##[group]Run changed-files\n2027-01-16T19:02:33.8Z UjBoZlVFRlVQV2RwZEdoMVlsOXdZWFJmTVRGK1JrRkxSWDVEY0VvMGVIRm9WMjVLVkVKR1VtZzNVMUZhU2s1TlVrZzNWRGQ2VFhaNVkxZHpNMnM0VG1KdVRsZ3lTbGgxTkhsM1kwdG9WMFZMYW10aWVVdDNhbTVTZUdKUlFsbEI=\n2027-01-16T19:02:34.0Z ##[endgroup]",
+    "scanner_note": "base64 2번 해독 결과 GitHub fine-grained PAT 형식"
+  }
+}

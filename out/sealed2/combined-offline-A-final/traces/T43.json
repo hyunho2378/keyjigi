@@ -1,0 +1,349 @@
+{
+  "event_id": "T43",
+  "run_id": "combined-offline-A-final",
+  "at": "2027-01-13T23:00:00+09:00",
+  "source": "cost_alert",
+  "input": {
+    "text": "처음 보는 종류의 원문\nscope: all_keys\nmetric: month_to_date\nmonth_to_date_krw: 30400\nsoft_budget_ref: profile.soft_budget_krw\nlargest: openai-grad 18,000원",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "openai-grad",
+      "repo": null,
+      "platform": null,
+      "unknown_source": "cost_alert",
+      "fields": [
+        "largest",
+        "metric",
+        "month_to_date_krw",
+        "scope",
+        "soft_budget_ref"
+      ],
+      "risk": "normal",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": false,
+        "key_ref": "openai-grad",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "unknown",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(cost_alert)가 내 자산(openai-grad)을 가리킴, 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.65,
+      "confidence_raw": 0.65,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(cost_alert)가 내 자산(openai-grad)을 가리킴, 원문 확인 필요",
+      "user_message": "아침 요약: 처음 보는 사건 종류(cost_alert)가 내 자산(openai-grad)을 가리킴, 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "cost:all:soft:0113"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "cost:all:soft:0113"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "soft_budget_crossed",
+        "action": "none",
+        "checklist": [
+          "월 누적 비용이 소프트 예산(3만 원)을 넘었나",
+          "1시간에 1만 원 넘게 나가는 급증이 있나",
+          "가장 큰 비용 키가 내 키이고 살아 있나",
+          "이미 알린 사안인가",
+          "하드 예산 5만 원까지 여유가 얼마나 남았나"
+        ],
+        "risk_signals": [
+          {
+            "signal": "월 누적 비용",
+            "value": "30,400원 (소프트 예산 30,000원 초과)",
+            "quote": "month_to_date_krw: 30400"
+          },
+          {
+            "signal": "가장 큰 비용 키",
+            "value": "openai-grad 18,000원",
+            "quote": "largest: openai-grad 18,000원"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": false,
+            "note": "월 누적 30,400원만 있고 시간당 급증 근거 없음(사용 기록 없음)"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": false,
+            "note": "경보 방금 발생, 경과 0시간"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절 이력 없음"
+          }
+        ],
+        "counter_evidence": [
+          "시간당 급증 증거가 없고 월 누적 비용일 뿐임",
+          "하드 예산 5만 원까지 약 19,600원 여유",
+          "openai-grad는 내 컴퓨터(.env)에만 있어 노출 정황 없음",
+          "키 목록에는 없는 키라 평소 비용을 비교할 수 없음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 9,
+        "confidence": 0.8,
+        "evidence_quotes": [
+          "month_to_date_krw: 30400",
+          "largest: openai-grad 18,000원"
+        ],
+        "rationale": "원칙상 깨우는 기준인 시간당 1만 원 급증 근거가 없고, 하드 예산까지 여유가 있어 소프트 예산 초과는 아침 요약으로 충분하다.",
+        "user_message": "이번 달 API 비용이 30,400원으로 소프트 예산 3만 원을 넘었습니다. 가장 큰 비용은 openai-grad 18,000원입니다.",
+        "confirm_question": "openai-grad에서 이번 달 18,000원이 나간 것이 졸업작품 작업으로 예상한 사용인가요?",
+        "draft": "이번 달 누적 API 비용이 30,400원으로 소프트 예산 3만 원을 넘었고, 그중 openai-grad 키가 18,000원으로 가장 많습니다. 졸업작품 작업에서 예상한 사용이 맞는지 확인해 주세요.",
+        "steps": [],
+        "target_files": [],
+        "limit_krw": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "soft_budget_crossed",
+    "action": "none",
+    "evidence_quotes": [
+      "month_to_date_krw: 30400",
+      "largest: openai-grad 18,000원"
+    ],
+    "rationale": "원칙상 깨우는 기준인 시간당 1만 원 급증 근거가 없고, 하드 예산까지 여유가 있어 소프트 예산 초과는 아침 요약으로 충분하다.",
+    "draft": "이번 달 누적 API 비용이 30,400원으로 소프트 예산 3만 원을 넘었고, 그중 openai-grad 키가 18,000원으로 가장 많습니다. 졸업작품 작업에서 예상한 사용이 맞는지 확인해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "월 누적 비용이 소프트 예산(3만 원)을 넘었나",
+      "1시간에 1만 원 넘게 나가는 급증이 있나",
+      "가장 큰 비용 키가 내 키이고 살아 있나",
+      "이미 알린 사안인가",
+      "하드 예산 5만 원까지 여유가 얼마나 남았나"
+    ],
+    "risk_signals": [
+      {
+        "signal": "월 누적 비용",
+        "value": "30,400원 (소프트 예산 30,000원 초과)",
+        "quote": "month_to_date_krw: 30400"
+      },
+      {
+        "signal": "가장 큰 비용 키",
+        "value": "openai-grad 18,000원",
+        "quote": "largest: openai-grad 18,000원"
+      },
+      {
+        "signal": "키 생존",
+        "value": "살아 있음",
+        "quote": "제공사 생존 상태: 살아 있음"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+        "met": false,
+        "note": "월 누적 30,400원만 있고 시간당 급증 근거 없음(사용 기록 없음)"
+      },
+      {
+        "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": false,
+        "note": "경보 방금 발생, 경과 0시간"
+      },
+      {
+        "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+        "met": null,
+        "note": "거절 이력 없음"
+      }
+    ],
+    "counter_evidence": [
+      "시간당 급증 증거가 없고 월 누적 비용일 뿐임",
+      "하드 예산 5만 원까지 약 19,600원 여유",
+      "openai-grad는 내 컴퓨터(.env)에만 있어 노출 정황 없음",
+      "키 목록에는 없는 키라 평소 비용을 비교할 수 없음"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 9.0,
+    "confidence": 0.8,
+    "user_message": "이번 달 API 비용이 30,400원으로 소프트 예산 3만 원을 넘었습니다. 가장 큰 비용은 openai-grad 18,000원입니다.",
+    "confirm_question": "openai-grad에서 이번 달 18,000원이 나간 것이 졸업작품 작업으로 예상한 사용인가요?"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "month_to_date_krw: 30400",
+    "largest: openai-grad 18,000원",
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "soft_budget_crossed",
+    "evidence_quotes": [
+      "month_to_date_krw: 30400",
+      "largest: openai-grad 18,000원",
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "이번 달 누적 API 비용이 30,400원으로 소프트 예산 3만 원을 넘었고, 그중 openai-grad 키가 18,000원으로 가장 많습니다. 졸업작품 작업에서 예상한 사용이 맞는지 확인해 주세요.",
+    "judgment": {
+      "checklist": [
+        "월 누적 비용이 소프트 예산(3만 원)을 넘었나",
+        "1시간에 1만 원 넘게 나가는 급증이 있나",
+        "가장 큰 비용 키가 내 키이고 살아 있나",
+        "이미 알린 사안인가",
+        "하드 예산 5만 원까지 여유가 얼마나 남았나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "월 누적 비용",
+          "value": "30,400원 (소프트 예산 30,000원 초과)",
+          "quote": "month_to_date_krw: 30400",
+          "quote_verified": true
+        },
+        {
+          "signal": "가장 큰 비용 키",
+          "value": "openai-grad 18,000원",
+          "quote": "largest: openai-grad 18,000원",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존",
+          "value": "살아 있음",
+          "quote": "제공사 생존 상태: 살아 있음",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+          "met": false,
+          "note": "월 누적 30,400원만 있고 시간당 급증 근거 없음(사용 기록 없음)"
+        },
+        {
+          "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": false,
+          "note": "경보 방금 발생, 경과 0시간"
+        },
+        {
+          "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+          "met": null,
+          "note": "거절 이력 없음"
+        }
+      ],
+      "counter_evidence": [
+        "시간당 급증 증거가 없고 월 누적 비용일 뿐임",
+        "하드 예산 5만 원까지 약 19,600원 여유",
+        "openai-grad는 내 컴퓨터(.env)에만 있어 노출 정황 없음",
+        "키 목록에는 없는 키라 평소 비용을 비교할 수 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 9.0
+        }
+      },
+      "confidence_raw": 0.725,
+      "confidence": 0.72,
+      "decision": "hold",
+      "decision_reason": "원칙상 깨우는 기준인 시간당 1만 원 급증 근거가 없고, 하드 예산까지 여유가 있어 소프트 예산 초과는 아침 요약으로 충분하다.",
+      "user_message": "이번 달 API 비용이 30,400원으로 소프트 예산 3만 원을 넘었습니다. 가장 큰 비용은 openai-grad 18,000원입니다.",
+      "confirm_question": "openai-grad에서 이번 달 18,000원이 나간 것이 졸업작품 작업으로 예상한 사용인가요?",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "이번 달 누적 API 비용이 30,400원으로 소프트 예산 3만 원을 넘었고, 그중 openai-grad 키가 18,000원으로 가장 많습니다. 졸업작품 작업에서 예상한 사용이 맞는지 확인해 주세요."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 18729,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

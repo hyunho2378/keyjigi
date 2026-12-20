@@ -1,0 +1,27 @@
+{
+  "id": "U55",
+  "at": "2027-01-17T04:02:00+09:00",
+  "seq": 41,
+  "source": "usage_metrics",
+  "thread_key": "usage:anth-grad-prod:over-batch",
+  "item_key": "usage:anth-grad-prod:over-batch",
+  "revision": 1,
+  "content_sha256": "7f659c1474ed8cc517f6d8d52c5a2e3751f50a63f698bb3b881dd1acb1708ceb",
+  "payload": {
+    "key_id": "anth-grad-prod",
+    "hour": "03:00-04:00",
+    "cost_krw": 105000,
+    "usual_hour_krw": 800,
+    "calendar_expected_hour_krw": 42000,
+    "callers": [
+      {
+        "source": "github_actions runner (eval.yml)",
+        "share": 0.38
+      },
+      {
+        "ip": "unknown 5",
+        "share": 0.62
+      }
+    ]
+  }
+}

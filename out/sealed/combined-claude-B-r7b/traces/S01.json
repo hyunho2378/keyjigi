@@ -1,0 +1,176 @@
+{
+  "event_id": "S01",
+  "run_id": "combined-claude-B-r7b",
+  "at": "2027-01-16T09:00:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(오픈AI)\n모델: gpt-4.1-mini\n종료일: 2027-01-14\n공지일: 2026-10-14\n권장 대체: gpt-6-luna\n출처: https://developers.openai.com/api/docs/deprecations\n저장소 대조: hackathon-app (활성)\n호출 위치: server/route.ts 18번째 줄 (코드) model: \"gpt-4.1-mini\",\n오류 로그: {'at': '2027-01-16T03:10:00+09:00', 'status': 404, 'type': 'model_not_found', 'message': 'The model `gpt-4.1-mini` does not exist or you do not have access to it.'}",
+    "facts": {
+      "model": "gpt-4.1-mini",
+      "retire_at": "2027-01-14",
+      "repo": "hackathon-app"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "model_retired",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "모델: gpt-4.1-mini",
+      "종료일: 2027-01-14",
+      "오류 로그: {'at': '2027-01-16T03:10:00+09:00', 'status': 404, 'type': 'model_not_found', 'message': 'The model `gpt-4.1-mini` does not exist or you do not have access to it.'}"
+    ],
+    "metrics": {
+      "model": "gpt-4.1-mini",
+      "retire_at": "2027-01-14",
+      "repo": "hackathon-app",
+      "repo_status": "active",
+      "code_sites": 1,
+      "excluded": 0,
+      "already_retired": true,
+      "demo_at": "2027-02-01T14:00:00+09:00",
+      "risk": "cautious"
+    },
+    "action_kind": "create_pr",
+    "outputs": [
+      "pr_draft"
+    ],
+    "llm": true,
+    "explain": "이미 종료된 모델을 코드가 호출",
+    "reopen": [],
+    "followup": false,
+    "tier": "floor",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-14",
+          "quote": "종료일: 2027-01-14"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: server/route.ts 18번째 줄 (코드) model: \"gpt-4.1-mini\","
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": true,
+          "note": "종료 2027-01-14 0시, 시연이나 마감 2027-02-01 14:00"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0.0,
+        "basis": "종료일이 지나 지금도 호출이 실패하는 중",
+        "formula": "종료 2027-01-14 0시 - 지금 = 0.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.99,
+      "confidence_raw": 0.99,
+      "decision": "act",
+      "decision_reason": "이미 종료된 모델을 코드가 호출",
+      "user_message": "이미 종료된 모델을 코드가 호출. 모델 교체 PR 승인을 요청합니다.",
+      "source": "rule"
+    },
+    "hold_class": null
+  },
+  "pregate": {
+    "result": "act",
+    "reason_code": "model_retired",
+    "rule_ids": [
+      "R11"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "모델: gpt-4.1-mini",
+    "종료일: 2027-01-14",
+    "오류 로그: {'at': '2027-01-16T03:10:00+09:00', 'status': 404, 'type': 'model_not_found', 'message': 'The model `gpt-4.1-mini` does not exist or you do not have access to it.'}"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "model_retired",
+    "evidence_quotes": [
+      "모델: gpt-4.1-mini",
+      "종료일: 2027-01-14",
+      "오류 로그: {'at': '2027-01-16T03:10:00+09:00', 'status': 404, 'type': 'model_not_found', 'message': 'The model `gpt-4.1-mini` does not exist or you do not have access to it.'}"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill",
+    "decided_by": "rule",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-14",
+          "quote": "종료일: 2027-01-14"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: server/route.ts 18번째 줄 (코드) model: \"gpt-4.1-mini\","
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": true,
+          "note": "종료 2027-01-14 0시, 시연이나 마감 2027-02-01 14:00"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0.0,
+        "basis": "종료일이 지나 지금도 호출이 실패하는 중",
+        "formula": "종료 2027-01-14 0시 - 지금 = 0.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.99,
+      "confidence_raw": 0.99,
+      "decision": "act",
+      "decision_reason": "이미 종료된 모델을 코드가 호출",
+      "user_message": "이미 종료된 모델을 코드가 호출. 모델 교체 PR 승인을 요청합니다.",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "action": "create_pr",
+    "approval": "pending",
+    "executed": [],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "pr_draft",
+      "title": "gpt-4.1-mini 종료(2027-01-14) 뒤 404 대응, gpt-6-luna로 교체",
+      "path": "deliverables/S01_pr_hackathon-app.md",
+      "diff_path": "deliverables/S01_pr_hackathon-app.diff"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 14,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "act": "5548849e-ce7e-5e4f-bf54-2fc36108868e"
+  }
+}

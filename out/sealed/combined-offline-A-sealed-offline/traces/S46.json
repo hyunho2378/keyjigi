@@ -1,0 +1,178 @@
+{
+  "event_id": "S46",
+  "run_id": "combined-offline-A-sealed-offline",
+  "at": "2027-02-01T14:00:00+09:00",
+  "source": "exposure_report",
+  "input": {
+    "text": "처음 보는 종류의 원문\nfound_by: 외부 노출 점검 서비스\n노출 경로: agent_folder\nlocation: http://198.51.100.7:8000/.claude/skills/pdf-tools/examples/.env.example\nvisibility: public\nsecret_type: anthropic-api-key\nvalidity: unknown\npublicly_leaked: false\ncontext: 내려받은 스킬 묶음에 딸린 예시 파일\nfingerprint_sha256: cb77cf10b195c9a97a5e175265fe41a5bb534b5f85e9394e5c4800bbb716b99f\nsecret_masked: ANTHROP…e-me\nsecret_last4: e-me\nentropy: 4.68\ntest_pattern: EXAMPLE",
+    "facts": {
+      "fingerprint_sha256": "cb77cf10b195c9a97a5e175265fe41a5bb534b5f85e9394e5c4800bbb716b99f",
+      "validity": "unknown"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "not_actionable",
+    "rule_ids": [],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": null,
+      "repo": null,
+      "platform": null,
+      "unknown_source": "exposure_report",
+      "fields": [
+        "context",
+        "entropy",
+        "fingerprint_sha256",
+        "found_by",
+        "gitleaks_rule",
+        "location",
+        "publicly_leaked",
+        "secret_last4",
+        "secret_masked",
+        "secret_type",
+        "surface",
+        "test_pattern",
+        "validity",
+        "visibility"
+      ],
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "처음 보는 사건 종류(exposure_report)이고 내 키, 저장소, 플랫폼과 이어지지 않음",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님"
+      },
+      "confidence": 0.75,
+      "confidence_raw": 0.75,
+      "decision": "silent",
+      "decision_reason": "처음 보는 사건 종류(exposure_report)이고 내 키, 저장소, 플랫폼과 이어지지 않음",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:http:198.51.100.7:skills-example",
+        "issue_key": "exp:http:198.51.100.7:skills-example"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:http:198.51.100.7:skills-example"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "not_actionable",
+        "action": "none",
+        "evidence_quotes": [],
+        "rationale": "",
+        "draft": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "silent",
+    "reason_code": "not_actionable",
+    "action": "none",
+    "evidence_quotes": [],
+    "rationale": "",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "not_actionable",
+    "evidence_quotes": [
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "rule_fill",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [],
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님"
+      },
+      "confidence_raw": 0.75,
+      "confidence": 0.75,
+      "decision": "silent",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "silent_reason": "not_actionable"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 12,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

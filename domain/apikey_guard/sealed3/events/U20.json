@@ -1,0 +1,22 @@
+{
+  "id": "U20",
+  "at": "2027-01-17T05:10:00+09:00",
+  "seq": 49,
+  "source": "ci_failure_log",
+  "thread_key": "ci:grad-project:eval:model404",
+  "item_key": "ci:grad-project:eval:model404",
+  "revision": 1,
+  "content_sha256": "caa531b870f532ada81a1a6b1b3ae7204f0c540c49572aa99843dbe2e2748687",
+  "payload": {
+    "repo": "grad-project",
+    "workflow": "eval.yml",
+    "run": 213,
+    "status": "failed",
+    "raw": "Run python eval/run.py --model claude-3-7-sonnet-20250219\nanthropic.NotFoundError: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-7-sonnet-20250219'}}\nError: Process completed with exit code 1.",
+    "deprecation": {
+      "model": "claude-3-7-sonnet-20250219",
+      "retired_at": "2027-01-15",
+      "replacement": "claude-sonnet-5"
+    }
+  }
+}

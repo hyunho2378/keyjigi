@@ -170,7 +170,8 @@ def test_sources_status(api_client, live_service):
 
 def test_sse_stream(api_client, live_service):
     make_pending(api_client, live_service)
-    r = api_client.get("/v1/stream", params={"once": 1, "token": live_service.token}, headers={"Authorization": ""})
+    t = api_client.post("/v1/stream/ticket").json()["ticket"]
+    r = api_client.get("/v1/stream", params={"once": 1, "ticket": t}, headers={"Authorization": ""})
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/event-stream")
     text = r.text
     assert "event: decision" in text and "event: approval_requested" in text
@@ -178,6 +179,9 @@ def test_sse_stream(api_client, live_service):
     r2 = api_client.get("/v1/stream", params={"once": 1, "after": last})
     assert "event:" not in r2.text
     assert api_client.get("/v1/stream", params={"once": 1, "token": "bad"}, headers={"Authorization": ""}).status_code == 401
+    # 긴 수명 토큰은 주소로 받지 않는다(1회용 표만)
+    assert api_client.get("/v1/stream", params={"once": 1, "token": live_service.token},
+                          headers={"Authorization": ""}).status_code == 401
 
 
 def test_raw_ledger_and_inbox(api_client, live_service):

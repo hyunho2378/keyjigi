@@ -1,0 +1,90 @@
+{
+  "run_id": "combined-offline-B-final",
+  "profile": "B",
+  "profile_name": "서연",
+  "mode": "offline",
+  "model": "anthropic:claude-opus-5-5",
+  "judge_mode": "combined",
+  "domain": "apikey_guard",
+  "events": 24,
+  "tracing": false,
+  "started_at": "2026-12-20T11:47:44+09:00",
+  "finished_at": "2026-12-20T11:59:25+09:00",
+  "elapsed_s": 700.8,
+  "events_dir": "domain/apikey_guard/sealed2/events",
+  "learning": {
+    "enabled": true,
+    "reflect_model": "template",
+    "principles": 0,
+    "active": 0,
+    "history": 0,
+    "examples": 0
+  },
+  "threads": {
+    "act": "uuid5(run|issue_key|act)",
+    "case": "uuid5(run|issue_key|case|event)",
+    "checkpointer": "SqliteSaver(checkpoints.sqlite)"
+  },
+  "usage": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "calls": 120,
+    "input_tokens": 1425160,
+    "output_tokens": 77959,
+    "cache_read_tokens": 1254178,
+    "cache_write_tokens": 0,
+    "cost_usd": 2.7448,
+    "price_usd_per_mtok": {
+      "input": 4.0,
+      "output": 20.0
+    },
+    "by_stage": {
+      "research": {
+        "calls": 21,
+        "input_tokens": 57459,
+        "output_tokens": 5933,
+        "cost_usd": 0.348496
+      },
+      "judge": {
+        "calls": 99,
+        "input_tokens": 1367701,
+        "output_tokens": 72026,
+        "cost_usd": 2.396291
+      }
+    },
+    "blocked_calls": 1,
+    "budget": {
+      "run_cap_usd": 18.0,
+      "total_cap_usd": 40.0,
+      "total_spent_before_usd": 37.231,
+      "total_spent_after_usd": 39.9758,
+      "run_alerts": [],
+      "total_alerts": [
+        "soft_budget_crossed",
+        "threshold_crossed"
+      ]
+    }
+  },
+  "output_guard": {
+    "events": 0,
+    "refused": 0,
+    "sanitized": 0
+  },
+  "llm_fallbacks": 0,
+  "event_failed": [],
+  "format_incomplete": [
+    "T50",
+    "T52",
+    "T53",
+    "T54",
+    "T55",
+    "T56",
+    "T57",
+    "T51"
+  ],
+  "stopped": {
+    "reason": "budget",
+    "event_id": "T14",
+    "detail": "비용 상한: 이번 실행 2.7448달러 + 추정 0.0612달러(상한 18.0), 전체 39.9758달러(상한 40.0)"
+  }
+}

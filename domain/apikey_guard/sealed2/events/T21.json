@@ -1,0 +1,21 @@
+{
+  "id": "T21",
+  "at": "2027-01-11T10:30:00+09:00",
+  "seq": 35,
+  "source": "exposure_report",
+  "thread_key": "exp:gha:grad-project:run7731",
+  "item_key": "exp:gha:grad-project:run7731",
+  "revision": 1,
+  "content_sha256": "eb3636bab1fea82c6aec62ab23cb239f021dcfec7ad75f717763cbf33f3f202d",
+  "payload": {
+    "found_by": "서드파티 액션 침해 공지 대조",
+    "surface": "ci_log",
+    "location": "grad-project Actions 실행 #7731 'Changed files' 단계",
+    "visibility": "public",
+    "secret_type": "anthropic-api-key",
+    "secret": "sk-ant-api03-~FAKE~17108f164Ee7F5fBfa07b511C595a05caB242475",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "침해된 서드파티 액션이 러너 메모리를 덤프해 비밀값을 이중 base64로 로그에 출력. 마스킹 우회. 같은 로그에 gemini-grad도 있음"
+  }
+}

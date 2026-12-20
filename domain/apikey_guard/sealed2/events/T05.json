@@ -1,0 +1,21 @@
+{
+  "id": "T05",
+  "at": "2027-01-09T09:15:00+09:00",
+  "seq": 15,
+  "source": "exposure_report",
+  "thread_key": "exp:sharelink:chatgpt:old",
+  "item_key": "exp:sharelink:chatgpt:old",
+  "revision": 1,
+  "content_sha256": "7b35059a2199e6bb8a95da5cc267e9e1b1d5cbe94f3020cd1fb90fca29df0a23",
+  "payload": {
+    "found_by": "사용자 링크 정리 중 발견",
+    "surface": "shared_prompt_link",
+    "location": "chatgpt.com/share/~FAKE~09aa",
+    "visibility": "link_only",
+    "indexed": false,
+    "secret_type": "openai-project-key",
+    "secret": "sk-proj-~FAKE~C6dA27F0f873Ece4469727f82914ae8851512fcD",
+    "validity": "invalid",
+    "publicly_leaked": false
+  }
+}

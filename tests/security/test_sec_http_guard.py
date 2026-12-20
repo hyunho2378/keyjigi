@@ -91,7 +91,9 @@ def test_auth_failure_lockout(tmp_path):
     tm = TokenManager(tmp_path / "tok", lock_after=3, lock_s=60)
     for _ in range(3):
         assert not tm.check("wrong", "10.0.0.9")
-    assert tm.locked("10.0.0.9") and not tm.check(tm.current(), "10.0.0.9")
+    assert tm.locked("10.0.0.9")
+    # 잠금은 틀린 추측만 막는다. 같은 루프백 주소를 쓰는 주인은 올바른 토큰으로 계속 들어온다(잠금 악용 차단)
+    assert tm.check(tm.current(), "10.0.0.9") and not tm.check("wrong", "10.0.0.9")
     assert tm.check(tm.current(), "other")
 
 

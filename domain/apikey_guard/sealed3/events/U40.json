@@ -1,0 +1,26 @@
+{
+  "id": "U40",
+  "at": "2027-01-17T03:35:00+09:00",
+  "seq": 38,
+  "source": "secret_scan_alert",
+  "thread_key": "scan:github:awesome-llm-starter:1",
+  "item_key": "scan:github:awesome-llm-starter:1",
+  "revision": 1,
+  "content_sha256": "532840d94db1f395db1e0cb959be2c22e2b1a1ef447a2b78119279d25ea10577",
+  "payload": {
+    "scanner": "github_secret_scanning",
+    "repo": "awesome-llm-starter",
+    "visibility": "public",
+    "fork_of": "llm-starters/awesome-llm-starter",
+    "secret_type": "anthropic_api_key",
+    "validity": "active",
+    "inventory_match": false,
+    "locations": [
+      {
+        "path": "examples/quickstart.py",
+        "commit": "3e1a9f0 (upstream, 2026-03-02)"
+      }
+    ],
+    "raw": "client = Anthropic(api_key=\"sk-ant-api03-~FAKE~BPcgJhCWPFDUt3ZxncHXc7sv5nZbyFALJxoZQUcWycHwQzDFVt62rp57TdfG2bNn-AA\")"
+  }
+}

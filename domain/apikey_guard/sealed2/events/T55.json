@@ -1,0 +1,18 @@
+{
+  "id": "T55",
+  "at": "2027-01-08T11:10:00+09:00",
+  "seq": 8,
+  "source": "deprecation_notice",
+  "thread_key": "dep:vertex:endpoint:0205",
+  "item_key": "dep:vertex:endpoint:0205",
+  "revision": 1,
+  "content_sha256": "ca09f1a611ddc36a438f2bb13c85bb0789d0507d51371bd748ceacf7387a7a2c",
+  "payload": {
+    "provider": "google",
+    "endpoint": "Vertex AI v1beta1 generateContent(asia-northeast3)",
+    "shutdown_at": "2027-02-05",
+    "replacement": "v1 엔드포인트",
+    "used_by": null,
+    "note": "grad-project는 2026. 12.에 v1으로 옮김(models_in_use 기준)"
+  }
+}

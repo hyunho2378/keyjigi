@@ -1,0 +1,142 @@
+{
+  "event_id": "U19",
+  "run_id": "combined-claude-A-final",
+  "at": "2027-01-17T06:00:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(오픈AI)\n모델: gpt-4o-mini\n종료일: 2027-01-28\n공지일: 2026-10-28\n권장 대체: gpt-6-luna\n출처: https://platform.openai.com/docs/deprecations\n저장소 대조: chatbot-demo (보관)\n호출 위치: app.py 5번째 줄 (코드) MODEL = \"gpt-4o-mini\"",
+    "facts": {
+      "model": "gpt-4o-mini",
+      "retire_at": "2027-01-28",
+      "repo": "chatbot-demo"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "repo_archived",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "저장소 대조: chatbot-demo (보관)"
+    ],
+    "metrics": {
+      "model": "gpt-4o-mini",
+      "retire_at": "2027-01-28",
+      "repo": "chatbot-demo",
+      "repo_status": "archived",
+      "code_sites": 1,
+      "excluded": 0,
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "보관된 저장소",
+    "reopen": [],
+    "followup": false,
+    "tier": "floor",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-28",
+          "quote": "종료일: 2027-01-28"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: app.py 5번째 줄 (코드) MODEL = \"gpt-4o-mini\""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 258.0,
+        "basis": "종료까지 11일, 그 뒤 코드 1곳의 호출이 실패",
+        "formula": "종료 2027-01-28 0시 - 지금 = 258.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.99,
+      "confidence_raw": 0.99,
+      "decision": "silent",
+      "decision_reason": "보관된 저장소",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "repo_archived",
+    "rule_ids": [
+      "R11"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "저장소 대조: chatbot-demo (보관)"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "repo_archived",
+    "evidence_quotes": [
+      "저장소 대조: chatbot-demo (보관)"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill",
+    "decided_by": "rule",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-28",
+          "quote": "종료일: 2027-01-28"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: app.py 5번째 줄 (코드) MODEL = \"gpt-4o-mini\""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 258.0,
+        "basis": "종료까지 11일, 그 뒤 코드 1곳의 호출이 실패",
+        "formula": "종료 2027-01-28 0시 - 지금 = 258.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.99,
+      "confidence_raw": 0.99,
+      "decision": "silent",
+      "decision_reason": "보관된 저장소",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "silent_reason": "repo_archived"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 3,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

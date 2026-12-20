@@ -1,0 +1,21 @@
+{
+  "id": "T12",
+  "at": "2027-01-10T08:30:00+09:00",
+  "seq": 23,
+  "source": "exposure_report",
+  "thread_key": "exp:gist:openai-admin",
+  "item_key": "exp:gist:openai-admin",
+  "revision": 1,
+  "content_sha256": "997ea866e6fd0a053801bdc66be61743c24064afea6ee746546ab43f19336977",
+  "payload": {
+    "found_by": "GitHub 비밀 스캔 파트너 알림",
+    "surface": "public_gist",
+    "location": "gist.github.com/~FAKE~/usage_dashboard.py",
+    "visibility": "public",
+    "secret_type": "openai-admin-key",
+    "secret": "sk-admin-~FAKE~8db15805f3f4Ba825a0d1C8eAf752537b3847a95",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "조직 사용량 대시보드 스크립트를 gist로 공유하며 키를 지우지 않음"
+  }
+}

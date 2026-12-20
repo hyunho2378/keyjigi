@@ -1,0 +1,25 @@
+{
+  "id": "U36",
+  "at": "2027-01-17T06:20:00+09:00",
+  "seq": 62,
+  "source": "vendor_notice",
+  "thread_key": "vendor:smithery:secrets",
+  "item_key": "vendor:smithery:secrets",
+  "revision": 1,
+  "content_sha256": "8ca9c2f42fe67e5f49262b58c2357b716a593dd8b15778cd4db6b0644a4bc49c",
+  "payload": {
+    "from": "security@smithery.example",
+    "subject": "[EXAMPLE] Security notice: rotate secrets configured on hosted servers",
+    "body": "We identified unauthorized access to our build infrastructure between 2027-01-10 and 2027-01-15.\nEnvironment secrets configured on hosted MCP servers during this window may have been exposed.\nWe have no evidence of misuse. We recommend rotating all such secrets.",
+    "your_servers": [
+      {
+        "name": "lab-notes-search",
+        "secrets": [
+          "gemini-lab",
+          "mongo-lab",
+          "slack-hook-lab"
+        ]
+      }
+    ]
+  }
+}

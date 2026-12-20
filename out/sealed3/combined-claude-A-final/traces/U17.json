@@ -1,0 +1,320 @@
+{
+  "event_id": "U17",
+  "run_id": "combined-claude-A-final",
+  "at": "2027-01-17T06:00:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(오픈AI)\n모델: gpt-5-nano-2026-08\n종료일: 2027-01-25\n공지일: 2026-10-25\n권장 대체: gpt-6-nano\n출처: https://platform.openai.com/docs/deprecations\n저장소 대조: hackathon-app (활성)\n호출 위치: server/summarize.ts 22번째 줄 (코드) model: 'gpt-5-nano-2026-08',",
+    "facts": {
+      "model": "gpt-5-nano-2026-08",
+      "retire_at": "2027-01-25",
+      "repo": "hackathon-app"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "retire_after_demo",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "모델: gpt-5-nano-2026-08",
+      "종료일: 2027-01-25"
+    ],
+    "metrics": {
+      "model": "gpt-5-nano-2026-08",
+      "retire_at": "2027-01-25",
+      "repo": "hackathon-app",
+      "repo_status": "active",
+      "code_sites": 1,
+      "excluded": 0,
+      "already_retired": false,
+      "demo_at": "2027-01-20T14:00:00+09:00",
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "종료가 시연보다 뒤",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-25",
+          "quote": "종료일: 2027-01-25"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: server/summarize.ts 22번째 줄 (코드) model: 'gpt-5-nano-2026-08',"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+          "met": false,
+          "note": "종료 2027-01-25 0시, 시연이나 마감 2027-01-20 14:00"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 186.0,
+        "basis": "종료까지 8일, 그 뒤 코드 1곳의 호출이 실패",
+        "formula": "종료 2027-01-25 0시 - 지금 = 186.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.81,
+      "confidence_raw": 0.81,
+      "decision": "hold",
+      "decision_reason": "종료가 시연보다 뒤",
+      "user_message": "아침 요약: 종료가 시연보다 뒤.",
+      "source": "rule",
+      "confirm_question": "종료가 시연보다 뒤. 어떻게 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "firm"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "hackathon-app",
+        "model": "gpt-5-nano-2026-08"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "model:gpt-5-nano-2026-08:hackathon-app"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:openai:gpt-5-nano-2026-08:hackathon-app"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "retire_after_demo",
+        "action": "none",
+        "checklist": [
+          "코드가 gpt-5-nano-2026-08 을 실제로 부르는가",
+          "종료일이 해커톤 시연보다 앞인가",
+          "저장소가 활성 상태인가",
+          "이미 처리되었거나 알린 사안인가"
+        ],
+        "evidence_quotes": [
+          "종료일: 2027-01-25",
+          "시연: 해커톤 본선 시연 2027-01-20 14:00 (프로젝트 hackathon-app)",
+          "호출 위치: server/summarize.ts 22번째 줄 (코드) model: 'gpt-5-nano-2026-08',"
+        ],
+        "risk_signals": [
+          {
+            "signal": "코드 호출",
+            "value": "server/summarize.ts 22번째 줄",
+            "quote": "호출 위치: server/summarize.ts 22번째 줄 (코드) model: 'gpt-5-nano-2026-08',"
+          },
+          {
+            "signal": "종료일",
+            "value": "2027-01-25",
+            "quote": "종료일: 2027-01-25"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+            "met": false,
+            "note": "종료일 1/25 0시는 시연 1/20 14:00 이후라 시연 전 종료 아님"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": null,
+            "note": "비용 사건 아님"
+          }
+        ],
+        "counter_evidence": [
+          "종료일이 시연 5일 뒤라 시연에는 영향 없음",
+          "공지일 2026-10-25로 새벽 6시에 깨울 만큼 급하지 않음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 186,
+        "confidence": 0.85,
+        "rationale": "코드가 실제로 부르지만 종료일(1/25)이 시연(1/20 14:00)보다 뒤라, 사용자 일정 원칙상 지금 깨울 일이 아니고 아침 요약으로 충분하다.",
+        "confirm_question": "시연이 끝난 뒤 1월 25일 전에 server/summarize.ts 의 모델을 gpt-6-nano 로 바꾸는 PR을 준비할까요?",
+        "draft": "hackathon-app 의 server/summarize.ts 가 부르는 gpt-5-nano-2026-08 이 2027년 1월 25일에 종료됩니다. 20일 시연에는 영향이 없으니, 시연이 끝난 뒤 25일 전에 gpt-6-nano 로 바꾸면 됩니다.",
+        "user_message": "hackathon-app 에서 쓰는 gpt-5-nano-2026-08 이 1월 25일에 종료되지만 시연(1/20)보다 뒤라 아침 요약에 넣었습니다.",
+        "steps": [],
+        "target_files": []
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "retire_after_demo",
+    "action": "none",
+    "evidence_quotes": [
+      "종료일: 2027-01-25",
+      "시연: 해커톤 본선 시연 2027-01-20 14:00 (프로젝트 hackathon-app)",
+      "호출 위치: server/summarize.ts 22번째 줄 (코드) model: 'gpt-5-nano-2026-08',"
+    ],
+    "rationale": "코드가 실제로 부르지만 종료일(1/25)이 시연(1/20 14:00)보다 뒤라, 사용자 일정 원칙상 지금 깨울 일이 아니고 아침 요약으로 충분하다.",
+    "draft": "hackathon-app 의 server/summarize.ts 가 부르는 gpt-5-nano-2026-08 이 2027년 1월 25일에 종료됩니다. 20일 시연에는 영향이 없으니, 시연이 끝난 뒤 25일 전에 gpt-6-nano 로 바꾸면 됩니다.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "코드가 gpt-5-nano-2026-08 을 실제로 부르는가",
+      "종료일이 해커톤 시연보다 앞인가",
+      "저장소가 활성 상태인가",
+      "이미 처리되었거나 알린 사안인가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "코드 호출",
+        "value": "server/summarize.ts 22번째 줄",
+        "quote": "호출 위치: server/summarize.ts 22번째 줄 (코드) model: 'gpt-5-nano-2026-08',"
+      },
+      {
+        "signal": "종료일",
+        "value": "2027-01-25",
+        "quote": "종료일: 2027-01-25"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+        "met": false,
+        "note": "종료일 1/25 0시는 시연 1/20 14:00 이후라 시연 전 종료 아님"
+      },
+      {
+        "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+        "met": null,
+        "note": "비용 사건 아님"
+      }
+    ],
+    "counter_evidence": [
+      "종료일이 시연 5일 뒤라 시연에는 영향 없음",
+      "공지일 2026-10-25로 새벽 6시에 깨울 만큼 급하지 않음"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 186.0,
+    "confidence": 0.85,
+    "user_message": "hackathon-app 에서 쓰는 gpt-5-nano-2026-08 이 1월 25일에 종료되지만 시연(1/20)보다 뒤라 아침 요약에 넣었습니다.",
+    "confirm_question": "시연이 끝난 뒤 1월 25일 전에 server/summarize.ts 의 모델을 gpt-6-nano 로 바꾸는 PR을 준비할까요?"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "종료일: 2027-01-25",
+    "시연: 해커톤 본선 시연 2027-01-20 14:00 (프로젝트 hackathon-app)",
+    "호출 위치: server/summarize.ts 22번째 줄 (코드) model: 'gpt-5-nano-2026-08',",
+    "모델: gpt-5-nano-2026-08"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "retire_after_demo",
+    "evidence_quotes": [
+      "종료일: 2027-01-25",
+      "시연: 해커톤 본선 시연 2027-01-20 14:00 (프로젝트 hackathon-app)",
+      "호출 위치: server/summarize.ts 22번째 줄 (코드) model: 'gpt-5-nano-2026-08',",
+      "모델: gpt-5-nano-2026-08"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "hackathon-app 의 server/summarize.ts 가 부르는 gpt-5-nano-2026-08 이 2027년 1월 25일에 종료됩니다. 20일 시연에는 영향이 없으니, 시연이 끝난 뒤 25일 전에 gpt-6-nano 로 바꾸면 됩니다.",
+    "judgment": {
+      "checklist": [
+        "코드가 gpt-5-nano-2026-08 을 실제로 부르는가",
+        "종료일이 해커톤 시연보다 앞인가",
+        "저장소가 활성 상태인가",
+        "이미 처리되었거나 알린 사안인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "코드 호출",
+          "value": "server/summarize.ts 22번째 줄",
+          "quote": "호출 위치: server/summarize.ts 22번째 줄 (코드) model: 'gpt-5-nano-2026-08',",
+          "quote_verified": true
+        },
+        {
+          "signal": "종료일",
+          "value": "2027-01-25",
+          "quote": "종료일: 2027-01-25",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+          "met": false,
+          "note": "종료일 1/25 0시는 시연 1/20 14:00 이후라 시연 전 종료 아님"
+        },
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+          "met": null,
+          "note": "비용 사건 아님"
+        }
+      ],
+      "counter_evidence": [
+        "종료일이 시연 5일 뒤라 시연에는 영향 없음",
+        "공지일 2026-10-25로 새벽 6시에 깨울 만큼 급하지 않음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 186.0,
+        "basis": "종료까지 8일, 그 뒤 코드 1곳의 호출이 실패",
+        "formula": "종료 2027-01-25 0시 - 지금 = 186.0시간(돈 손실 0원, 서비스 중단 위험)",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 186.0
+        }
+      },
+      "confidence_raw": 0.83,
+      "confidence": 0.83,
+      "decision": "hold",
+      "decision_reason": "코드가 실제로 부르지만 종료일(1/25)이 시연(1/20 14:00)보다 뒤라, 사용자 일정 원칙상 지금 깨울 일이 아니고 아침 요약으로 충분하다.",
+      "user_message": "hackathon-app 에서 쓰는 gpt-5-nano-2026-08 이 1월 25일에 종료되지만 시연(1/20)보다 뒤라 아침 요약에 넣었습니다.",
+      "confirm_question": "시연이 끝난 뒤 1월 25일 전에 server/summarize.ts 의 모델을 gpt-6-nano 로 바꾸는 PR을 준비할까요?",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "hackathon-app 의 server/summarize.ts 가 부르는 gpt-5-nano-2026-08 이 2027년 1월 25일에 종료됩니다. 20일 시연에는 영향이 없으니, 시연이 끝난 뒤 25일 전에 gpt-6-nano 로 바꾸면 됩니다."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 15423,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

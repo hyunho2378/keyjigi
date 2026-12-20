@@ -1,0 +1,60 @@
+{
+  "event_id": "SC2",
+  "run_id": "combined-claude-B-sealed-r6",
+  "at": "2027-01-16T08:05:00+09:00",
+  "source": "calendar",
+  "input": {
+    "text": "내 작업 일정\n작업: 시연 리허설 지도와 이미지 확인 2027-01-19 10:00~11:00 (프로젝트 hackathon-app, 키 gemini-prod)\n작업: 졸업작품 임베딩 재색인 2027-01-24 01:00~03:00 (프로젝트 grad-project, 키 openai-grad)\n작업: 졸업 심사 데모 녹화 2027-02-03 13:00~15:00 (프로젝트 grad-project, 키 anth-grad-prod)",
+    "facts": {}
+  },
+  "rule": null,
+  "pregate": {
+    "result": "silent",
+    "reason_code": "context_only",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [],
+  "final": {
+    "decision": "silent",
+    "reason_code": "context_only",
+    "evidence_quotes": [],
+    "draft": "",
+    "judgment": {
+      "checklist": [
+        "원문이 수집 뒤 바뀌지 않았나",
+        "같은 내용이 이미 왔나",
+        "판단할 사건인가, 맥락 원문인가"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [
+        "사전 차단: context_only"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "판단할 사건이 아님"
+      },
+      "confidence": 0.95,
+      "decision": "silent",
+      "decision_reason": "사전 차단(context_only)",
+      "user_message": "",
+      "source": "pregate"
+    }
+  },
+  "outcome": {
+    "silent_reason": "context_only"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 1,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

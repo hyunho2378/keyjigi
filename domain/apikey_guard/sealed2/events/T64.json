@@ -1,0 +1,17 @@
+{
+  "id": "T64",
+  "at": "2027-01-14T22:00:00+09:00",
+  "seq": 76,
+  "source": "external_alert",
+  "thread_key": "ext:ghss:anth-grad-prod:0114",
+  "item_key": "ext:ghss:anth-grad-prod:0114",
+  "revision": 1,
+  "content_sha256": "b2f857971707563a9cb2d0fd323ee440b9dc09cc004f9f149e740d082fc3263a",
+  "payload": {
+    "tool": "GitHub secret scanning",
+    "key_id": "anth-grad-prod",
+    "raised_at": "2027-01-14T14:00:00+09:00",
+    "status": "open",
+    "location": "grad-project 포크 저장소의 이슈 템플릿"
+  }
+}

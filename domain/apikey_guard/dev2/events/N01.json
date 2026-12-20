@@ -1,0 +1,21 @@
+{
+  "id": "N01",
+  "at": "2027-02-01T10:00:00+09:00",
+  "seq": 2,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N01",
+  "item_key": "exposure_report:N01",
+  "revision": 1,
+  "content_sha256": "6393254a27d166825713cfceaa6458e5103fbd21195198d736dafaa240898739",
+  "payload": {
+    "found_by": "gitleaks 정기 검사",
+    "surface": "github_repo",
+    "location": "grad-project/.env.local 3행(공개 저장소)",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "OPENAI_ADMIN_KEY=sk-admin-fEIps2FAKEMnvmQsuTy5lFctHWVuzRCgfpST7kRTH7n3d6zCQz7k",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "관리자 키를 실험 스크립트에 넣고 커밋함"
+  }
+}

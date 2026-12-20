@@ -1,0 +1,19 @@
+{
+  "id": "U09",
+  "at": "2027-01-17T04:30:00+09:00",
+  "seq": 45,
+  "source": "usage_log",
+  "thread_key": "usage:openai-grad:probe",
+  "item_key": "usage:openai-grad:probe",
+  "revision": 1,
+  "content_sha256": "4eb18370f3cd5da4ddb50ad7b76aa757f09f3e6022a3daf1d31d6faf00047234",
+  "payload": {
+    "key_id": "openai-grad",
+    "window": "03:00-04:30",
+    "raw": "time   ip              asn        endpoint            tokens  cost_krw\n03:02  45.141.215.19   AS-UNKNOWN /v1/models          0       0\n03:40  45.141.215.19   AS-UNKNOWN /v1/chat/completions 1      4\n04:18  103.75.190.2    AS-UNKNOWN /v1/chat/completions 1      4\n",
+    "total_cost_krw": 8,
+    "usual_ips": [
+      "211.36.x.x (집)"
+    ]
+  }
+}

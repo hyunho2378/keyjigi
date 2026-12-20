@@ -1,0 +1,5 @@
+--- a/server/scan.ts
++++ b/server/scan.ts
+@@ -1 +1 @@
+-model: "gpt-5.5-cyber-preview",
++model: "현재 계정에서 쓸 수 있는 최상위 보안 모델",

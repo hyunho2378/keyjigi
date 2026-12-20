@@ -1,0 +1,143 @@
+{
+  "event_id": "S40",
+  "run_id": "combined-offline-A-sealed-offline",
+  "at": "2027-01-29T14:00:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(오픈AI)\n모델: whisper-1\n종료일: 2027-02-26\n공지일: 2026-08-26\n권장 대체: gpt-transcribe\n출처: https://developers.openai.com/api/docs/deprecations\n저장소 대조: lab-notes (활성)\n호출 위치: notes/2026-05-stt.md 3번째 줄 (문서) 음성 받아쓰기는 whisper-1 로 비교했다.",
+    "facts": {
+      "model": "whisper-1",
+      "retire_at": "2027-02-26",
+      "repo": "lab-notes"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "docs_only",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "호출 위치: notes/2026-05-stt.md 3번째 줄 (문서) 음성 받아쓰기는 whisper-1 로 비교했다."
+    ],
+    "metrics": {
+      "model": "whisper-1",
+      "retire_at": "2027-02-26",
+      "repo": "lab-notes",
+      "repo_status": "active",
+      "code_sites": 0,
+      "excluded": 1,
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "문서에만 언급",
+    "reopen": [],
+    "followup": false,
+    "tier": "floor",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-02-26",
+          "quote": "종료일: 2027-02-26"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "0곳",
+          "quote": "호출 위치: notes/2026-05-stt.md 3번째 줄 (문서) 음성 받아쓰기는 whisper-1 로 비교했다."
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "코드 호출이 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 658.0,
+        "basis": "종료까지 27일, 그 뒤 코드 0곳의 호출이 실패"
+      },
+      "confidence": 0.99,
+      "confidence_raw": 0.99,
+      "decision": "silent",
+      "decision_reason": "문서에만 언급",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "docs_only",
+    "rule_ids": [
+      "R11"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "호출 위치: notes/2026-05-stt.md 3번째 줄 (문서) 음성 받아쓰기는 whisper-1 로 비교했다."
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "docs_only",
+    "evidence_quotes": [
+      "호출 위치: notes/2026-05-stt.md 3번째 줄 (문서) 음성 받아쓰기는 whisper-1 로 비교했다."
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill",
+    "decided_by": "rule",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-02-26",
+          "quote": "종료일: 2027-02-26"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "0곳",
+          "quote": "호출 위치: notes/2026-05-stt.md 3번째 줄 (문서) 음성 받아쓰기는 whisper-1 로 비교했다."
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "코드 호출이 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 658.0,
+        "basis": "종료까지 27일, 그 뒤 코드 0곳의 호출이 실패"
+      },
+      "confidence": 0.99,
+      "confidence_raw": 0.99,
+      "decision": "silent",
+      "decision_reason": "문서에만 언급",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "silent_reason": "docs_only"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 2,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

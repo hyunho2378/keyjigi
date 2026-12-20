@@ -1,0 +1,21 @@
+{
+  "id": "S09",
+  "at": "2027-01-18T10:05:00+09:00",
+  "seq": 11,
+  "source": "exposure_report",
+  "thread_key": "exp:play:com.example.hackathon:0.9.2:assets",
+  "item_key": "exp:play:com.example.hackathon:0.9.2:assets",
+  "revision": 1,
+  "content_sha256": "1761eec59a261c0017716a6cc88bae476f574bda235e53653d1cb9189074b823",
+  "payload": {
+    "found_by": "앱 번들 검사",
+    "surface": "mobile_app_bundle",
+    "location": "Google Play com.example.hackathon 0.9.2 assets/config.json",
+    "visibility": "public",
+    "secret_type": "google-api-key",
+    "secret": "AIza~FAKE~SyT5yU7iO9pA1sD3fG5hJ7kL9zX1cVZfcW",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "\"gemini_key\" 항목, 앱이 Gemini를 직접 부름"
+  }
+}

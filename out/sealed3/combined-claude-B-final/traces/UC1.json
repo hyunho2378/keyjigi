@@ -1,0 +1,60 @@
+{
+  "event_id": "UC1",
+  "run_id": "combined-claude-B-final",
+  "at": "2027-01-16T23:00:00+09:00",
+  "source": "key_inventory",
+  "input": {
+    "text": "내 키 목록\n키 gemini-prod: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 2T6C, 평소 1시간 300원, 평소 하루 3,000원\n키 gemini-hack-dev: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 TUUB, 평소 1시간 20원, 평소 하루 200원\n키 gemini-grad: 구글 Gemini, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 xJt5, 평소 1시간 100원, 평소 하루 1,200원\n키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원\n키 openai-grad: 오픈AI, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 rLga, 평소 1시간 150원, 평소 하루 2,000원\n키 openai-ext: 오픈AI, 프로젝트 tab-summarizer, 상태 사용 중, 끝 4자리 JyjN, 평소 1시간 30원, 평소 하루 300원\n키 openai-admin: 오픈AI, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 SZF6, 평소 1시간 0원, 평소 하루 0원\n키 openai-old: 오픈AI, 프로젝트 chatbot-demo, 상태 폐기됨, 끝 4자리 zzdf, 평소 1시간 0원, 평소 하루 0원, 폐기일 2026-11-20\n키 anth-grad-prod: 앤트로픽, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 W-AA, 평소 1시간 800원, 평소 하루 6,000원\n키 anth-cli: 앤트로픽, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 M-AA, 평소 1시간 200원, 평소 하루 1,500원\n키 anth-admin: 앤트로픽, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 Q-AA, 평소 1시간 0원, 평소 하루 0원\n키 aws-grad-ci: aws, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 JSOS, 평소 1시간 50원, 평소 하루 500원\n키 gcp-sa-grad: 구글 Gemini, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 e2zf, 평소 1시간 0원, 평소 하루 0원\n키 google-oauth-hack: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 DWiE, 평소 1시간 0원, 평소 하루 0원\n키 gh-pat-grad: 깃허브, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 QBYA, 평소 1시간 0원, 평소 하루 0원\n키 stripe-whsec-hack: stripe, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ce9u, 평소 1시간 0원, 평소 하루 0원\n키 stripe-test-ext: stripe, 프로젝트 tab-summarizer, 상태 사용 중, 끝 4자리 6SRN, 평소 1시간 0원, 평소 하루 0원\n키 stripe-pk-hack: stripe, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 cZhf, 평소 1시간 0원, 평소 하루 0원\n키 supabase-anon-hack: supabase, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 LGUL, 평소 1시간 0원, 평소 하루 0원\n키 mongo-lab: mongodb_atlas, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 true, 평소 1시간 0원, 평소 하루 0원\n키 slack-hook-lab: slack, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 4JpP, 평소 1시간 0원, 평소 하루 0원\n키 hf-lab: Hugging Face, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 5crL, 평소 1시간 0원, 평소 하루 0원\n키 maps-web: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 Ls35, 평소 1시간 0원, 평소 하루 0원, 제한 앱 http_referrer:hackathon-app.example.com/*, API maps-javascript\n키 maps-android: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ws3P, 평소 1시간 0원, 평소 하루 0원, 제한 앱 android_apps:com.example.hackathon, API maps-android\n키 firebase-web: 구글 Gemini, 프로젝트 tab-summarizer, 상태 사용 중, 끝 4자리 wPbD, 평소 1시간 0원, 평소 하루 0원, 제한 앱 없음, API firebase-installations, identitytoolkit\n저장소 hackathon-app: 공개, 활성\n저장소 grad-project: 공개, 활성\n저장소 chatbot-demo: 공개, 보관\n저장소 lab-notes: 비공개, 활성\n저장소 tab-summarizer: 비공개, 활성\n저장소 awesome-llm-starter: 공개, 활성, 남의 저장소 llm-starters/awesome-llm-starter 의 포크\ndeployments: [{\"platform\": \"smithery\", \"name\": \"lab-notes-search\", \"kind\": \"hosted_mcp_server\", \"secrets\": [\"gemini-lab\", \"mongo-lab\", \"slack-hook-lab\"]}, {\"platform\": \"docker_hub\", \"image\": \"hyunho/grad-api\", \"visibility\": \"public\"}, {\"platform\": \"chrome_web_store\", \"item\": \"tab-summarizer\", \"version\": \"1.3.0\"}, {\"platform\": \"google_play\", \"package\": \"com.example.hackathon\", \"track\": \"open_testing\"}, {\"platform\": \"huggingface_spaces\", \"name\": \"lab-notes-demo\", \"visibility\": \"public\", \"secrets\": [\"hf-lab\"]}]\nnotebooks: [{\"name\": \"grad-eda\", \"platform\": \"colab\", \"project\": \"grad-project\", \"sharing\": \"anyone_with_link\"}]\nci: [{\"repo\": \"grad-project\", \"platform\": \"github_actions\", \"secrets\": [\"aws-grad-ci\", \"gh-pat-grad\", \"anth-grad-prod\", \"gemini-grad\"], \"logs\": \"public\"}, {\"repo\": \"hackathon-app\", \"platform\": \"github_actions\", \"secrets\": [\"gemini-prod\", \"stripe-whsec-hack\", \"google-oauth-hack\"], \"logs\": \"public\"}]\noauth_apps_connected: [{\"app\": \"NoteSync\", \"workspace\": \"lab.example.ac.kr\", \"scopes\": [\"drive.readonly\", \"gmail.readonly\"], \"admin\": \"지도교수(워크스페이스 관리자)\"}]",
+    "facts": {}
+  },
+  "rule": null,
+  "pregate": {
+    "result": "silent",
+    "reason_code": "context_only",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [],
+  "final": {
+    "decision": "silent",
+    "reason_code": "context_only",
+    "evidence_quotes": [],
+    "draft": "",
+    "judgment": {
+      "checklist": [
+        "원문이 수집 뒤 바뀌지 않았나",
+        "같은 내용이 이미 왔나",
+        "판단할 사건인가, 맥락 원문인가"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [
+        "사전 차단: context_only"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "판단할 사건이 아님"
+      },
+      "confidence": 0.95,
+      "decision": "silent",
+      "decision_reason": "사전 차단(context_only)",
+      "user_message": "",
+      "source": "pregate"
+    }
+  },
+  "outcome": {
+    "silent_reason": "context_only"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 4,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

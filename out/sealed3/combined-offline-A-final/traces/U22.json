@@ -1,0 +1,197 @@
+{
+  "event_id": "U22",
+  "run_id": "combined-offline-A-final",
+  "at": "2027-01-17T03:00:00+09:00",
+  "source": "external_alert",
+  "input": {
+    "text": "형식이 불완전한 원문\ntool: AWS Cost Anomaly Detection\nmonitor: grad-project-services\nraised_at: 2027-01-16T13:00:00+09:00\nacknowledged: false\naccess_key_id: AKIA~FAKE~NEZPCVJSOS\nraw: Anomaly ID: EXAMPLE-anom-0a1b\nService: Amazon Bedrock\nRegion: us-east-1\nImpact: 7,000 KRW above expected\nRoot cause: linked access key AKIA~FAKE~NEZPCVJSOS (IAM user grad-ci-uploader)\nStatus: Open\n형식 점검: 필수 칸 없음: opened_at",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "rule_ids": [],
+    "evidence": [
+      "형식 점검: 필수 칸 없음: opened_at"
+    ],
+    "metrics": {
+      "key_id": "aws-grad-ci",
+      "repo": "grad-project",
+      "platform": null,
+      "fields": [
+        "_format_incomplete",
+        "access_key_id",
+        "acknowledged",
+        "monitor",
+        "raised_at",
+        "raw",
+        "tool"
+      ],
+      "format_incomplete": [
+        "필수 칸 없음: opened_at"
+      ],
+      "source_kind": "external_alert",
+      "risk": "normal",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": false,
+        "key_ref": "",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "unknown",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸나",
+        "경보에 조치 기록이 있나",
+        "경과 시간과 미조치 기준(사용자 원칙)",
+        "키 노출 경보인가 비용 경보인가"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 12.0,
+        "basis": "미조치 기준까지 12.0시간 남음(경보 도구가 이미 사용자에게 알림)",
+        "formula": "미조치 기준 12시간 - 경과 0시간 = 12.0시간"
+      },
+      "confidence": 0.65,
+      "confidence_raw": 0.65,
+      "decision": "hold",
+      "decision_reason": "external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요",
+      "user_message": "아침 요약: external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "알림 원문에 필요한 칸이 빠져 있습니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "alert:aws:cad:grad",
+        "issue_key": "alert:aws:cad:grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "alert:aws:cad:grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "aws-grad-ci"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "alert_waiting",
+        "action": "none",
+        "evidence_quotes": [],
+        "rationale": "",
+        "draft": "아침 요약: "
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "alert_waiting",
+    "action": "none",
+    "evidence_quotes": [],
+    "rationale": "",
+    "draft": "아침 요약: ",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "형식 점검: 필수 칸 없음: opened_at"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "evidence_quotes": [
+      "형식 점검: 필수 칸 없음: opened_at"
+    ],
+    "evidence_source": "rule_fill",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [],
+    "held_reason": "external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요",
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸나",
+        "경보에 조치 기록이 있나",
+        "경과 시간과 미조치 기준(사용자 원칙)",
+        "키 노출 경보인가 비용 경보인가"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 12.0,
+        "basis": "미조치 기준까지 12.0시간 남음(경보 도구가 이미 사용자에게 알림)",
+        "formula": "미조치 기준 12시간 - 경과 0시간 = 12.0시간"
+      },
+      "confidence_raw": 0.65,
+      "confidence": 0.65,
+      "decision": "hold",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "아침 요약: external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요.",
+      "confirm_question": "알림 원문에 필요한 칸이 빠져 있습니다. 원문을 보고 처리할지 정해 줄 수 있나요?",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 11,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

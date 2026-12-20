@@ -1,0 +1,25 @@
+{
+  "id": "D018",
+  "at": "2026-12-24T16:00:00+09:00",
+  "seq": 20,
+  "source": "leak_feed",
+  "thread_key": "docker:self/hackathon-api:1.4",
+  "item_key": "docker:self/hackathon-api:1.4",
+  "revision": 1,
+  "content_sha256": "18c720d651bc109a22faa22b0a3c930dcc9ac2a233aff12697f142965e8b3f21",
+  "payload": {
+    "alert_number": 1,
+    "surface": "docker_layer",
+    "repo": "docker.io/self/hackathon-api:1.4",
+    "visibility": "public",
+    "path": "layer sha256:5e1c..., /app/.env",
+    "line": 2,
+    "commit": null,
+    "commit_message": "이미지 빌드",
+    "secret_type": "google-api-key",
+    "secret": "AIza~FAKE~8b12a44a62e6fee5d4df04c0R2dQ",
+    "validity": "active",
+    "publicly_leaked": true
+  },
+  "orig_source": "secret_scan"
+}

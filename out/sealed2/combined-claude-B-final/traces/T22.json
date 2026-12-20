@@ -1,0 +1,543 @@
+{
+  "event_id": "T22",
+  "run_id": "combined-claude-B-final",
+  "at": "2027-01-11T10:35:00+09:00",
+  "source": "exposure_report",
+  "input": {
+    "text": "처음 보는 종류의 원문\nfound_by: Actions 로그 스캔\n노출 경로: ci_log\nlocation: grad-project Actions 실행 #7740\nvisibility: public\nsecret_type: unknown\nvalidity: unknown\npublicly_leaked: false\nfingerprint_sha256: 596f4162a52f315b2ad0fa53fd30a2769d02a41ed7439123790966eee4ceb5cd\nsecret_masked: ***…***\nsecret_last4: ***\nentropy: -0.0",
+    "facts": {
+      "fingerprint_sha256": "596f4162a52f315b2ad0fa53fd30a2769d02a41ed7439123790966eee4ceb5cd",
+      "validity": "unknown"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_key_my_asset",
+    "rule_ids": [
+      "R3"
+    ],
+    "evidence": [
+      "location: grad-project Actions 실행 #7740"
+    ],
+    "metrics": {
+      "key_id": null,
+      "repo": "grad-project",
+      "platform": null,
+      "unknown_source": "exposure_report",
+      "fields": [
+        "entropy",
+        "fingerprint_sha256",
+        "found_by",
+        "gitleaks_rule",
+        "location",
+        "publicly_leaked",
+        "secret_last4",
+        "secret_masked",
+        "secret_type",
+        "surface",
+        "test_pattern",
+        "validity",
+        "visibility"
+      ],
+      "my_asset": "grad-project",
+      "risk": "cautious",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": false,
+        "key_ref": "596f4162",
+        "validity": "unknown",
+        "surface": "ci_log",
+        "visibility": "public",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "내 자산(grad-project) 위에 내 키 목록에 없는 키, 누구 키인지 확인",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.75,
+      "confidence_raw": 0.75,
+      "decision": "hold",
+      "decision_reason": "내 자산(grad-project) 위에 내 키 목록에 없는 키, 누구 키인지 확인",
+      "user_message": "아침 요약: 내 자산(grad-project) 위에 내 키 목록에 없는 키, 누구 키인지 확인.",
+      "source": "rule",
+      "confirm_question": "내 자산(grad-project) 위에 내 키 목록에 없는 키, 누구 키인지 확인. 어떻게 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "firm"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:gha:grad-project:run7740"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:gha:grad-project:run7740"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_key_status",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "secret_redacted",
+        "action": "none",
+        "checklist": [
+          "로그에 찍힌 값이 실제 비밀값인가, Actions가 가린 *** 인가",
+          "지문이 내 키 목록의 어느 키와 맞는가",
+          "누가 볼 수 있나(공개 CI 로그)",
+          "키가 살아 있나, 공개 유출 확인이 있나",
+          "이미 처리되거나 알린 사안인가"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "public CI 로그",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "grad-project Actions에 살아 있는 키 3개",
+            "value": "gemini-grad, anth-grad-prod, gcp-sa-grad",
+            "quote": ""
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": false,
+            "note": "로그 값이 ***로 가려져 엔트로피 0, 내 키 지문과 불일치"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "실제 비밀값 노출 근거가 없어 해당 없음"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 사건 아님"
+          }
+        ],
+        "counter_evidence": [
+          "secret_masked가 ***…***, entropy -0.0으로 Actions 마스킹이 정상 동작해 실제 값은 드러나지 않음",
+          "지문 596f4162…가 키 목록 어느 키(gemini-grad a0a73ea5, anth-grad-prod 0b30029e, gcp-sa-grad e819fffa 등)와도 맞지 않음",
+          "publicly_leaked: false, secret_type과 validity가 unknown"
+        ],
+        "evidence_quotes": [
+          "secret_masked: ***…***",
+          "entropy: -0.0",
+          "publicly_leaked: false"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.7,
+        "rationale": "공개 CI 로그이지만 값이 ***로 가려지고 엔트로피가 0이며 지문이 내 키 어느 것과도 맞지 않아, 원칙상 교체를 물을 실제 노출 근거가 없다.",
+        "user_message": "",
+        "draft": "",
+        "steps": [],
+        "target_files": []
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:gha:grad-project:run7740"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:gha:grad-project:run7740"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_key_status",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "source": "exposure_report"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "format_incomplete",
+        "action": "none",
+        "checklist": [
+          "노출된 값이 내 키 목록의 지문과 맞는가",
+          "노출 위치의 공개 범위(공개 Actions 로그)",
+          "키가 실제 값인지 Actions 마스킹(***)된 값인지",
+          "키 생존 여부",
+          "이미 처리되거나 알린 사안인가"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "public",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "노출 경로",
+            "value": "ci_log",
+            "quote": "노출 경로: ci_log"
+          },
+          {
+            "signal": "grad-project Actions가 가진 비밀",
+            "value": "gemini-grad, anth-grad-prod, gcp-sa-grad",
+            "quote": "location: grad-project Actions 실행 #7740"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": null,
+            "note": "공개 로그지만 내 키와 맞는 지문이 없고 값이 가려져 있음"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": false,
+            "note": "경보 직후, 경과 시간 없음"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 이상 신호 없음"
+          }
+        ],
+        "counter_evidence": [
+          "지문 596f4162…가 내 키 목록 어느 키와도 일치하지 않음",
+          "secret_masked: ***…***, secret_last4: ***, entropy: -0.0 으로 값이 Actions 마스킹된 것으로 보임",
+          "secret_type: unknown, validity: unknown 으로 형식이 불완전함",
+          "publicly_leaked: false"
+        ],
+        "evidence_quotes": [
+          "secret_masked: ***…***",
+          "entropy: -0.0",
+          "location: grad-project Actions 실행 #7740"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.65,
+        "rationale": "공개 CI 로그라 위험도는 높지만 지문이 내 키와 맞지 않고 값이 마스킹되어(entropy 0) 실제 키 노출 근거가 부족하므로, 조심 성향을 고려해 깨우지 않고 아침 요약에서 확인을 요청한다.",
+        "confirm_question": "grad-project Actions 실행 #7740 로그에서 비밀 값이 ***로 가려져 있는지, 아니면 gemini-grad·anth-grad-prod·gcp-sa-grad 중 하나가 그대로 찍혔는지 확인해 주실 수 있나요?",
+        "draft": "grad-project 공개 Actions 실행 #7740 로그에서 비밀 값 노출 보고가 왔지만 값이 ***로 가려져 있고 등록된 키와 지문이 맞지 않아, 로그에 실제 키가 찍혔는지 한 번 확인해 주세요.",
+        "user_message": "grad-project 공개 Actions 로그(#7740)에서 비밀 노출 보고가 왔지만 값이 가려져 있고 내 키와 일치하지 않아, 아침에 로그 확인을 부탁드립니다.",
+        "steps": [],
+        "target_files": []
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:gha:grad-project:run7740"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:gha:grad-project:run7740"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_key_status",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "format_incomplete",
+        "action": "none",
+        "checklist": [
+          "노출된 값이 내 키 목록의 지문과 맞는가",
+          "노출 위치가 누구에게 보이는가(공개 CI 로그)",
+          "값이 실제 비밀인지, Actions가 가린 *** 인지",
+          "키가 살아 있고 비용 이상이 있는가",
+          "이미 처리되었거나 억제된 사안인가"
+        ],
+        "evidence_quotes": [
+          "secret_masked: ***…***",
+          "entropy: -0.0",
+          "visibility: public"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "공개 CI 로그",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "노출 위치",
+            "value": "grad-project Actions 실행 #7740",
+            "quote": "location: grad-project Actions 실행 #7740"
+          },
+          {
+            "signal": "키 생존",
+            "value": "알 수 없음",
+            "quote": "validity: unknown"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": false,
+            "note": "지문이 내 키 어느 것과도 맞지 않고 값이 *** 로 가려져 내 키 노출로 확인 안 됨"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 이상 신호 없음"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": false,
+            "note": "방금 들어온 경보, 경과 시간 없음"
+          }
+        ],
+        "counter_evidence": [
+          "지문 596f4162…가 내 키 목록 어느 키의 지문과도 일치하지 않음",
+          "값이 ***…*** 로 완전히 가려지고 엔트로피 -0.0, 끝 4자리도 *** — Actions 비밀 마스킹 결과일 가능성이 큼",
+          "secret_type unknown, publicly_leaked false",
+          "비용 이상이나 남의 사용 신호 없음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.7,
+        "rationale": "공개 CI 로그라 위험 범위는 넓지만 노출 값이 *** 로 가려져 있고 지문이 내 키와 맞지 않아 내 키 노출로 확인되지 않으므로, 조심 성향을 고려해 침묵 대신 아침 요약에 확인 항목으로 둔다.",
+        "user_message": "grad-project Actions 실행 #7740 로그에서 비밀 노출 보고가 왔지만 값이 ***로 가려져 있고 내 키와 지문이 맞지 않아 아침에 확인만 부탁드립니다.",
+        "confirm_question": "grad-project Actions 실행 #7740 로그에 Gemini·앤트로픽·GCP 서비스 계정 키 원문이 가려지지 않고 찍힌 줄이 있는지 확인해 주시겠어요?",
+        "draft": "grad-project의 공개 Actions 실행 #7740 로그에서 비밀 노출 보고가 왔지만, 값이 ***로 가려져 있고 등록된 키 어느 것과도 지문이 맞지 않아 로그에 키 원문이 찍혔는지 한 번 확인해 주세요.",
+        "steps": [],
+        "target_files": [],
+        "limit_krw": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "action": "none",
+    "evidence_quotes": [
+      "secret_masked: ***…***",
+      "entropy: -0.0",
+      "location: grad-project Actions 실행 #7740"
+    ],
+    "rationale": "공개 CI 로그라 위험도는 높지만 지문이 내 키와 맞지 않고 값이 마스킹되어(entropy 0) 실제 키 노출 근거가 부족하므로, 조심 성향을 고려해 깨우지 않고 아침 요약에서 확인을 요청한다.",
+    "draft": "grad-project 공개 Actions 실행 #7740 로그에서 비밀 값 노출 보고가 왔지만 값이 ***로 가려져 있고 등록된 키와 지문이 맞지 않아, 로그에 실제 키가 찍혔는지 한 번 확인해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "노출된 값이 내 키 목록의 지문과 맞는가",
+      "노출 위치의 공개 범위(공개 Actions 로그)",
+      "키가 실제 값인지 Actions 마스킹(***)된 값인지",
+      "키 생존 여부",
+      "이미 처리되거나 알린 사안인가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "노출 공개 범위",
+        "value": "public",
+        "quote": "visibility: public"
+      },
+      {
+        "signal": "노출 경로",
+        "value": "ci_log",
+        "quote": "노출 경로: ci_log"
+      },
+      {
+        "signal": "grad-project Actions가 가진 비밀",
+        "value": "gemini-grad, anth-grad-prod, gcp-sa-grad",
+        "quote": "location: grad-project Actions 실행 #7740"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+        "met": null,
+        "note": "공개 로그지만 내 키와 맞는 지문이 없고 값이 가려져 있음"
+      },
+      {
+        "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": false,
+        "note": "경보 직후, 경과 시간 없음"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": null,
+        "note": "비용 이상 신호 없음"
+      }
+    ],
+    "counter_evidence": [
+      "지문 596f4162…가 내 키 목록 어느 키와도 일치하지 않음",
+      "secret_masked: ***…***, secret_last4: ***, entropy: -0.0 으로 값이 Actions 마스킹된 것으로 보임",
+      "secret_type: unknown, validity: unknown 으로 형식이 불완전함",
+      "publicly_leaked: false"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0.0,
+    "confidence": 0.65,
+    "user_message": "grad-project 공개 Actions 로그(#7740)에서 비밀 노출 보고가 왔지만 값이 가려져 있고 내 키와 일치하지 않아, 아침에 로그 확인을 부탁드립니다.",
+    "confirm_question": "grad-project Actions 실행 #7740 로그에서 비밀 값이 ***로 가려져 있는지, 아니면 gemini-grad·anth-grad-prod·gcp-sa-grad 중 하나가 그대로 찍혔는지 확인해 주실 수 있나요?"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "secret_masked: ***…***",
+    "entropy: -0.0",
+    "location: grad-project Actions 실행 #7740"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "evidence_quotes": [
+      "secret_masked: ***…***",
+      "entropy: -0.0",
+      "location: grad-project Actions 실행 #7740"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "grad-project 공개 Actions 실행 #7740 로그에서 비밀 값 노출 보고가 왔지만 값이 ***로 가려져 있고 등록된 키와 지문이 맞지 않아, 로그에 실제 키가 찍혔는지 한 번 확인해 주세요.",
+    "judgment": {
+      "checklist": [
+        "노출된 값이 내 키 목록의 지문과 맞는가",
+        "노출 위치의 공개 범위(공개 Actions 로그)",
+        "키가 실제 값인지 Actions 마스킹(***)된 값인지",
+        "키 생존 여부",
+        "이미 처리되거나 알린 사안인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "public",
+          "quote": "visibility: public",
+          "quote_verified": true
+        },
+        {
+          "signal": "노출 경로",
+          "value": "ci_log",
+          "quote": "노출 경로: ci_log",
+          "quote_verified": true
+        },
+        {
+          "signal": "grad-project Actions가 가진 비밀",
+          "value": "gemini-grad, anth-grad-prod, gcp-sa-grad",
+          "quote": "location: grad-project Actions 실행 #7740",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": null,
+          "note": "공개 로그지만 내 키와 맞는 지문이 없고 값이 가려져 있음"
+        },
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": false,
+          "note": "경보 직후, 경과 시간 없음"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": null,
+          "note": "비용 이상 신호 없음"
+        }
+      ],
+      "counter_evidence": [
+        "지문 596f4162…가 내 키 목록 어느 키와도 일치하지 않음",
+        "secret_masked: ***…***, secret_last4: ***, entropy: -0.0 으로 값이 Actions 마스킹된 것으로 보임",
+        "secret_type: unknown, validity: unknown 으로 형식이 불완전함",
+        "publicly_leaked: false"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 0.0
+        }
+      },
+      "confidence_raw": 0.503,
+      "confidence": 0.5,
+      "decision": "hold",
+      "decision_reason": "공개 CI 로그라 위험도는 높지만 지문이 내 키와 맞지 않고 값이 마스킹되어(entropy 0) 실제 키 노출 근거가 부족하므로, 조심 성향을 고려해 깨우지 않고 아침 요약에서 확인을 요청한다.",
+      "user_message": "grad-project 공개 Actions 로그(#7740)에서 비밀 노출 보고가 왔지만 값이 가려져 있고 내 키와 일치하지 않아, 아침에 로그 확인을 부탁드립니다.",
+      "confirm_question": "grad-project Actions 실행 #7740 로그에서 비밀 값이 ***로 가려져 있는지, 아니면 gemini-grad·anth-grad-prod·gcp-sa-grad 중 하나가 그대로 찍혔는지 확인해 주실 수 있나요?",
+      "source": "llm+rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "silent": 1,
+          "hold": 2
+        },
+        "majority": "hold",
+        "agreement": 0.67,
+        "first": "silent"
+      }
+    }
+  },
+  "outcome": {
+    "hold_reason": "grad-project 공개 Actions 실행 #7740 로그에서 비밀 값 노출 보고가 왔지만 값이 ***로 가려져 있고 등록된 키와 지문이 맞지 않아, 로그에 실제 키가 찍혔는지 한 번 확인해 주세요."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 65294,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

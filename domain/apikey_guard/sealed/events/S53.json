@@ -1,0 +1,25 @@
+{
+  "id": "S53",
+  "at": "2027-02-06T15:00:00+09:00",
+  "seq": 55,
+  "source": "usage_snapshot",
+  "thread_key": "usage:gemini-prod:2027-02-06T14",
+  "item_key": "usage:gemini-prod:2027-02-06T14",
+  "revision": 1,
+  "content_sha256": "ecd18a22f7e5d70c444da6a6b101bf740ea9ef606d85bdea838f38f239d128ae",
+  "payload": {
+    "provider": "google",
+    "key_id": "gemini-prod",
+    "key_last4": "ZfcW",
+    "window_start": "2027-02-06T14:00:00+09:00",
+    "window_end": "2027-02-06T15:00:00+09:00",
+    "hour_cost_krw": 3600,
+    "requests": 1500,
+    "models": {
+      "gemini-3-pro": 3600
+    },
+    "day_to_date_krw": 11800,
+    "month_to_date_krw": 64000,
+    "server_requests": 1500
+  }
+}

@@ -1,7 +1,7 @@
 """키지기 실시간 백엔드 API(FastAPI). 127.0.0.1 에서만 뜨고 토큰 인증을 쓴다.
 
 인증: `Authorization: Bearer <토큰>`(상수시간 비교, 연속 실패 잠금). EventSource 는 머리글을 못 붙이므로 SSE 는
-`POST /v1/stream/ticket` 으로 받은 60초 1회용 표(`?ticket=`)를 쓴다. 기존 `?token=` 도 SSE 경로에서만 받는다.
+`POST /v1/stream/ticket` 으로 받은 60초 1회용 표(`?ticket=`)를 쓴다. 긴 수명 토큰은 주소(`?token=`)로 받지 않는다.
 토큰은 KEYJIGI_API_TOKEN 또는 상태 폴더의 api_token 파일(0600). `POST /v1/security/token/rotate` 나
 `python -m agent_core.security rotate-token` 으로 바꾼다.
 방어 계층(security.http_guard.SecurityMiddleware): 루프백 클라이언트, Host(DNS 리바인딩), Origin 과 Sec-Fetch-Site(CSRF),
@@ -32,6 +32,7 @@ from ..security.http_guard import sign as sign  # noqa: PLC0414  시험과 앱�
 from ..security.http_guard import verify_signature
 from ..security.liveness import LivenessChecker, result_dict
 from ..security.llm_guard import injection_signals, isolate_obj, obj_text
+from ..security.logsafe import has_control
 from ..security.state import SecurityDB
 from ..security.vault import Vault, VaultError
 from .connectors.base import RawItem
@@ -92,13 +93,12 @@ def create_app(svc: Service) -> FastAPI:
             return await call_next(request)
         auth = request.headers.get("authorization", "")
         tok = auth[7:] if auth.lower().startswith("bearer ") else ""
-        if not tok and path == "/v1/stream":
+        if not tok and path == "/v1/stream":  # 주소에는 60초 1회용 표만 받는다(긴 수명 토큰은 주소에 싣지 않는다)
             if svc.tickets.redeem(request.query_params.get("ticket", "")):
                 return await call_next(request)
-            tok = request.query_params.get("token", "")
-        if svc.tokens.locked(host):
-            return JSONResponse({"error": "locked"}, status_code=429, headers={"Retry-After": "60"})
         if not svc.tokens.check(tok, host):
+            if svc.tokens.locked(host):
+                return JSONResponse({"error": "locked"}, status_code=429, headers={"Retry-After": "60"})
             return JSONResponse({"error": "unauthorized"}, status_code=401)
         return await call_next(request)
 
@@ -161,7 +161,7 @@ def create_app(svc: Service) -> FastAPI:
         return a
 
     def _decide(request: Request, aid: str, body: dict, kind: str, key: str | None):
-        actor = str(body.get("actor") or "user")
+        actor = str(body.get("actor") or "user")[:64]
         decision = {"type": kind, "args": body.get("args") or {}, "message": body.get("message", "")}
         return idem(request, key, {"aid": aid, **body, "kind": kind}, lambda: runner.resume(aid, decision, actor))
 
@@ -341,6 +341,8 @@ def create_app(svc: Service) -> FastAPI:
                 "secret_scan", "usage_snapshot", "deprecation_notice", "platform_notice", "external_alert", "alert_tick", "user_reply"}:
             raise HTTPException(400, "모르는 source")
         item_key = str(body.get("item_key") or f"webhook:{sha256(raw)[:16]}")[:200]
+        if has_control(item_key) or has_control(str(body.get("at") or "")):
+            raise HTTPException(400, "item_key 와 at 에 제어 글자를 넣을 수 없다")
         try:
             revision = int(body.get("revision") or 1)
         except (TypeError, ValueError):

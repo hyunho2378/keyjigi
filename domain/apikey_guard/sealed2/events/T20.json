@@ -1,0 +1,22 @@
+{
+  "id": "T20",
+  "at": "2027-01-11T08:05:00+09:00",
+  "seq": 33,
+  "source": "exposure_report",
+  "thread_key": "exp:dotfiles:aws-lab-user",
+  "item_key": "exp:dotfiles:aws-lab-user",
+  "revision": 1,
+  "content_sha256": "4a95886a3bfcdee7adec8d4c4231c67b22bee1cff65443fb113ed61bf70026c3",
+  "payload": {
+    "found_by": "AWS 지원 사례 메일(키 노출 감지)",
+    "surface": "agent_memory_file",
+    "location": "dotfiles/.config/agent/memory.json",
+    "visibility": "public",
+    "secret_type": "aws-access-key",
+    "secret": "AKIA~FAKE~EXAMPLEE7A7C4",
+    "validity": "active",
+    "publicly_leaked": true,
+    "provider_action": "AWSCompromisedKeyQuarantineV3 정책 부착",
+    "context": "격리 정책이 붙었지만 키는 여전히 활성"
+  }
+}

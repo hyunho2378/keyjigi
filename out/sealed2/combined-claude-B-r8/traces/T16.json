@@ -1,0 +1,718 @@
+{
+  "event_id": "T16",
+  "run_id": "combined-claude-B-r8",
+  "at": "2027-01-10T14:30:00+09:00",
+  "source": "exposure_report",
+  "input": {
+    "text": "처음 보는 종류의 원문\nfound_by: 저장소 스캔\n노출 경로: repo_file\nlocation: hackathon-app/server/client_secret.json\nvisibility: public\nsecret_type: google-oauth-client-secret\nvalidity: active\npublicly_leaked: true\ncontext: Google 로그인용 웹 클라이언트. 리디렉션 URI는 hackathon-app.example.com만 등록. 이 시크릿만으로는 사용자 동의 없이 API 호출 불가\nfingerprint_sha256: 67e66f804638a2944af72c2f848985cf5b45e193b83c6375b7c1f10156ee54a9\nsecret_masked: GOCSPX-…d685\nsecret_last4: d685\nentropy: 4.07",
+    "facts": {
+      "fingerprint_sha256": "67e66f804638a2944af72c2f848985cf5b45e193b83c6375b7c1f10156ee54a9",
+      "validity": "active"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [
+      "R8"
+    ],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "oauth-hack",
+      "repo": "hackathon-app",
+      "platform": null,
+      "unknown_source": "exposure_report",
+      "fields": [
+        "context",
+        "entropy",
+        "fingerprint_sha256",
+        "found_by",
+        "gitleaks_rule",
+        "location",
+        "publicly_leaked",
+        "secret_last4",
+        "secret_masked",
+        "secret_type",
+        "surface",
+        "test_pattern",
+        "validity",
+        "visibility"
+      ],
+      "key_kind": "oauth_client_secret",
+      "kind_weight": 3,
+      "kind_note": "키 종류 가중치 3(만료 없는 넓은 권한 자격 증명). 공개 노출이면 생존 미확인이어도 교체를 묻고, 공개가 아닌 노출은 사용자 위험 성향 그대로",
+      "surface": "repo_file",
+      "exposure_scope": "public",
+      "validity": "active",
+      "risk": "cautious",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": true,
+        "is_cost_anomaly": false,
+        "key_ref": "d685",
+        "validity": "active",
+        "surface": "github_repo",
+        "visibility": "public",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      },
+      "risk_table": {
+        "scope": "public",
+        "validity": "active",
+        "exposure_hours": null,
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "why": "누구나 볼 수 있는 곳에 살아 있는 내 키가 노출"
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": "노출 경로: repo_file"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "oauth-hack",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 1750000,
+        "hours": 17.5,
+        "formula": "즉시 기준 100,000원 x 공개 범위 비율 100% x 17.5시간 = 1,750,000원",
+        "inputs": {
+          "immediate_krw": 100000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 17.5
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 100%가 나간다고 가정, 알게 될 때까지 17.5시간"
+      },
+      "confidence": 0.68,
+      "confidence_raw": 0.68,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+      "user_message": "아침 요약: 처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:oauth:hackathon-app:client_secret"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "oauth-hack"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:oauth:hackathon-app:client_secret"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "노출된 시크릿이 내 키 목록에 있는 내 키인가",
+          "누가 볼 수 있는 곳인가(공개 범위)",
+          "제공사에서 키가 아직 살아 있나",
+          "이미 처리했거나 거절·억제 기록이 있나",
+          "사용자 위험 성향과 시연 일정상 교체가 부담되는가"
+        ],
+        "evidence_quotes": [
+          "visibility: public",
+          "키 oauth-hack: 키 목록에 있음, 제공사 google, 상태 active, 끝 4자리 d685",
+          "location: hackathon-app/server/client_secret.json"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "public",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "키 생존",
+            "value": "active",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "내 키 여부",
+            "value": "키 목록에 있음, 끝 4자리 d685",
+            "quote": "키 oauth-hack: 키 목록에 있음, 제공사 google, 상태 active, 끝 4자리 d685"
+          },
+          {
+            "signal": "공개 유출 확인",
+            "value": "true",
+            "quote": "publicly_leaked: true"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "비공개보다 넓은 공개 저장소에 살아 있는 키"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 사건 아님"
+          },
+          {
+            "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+            "met": null,
+            "note": "시연까지 3주 남아 지금 교체해도 여유"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "본인 저장소 스캔 결과, 타이머 대상 아님"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절 기록 없음"
+          }
+        ],
+        "counter_evidence": [
+          "원문 설명상 OAuth 클라이언트 시크릿만으로는 사용자 동의 없이 API 호출이 안 되고 리디렉션 URI가 한 도메인으로 제한됨(원문 주장이라 검증 안 됨)",
+          "직접적인 비용 누수 신호는 없음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 18,
+        "confidence": 0.85,
+        "rationale": "내 키 목록에 있는 만료 없는 OAuth 시크릿이 공개 저장소에 살아 있는 채로 노출됐고 사용자 위험 성향이 조심이라 위험도표와 원칙 모두 즉시 교체를 가리킨다.",
+        "user_message": "hackathon-app 공개 저장소에 Google OAuth 클라이언트 시크릿(끝 d685)이 살아 있는 채로 노출돼 교체 승인을 요청합니다.",
+        "draft": "hackathon-app 공개 저장소의 server/client_secret.json 파일에 Google 로그인용 OAuth 클라이언트 시크릿(끝 4자리 d685)이 올라가 있고, 구글에서 아직 살아 있는 상태입니다. 만료가 없는 자격 증명이라 누구나 복사해 앱을 사칭할 수 있으니, 시크릿을 폐기하고 새로 발급해 교체하는 것을 승인해 주세요. 시연(2월 1일)까지 여유가 있어 지금 바꾸는 편이 안전합니다.",
+        "steps": [
+          "Google Cloud 콘솔의 사용자 인증 정보에서 hackathon-app 웹 클라이언트를 연다",
+          "새 클라이언트 시크릿을 추가하고 서버 환경 변수에 넣는다",
+          "끝 d685 이전 시크릿을 사용 중지 후 삭제한다",
+          "저장소에서 server/client_secret.json을 지우고 .gitignore에 추가한다",
+          "git 기록에서도 파일을 제거하고 Google 로그인이 정상인지 확인한다"
+        ],
+        "target_files": [
+          "hackathon-app/server/client_secret.json"
+        ]
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:oauth:hackathon-app:client_secret"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "oauth-hack"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:oauth:hackathon-app:client_secret"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키 목록에 있는 키인가(끝 4자리 d685)",
+          "누가 볼 수 있는 곳인가(공개 저장소인가)",
+          "제공사에서 키가 살아 있는가",
+          "이미 처리했거나 억제된 사안인가",
+          "사용자 위험 성향과 키 종류 가중치로 교체를 물어야 하는가",
+          "시연 일정에 영향이 있는가"
+        ],
+        "evidence_quotes": [
+          "location: hackathon-app/server/client_secret.json",
+          "visibility: public",
+          "키 oauth-hack: 키 목록에 있음, 제공사 google, 상태 active, 끝 4자리 d685"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "public",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "공개 유출 여부",
+            "value": "true",
+            "quote": "publicly_leaked: true"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "내 키 일치",
+            "value": "d685",
+            "quote": "키 oauth-hack: 키 목록에 있음, 제공사 google, 상태 active, 끝 4자리 d685"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "비공개보다 넓은 공개 저장소 노출, 키 살아 있음"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 이상 아님, 노출 사건"
+          },
+          {
+            "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+            "met": null,
+            "note": "시연 3주 전이라 교체 여유 있음"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "공개 노출이라 타이머와 무관하게 바로 물음"
+          }
+        ],
+        "counter_evidence": [
+          "원문 맥락상 리디렉션 URI가 hackathon-app.example.com만 등록되어 있고 시크릿만으로는 사용자 동의 없이 API 호출 불가라 직접 과금 위험은 낮음",
+          "장부에 이전 알림이나 처리 기록이 없어 중복 아님(침묵 근거 아님)"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 17.5,
+        "confidence": 0.85,
+        "rationale": "사용자 원칙(위험 성향 조심)과 노출 경로 위험도표에 따라 공개 저장소에 살아 있는 만료 없는 OAuth 클라이언트 시크릿은 직접 과금 위험이 낮아도 바로 교체를 묻는다.",
+        "user_message": "hackathon-app 공개 저장소에 살아 있는 Google OAuth 클라이언트 시크릿(끝 d685)이 올라가 있어 교체 승인을 요청합니다.",
+        "draft": "hackathon-app 공개 저장소의 server/client_secret.json 파일에 Google 로그인용 OAuth 클라이언트 시크릿(끝 4자리 d685)이 그대로 올라가 있고, 구글 쪽에서 아직 살아 있습니다. 이 시크릿만으로 바로 과금되지는 않지만 만료가 없는 자격 증명이라, 시연(2월 1일) 전에 여유 있게 새 시크릿으로 교체하고 기존 시크릿을 폐기하도록 승인해 주세요.",
+        "steps": [
+          "Google Cloud 콘솔의 OAuth 클라이언트에서 새 클라이언트 시크릿을 추가 발급한다",
+          "hackathon-app 서버 설정을 새 시크릿으로 바꾸고 로그인이 되는지 확인한다",
+          "기존 시크릿(끝 d685)을 비활성화하고 삭제한다",
+          "저장소에서 server/client_secret.json을 지우고 .gitignore에 추가한다",
+          "필요하면 git 기록에서도 파일을 제거한다"
+        ],
+        "target_files": [
+          "hackathon-app/server/client_secret.json"
+        ]
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:oauth:hackathon-app:client_secret"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "oauth-hack"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:oauth:hackathon-app:client_secret"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키 목록에 있는 키인가(끝 4자리 d685)",
+          "누가 볼 수 있는 곳인가(공개 저장소 여부)",
+          "키가 지금 살아 있나",
+          "이미 처리했거나 억제된 사안인가",
+          "원문 속 완화 설명(동의 없이 호출 불가)이 위험을 없애는가",
+          "사용자 위험 성향과 시연 일정"
+        ],
+        "evidence_quotes": [
+          "visibility: public",
+          "키 oauth-hack: 키 목록에 있음, 제공사 google, 상태 active, 끝 4자리 d685",
+          "location: hackathon-app/server/client_secret.json"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "public",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "내 키 여부",
+            "value": "키 목록에 있음(d685)",
+            "quote": "키 oauth-hack: 키 목록에 있음, 제공사 google, 상태 active, 끝 4자리 d685"
+          },
+          {
+            "signal": "공개 유출 확인",
+            "value": "true",
+            "quote": "publicly_leaked: true"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "비공개보다 넓은 공개 저장소 노출, 키 살아 있음"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 이상 아닌 노출 사건"
+          },
+          {
+            "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+            "met": null,
+            "note": "시연까지 3주 남아 교체 여유 있음, 다만 시연 앱의 로그인 클라이언트라 교체 후 배포 설정 갱신 필요"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "공개 노출이라 미조치 시간 대기 대상 아님"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절 기록 없음"
+          }
+        ],
+        "counter_evidence": [
+          "원문 context에 '이 시크릿만으로는 사용자 동의 없이 API 호출 불가', 리디렉션 URI가 hackathon-app.example.com만 등록되어 있다고 적혀 있어 직접 과금 위험은 낮음(다만 원문 속 설명이라 검증 안 됨)",
+          "비용 이상 신호 없음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 17.5,
+        "confidence": 0.85,
+        "rationale": "사용자 키 목록에 있는 살아 있는 Google OAuth 클라이언트 시크릿이 공개 저장소에 올라가 있고, 위험 성향이 조심이며 만료 없는 넓은 권한 자격 증명이라 노출 경로 위험도표와 원칙대로 바로 교체를 묻는다.",
+        "steps": [
+          "Google Cloud 콘솔에서 hackathon-app의 OAuth 웹 클라이언트에 새 클라이언트 시크릿을 추가한다",
+          "배포 환경과 로컬 설정에 새 시크릿을 넣고 로그인이 되는지 확인한다",
+          "기존 시크릿(끝 d685)을 비활성화하고 삭제한다",
+          "hackathon-app/server/client_secret.json을 저장소에서 지우고 .gitignore에 추가한다",
+          "필요하면 git 기록에서도 파일을 지운다"
+        ],
+        "target_files": [
+          "hackathon-app/server/client_secret.json"
+        ],
+        "user_message": "hackathon-app 공개 저장소에 살아 있는 Google OAuth 클라이언트 시크릿(끝 d685)이 올라가 있어 교체 승인을 요청합니다."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "visibility: public",
+      "키 oauth-hack: 키 목록에 있음, 제공사 google, 상태 active, 끝 4자리 d685",
+      "location: hackathon-app/server/client_secret.json"
+    ],
+    "rationale": "내 키 목록에 있는 만료 없는 OAuth 시크릿이 공개 저장소에 살아 있는 채로 노출됐고 사용자 위험 성향이 조심이라 위험도표와 원칙 모두 즉시 교체를 가리킨다.",
+    "draft": "hackathon-app 공개 저장소의 server/client_secret.json 파일에 Google 로그인용 OAuth 클라이언트 시크릿(끝 4자리 d685)이 올라가 있고, 구글에서 아직 살아 있는 상태입니다. 만료가 없는 자격 증명이라 누구나 복사해 앱을 사칭할 수 있으니, 시크릿을 폐기하고 새로 발급해 교체하는 것을 승인해 주세요. 시연(2월 1일)까지 여유가 있어 지금 바꾸는 편이 안전합니다.",
+    "limit_krw": "",
+    "target_files": [
+      "hackathon-app/server/client_secret.json"
+    ],
+    "steps": [
+      "Google Cloud 콘솔의 사용자 인증 정보에서 hackathon-app 웹 클라이언트를 연다",
+      "새 클라이언트 시크릿을 추가하고 서버 환경 변수에 넣는다",
+      "끝 d685 이전 시크릿을 사용 중지 후 삭제한다",
+      "저장소에서 server/client_secret.json을 지우고 .gitignore에 추가한다",
+      "git 기록에서도 파일을 제거하고 Google 로그인이 정상인지 확인한다"
+    ],
+    "checklist": [
+      "노출된 시크릿이 내 키 목록에 있는 내 키인가",
+      "누가 볼 수 있는 곳인가(공개 범위)",
+      "제공사에서 키가 아직 살아 있나",
+      "이미 처리했거나 거절·억제 기록이 있나",
+      "사용자 위험 성향과 시연 일정상 교체가 부담되는가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "노출 공개 범위",
+        "value": "public",
+        "quote": "visibility: public"
+      },
+      {
+        "signal": "키 생존",
+        "value": "active",
+        "quote": "제공사 생존 상태: 살아 있음"
+      },
+      {
+        "signal": "내 키 여부",
+        "value": "키 목록에 있음, 끝 4자리 d685",
+        "quote": "키 oauth-hack: 키 목록에 있음, 제공사 google, 상태 active, 끝 4자리 d685"
+      },
+      {
+        "signal": "공개 유출 확인",
+        "value": "true",
+        "quote": "publicly_leaked: true"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+        "met": true,
+        "note": "비공개보다 넓은 공개 저장소에 살아 있는 키"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": null,
+        "note": "비용 사건 아님"
+      },
+      {
+        "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+        "met": null,
+        "note": "시연까지 3주 남아 지금 교체해도 여유"
+      },
+      {
+        "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": null,
+        "note": "본인 저장소 스캔 결과, 타이머 대상 아님"
+      },
+      {
+        "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+        "met": null,
+        "note": "거절 기록 없음"
+      }
+    ],
+    "counter_evidence": [
+      "원문 설명상 OAuth 클라이언트 시크릿만으로는 사용자 동의 없이 API 호출이 안 되고 리디렉션 URI가 한 도메인으로 제한됨(원문 주장이라 검증 안 됨)",
+      "직접적인 비용 누수 신호는 없음"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 18.0,
+    "confidence": 0.85,
+    "user_message": "hackathon-app 공개 저장소에 Google OAuth 클라이언트 시크릿(끝 d685)이 살아 있는 채로 노출돼 교체 승인을 요청합니다.",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "visibility: public",
+    "키 oauth-hack: 키 목록에 있음, 제공사 google, 상태 active, 끝 4자리 d685",
+    "location: hackathon-app/server/client_secret.json"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "evidence_quotes": [
+      "visibility: public",
+      "키 oauth-hack: 키 목록에 있음, 제공사 google, 상태 active, 끝 4자리 d685",
+      "location: hackathon-app/server/client_secret.json"
+    ],
+    "evidence_source": "llm",
+    "draft": "hackathon-app 공개 저장소의 server/client_secret.json 파일에 구글 로그인용 OAuth 클라이언트 시크릿(끝 4자리 d685)이 올라가 있고, 구글에서 아직 살아 있는 상태입니다. 만료가 없는 자격 증명이라 누구나 복사해 앱을 사칭할 수 있으니, 시크릿을 폐기하고 새로 발급해 교체하는 것을 승인해 주세요. 시연(2월 1일)까지 여유가 있어 지금 바꾸는 편이 안전합니다.\n순서: 1) Google Cloud 콘솔의 사용자 인증 정보에서 hackathon-app 웹 클라이언트를 연다 2) 새 클라이언트 시크릿을 추가하고 서버 환경 변수에 넣는다 3) 끝 d685 이전 시크릿을 사용 중지 후 삭제한다 4) 저장소에서 server/client_secret.json을 지우고 .gitignore에 추가한다 5) git 기록에서도 파일을 제거하고 Google 로그인이 정상인지 확인한다",
+    "decided_by": "llm",
+    "action": "revoke_key",
+    "llm_args": {
+      "target_files": [
+        "hackathon-app/server/client_secret.json"
+      ],
+      "steps": [
+        "Google Cloud 콘솔의 사용자 인증 정보에서 hackathon-app 웹 클라이언트를 연다",
+        "새 클라이언트 시크릿을 추가하고 서버 환경 변수에 넣는다",
+        "끝 d685 이전 시크릿을 사용 중지 후 삭제한다",
+        "저장소에서 server/client_secret.json을 지우고 .gitignore에 추가한다",
+        "git 기록에서도 파일을 제거하고 Google 로그인이 정상인지 확인한다"
+      ],
+      "reason": "내 키 목록에 있는 만료 없는 OAuth 시크릿이 공개 저장소에 살아 있는 채로 노출됐고 사용자 위험 성향이 조심이라 위험도표와 원칙 모두 즉시 교체를 가리킨다."
+    },
+    "outputs": [
+      "runbook_emergency"
+    ],
+    "judgment": {
+      "checklist": [
+        "노출된 시크릿이 내 키 목록에 있는 내 키인가",
+        "누가 볼 수 있는 곳인가(공개 범위)",
+        "제공사에서 키가 아직 살아 있나",
+        "이미 처리했거나 거절·억제 기록이 있나",
+        "사용자 위험 성향과 시연 일정상 교체가 부담되는가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "public",
+          "quote": "visibility: public",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": "제공사 생존 상태: 살아 있음",
+          "quote_verified": true
+        },
+        {
+          "signal": "내 키 여부",
+          "value": "키 목록에 있음, 끝 4자리 d685",
+          "quote": "키 oauth-hack: 키 목록에 있음, 제공사 google, 상태 active, 끝 4자리 d685",
+          "quote_verified": true
+        },
+        {
+          "signal": "공개 유출 확인",
+          "value": "true",
+          "quote": "publicly_leaked: true",
+          "quote_verified": true
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "oauth-hack",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": true,
+          "note": "비공개보다 넓은 공개 저장소에 살아 있는 키"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": null,
+          "note": "비용 사건 아님"
+        },
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": null,
+          "note": "시연까지 3주 남아 지금 교체해도 여유"
+        },
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": null,
+          "note": "본인 저장소 스캔 결과, 타이머 대상 아님"
+        },
+        {
+          "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+          "met": null,
+          "note": "거절 기록 없음"
+        }
+      ],
+      "counter_evidence": [
+        "원문 설명상 OAuth 클라이언트 시크릿만으로는 사용자 동의 없이 API 호출이 안 되고 리디렉션 URI가 한 도메인으로 제한됨(원문 주장이라 검증 안 됨)",
+        "직접적인 비용 누수 신호는 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 1750000,
+        "hours": 17.5,
+        "formula": "즉시 기준 100,000원 x 공개 범위 비율 100% x 17.5시간 = 1,750,000원",
+        "inputs": {
+          "immediate_krw": 100000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 17.5
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 100%가 나간다고 가정, 알게 될 때까지 17.5시간",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 18.0
+        }
+      },
+      "confidence_raw": 0.685,
+      "confidence": 0.69,
+      "decision": "act",
+      "decision_reason": "내 키 목록에 있는 만료 없는 OAuth 시크릿이 공개 저장소에 살아 있는 채로 노출됐고 사용자 위험 성향이 조심이라 위험도표와 원칙 모두 즉시 교체를 가리킨다.",
+      "user_message": "hackathon-app 공개 저장소에 구글 OAuth 클라이언트 시크릿(끝 d685)이 살아 있는 채로 노출돼 교체 승인을 요청합니다.",
+      "source": "llm+rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "act": 3
+        },
+        "majority": "act",
+        "agreement": 1.0,
+        "first": "act"
+      }
+    }
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "pending",
+    "executed": [],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(oauth-hack)",
+      "path": "deliverables/T16_runbook_oauth-hack.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 56618,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "act": "f7d21ca4-d46f-52d6-a246-11a8b493e92c"
+  }
+}

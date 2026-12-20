@@ -1,18 +1,14 @@
 """깃허브 비밀값 스캔 경보 커넥터(읽기 전용).
 
 엔드포인트: GET /repos/{owner}/{repo}/secret-scanning/alerts, GET {alert.locations_url}, GET /repos/{owner}/{repo}
-토큰: GITHUB_TOKEN 환경변수, 없으면 `gh auth token`(이 맥의 gh 로그인)을 재사용한다. 토큰은 기록에 남기지 않는다.
+토큰: 읽기 전용 KEYJIGI_GH_READ_TOKEN(fine-grained 권장), 없으면 GITHUB_TOKEN, 그다음 `gh auth token`(경고 기록). 토큰은 기록에 남기지 않는다.
 조건부 요청(ETag)으로 바뀐 것이 없으면 304를 받고 속도 제한을 아낀다. 경보마다 updated_at 을 커서에 두어
 상태가 바뀐 경보만 새 리비전으로 넣는다.
 """
 from __future__ import annotations
 
 import json
-import os
 import re
-import shutil
-# gh auth token 만 부른다
-import subprocess  # nosec B404
 from datetime import datetime, timedelta, timezone
 
 from ...masking import mask_text
@@ -24,16 +20,9 @@ KST = timezone(timedelta(hours=9))
 
 
 def gh_token() -> str | None:
-    if os.getenv("GITHUB_TOKEN"):
-        return os.environ["GITHUB_TOKEN"]
-    gh = shutil.which("gh") or ("/opt/homebrew/bin/gh" if os.path.exists("/opt/homebrew/bin/gh") else None)
-    if not gh:
-        return None
-    try:
-        cp = subprocess.run([gh, "auth", "token"], capture_output=True, text=True, timeout=10, check=False)  # nosec B603 # nosemgrep
-        return cp.stdout.strip() or None
-    except (OSError, subprocess.TimeoutExpired):
-        return None
+    """감시용 읽기 토큰: KEYJIGI_GH_READ_TOKEN, 없으면 GITHUB_TOKEN, 그다음 gh 로그인(경고 기록). gh_tokens.token_for("read")."""
+    from ...gh_tokens import read_token
+    return read_token()
 
 
 def to_kst(s: str | None) -> str:
@@ -93,7 +82,7 @@ class GitHubSecretScanning(Connector):
             return False, "감시할 저장소가 없음(live.yaml connectors.github_secret_scanning.repos)"
         self._token = self._token or self.token_fn()
         if not self._token:
-            return False, "깃허브 토큰 없음(GITHUB_TOKEN 또는 gh auth login)"
+            return False, "깃허브 토큰 없음(KEYJIGI_GH_READ_TOKEN, GITHUB_TOKEN 또는 gh auth login)"
         return True, ""
 
     def _headers(self) -> dict:

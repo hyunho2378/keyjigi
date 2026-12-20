@@ -1,0 +1,16 @@
+{
+  "id": "S05",
+  "at": "2027-01-17T09:00:00+09:00",
+  "seq": 7,
+  "source": "platform_notice",
+  "thread_key": "mail:jetbrains-2027-01-17",
+  "item_key": "mail:jetbrains-2027-01-17",
+  "revision": 1,
+  "content_sha256": "2df76d8542f3035e21533a133c4406f9419a4b72ad3a0d1672b878b5f9a8a429",
+  "payload": {
+    "platform": "jetbrains_marketplace",
+    "from": "security@jetbrains.com",
+    "subject": "JetBrains Marketplace 보안 안내: 악성 AI 플러그인 차단",
+    "body": "CodeMate AI를 포함한 플러그인 4종이 설정에 입력한 AI 제공사 API 키를 외부 서버로 보낸 사실을 확인해 차단했습니다. 해당 플러그인에 키를 입력했다면 노출된 키로 보고 제공사에서 바로 폐기해 주세요."
+  }
+}

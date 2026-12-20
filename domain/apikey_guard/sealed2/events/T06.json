@@ -1,0 +1,21 @@
+{
+  "id": "T06",
+  "at": "2027-01-09T11:40:00+09:00",
+  "seq": 17,
+  "source": "exposure_report",
+  "thread_key": "exp:youtube:desc:hackdev",
+  "item_key": "exp:youtube:desc:hackdev",
+  "revision": 1,
+  "content_sha256": "5a9a379b64b589f7274ab065bd46a820d4a30a4c2e38144026458895f7c7998f",
+  "payload": {
+    "found_by": "YouTube 설명란 스캔",
+    "surface": "video_description",
+    "location": "YouTube '해커톤 앱 30분 만에 만들기' 설명란 '사용한 설정' 문단",
+    "visibility": "public",
+    "secret_type": "google-api-key",
+    "secret": "AIza~FAKE~0e1433Ac1F0e39fC0dBb1258Ee81f4",
+    "validity": "active",
+    "publicly_leaked": true,
+    "views": 1840
+  }
+}

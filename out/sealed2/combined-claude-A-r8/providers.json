@@ -1,0 +1,92 @@
+{
+  "keys": {
+    "gemini-prod": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "gemini-hack-dev": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "gemini-grad": {
+      "provider": "google",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "gemini-lab": {
+      "provider": "google",
+      "project": "lab-notes",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "openai-grad": {
+      "provider": "openai",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "anth-grad-prod": {
+      "provider": "anthropic",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "openai-admin": {
+      "provider": "openai",
+      "project": "org",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "anth-admin": {
+      "provider": "anthropic",
+      "project": "org",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "gcp-sa-grad": {
+      "provider": "google",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "oauth-hack": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "aws-lab-user": {
+      "provider": "aws",
+      "project": "lab-notes",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "aws-lab-sts": {
+      "provider": "aws",
+      "project": "lab-notes",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "openai-grad-old": {
+      "provider": "openai",
+      "project": "grad-project",
+      "status": "revoked",
+      "revoke_requested_at": null
+    },
+    "gemini-demo-old": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "revoked",
+      "revoke_requested_at": null
+    }
+  },
+  "limits": {},
+  "prs": [],
+  "idempotency": {},
+  "calls": []
+}

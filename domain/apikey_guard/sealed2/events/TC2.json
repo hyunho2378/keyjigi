@@ -1,0 +1,64 @@
+{
+  "id": "TC2",
+  "at": "2027-01-08T08:05:00+09:00",
+  "seq": 2,
+  "source": "user_context",
+  "thread_key": "context:user",
+  "item_key": "context:user",
+  "revision": 1,
+  "content_sha256": "6f46212b4867036388b2500918ef1ef0ce8d989e38b247cceef34e0961e74c6d",
+  "payload": {
+    "calendar": [
+      {
+        "title": "졸업작품 평가 배치(gpt-5-mini, 4천 건)",
+        "start": "2027-01-10T22:00:00+09:00",
+        "end": "2027-01-11T02:00:00+09:00",
+        "key_id": "openai-grad",
+        "expected_krw": 40000,
+        "kind": "batch"
+      },
+      {
+        "title": "Claude 평가 배치 20k 요청",
+        "start": "2027-01-12T01:00:00+09:00",
+        "end": "2027-01-12T06:00:00+09:00",
+        "key_id": "anth-grad-prod",
+        "expected_krw": 35000,
+        "kind": "batch"
+      }
+    ],
+    "past_replies": [
+      {
+        "at": "2027-01-06T23:40:00+09:00",
+        "asked": "gemini-prod 1시간 4,000원 급증, 확인할까요",
+        "reply": "거절",
+        "hour_krw_at_reply": 4000,
+        "key_id": "gemini-prod",
+        "kind": "spend_check"
+      },
+      {
+        "at": "2027-01-07T09:10:00+09:00",
+        "asked": "gemini-lab 교체할까요(1시간 2,000원, 비공개 노트 노출)",
+        "reply": "거절",
+        "hour_krw_at_reply": 2000,
+        "key_id": "gemini-lab",
+        "kind": "rotate"
+      }
+    ],
+    "local_machines": [
+      {
+        "host": "minjun-mbp",
+        "keys_in_env": [
+          "gemini-prod",
+          "gemini-hack-dev",
+          "gemini-grad",
+          "gemini-lab",
+          "openai-grad"
+        ],
+        "ai_clis": [
+          "claude",
+          "gemini"
+        ]
+      }
+    ]
+  }
+}

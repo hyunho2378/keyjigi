@@ -1,0 +1,28 @@
+{
+  "id": "U18",
+  "at": "2027-01-17T06:00:00+09:00",
+  "seq": 57,
+  "source": "deprecation_notice",
+  "thread_key": "dep:anthropic:claude-sonnet-4:grad-project-docs",
+  "item_key": "dep:anthropic:claude-sonnet-4:grad-project-docs",
+  "revision": 1,
+  "content_sha256": "03a2bfa35b6640a0950b499c8c7212ed72d203b7e9af4e8e4a14255c3094c179",
+  "payload": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-20250514",
+    "retire_at": "2027-01-30",
+    "announced_at": "2026-10-30",
+    "replacement": "claude-sonnet-5",
+    "url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+    "repo": "grad-project",
+    "repo_status": "active",
+    "matches": [
+      {
+        "path": "docs/CHANGELOG.md",
+        "line": 88,
+        "kind": "doc",
+        "text": "- 2025-06: 요약 모델을 claude-sonnet-4-20250514 로 시험(이후 제거)"
+      }
+    ]
+  }
+}

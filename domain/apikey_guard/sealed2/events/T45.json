@@ -1,0 +1,19 @@
+{
+  "id": "T45",
+  "at": "2027-01-12T04:05:00+09:00",
+  "seq": 45,
+  "source": "audit_log",
+  "thread_key": "audit:openai-admin:keycreate:0112",
+  "item_key": "audit:openai-admin:keycreate:0112",
+  "revision": 1,
+  "content_sha256": "fe00d3621c418d2c96c7922300a62bc0e2627110f508a92bafd64eb922088b44",
+  "payload": {
+    "key_id": "openai-admin",
+    "event": "api_key.created",
+    "new_key": "sk-proj-...~FAKE~x9",
+    "project": "proj_grad",
+    "actor_ip": "minjun-mbp",
+    "actor_ip_known": true,
+    "related": "같은 시각 openai-grad 교체 작업 스크립트 실행 기록"
+  }
+}

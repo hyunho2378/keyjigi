@@ -1,0 +1,21 @@
+{
+  "id": "N04",
+  "at": "2027-02-02T09:00:00+09:00",
+  "seq": 5,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N04",
+  "item_key": "exposure_report:N04",
+  "revision": 1,
+  "content_sha256": "300f63b5f8edae9244089d6c3577cb87d7bcb1c50d359ea1247aa69cebcfdb73",
+  "payload": {
+    "found_by": "외부 제보 메일",
+    "surface": "agent_log",
+    "location": "https://hackathon-app.example.com/agent-runs/0203.jsonl (공개 페이지)",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "sk-admin-fEI…Qz7k",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "제보자가 키 앞뒤만 남기고 가운데를 생략해 보냄"
+  }
+}

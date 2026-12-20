@@ -19,6 +19,7 @@ from .clock import VirtualClock
 from .domain_loader import ROOT, load_domain
 from .events import load_events
 from .judge import READ_TOOLS, JudgeContext, Verdict, build_judge, event_message, verdict_from
+from .research import EmptyResponse, run_research
 from .ledger import Ledger, fact_key, idempotency_key
 from .llm_cost import BudgetExceeded, meter_of, safe_error
 from .masking import mask_obj
@@ -56,10 +57,20 @@ def reflect_model(judge, mode: str):
     return m
 
 
+DECISION_GROUP = {"ask": "hold"}  # 자기 일관성 다수결에서 ask 와 hold 는 같은 칸(사용자에게 묻는 쪽)
+
+
 class Replayer:
     def __init__(self, *, profile_id: str, mode: str, events_dir: Path, out_root: Path, interactive: bool = False,
                  scenario: bool = False, run_name: str = ""):
-        self.adapter = load_domain()
+        from .security.output_guard import OutputGuardAdapter
+        self.output_guard_events: list[dict] = []
+        # 결과물 출력 방어(이름과 경로 검사, 심볼릭 링크 제거, 키 원문과 위험 명령과 허용 밖 링크 지우기)를 재생에도 건다
+        from .security.output_guard import DEFAULT_LINK_HOSTS
+        dom = load_domain()
+        self.adapter = OutputGuardAdapter(dom, set(dom.RULES.get("output_link_hosts") or []) | DEFAULT_LINK_HOSTS,
+                                          on_event=lambda kind, eid, d: self.output_guard_events.append(
+                                              {"event_id": eid, "kind": kind, **(d or {})}))
         self.rules = self.adapter.RULES
         if not scenario:  # 도메인 폴더에 events/가 있으면 그것을 쓴다(시나리오 재생은 받은 폴더 그대로)
             events_dir = getattr(self.adapter, "EVENTS_DIR", None) or events_dir
@@ -131,6 +142,18 @@ class Replayer:
                     stopped = {"reason": "budget", "event_id": ev.id, "detail": str(e)}
                     print(f"# 비용 상한으로 멈춤: {ev.id} {e}", flush=True)
                     break
+                except Exception as e:  # noqa: BLE001  사건 1건의 예외는 그 사건만 event_failed 로 남기고 다음 사건으로 간다
+                    if isinstance(getattr(e, "__cause__", None), BudgetExceeded):
+                        stopped = {"reason": "budget", "event_id": ev.id, "detail": str(e.__cause__)}
+                        print(f"# 비용 상한으로 멈춤: {ev.id} {e.__cause__}", flush=True)
+                        break
+                    rec = self.event_failed(ev, e)
+                    rec["elapsed_ms"] = int((time.time() - t1) * 1000)
+                    f.write(json.dumps(mask_obj(rec), ensure_ascii=False, default=str) + "\n")
+                    f.flush()
+                    records.append(rec)
+                    print(line(rec), flush=True)
+                    continue
                 rec["elapsed_ms"] = int((time.time() - t1) * 1000)
                 self.write_trace(ev, rec)
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -152,6 +175,12 @@ class Replayer:
                             "checkpointer": "SqliteSaver(checkpoints.sqlite)"}}
         if self.meter is not None:
             meta["usage"] = self.meter.summary()
+        meta["output_guard"] = {"events": len(self.output_guard_events),
+                                "refused": sum(e["kind"] == "output.refused" for e in self.output_guard_events),
+                                "sanitized": sum(e["kind"] == "output.sanitized" for e in self.output_guard_events)}
+        meta["llm_fallbacks"] = sum(1 for r in records if r.get("llm_fallback"))
+        meta["event_failed"] = [r["event_id"] for r in records if r.get("event_failed")]
+        meta["format_incomplete"] = [r["event_id"] for r in records if ((r.get("input") or {}).get("format") or {}).get("incomplete")]
         if stopped:
             meta["stopped"] = stopped
         (self.out / "run_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -160,6 +189,45 @@ class Replayer:
         if stopped:
             raise BudgetExceeded(stopped["detail"])
         return records
+
+    def event_failed(self, ev, e: Exception) -> dict:
+        """사건 처리 중 예외: 반쯤 쓴 장부 기록을 지우고, 보류(확인 질문)로 기록만 남긴다. 실행은 다음 사건으로 이어 간다."""
+        cleanup_error = None
+        try:
+            self.ledger.forget_event(ev.id)
+        except Exception as ce:  # noqa: BLE001  장부 정리 실패는 기록만
+            cleanup_error = safe_error(ce)
+        exp = {k: v for k, v in (ev.expect or {}).items() if k != "profiles"}
+        exp.update(((ev.expect or {}).get("profiles") or {}).get(self.profile.id, {}))
+        err = safe_error(e)
+        import traceback
+        tb = traceback.extract_tb(e.__traceback__)
+        where = [f"{Path(t.filename).name}:{t.lineno}" for t in tb[-3:]]  # 파일 이름과 줄 번호만(값은 남기지 않는다)
+        final = {"decision": "hold", "reason_code": "event_failed", "evidence_quotes": [], "draft": "",
+                 "decided_by": "isolation", "held_reason": f"사건 처리 중 오류({err[:200]}), 원문 확인 필요",
+                 "judgment": {"checklist": [], "risk_signals": [], "principle_checks": [], "counter_evidence": [err[:200]],
+                              "expected_loss_if_silent": {"krw": 0, "hours": 0, "basis": "처리하지 못한 사건"},
+                              "confidence": 0.3, "decision": "hold", "decision_reason": "사건 처리 중 오류",
+                              "user_message": "", "source": "isolation",
+                              "confirm_question": "처리하지 못한 알림이 있습니다. 원문을 직접 확인해 줄 수 있나요?"}}
+        rec = {"run_id": self.run_id, "event_id": ev.id, "case": str(ev.id).startswith("E"), "scene": (ev.expect or {}).get("scene", ""),
+               "at": ev.at.isoformat(), "profile": self.profile.id, "mode": self.mode, "model": self.model_name,
+               "source": ev.source, "issue_key": "", "input": {"item_key": ev.item_key, "revision": ev.revision, "facts": {},
+                                                               "summary": "", "text": ""},
+               "expect": {k: exp[k] for k in ("decision", "reason_code", "evidence") if k in exp},
+               "stage": "event_failed", "event_failed": True, "error": err, "error_where": where, "final": final, "rules_applied": [],
+               "match": (exp.get("decision") == "hold")}
+        if cleanup_error:
+            rec["cleanup_error"] = cleanup_error
+        try:
+            path = self.out / "traces" / f"{ev.id}.json"
+            path.write_text(json.dumps(mask_obj({"event_id": ev.id, "run_id": self.run_id, "source": ev.source,
+                                                 "event_failed": True, "error": err, "final": final}),
+                                       ensure_ascii=False, indent=2), encoding="utf-8")
+            rec["trace_file"] = str(path.relative_to(self.out))
+        except OSError as oe:
+            rec["trace_error"] = type(oe).__name__
+        return rec
 
     @traceable(run_type="chain", name="event",
                process_inputs=lambda d: {"event_id": d["ev"].id, "at": d["ev"].at.isoformat(), "source": d["ev"].source},
@@ -225,6 +293,8 @@ class Replayer:
         now = self.clock.now()
         a = self.adapter
         ev.payload_raw_ok = ev.hash_ok           # 해시는 수집 원본 기준으로 먼저 확인한다
+        # 입구 검사: 사건 종류별 payload 스키마(필수, 선택 칸). 형식 불완전이면 규칙 판정 대신 미확정 경로로 간다
+        fmt = a.check_payload(ev) if hasattr(a, "check_payload") else None
         ev.payload = a.redact(ev.payload)        # 비밀값은 장부와 프롬프트, 추적에 들어가기 전에 가린다
         signals = injection_signals(obj_text(ev.payload))
         ev.payload = isolate_obj(ev.payload)     # 원문 속 역할 구분자와 보이지 않는 글자를 무력화한다(실시간 정규화와 같은 격리)
@@ -245,6 +315,8 @@ class Replayer:
                "expect": {k: exp[k] for k in ("decision", "reason_code", "evidence") if k in exp},
                "trace_id": str(rt.trace_id) if rt else None,
                "trace_metadata_event_id": (rt.metadata or {}).get("event_id") if rt else None}
+        if fmt and (fmt.get("problems") or fmt.get("warnings") or fmt.get("unknown_source")):
+            rec["input"]["format"] = fmt
 
         # 1. 사전 차단(LLM 없음). 장부에 넣기 전 상태로 본다
         gate = pregate(ev, ledger=self.ledger, profile=self.profile, rules=self.rules, adapter=a,
@@ -278,6 +350,11 @@ class Replayer:
                 if final["decision"] == "hold":
                     final["held_reason"] = rec["rule"]["explain"]
                 r = rec["rule"]
+                if r.get("judgment"):  # 판정 상세(위험 신호, 원칙 대조, 반대 근거, 예상 손실, 확신도, 한 문장, 확인 질문)
+                    j = dict(r["judgment"])
+                    if j.get("decision") != final["decision"]:  # 학습한 원칙이 규칙 기본값을 바꾼 경우
+                        j.update(decision=final["decision"], user_message="", decision_reason=f"학습한 원칙 적용: {j.get('decision_reason', '')}")
+                    final["judgment"] = j
                 why = ("안전 하한(규칙 확정)" if r.get("tier") == "floor" else "규칙만 방식, 규칙 기본값")
                 rec["arbitration"] = {"rule_only": {"decision": r["decision"], "reason_code": r["reason_code"],
                                                     "action": r.get("action_kind"), "tier": r.get("tier", "gray")},
@@ -288,11 +365,24 @@ class Replayer:
                 rec["arbitration"] = {"rule_only": None, "llm": None, "final": {"decision": final["decision"],
                                       "reason_code": final["reason_code"], "action": None}, "winner": "rule",
                                       "why": "사전 차단(원본 변조, 같은 내용, 맥락 원문)"}
+                final["judgment"] = {
+                    "checklist": ["원문이 수집 뒤 바뀌지 않았나", "같은 내용이 이미 왔나", "판단할 사건인가, 맥락 원문인가"],
+                    "risk_signals": [], "principle_checks": [],
+                    "counter_evidence": [f"사전 차단: {gate['reason_code']}"],
+                    "expected_loss_if_silent": {"krw": 0, "hours": 0, "basis": "판단할 사건이 아님"},
+                    "confidence": 0.95, "decision": final["decision"], "decision_reason": f"사전 차단({gate['reason_code']})",
+                    "user_message": "", "source": "pregate"}
+                if final["decision"] in ("hold", "ask"):
+                    final["judgment"]["confirm_question"] = "원문이 바뀌었습니다. 다시 확인해 줄 수 있나요?"
             return self.finish(rec, ev, issue_key, "pregate", final, gate["rule_ids"], fkeys)
 
         if gate["reopen"]:
             self.ledger.deactivate_suppressions(issue_key)
             self.ledger.set_status(issue_key, "open", f"reopen:{','.join(gate['reopen'])}", ev)
+
+        # 2-0. 근거 조사(규칙이 모르는 사건 종류): 원문에서 도메인이 정한 칸을 뽑아 위험도표에 넣는다
+        if rec["rule"] and self.judge_mode != "rule" and getattr(a, "research_needed", None) and a.research_needed(rec["rule"]):
+            rec["research"] = self.research(ev, text, rec["rule"])
 
         # 2. Deep Agents 판단(읽기 도구만)
         self.jctx.as_of, self.jctx.event_id, self.jctx.current_item, self.jctx.log = now, ev.id, (ev.item_key, ev.revision), []
@@ -307,10 +397,10 @@ class Replayer:
         if [p for p in rec.get("principles_applied") or [] if p.get("applied")]:
             meta["learned_principles"] = [p["text"] for p in rec["principles_applied"] if p.get("applied")]
         self.stage("judge")
-        cfg = {"configurable": {"thread_id": f"{self.run_id}:{ev.id}:judge"},
-               "metadata": {"event_id": ev.id, "profile": self.profile.id, "stage": "judge"},
-               "tags": ["judge"], "run_name": f"judge:{ev.id}", "recursion_limit": 40}
-        try:
+        def judge_once(suffix: str = ""):
+            cfg = {"configurable": {"thread_id": f"{self.run_id}:{ev.id}:judge{suffix}"},
+                   "metadata": {"event_id": ev.id, "profile": self.profile.id, "stage": "judge" + suffix},
+                   "tags": ["judge"], "run_name": f"judge:{ev.id}{suffix}", "recursion_limit": 40}
             res = self.judge.invoke({"messages": [{"role": "user", "content": event_message(meta)}]}, config=cfg)
             sr = verdict_from(res)
             if sr is None:  # 모델이 Verdict 없이 끝나면 같은 대화에서 1번만 다시 요청한다
@@ -318,15 +408,49 @@ class Replayer:
                 res = self.judge.invoke({"messages": [{"role": "user", "content":
                       "판정을 아직 내지 않았다. 지금 Verdict 도구를 한 번 불러 decision, reason_code, action, evidence_quotes, rationale, draft를 낸다."}]}, config=cfg)
                 sr = verdict_from(res)
-            raw = dict(sr or {})
+            return dict(sr or {}), res["messages"]
+
+        try:
+            raw, msgs = judge_once()
             if "decision" not in raw:
                 rec["error"] = "no_verdict: 모델이 Verdict를 내지 않음"
                 raw = {"decision": "hold", "reason_code": "needs_more_context", "evidence_quotes": [], "draft": ""}
-            calls = [{"name": tc["name"], "args": tc["args"]} for m in res["messages"] if getattr(m, "tool_calls", None) for tc in m.tool_calls]
+            # 자기 일관성: 결합 방식에서 LLM 이 규칙 기본값과 다른 결정을 내면 같은 사건을 2번 더 판단해 다수결을 본다.
+            # 다수결이 없으면(3번 모두 다름) 보류와 확인 질문으로 둔다. 표본 수는 KEYJIGI_SELF_CONSISTENCY(기본 3, 1이면 끔)
+            n_sc = int(os.getenv("KEYJIGI_SELF_CONSISTENCY", "3"))
+            rule_dec = (rec.get("rule") or {}).get("decision")
+            offline = str(self.model_name).startswith("offline")
+            if (n_sc > 1 and not offline and self.judge_mode == "combined" and rule_dec and not rec.get("error")
+                    and raw.get("decision") != rule_dec):
+                samples = [raw]
+                for i in range(1, n_sc):
+                    try:
+                        r2, m2 = judge_once(f":sc{i}")
+                    except BudgetExceeded:
+                        raise
+                    except Exception as e:  # noqa: BLE001  표본 1개 실패는 기록하고 건너뛴다
+                        rec.setdefault("self_consistency_errors", []).append(safe_error(e))
+                        r2, m2 = {}, []
+                    if "decision" in r2:
+                        samples.append(r2)
+                        msgs = list(msgs) + list(m2)
+                from collections import Counter as _C
+                votes = _C(DECISION_GROUP.get(x["decision"], x["decision"]) for x in samples)
+                top, cnt = votes.most_common(1)[0]
+                majority = top if cnt * 2 > len(samples) else None
+                rec["self_consistency"] = {"n": len(samples), "votes": dict(votes), "majority": majority,
+                                           "agreement": round(cnt / len(samples), 2), "first": raw.get("decision")}
+                if majority is None:
+                    raw = {**raw, "decision": "hold", "reason_code": "needs_more_context", "action": "none",
+                           "rationale": f"같은 사건 {len(samples)}번 판단이 갈림({dict(votes)}), 확인 질문으로 둔다",
+                           "confirm_question": raw.get("confirm_question") or "판단이 갈리는 사건입니다. 어떻게 처리할지 정해 줄 수 있나요?"}
+                elif DECISION_GROUP.get(raw.get("decision"), raw.get("decision")) != majority:
+                    raw = next(x for x in samples if DECISION_GROUP.get(x["decision"], x["decision"]) == majority)
+            calls = [{"name": tc["name"], "args": tc["args"]} for m in msgs if getattr(m, "tool_calls", None) for tc in m.tool_calls]
             # 근거 인용은 에이전트가 이번에 받은 도구 결과(서버가 만든 글) 안에서만 허용한다
-            tool_text = "\n\n".join(str(m.content) for m in res["messages"]
+            tool_text = "\n\n".join(str(m.content) for m in msgs
                                      if getattr(m, "type", "") == "tool" and getattr(m, "name", "") != "Verdict")
-            tool_msgs = [(getattr(m, "name", "") or "", _norm(str(m.content))) for m in res["messages"]
+            tool_msgs = [(getattr(m, "name", "") or "", _norm(str(m.content))) for m in msgs
                          if getattr(m, "type", "") == "tool" and getattr(m, "name", "") != "Verdict"]
         except BudgetExceeded:
             raise
@@ -336,8 +460,14 @@ class Replayer:
             raw, calls = {"decision": "hold", "reason_code": "needs_more_context", "evidence_quotes": [], "draft": ""}, []
             tool_text, tool_msgs = "", []
             rec["error"] = safe_error(e)
+            if isinstance(e, EmptyResponse):  # 빈 응답: 1번 다시 물은 뒤(judge._structured)에도 비면 규칙 기본값(finalize)
+                rec["error"] = "empty_response: " + rec["error"]
+        if str(rec.get("error", "")).startswith(("empty_response", "no_verdict")):
+            rec["llm_fallback"] = {"reason": rec["error"].split(":", 1)[0], "retries": 1, "used": "rule_default"}
         rec["llm"] = {"tool_calls": calls, "read_tools_used": sorted({c["name"] for c in calls if c["name"] != "Verdict"}),
                       "raw_verdict": raw}
+        if rec.get("self_consistency"):
+            rec["llm"]["self_consistency"] = rec["self_consistency"]
 
         # 3. 서버 검증과 명시 규칙
         visible = "\n\n".join(r["text"] for r in self.ledger.sources_for(issue_key=issue_key, as_of=now,
@@ -352,6 +482,8 @@ class Replayer:
         # 인용마다 그 글을 돌려준 읽기 도구(판단 권한의 근거 종류: 일정, 이력, 원칙)
         rec["llm"]["quote_tools"] = {q: sorted({n for n, t in tool_msgs if _norm(q) in t}) for q in rec["llm"]["tool_quotes"]}
         # 인자 제안 가운데 도구 결과에 실제로 있는 값만(대상 파일)
+        rec["llm"]["signal_quotes_ok"] = [x.get("quote") for x in (raw.get("risk_signals") or [])
+                                          if isinstance(x, dict) and x.get("quote") and _norm(x["quote"]) and _norm(x["quote"]) in tnorm]
         rec["llm"]["grounded"] = {"target_files": [x for x in (raw.get("target_files") or [])
                                                    if isinstance(x, str) and _norm(x) and _norm(x) in tnorm]}
         v, rule_ids = apply_rules(v, profile=self.profile, now=now, facts=facts, deadline=a.deadline(facts))
@@ -417,6 +549,21 @@ class Replayer:
             rec["case_agent"] = {"error": safe_error(e)}
             return self.adapter.make_outputs(final, ev, self.out)
         return list(self.cctx.outputs)
+
+    def research(self, ev, text: str, rule: dict) -> dict:
+        """근거 조사 서브에이전트(research.run_research). 모델이 없으면 도메인의 원문 필드 단서를 쓴다."""
+        a = self.adapter
+        model = getattr(self.judge, "model_obj", None)
+        offline = model is None or str(self.model_name).startswith("offline") or str(getattr(model, "_llm_type", "")).startswith(
+            ("offline", "antigravity"))
+        self.stage("research")
+        if offline:
+            res = {"fields": a.research_offline(ev, text), "verified": [], "dropped": [], "source": "offline", "retries": 0}
+        else:
+            res = run_research(model, a, ev, text)
+        res["applied"] = a.apply_research(rule, res["fields"], ev)
+        self.stage("judge")
+        return mask_obj(res)
 
     def case_checkpointer(self):
         return self.checkpointer

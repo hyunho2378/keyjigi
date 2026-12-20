@@ -1,0 +1,194 @@
+{
+  "event_id": "S49",
+  "run_id": "combined-claude-A-r7a",
+  "at": "2027-02-02T04:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(앤트로픽)\n키: anth-grad-prod (끝 4자리 FRAA)\n구간: 2027-02-02 03:00~04:00\n1시간 비용: 300,000원\n요청 수: 15,400건\n모델별: claude-opus-4-8 296,000원, claude-haiku-4-5 4,000원\n오늘 누적 비용: 451,000원\n이번 달 누적 비용: 533,000원\n내 서버 요청 수(같은 구간): 12건",
+    "facts": {
+      "key_id": "anth-grad-prod",
+      "window_start": "2027-02-02T03:00:00+09:00",
+      "hour_cost_krw": "300000"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "suppressed",
+    "rule_ids": [
+      "R4"
+    ],
+    "evidence": [
+      "1시간 비용: 300,000원"
+    ],
+    "metrics": {
+      "key_id": "anth-grad-prod",
+      "hour_cost_krw": 300000,
+      "usual_hour_krw": 800,
+      "ratio": 375.0,
+      "day_to_date_krw": 451000,
+      "usual_day_krw": 6000,
+      "day_ratio": 75.2,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "soft_budget_crossed",
+        "threshold_crossed",
+        "budget_crossed",
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 12,
+      "requests": 15400,
+      "own_traffic": false,
+      "rejected_at_cost_krw": 150000,
+      "since_reject_ratio": 2.0,
+      "rejected_action": "revoke_key",
+      "reopen_ratio": 3.0,
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "거절 뒤 같은 수준(2.0배), 다시 묻지 않음",
+    "reopen": [],
+    "followup": false,
+    "tier": "floor",
+    "judgment": {
+      "checklist": [
+        "내 키인가, 이미 폐기됐나",
+        "평소 대비 배수와 즉시 기준(사용자 원칙)",
+        "요청이 내 서버에서 나갔나",
+        "예정 작업 시간 안인가",
+        "거절 이력과 재질문 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "375.0배(1시간 300,000원, 평소 800원)",
+          "quote": "1시간 비용: 300,000원"
+        },
+        {
+          "signal": "내 서버 요청 비율",
+          "value": "12/15,400건",
+          "quote": "요청 수: 15,400건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": "soft_budget_crossed, threshold_crossed, budget_crossed, projected_limit_exceeded",
+          "quote": "이번 달 누적 비용: 533,000원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+          "met": true,
+          "note": "1시간 300,000원, 기준 10,000원"
+        },
+        {
+          "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+          "met": false,
+          "note": "거절 때 150,000원의 2.0배"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 1196800,
+        "hours": 4.0,
+        "basis": "평소를 넘는 1시간 299,200원이 아침 요약까지 4시간 이어진다고 가정"
+      },
+      "confidence": 0.99,
+      "confidence_raw": 0.99,
+      "decision": "silent",
+      "decision_reason": "거절 뒤 같은 수준(2.0배), 다시 묻지 않음",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "suppressed",
+    "rule_ids": [
+      "R4"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "1시간 비용: 300,000원"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "suppressed",
+    "evidence_quotes": [
+      "1시간 비용: 300,000원"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill",
+    "decided_by": "rule",
+    "judgment": {
+      "checklist": [
+        "내 키인가, 이미 폐기됐나",
+        "평소 대비 배수와 즉시 기준(사용자 원칙)",
+        "요청이 내 서버에서 나갔나",
+        "예정 작업 시간 안인가",
+        "거절 이력과 재질문 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "375.0배(1시간 300,000원, 평소 800원)",
+          "quote": "1시간 비용: 300,000원"
+        },
+        {
+          "signal": "내 서버 요청 비율",
+          "value": "12/15,400건",
+          "quote": "요청 수: 15,400건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": "soft_budget_crossed, threshold_crossed, budget_crossed, projected_limit_exceeded",
+          "quote": "이번 달 누적 비용: 533,000원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+          "met": true,
+          "note": "1시간 300,000원, 기준 10,000원"
+        },
+        {
+          "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+          "met": false,
+          "note": "거절 때 150,000원의 2.0배"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 1196800,
+        "hours": 4.0,
+        "basis": "평소를 넘는 1시간 299,200원이 아침 요약까지 4시간 이어진다고 가정"
+      },
+      "confidence": 0.99,
+      "confidence_raw": 0.99,
+      "decision": "silent",
+      "decision_reason": "거절 뒤 같은 수준(2.0배), 다시 묻지 않음",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "silent_reason": "suppressed"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 3,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

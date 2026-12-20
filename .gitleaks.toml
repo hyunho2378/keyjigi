@@ -5,5 +5,19 @@ title = "keyjigi"
 useDefault = true
 
 [[allowlists]]
-description = "생성물, 가상환경, 실행 상태"
-paths = ['''(^|/)\.hypothesis/''', '''(^|/)\.venv/''', '''(^|/)var/''', '''(^|/)__pycache__/''', '''(^|/)node_modules/''']
+description = "생성물, 가상환경, 실행 상태(out/ 은 .gitignore 대상인 재생 기록이라 저장소에 들어가지 않는다. 커밋 기록은 git 검사가 따로 본다)"
+paths = ['''^out/''', '''(^|/)\.hypothesis/''', '''(^|/)\.venv/''', '''(^|/)var/''', '''(^|/)__pycache__/''', '''(^|/)node_modules/''']
+
+[[allowlists]]
+description = "예제 사건 세트의 가짜 키(FAKE 또는 EXAMPLE 표시가 붙은 값만)"
+condition = "AND"
+paths = ['''^domain/apikey_guard/''']
+regexTarget = "match"
+regexes = ['''(?s)(FAKE|EXAMPLE)''']
+
+[[allowlists]]
+description = "dev2 의 base64 로 감싼 가짜 키와 STS 가짜 토큰 접두(풀면 FAKE 표시가 나온다. make_dev2.py 가 만든다)"
+condition = "AND"
+paths = ['''^domain/apikey_guard/dev2/''']
+regexTarget = "match"
+regexes = ['''ZXhwb3J0IE9QRU5BSV9BRE1JTl9LRVk9c2stYWRtaW4tZkVJcHMyRkFLRU''', '''ZXlKaGQzTmZZV05qWlhOelgydGxlVjlwWkNJNklDSkJTMGxCUmtGTFJVMWFURlZZVVVWRVJqZFFXU0lz''', '''IQoJb3JpZ2luX2VjE"''', '''eyJhd3NfYWNjZXNzX2tleV9pZCI6ICJBS0lBRkFLRU1a''']

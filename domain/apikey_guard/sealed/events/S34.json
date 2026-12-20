@@ -1,0 +1,21 @@
+{
+  "id": "S34",
+  "at": "2027-01-27T16:00:00+09:00",
+  "seq": 36,
+  "source": "exposure_report",
+  "thread_key": "exp:notebook:grad-eda:cell-12",
+  "item_key": "exp:notebook:grad-eda:cell-12",
+  "revision": 1,
+  "content_sha256": "7ee21df2a1f81b68e39b975d6d8111639ea90a72933f980ac3c2ad05a410fd35",
+  "payload": {
+    "found_by": "노트북 검사",
+    "surface": "shared_notebook",
+    "location": "Colab grad-eda 12번 셀 출력(링크가 있는 모든 사용자 보기 가능, 공개 수업 게시판에 링크 게시)",
+    "visibility": "public",
+    "secret_type": "openai-api-key",
+    "secret": "sk-proj-~FAKE~Rt5Yu6Io7Pa8Sd9Fg0Hj1Kl2Zx3Cv4Bn~FAKE~k_YQ",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "print(os.environ) 출력이 저장된 채로 공유됨"
+  }
+}

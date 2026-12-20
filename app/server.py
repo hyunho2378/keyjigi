@@ -569,7 +569,7 @@ def edited_profile(pid: str, body: dict) -> tuple[dict, dict]:
 
 
 def whatif_start(body: dict) -> dict:
-    pid = body.get("profile") or profile_ids()[0]
+    pid = safe_profile(body.get("profile"))
     rs = pick_set(body.get("mode"))
     mode = "local" if rs["mode"] == "local" else "offline"
     data, changed = edited_profile(pid, body)
@@ -689,8 +689,27 @@ def csrf_known(t: str) -> bool:
         return any(secrets.compare_digest(t, k) for k in _csrf_issued)
 
 
+MAX_BODY = 256 * 1024  # 화면 서버 쓰기 요청 본문 상한
+
+
+class BadRequest(Exception):
+    def __init__(self, code: int, msg: str):
+        super().__init__(msg)
+        self.code = code
+
+
+def safe_profile(pid) -> str:
+    """프로필 이름은 실제 프로필 목록 안의 값만 받는다(../ 로 프로필 폴더 밖을 읽고 쓰는 공격 차단)."""
+    if pid is None or pid == "":
+        return profile_ids()[0]
+    if not isinstance(pid, str) or pid not in profile_ids():
+        raise BadRequest(400, "없는 프로필")
+    return pid
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "kijigi/1"
+    timeout = 10  # 소켓 읽기 시한. 머리글이나 본문을 끝내지 않는 느린 연결을 10초 뒤 끊는다
 
     def forbid(self, write: bool) -> str | None:
         """막을 이유를 돌려준다. 없으면 None."""
@@ -739,13 +758,31 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def content_length(self) -> int:
+        raw = (self.headers.get("Content-Length") or "0").strip()
+        if not raw.isdigit():
+            raise BadRequest(400, "Content-Length 가 0 이상 정수가 아니다")
+        n = int(raw)
+        if n > MAX_BODY:
+            raise BadRequest(413, "본문이 너무 크다")
+        return n
+
     def body(self) -> dict:
-        n = int(self.headers.get("Content-Length") or 0)
-        return json.loads(self.rfile.read(n) or b"{}") if n else {}
+        n = self.content_length()
+        try:
+            d = json.loads(self.rfile.read(n) or b"{}") if n else {}
+        except (ValueError, UnicodeDecodeError):
+            raise BadRequest(400, "JSON 아님") from None
+        if not isinstance(d, dict):
+            raise BadRequest(400, "JSON 객체가 아니다")
+        return d
 
     def guard(self, fn):
         try:
             fn()
+        except BadRequest as e:
+            self.close_connection = True
+            self.send_json({"error": str(e)}, e.code)
         except Exception as e:
             self.send_json({"error": f"{type(e).__name__}: {e}"}, 500)
 
@@ -764,7 +801,11 @@ class Handler(BaseHTTPRequestHandler):
         headers = {"Authorization": f"Bearer {tok}", "Accept": "application/json"}
         body = None
         if method == "POST":
-            n = int(self.headers.get("Content-Length") or 0)
+            try:
+                n = self.content_length()
+            except BadRequest as e:
+                self.close_connection = True
+                return self.send_json({"error": str(e)}, e.code)
             body = self.rfile.read(n) if n else b"{}"
             headers["Content-Type"] = "application/json"
             if self.headers.get("Idempotency-Key"):
@@ -860,7 +901,7 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith("/api/live/"):
             return self.live("POST")
         if path == "/api/session":
-            return self.guard(lambda: self.send_json(new_session(self.body().get("profile") or profile_ids()[0]).state()))
+            return self.guard(lambda: self.send_json(new_session(safe_profile(self.body().get("profile"))).state()))
         if path == "/api/whatif":
             return self.guard(lambda: self.send_json(whatif_start(self.body())))
         if not SESSION:

@@ -1,0 +1,24 @@
+{
+  "id": "D040",
+  "at": "2026-12-29T12:00:00+09:00",
+  "seq": 42,
+  "source": "secret_scan",
+  "thread_key": "gh:chatbot-demo:alert-9",
+  "item_key": "gh:chatbot-demo:alert-9",
+  "revision": 1,
+  "content_sha256": "5a8abaa1a2a53c1d9ae2bed635c2f06e65289c1cedffcb8e8734f473109fca75",
+  "payload": {
+    "alert_number": 9,
+    "surface": "github_repo",
+    "repo": "chatbot-demo",
+    "visibility": "public",
+    "path": "tests/test_client.py",
+    "line": 8,
+    "commit": "1f0c3b7",
+    "commit_message": "테스트 추가",
+    "secret_type": "openai-api-key",
+    "secret": "sk-proj-~FAKE~38cbf0d62551c0d142481153Cz1M",
+    "validity": "inactive",
+    "publicly_leaked": true
+  }
+}

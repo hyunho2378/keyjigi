@@ -1,0 +1,24 @@
+{
+  "id": "D021",
+  "at": "2026-12-25T15:00:00+09:00",
+  "seq": 23,
+  "source": "secret_scan",
+  "thread_key": "web:hackathon-app:bundle-1",
+  "item_key": "web:hackathon-app:bundle-1",
+  "revision": 1,
+  "content_sha256": "2eba0fa6b56df2ef0dba3d440645aad42e4daeff50f0f4d901ad89b96af94fc2",
+  "payload": {
+    "alert_number": 1,
+    "surface": "frontend_bundle",
+    "repo": "https://hackathon-app.example.com/assets/index-8f2c.js",
+    "visibility": "public",
+    "path": "VITE_REPLICATE_API_TOKEN",
+    "line": 1,
+    "commit": null,
+    "commit_message": "배포 번들",
+    "secret_type": "replicate-api-token",
+    "secret": "r8_~FAKE~9db9c7a19e51421c2fb7009bDo9v",
+    "validity": "active",
+    "publicly_leaked": true
+  }
+}

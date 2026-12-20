@@ -8,7 +8,7 @@ OLLAMA_HOST ?= http://127.0.0.1:11434
 OLLAMA ?= $(shell command -v ollama 2>/dev/null || echo /Applications/Ollama.app/Contents/Resources/ollama)
 export OLLAMA_MODEL OLLAMA_HOST
 
-.PHONY: trace-records holdout security security-tools sbom lock-export demo-learning demo-claude demo-claude-check learn-claude app setup events demo-offline demo-local demo-neon models-local demo verify report rehash all test watch watch-once serve
+.PHONY: eval-dev eval-sealed score-sealed trace-records holdout security security-tools sbom lock-export demo-learning demo-claude demo-claude-check learn-claude app setup events demo-offline demo-local demo-neon models-local demo verify report rehash all test watch watch-once serve
 
 setup:
 	$(UV) sync --locked
@@ -32,6 +32,26 @@ MODE ?= offline
 holdout:           ## holdout 40건을 프로필 A와 B로 재생하고 정답(labels.jsonl)과 대조. 출력 out/holdout/
 	$(RUN) holdout --mode $(MODE) --profile A --judge $(JUDGE)
 	$(RUN) holdout --mode $(MODE) --profile B --judge $(JUDGE)
+
+# 평가 3단(docs/evaluation.md): dev 는 개선용(학습 70, 검증 30), holdout 은 중간 확인용, sealed 는 최종 시험용
+eval-dev:          ## dev 100건을 프로필 A와 B로 재생하고 정답과 대조(학습용과 검증용 따로). 출력 out/dev/
+	$(RUN) holdout --set dev --mode $(MODE) --profile A --judge $(JUDGE) --tag=$(TAG)
+	$(RUN) holdout --set dev --mode $(MODE) --profile B --judge $(JUDGE) --tag=$(TAG)
+
+# 봉인 세트 채점. 정답 파일은 저장소 밖 경로로만 받는다. 규칙과 프롬프트는 바꾸지 않고 재생과 채점만 한다
+# make eval-sealed LABELS=/경로/labels.jsonl [MODE=offline|local|neon|claude] [JUDGE=combined|rule|llm]
+LABELS ?=
+TAG ?=
+eval-sealed:       ## 봉인 세트(domain/apikey_guard/sealed/events)를 A와 B로 재생한 뒤 LABELS 정답 파일로 채점. 출력 out/sealed/
+	@test -n "$(LABELS)" || { echo "LABELS=<정답 파일 경로> 가 필요하다"; exit 2; }
+	@test -f "$(LABELS)" || { echo "정답 파일이 없다: $(LABELS)"; exit 2; }
+	$(RUN) holdout --set sealed --mode $(MODE) --profile A --judge $(JUDGE) --tag=$(TAG)
+	$(RUN) holdout --set sealed --mode $(MODE) --profile B --judge $(JUDGE) --tag=$(TAG)
+	$(RUN) score-sealed --labels "$(LABELS)" --runs out/sealed/$(JUDGE)-$(MODE)-A$(TAG),out/sealed/$(JUDGE)-$(MODE)-B$(TAG)
+
+score-sealed:      ## 이미 재생한 봉인 세트 기록(out/sealed/*)을 LABELS 정답 파일로 채점만 한다
+	@test -n "$(LABELS)" || { echo "LABELS=<정답 파일 경로> 가 필요하다"; exit 2; }
+	$(RUN) score-sealed --labels "$(LABELS)"
 
 demo-learning:     ## 원칙 학습 시나리오만(E01 거절이 원칙이 된 뒤 같은 종류 사건의 판단 변화, 오경보 수)
 	AGENT_CORE_OUT=$(LOCAL_OUT) $(RUN) learn --mode offline

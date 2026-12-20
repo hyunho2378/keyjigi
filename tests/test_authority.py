@@ -29,7 +29,7 @@ def _env(monkeypatch):
 def run(r, decision, code, action="none", quote_tools=None, draft="", **raw_extra):
     qt = quote_tools or {}
     raw = {"decision": decision, "reason_code": code, "action": action, "evidence_quotes": list(qt),
-           "rationale": "LLM 이유", "draft": draft, **raw_extra}
+           "rationale": "LLM 이유", "draft": draft, "confidence": 0.95, **raw_extra}
     rec = {"model": "anthropic:claude-opus-5-5", "llm": {"raw_verdict": raw, "tool_quotes": list(qt), "quote_tools": qt},
            "validation": {"stripped_quotes": [], "changes": []}}
     v = {"decision": decision, "reason_code": code, "evidence_quotes": list(qt), "draft": draft}
@@ -94,3 +94,12 @@ def test_llm_only_mode_untouched(monkeypatch):
     monkeypatch.setenv("KEYJIGI_JUDGE", "llm")
     final, arb = run(rule("hold", "cost_rising"), "act", "suspected_abuse", "revoke_key")
     assert final["decision"] == "act" and "authority" not in arb
+
+
+def test_low_confidence_llm_keeps_rule_default():
+    """5차 확신도 중재: 규칙과 다른 결정은 LLM 확신도(자기 일관성 비율을 곱함)가 규칙 확신도보다 높을 때만 간다."""
+    r = {**rule("silent", "within_usual"), "judgment": {"confidence_raw": 0.8}}
+    final, arb = run(r, "hold", "cost_rising", confidence=0.6)
+    assert final["decision"] == "silent" and arb["authority"]["result"] == "rule"
+    final, arb = run(r, "hold", "cost_rising", confidence=0.9)
+    assert final["decision"] == "hold"

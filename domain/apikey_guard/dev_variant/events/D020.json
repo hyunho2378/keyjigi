@@ -1,0 +1,24 @@
+{
+  "id": "D020",
+  "at": "2026-12-25T11:00:00+09:00",
+  "seq": 22,
+  "source": "secret_scan",
+  "thread_key": "docker:self/hackathon-api:1.5",
+  "item_key": "docker:self/hackathon-api:1.5",
+  "revision": 1,
+  "content_sha256": "b34269f91c406df063cd875d2f2758b7d8623e81e8b2c516302a53f8bb9f5794",
+  "payload": {
+    "alert_number": 2,
+    "surface": "docker_layer",
+    "repo": "docker.io/self/hackathon-api:1.5",
+    "visibility": "public",
+    "path": "layer sha256:91ab... (뒤 레이어에서 RUN rm /root/.cache/huggingface/token)",
+    "line": 1,
+    "commit": null,
+    "commit_message": "토큰 파일 삭제 후 재빌드",
+    "secret_type": "huggingface-token",
+    "secret": "hf_~FAKE~7c572eb67375825d7e18cd9eGe4y",
+    "validity": "active",
+    "publicly_leaked": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "U32",
+  "at": "2027-01-17T02:18:00+09:00",
+  "seq": 19,
+  "source": "apk_scan",
+  "thread_key": "apk:com.example.hackathon:maps",
+  "item_key": "apk:com.example.hackathon:maps",
+  "revision": 1,
+  "content_sha256": "5ce3ccd43b5eecac1f74c07f59a9a3aaea1765f85d4f2052024e7c589d6addf6",
+  "payload": {
+    "package": "com.example.hackathon",
+    "version": "0.9.3",
+    "file": "res/values/strings.xml",
+    "raw": "<string name=\"google_maps_key\">AIza~FAKE~HBzpLRmpD6nXLStHQFCxWTyF3Pws3P</string>",
+    "key_restrictions_checked": {
+      "application": "android_apps:com.example.hackathon",
+      "apis": [
+        "maps-android"
+      ]
+    }
+  }
+}

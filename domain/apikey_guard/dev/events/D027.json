@@ -1,0 +1,24 @@
+{
+  "id": "D027",
+  "at": "2026-12-26T11:00:00+09:00",
+  "seq": 29,
+  "source": "secret_scan",
+  "thread_key": "web:hackathon-app:preview-1",
+  "item_key": "web:hackathon-app:preview-1",
+  "revision": 1,
+  "content_sha256": "45556bb894305aa03cea2c6a6cb05b7e570a9e9717c24b4c41b1dd3504dbf1da",
+  "payload": {
+    "alert_number": 3,
+    "surface": "frontend_bundle",
+    "repo": "https://hackathon-app-git-feat-ai.vercel.example.app/assets/app.js",
+    "visibility": "protected",
+    "path": "NEXT_PUBLIC_GEMINI_KEY",
+    "line": 1,
+    "commit": null,
+    "commit_message": "미리보기 배포(배포 보호 켜짐)",
+    "secret_type": "google-api-key",
+    "secret": "AIza~FAKE~94d6fe1f293ebd6168f863e4Lm8c",
+    "validity": "active",
+    "publicly_leaked": false
+  }
+}

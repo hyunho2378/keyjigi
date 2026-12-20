@@ -1,0 +1,24 @@
+{
+  "id": "D022",
+  "at": "2026-12-25T17:00:00+09:00",
+  "seq": 24,
+  "source": "secret_scan",
+  "thread_key": "web:hackathon-app:bundle-2",
+  "item_key": "web:hackathon-app:bundle-2",
+  "revision": 1,
+  "content_sha256": "fc9d8f6c0e15097679b932b945e4c53e38474a694e43cae1484f0c24f15ed831",
+  "payload": {
+    "alert_number": 2,
+    "surface": "frontend_bundle",
+    "repo": "https://hackathon-app.example.com/assets/map-11d0.js",
+    "visibility": "public",
+    "path": "MAPS_KEY",
+    "line": 1,
+    "commit": null,
+    "commit_message": "배포 번들",
+    "secret_type": "google-api-key",
+    "secret": "AIza~FAKE~e7e9859da47eaf8c1a3b196dJk2r",
+    "validity": "active",
+    "publicly_leaked": true
+  }
+}

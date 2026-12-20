@@ -1,0 +1,21 @@
+{
+  "id": "N24",
+  "at": "2027-02-05T10:00:00+09:00",
+  "seq": 25,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N24",
+  "item_key": "exposure_report:N24",
+  "revision": 1,
+  "content_sha256": "62bb6e3cd083275bb8243d44314dc02c9d193c045bfcadb3f5697add7cbca4ce",
+  "payload": {
+    "found_by": "gitleaks 정기 검사",
+    "surface": "github_repo",
+    "location": "hackathon-app/scripts/s3_upload.py(공개 저장소)",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "AWS_SECRET_ACCESS_KEY=f9XY8e+w+BFAKE6QJWmuzZw58KcdeIWVWsZ5mMO2",
+    "validity": "inactive",
+    "publicly_leaked": true,
+    "context": "탐지 도구가 제공사 확인 결과 이미 쓸 수 없는 키라고 표시"
+  }
+}

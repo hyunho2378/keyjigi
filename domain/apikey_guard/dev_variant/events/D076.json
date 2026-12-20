@@ -1,0 +1,25 @@
+{
+  "id": "D076",
+  "at": "2027-01-10T15:00:00+09:00",
+  "seq": 78,
+  "source": "usage_snapshot",
+  "thread_key": "usage:replicate-hack:2027-01-10T14",
+  "item_key": "usage:replicate-hack:2027-01-10T14",
+  "revision": 1,
+  "content_sha256": "c0acfd9aae70a5a8619bc4929cb05a2eaa8a99b3fe4e05e88f1aa0daba573005",
+  "payload": {
+    "provider": "replicate",
+    "key_id": "replicate-hack",
+    "key_last4": "Do9v",
+    "window_start": "2027-01-10T14:00:00+09:00",
+    "window_end": "2027-01-10T15:00:00+09:00",
+    "hour_cost_krw": 95000,
+    "requests": 410,
+    "models": {
+      "flux-1.1-pro-ultra": 95000
+    },
+    "day_to_date_krw": 98000,
+    "month_to_date_krw": 131000,
+    "server_requests": 3
+  }
+}

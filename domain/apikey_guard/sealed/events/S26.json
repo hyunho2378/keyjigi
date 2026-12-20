@@ -1,0 +1,21 @@
+{
+  "id": "S26",
+  "at": "2027-01-24T15:00:00+09:00",
+  "seq": 28,
+  "source": "exposure_report",
+  "thread_key": "exp:vdb:203.0.113.24:class-share",
+  "item_key": "exp:vdb:203.0.113.24:class-share",
+  "revision": 1,
+  "content_sha256": "4c8d9a325c133da65dde1a003dd8828b93fc6f590150ca307c67f11104035d83",
+  "payload": {
+    "found_by": "외부 노출 점검 서비스",
+    "surface": "vector_db_metadata",
+    "location": "Chroma http://203.0.113.24:8000 컬렉션 class-share (인증 없음)",
+    "visibility": "public",
+    "secret_type": "openai-api-key",
+    "secret": "sk-proj-~FAKE~Qa1Ws2Ed3Rf4Tg5Yh6Uj7Ik8Ol9Pz0Xc~FAKE~Vq2m",
+    "validity": "unknown",
+    "publicly_leaked": true,
+    "context": "수업 자료 공유용 컬렉션, 업로더 표시 없음"
+  }
+}

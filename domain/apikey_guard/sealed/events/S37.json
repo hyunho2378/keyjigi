@@ -1,0 +1,29 @@
+{
+  "id": "S37",
+  "at": "2027-01-28T15:00:00+09:00",
+  "seq": 39,
+  "source": "deprecation_notice",
+  "thread_key": "dep:openai:gpt-5.5-cyber-preview:hackathon-app",
+  "item_key": "dep:openai:gpt-5.5-cyber-preview:hackathon-app",
+  "revision": 1,
+  "content_sha256": "d67b73af3dafab9f92b6a64518ccce85b269248b5281a55e7442a1b70822ad3d",
+  "payload": {
+    "provider": "openai",
+    "model": "gpt-5.5-cyber-preview",
+    "retire_at": "2027-02-01",
+    "announced_at": "2026-11-05",
+    "replacement": "현재 계정에서 쓸 수 있는 최상위 보안 모델",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "repo": "hackathon-app",
+    "repo_status": "active",
+    "matches": [
+      {
+        "path": "server/scan.ts",
+        "line": 4,
+        "kind": "code",
+        "text": "model: \"gpt-5.5-cyber-preview\","
+      }
+    ],
+    "error_log": []
+  }
+}

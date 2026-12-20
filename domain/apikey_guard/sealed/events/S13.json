@@ -1,0 +1,29 @@
+{
+  "id": "S13",
+  "at": "2027-01-19T15:00:00+09:00",
+  "seq": 15,
+  "source": "deprecation_notice",
+  "thread_key": "dep:openai:gpt-audio:hackathon-app",
+  "item_key": "dep:openai:gpt-audio:hackathon-app",
+  "revision": 1,
+  "content_sha256": "fd78be358c59ccd0112b934f460075be6c57975d2f4dc53350fea64d1c4b6c50",
+  "payload": {
+    "provider": "openai",
+    "model": "gpt-audio",
+    "retire_at": "2027-01-20",
+    "announced_at": "2026-07-20",
+    "replacement": "gpt-audio-1.5",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "repo": "hackathon-app",
+    "repo_status": "active",
+    "matches": [
+      {
+        "path": "src/narrate.ts",
+        "line": 9,
+        "kind": "code",
+        "text": "const AUDIO_MODEL = \"gpt-audio\";"
+      }
+    ],
+    "error_log": []
+  }
+}

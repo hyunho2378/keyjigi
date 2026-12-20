@@ -1,0 +1,134 @@
+{
+  "event_id": "T08",
+  "run_id": "combined-claude-B-final",
+  "at": "2027-01-09T14:20:00+09:00",
+  "source": "exposure_report",
+  "input": {
+    "text": "처음 보는 종류의 원문\nfound_by: 레지스트리 배포물 스캔\n노출 경로: package_registry\nlocation: npm kizigi-gemini-helper@0.4.2 tarball 안 .env.local\nvisibility: public\ndownloads_week: 212\nsecret_type: google-api-key\nvalidity: invalid\npublicly_leaked: true\ncontext: package.json에 files 필드가 없어 .env.local이 배포물에 포함. 들어 있는 값은 11월 데모 때 쓰던 키\nfingerprint_sha256: 4458518b1ec5a4e642670913be1d426abb0fa2579b3f5c4012f72b8bc3cdb221\nsecret_masked: AIza49f…d26d\nsecret_last4: d26d\nentropy: 4.15",
+    "facts": {
+      "fingerprint_sha256": "4458518b1ec5a4e642670913be1d426abb0fa2579b3f5c4012f72b8bc3cdb221",
+      "validity": "invalid"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "already_revoked",
+    "rule_ids": [
+      "R2"
+    ],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "gemini-demo-old",
+      "repo": null,
+      "platform": null,
+      "unknown_source": "exposure_report",
+      "fields": [
+        "context",
+        "downloads_week",
+        "entropy",
+        "fingerprint_sha256",
+        "found_by",
+        "gitleaks_rule",
+        "location",
+        "publicly_leaked",
+        "secret_last4",
+        "secret_masked",
+        "secret_type",
+        "surface",
+        "test_pattern",
+        "validity",
+        "visibility"
+      ],
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "이미 폐기된 키에 관한 원문",
+    "reopen": [],
+    "followup": false,
+    "tier": "floor",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.95,
+      "confidence_raw": 0.95,
+      "decision": "silent",
+      "decision_reason": "이미 폐기된 키에 관한 원문",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "already_revoked",
+    "rule_ids": [
+      "R2"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "already_revoked",
+    "evidence_quotes": [
+      "처음 보는 종류의 원문"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill",
+    "decided_by": "rule",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.95,
+      "confidence_raw": 0.95,
+      "decision": "silent",
+      "decision_reason": "이미 폐기된 키에 관한 원문",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "silent_reason": "already_revoked"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 3,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

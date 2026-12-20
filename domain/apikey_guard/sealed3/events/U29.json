@@ -1,0 +1,19 @@
+{
+  "id": "U29",
+  "at": "2027-01-17T02:15:00+09:00",
+  "seq": 16,
+  "source": "secret_scan_alert",
+  "thread_key": "scan:thirdparty:hackathon-app:pk",
+  "item_key": "scan:thirdparty:hackathon-app:pk",
+  "revision": 1,
+  "content_sha256": "a5e607e3ba1c6cf9d477c1921a164b0a3a90462e2e0f6bdab9c6ff40ac15dcfe",
+  "payload": {
+    "scanner": "repo-guard-bot",
+    "repo": "hackathon-app",
+    "visibility": "public",
+    "severity": "medium",
+    "secret_type": "stripe_key",
+    "path": "web/src/checkout.ts",
+    "raw": "const stripe = await loadStripe('pk_live_51~FAKE~i48gcoRN2G4p9eDYxiYBoRekXQvxs4PL6VjnhFdJq7292XjkWTj5cHLWp5xHfsgvhxSVGYifMbCfGcjsfhKxQ6cZhf');"
+  }
+}

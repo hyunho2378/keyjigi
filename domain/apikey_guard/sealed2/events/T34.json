@@ -1,0 +1,18 @@
+{
+  "id": "T34",
+  "at": "2027-01-13T18:10:00+09:00",
+  "seq": 63,
+  "source": "cost_alert",
+  "thread_key": "cost:gemini-grad:projection:0113",
+  "item_key": "cost:gemini-grad:projection:0113",
+  "revision": 1,
+  "content_sha256": "1d0d30563c9b104d973f6696defc215a50f8c155dc894922f4fbd5131269c4b8",
+  "payload": {
+    "key_id": "gemini-grad",
+    "metric": "projected_month",
+    "projected_month_krw": 72000,
+    "month_to_date_krw": 21000,
+    "cause": "Azure 배포를 Global에서 Regional 유형으로 옮긴 뒤 같은 트래픽 단가가 올라감(비교 기준)",
+    "max_budget_compare": "profile"
+  }
+}

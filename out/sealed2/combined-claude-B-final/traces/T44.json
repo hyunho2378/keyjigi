@@ -1,0 +1,297 @@
+{
+  "event_id": "T44",
+  "run_id": "combined-claude-B-final",
+  "at": "2027-01-09T08:00:00+09:00",
+  "source": "usage_log",
+  "input": {
+    "text": "처음 보는 종류의 원문\nscope: all_keys\nwindow: 2027-01-08\nsummary: 모든 키가 평소 범위 안\nmax_ratio_to_usual: 1.3",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "not_actionable",
+    "rule_ids": [],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": null,
+      "repo": null,
+      "platform": null,
+      "unknown_source": "usage_log",
+      "fields": [
+        "max_ratio_to_usual",
+        "scope",
+        "summary",
+        "window"
+      ],
+      "risk": "cautious",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": false,
+        "key_ref": "",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "unknown",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "처음 보는 사건 종류(usage_log)이고 내 키, 저장소, 플랫폼과 이어지지 않음",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.75,
+      "confidence_raw": 0.75,
+      "decision": "silent",
+      "decision_reason": "처음 보는 사건 종류(usage_log)이고 내 키, 저장소, 플랫폼과 이어지지 않음",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "use:daily:0108"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "use:daily:0108"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "within_usual",
+        "action": "none",
+        "checklist": [
+          "평소 대비 배수가 이상 수준인가",
+          "모든 키가 대상인가, 특정 키 이상이 있나",
+          "시간당 10만 원 즉시 기준을 넘나",
+          "키 노출이나 남의 사용 신호가 있나",
+          "이미 처리된 사안인가"
+        ],
+        "evidence_quotes": [
+          "summary: 모든 키가 평소 범위 안",
+          "max_ratio_to_usual: 1.3"
+        ],
+        "risk_signals": [
+          {
+            "signal": "평소 대비 최대 배수",
+            "value": "1.3",
+            "quote": "max_ratio_to_usual: 1.3"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": false,
+            "note": "모든 키가 평소 범위 안, 최대 1.3배"
+          },
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": null,
+            "note": "노출이나 생존 시험 신호 없음"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "경보 아님, 일일 사용 요약"
+          }
+        ],
+        "counter_evidence": [
+          "원문 스스로 모든 키가 평소 범위 안이라고 요약함",
+          "최대 배수 1.3은 평소 변동 수준",
+          "키 노출, 처음 보는 모델이나 지역 등 남의 손 신호 없음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.9,
+        "rationale": "1월 8일 일일 사용 요약에서 모든 키가 평소 범위 안이고 최대 1.3배라서, 즉시 알림 기준인 시간당 10만 원에도 위험 신호에도 해당하지 않으므로 침묵한다.",
+        "draft": "",
+        "user_message": "",
+        "confirm_question": "",
+        "steps": [],
+        "target_files": [],
+        "limit_krw": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "silent",
+    "reason_code": "within_usual",
+    "action": "none",
+    "evidence_quotes": [
+      "summary: 모든 키가 평소 범위 안",
+      "max_ratio_to_usual: 1.3"
+    ],
+    "rationale": "1월 8일 일일 사용 요약에서 모든 키가 평소 범위 안이고 최대 1.3배라서, 즉시 알림 기준인 시간당 10만 원에도 위험 신호에도 해당하지 않으므로 침묵한다.",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "평소 대비 배수가 이상 수준인가",
+      "모든 키가 대상인가, 특정 키 이상이 있나",
+      "시간당 10만 원 즉시 기준을 넘나",
+      "키 노출이나 남의 사용 신호가 있나",
+      "이미 처리된 사안인가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "평소 대비 최대 배수",
+        "value": "1.3",
+        "quote": "max_ratio_to_usual: 1.3"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": false,
+        "note": "모든 키가 평소 범위 안, 최대 1.3배"
+      },
+      {
+        "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+        "met": null,
+        "note": "노출이나 생존 시험 신호 없음"
+      },
+      {
+        "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": null,
+        "note": "경보 아님, 일일 사용 요약"
+      }
+    ],
+    "counter_evidence": [
+      "원문 스스로 모든 키가 평소 범위 안이라고 요약함",
+      "최대 배수 1.3은 평소 변동 수준",
+      "키 노출, 처음 보는 모델이나 지역 등 남의 손 신호 없음"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0.0,
+    "confidence": 0.9,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "summary: 모든 키가 평소 범위 안",
+    "max_ratio_to_usual: 1.3",
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "within_usual",
+    "evidence_quotes": [
+      "summary: 모든 키가 평소 범위 안",
+      "max_ratio_to_usual: 1.3",
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "judgment": {
+      "checklist": [
+        "평소 대비 배수가 이상 수준인가",
+        "모든 키가 대상인가, 특정 키 이상이 있나",
+        "시간당 10만 원 즉시 기준을 넘나",
+        "키 노출이나 남의 사용 신호가 있나",
+        "이미 처리된 사안인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 최대 배수",
+          "value": "1.3",
+          "quote": "max_ratio_to_usual: 1.3",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": false,
+          "note": "모든 키가 평소 범위 안, 최대 1.3배"
+        },
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": null,
+          "note": "노출이나 생존 시험 신호 없음"
+        },
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": null,
+          "note": "경보 아님, 일일 사용 요약"
+        }
+      ],
+      "counter_evidence": [
+        "원문 스스로 모든 키가 평소 범위 안이라고 요약함",
+        "최대 배수 1.3은 평소 변동 수준",
+        "키 노출, 처음 보는 모델이나 지역 등 남의 손 신호 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 0.0
+        }
+      },
+      "confidence_raw": 0.825,
+      "confidence": 0.82,
+      "decision": "silent",
+      "decision_reason": "1월 8일 일일 사용 요약에서 모든 키가 평소 범위 안이고 최대 1.3배라서, 즉시 알림 기준인 시간당 10만 원에도 위험 신호에도 해당하지 않으므로 침묵한다.",
+      "user_message": "",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "silent_reason": "within_usual"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 12177,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

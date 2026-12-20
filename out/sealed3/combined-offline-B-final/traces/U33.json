@@ -1,0 +1,193 @@
+{
+  "event_id": "U33",
+  "run_id": "combined-offline-B-final",
+  "at": "2027-01-17T02:50:00+09:00",
+  "source": "secret_scan_alert",
+  "input": {
+    "text": "처음 보는 종류의 원문\nscanner: github_secret_scanning\nrepo: lab-notes\nvisibility: private\nalert_number: 8\nsecret_type: slack_incoming_webhook_url\nvalidity: active\nlocations: [{\"path\": \"bots/notify.py\", \"line\": 4}]\nraw: WEBHOOK = \"https://hooks.slack.com/services/T0FAKE001/B0FAKE002/~FAKE~x875PtKcorSPcL5NMP6N4JpP\"",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "slack-hook-lab",
+      "repo": "lab-notes",
+      "platform": null,
+      "unknown_source": "secret_scan_alert",
+      "fields": [
+        "alert_number",
+        "locations",
+        "raw",
+        "repo",
+        "scanner",
+        "secret_type",
+        "validity",
+        "visibility"
+      ],
+      "risk": "cautious",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": false,
+        "key_ref": "",
+        "validity": "active",
+        "surface": "private_chat",
+        "visibility": "private",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(secret_scan_alert)가 내 자산(slack-hook-lab)을 가리킴, 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.65,
+      "confidence_raw": 0.65,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(secret_scan_alert)가 내 자산(slack-hook-lab)을 가리킴, 원문 확인 필요",
+      "user_message": "아침 요약: 처음 보는 사건 종류(secret_scan_alert)가 내 자산(slack-hook-lab)을 가리킴, 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "scan:github:lab-notes:8",
+        "issue_key": "scan:github:lab-notes:8"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "scan:github:lab-notes:8"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "slack-hook-lab"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "not_actionable",
+        "action": "none",
+        "evidence_quotes": [],
+        "rationale": "",
+        "draft": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "silent",
+    "reason_code": "not_actionable",
+    "action": "none",
+    "evidence_quotes": [],
+    "rationale": "",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "evidence_quotes": [
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "rule_fill",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [],
+    "held_reason": "처음 보는 사건 종류(secret_scan_alert)가 내 자산(slack-hook-lab)을 가리킴, 원문 확인 필요",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence_raw": 0.65,
+      "confidence": 0.65,
+      "decision": "hold",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "아침 요약: 처음 보는 사건 종류(secret_scan_alert)가 내 자산(slack-hook-lab)을 가리킴, 원문 확인 필요.",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "처음 보는 사건 종류(secret_scan_alert)가 내 자산(slack-hook-lab)을 가리킴, 원문 확인 필요"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 7,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

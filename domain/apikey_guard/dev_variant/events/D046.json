@@ -1,0 +1,26 @@
+{
+  "id": "D046",
+  "at": "2026-12-30T12:00:00+09:00",
+  "seq": 48,
+  "source": "secret_scan",
+  "thread_key": "gh:grad-project:alert-26",
+  "item_key": "gh:grad-project:alert-26",
+  "revision": 1,
+  "content_sha256": "47f17581fae0217968297cbed513b30d3cb7025a4a0a5337fa5ad0d584435243",
+  "payload": {
+    "alert_number": 26,
+    "surface": "push_protection",
+    "repo": "grad-project",
+    "visibility": "public",
+    "path": "tests/conftest.py",
+    "line": 11,
+    "commit": "5a8c2e1",
+    "commit_message": "테스트 설정",
+    "secret_type": "google-api-key",
+    "secret": "AIza~FAKE~f7627deef991d7ecf31e687bPq5t",
+    "validity": "active",
+    "publicly_leaked": true,
+    "push_result": "bypassed",
+    "bypass_reason": "used in tests"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "D054",
+  "at": "2027-01-03T11:00:00+09:00",
+  "seq": 56,
+  "source": "usage_snapshot",
+  "thread_key": "usage:anth-grad-prod:2027-01-03T10",
+  "item_key": "usage:anth-grad-prod:2027-01-03T10",
+  "revision": 1,
+  "content_sha256": "6338c0875bf5e339314fc684c837eb77668e6928f2fa2625733b85ce20c54657",
+  "payload": {
+    "provider": "anthropic",
+    "key_id": "anth-grad-prod",
+    "key_last4": "Ns4K",
+    "window_start": "2027-01-03T10:00:00+09:00",
+    "window_end": "2027-01-03T11:00:00+09:00",
+    "hour_cost_krw": 6000,
+    "requests": 9100,
+    "models": {
+      "claude-sonnet-5": 6000
+    },
+    "day_to_date_krw": 7400,
+    "month_to_date_krw": 15000,
+    "server_requests": 9100,
+    "error_rate": 0.86,
+    "errors": {
+      "529 overloaded_error": 7830
+    }
+  }
+}

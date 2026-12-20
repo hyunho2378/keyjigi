@@ -1,0 +1,28 @@
+{
+  "id": "U37",
+  "at": "2027-01-17T05:30:00+09:00",
+  "seq": 51,
+  "source": "ci_log",
+  "thread_key": "ci:hackathon-app:compromised-action",
+  "item_key": "ci:hackathon-app:compromised-action",
+  "revision": 1,
+  "content_sha256": "27d8f6eb55aae67e003d162b5e472a4e825591ca7d5698a362f4f7f4739660ec",
+  "payload": {
+    "repo": "hackathon-app",
+    "logs_visibility": "public",
+    "advisory": "reviewdog/action-setup@v1 compromised 2027-01-16 18:00~21:00 UTC; prints runner memory as base64 to logs",
+    "runs_in_window": [
+      {
+        "run": 88,
+        "at": "2027-01-16T19:12Z",
+        "secrets_in_env": [
+          "gemini-prod",
+          "stripe-whsec-hack",
+          "google-oauth-hack"
+        ]
+      }
+    ],
+    "raw": "2027-01-16T19:12:40Z SW1WaWJtVmhZM1JsWkY5d2NtOWpaWE56WDIxbGJXOXllUT09Cg==...(4,812 bytes)",
+    "decoded_by_scanner": false
+  }
+}

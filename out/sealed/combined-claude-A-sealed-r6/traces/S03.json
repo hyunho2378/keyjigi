@@ -1,0 +1,180 @@
+{
+  "event_id": "S03",
+  "run_id": "combined-claude-A-sealed-r6",
+  "at": "2027-01-16T14:00:00+09:00",
+  "source": "secret_scan",
+  "input": {
+    "text": "깃허브 비밀값 경보 #21\n저장소: hackathon-app (공개)\n파일: .cursor/mcp.json 11번째 줄\n커밋: 4c1e9a2 \"커서 MCP 설정 공유\"\n비밀값 종류: google-api-key\n비밀값: AIzaSyK…JnRS (가림)\n지문(SHA256 앞 12자리): 67655b677832\n키 상태: 살아 있음\n공개 유출 기록: 있음",
+    "facts": {
+      "fingerprint_sha256": "67655b677832e7f218cb8992d977c95032bdebf1718285b6a21faa5d0773cefd",
+      "repo": "hackathon-app",
+      "path": ".cursor/mcp.json",
+      "validity": "active"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "rule_ids": [
+      "R8"
+    ],
+    "evidence": [
+      "저장소: hackathon-app (공개)",
+      "키 상태: 살아 있음"
+    ],
+    "metrics": {
+      "key_id": "gemini-grad",
+      "fingerprint": "67655b677832",
+      "entropy": 5.07,
+      "gitleaks_rule": null,
+      "validity": "active",
+      "surface": null,
+      "exposure_scope": "public",
+      "repo_visibility": "public",
+      "locations": [
+        "local",
+        "github_actions"
+      ],
+      "risk": "normal"
+    },
+    "action_kind": "revoke_key",
+    "outputs": [
+      "runbook_emergency"
+    ],
+    "llm": true,
+    "explain": "누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+    "reopen": [],
+    "followup": false,
+    "tier": "floor",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": "저장소: hackathon-app (공개)"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": "키 상태: 살아 있음"
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "gemini-grad",
+          "quote": "비밀값: AIzaSyK…JnRS (가림)"
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 180000,
+        "hours": 18.0,
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 10,000원의 100%가 나간다고 가정, 알게 될 때까지 18시간"
+      },
+      "confidence": 0.99,
+      "confidence_raw": 0.99,
+      "decision": "act",
+      "decision_reason": "누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+      "user_message": "누구나 볼 수 있는 곳에 살아 있는 내 키가 노출. 키 폐기와 교체 승인을 요청합니다.",
+      "source": "rule"
+    },
+    "hold_class": null
+  },
+  "pregate": {
+    "result": "act",
+    "reason_code": "exposed_active",
+    "rule_ids": [
+      "R8"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "저장소: hackathon-app (공개)",
+    "키 상태: 살아 있음"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "evidence_quotes": [
+      "저장소: hackathon-app (공개)",
+      "키 상태: 살아 있음"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill",
+    "decided_by": "rule",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": "저장소: hackathon-app (공개)"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": "키 상태: 살아 있음"
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "gemini-grad",
+          "quote": "비밀값: AIzaSyK…JnRS (가림)"
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 180000,
+        "hours": 18.0,
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 10,000원의 100%가 나간다고 가정, 알게 될 때까지 18시간"
+      },
+      "confidence": 0.99,
+      "confidence_raw": 0.99,
+      "decision": "act",
+      "decision_reason": "누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+      "user_message": "누구나 볼 수 있는 곳에 살아 있는 내 키가 노출. 키 폐기와 교체 승인을 요청합니다.",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "pending",
+    "executed": [],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(gemini-grad)",
+      "path": "deliverables/S03_runbook_gemini-grad.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 13,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "act": "7de2cd83-df18-5d9c-b2e9-bb505a876ade"
+  }
+}

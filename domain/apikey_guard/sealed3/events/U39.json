@@ -1,0 +1,27 @@
+{
+  "id": "U39",
+  "at": "2027-01-17T02:55:00+09:00",
+  "seq": 27,
+  "source": "secret_scan_alert",
+  "thread_key": "scan:github:lab-notes:9",
+  "item_key": "scan:github:lab-notes:9",
+  "revision": 1,
+  "content_sha256": "4512abe060a06665ad42e14e1d9c315de369edfd699929a073b1875a5d2125a9",
+  "payload": {
+    "scanner": "github_secret_scanning",
+    "repo": "lab-notes",
+    "visibility": "private",
+    "alert_number": 9,
+    "secret_type": "openai_api_key",
+    "validity": "active",
+    "inventory_match": false,
+    "locations": [
+      {
+        "path": "shared/.env.prof",
+        "line": 1,
+        "author": "lab-member-2"
+      }
+    ],
+    "raw": "PROF_OPENAI_KEY=sk-proj-~FAKE~VfuDuifndjq7wNo5HYhGXidwGZA6iXGpeLnWdWLqxWAguAoC"
+  }
+}

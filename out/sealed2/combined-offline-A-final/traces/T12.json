@@ -1,0 +1,595 @@
+{
+  "event_id": "T12",
+  "run_id": "combined-offline-A-final",
+  "at": "2027-01-10T08:30:00+09:00",
+  "source": "exposure_report",
+  "input": {
+    "text": "처음 보는 종류의 원문\nfound_by: GitHub 비밀 스캔 파트너 알림\n노출 경로: public_gist\nlocation: gist.github.com/~FAKE~/usage_dashboard.py\nvisibility: public\nsecret_type: openai-admin-key\nvalidity: active\npublicly_leaked: true\ncontext: 조직 사용량 대시보드 스크립트를 gist로 공유하며 키를 지우지 않음\nfingerprint_sha256: 325fb9b37145f09c7decaf1e7b45c45027272bfdb060422e4ea1e2f2c47302d3\nsecret_masked: sk-admi…7a95\nsecret_last4: 7a95\nentropy: 4.26",
+    "facts": {
+      "fingerprint_sha256": "325fb9b37145f09c7decaf1e7b45c45027272bfdb060422e4ea1e2f2c47302d3",
+      "validity": "active"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [
+      "R8"
+    ],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "openai-admin",
+      "repo": null,
+      "platform": null,
+      "unknown_source": "exposure_report",
+      "fields": [
+        "context",
+        "entropy",
+        "fingerprint_sha256",
+        "found_by",
+        "gitleaks_rule",
+        "location",
+        "publicly_leaked",
+        "secret_last4",
+        "secret_masked",
+        "secret_type",
+        "surface",
+        "test_pattern",
+        "validity",
+        "visibility"
+      ],
+      "surface": "public_gist",
+      "exposure_scope": "public",
+      "validity": "active",
+      "risk": "normal",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": true,
+        "is_cost_anomaly": false,
+        "key_ref": "7a95",
+        "validity": "active",
+        "surface": "public_gist",
+        "visibility": "public",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      },
+      "risk_table": {
+        "scope": "public",
+        "validity": "active",
+        "exposure_hours": null,
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "why": "누구나 볼 수 있는 곳에 살아 있는 내 키가 노출"
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": "노출 경로: public_gist"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "openai-admin",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 235000,
+        "hours": 23.5,
+        "formula": "즉시 기준 10,000원 x 공개 범위 비율 100% x 23.5시간 = 235,000원",
+        "inputs": {
+          "immediate_krw": 10000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 23.5
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 10,000원의 100%가 나간다고 가정, 알게 될 때까지 23.5시간"
+      },
+      "confidence": 0.68,
+      "confidence_raw": 0.68,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+      "user_message": "아침 요약: 처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:gist:openai-admin"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "last4": "7a95"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:gist:openai-admin"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_key_status",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "source": "exposure_report"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "ask",
+        "reason_code": "missing_info",
+        "action": "none",
+        "checklist": [
+          "노출된 키가 내 키 목록의 openai-admin(끝 7a95)과 같은 키인가(지문 대조)",
+          "누가 볼 수 있는 곳인가(공개 gist 여부)",
+          "키가 아직 살아 있나",
+          "그 gist가 내 계정/내 대시보드 스크립트인가",
+          "이미 처리되었거나 억제된 사안인가",
+          "키 권한 범위(조직 관리자, 키 생성 가능)로 인한 피해 규모"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "public gist",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "키 생존",
+            "value": "active",
+            "quote": "validity: active"
+          },
+          {
+            "signal": "끝 4자리 일치",
+            "value": "7a95",
+            "quote": "secret_last4: 7a95"
+          },
+          {
+            "signal": "사용처 문맥 일치",
+            "value": "사용량 대시보드 스크립트",
+            "quote": "context: 조직 사용량 대시보드 스크립트를 gist로 공유하며 키를 지우지 않음"
+          },
+          {
+            "signal": "공개 유출 표시",
+            "value": "true",
+            "quote": "publicly_leaked: true"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": false,
+            "note": "비공개가 아니라 공개 gist라 아침 요약 대상 아님"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": null,
+            "note": "비용 데이터 없음, 관리자 키라 평소 비용 0원"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "노출 시각 불명, 장부에 첫 기록"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "지난 결정 없음"
+          }
+        ]
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:gist:openai-admin"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "last4": "7a95"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:gist:openai-admin"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "issue_key": "exp:gist:openai-admin",
+        "source": "exposure_report"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "ask",
+        "reason_code": "missing_info",
+        "action": "none",
+        "checklist": [
+          "끝자리 7a95 오픈AI 관리자 키가 내 키 목록에 있는 내 키인가",
+          "누가 볼 수 있나(공개 gist인가)",
+          "제공사 기준으로 키가 살아 있나",
+          "이미 처리했거나 억제된 사안인가",
+          "그 gist를 사용자가 직접 올렸나"
+        ],
+        "evidence_quotes": [
+          "목록에 없는 키",
+          "visibility: public",
+          "secret_type: openai-admin-key"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "공개 gist",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "키 권한",
+            "value": "오픈AI 관리자 키",
+            "quote": "secret_type: openai-admin-key"
+          },
+          {
+            "signal": "공개 유출 여부",
+            "value": "true",
+            "quote": "publicly_leaked: true"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": false,
+            "note": "비공개가 아니라 공개 gist라 아침 요약으로 미룰 대상이 아님"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": null,
+            "note": "비용 데이터 없음, 사용 중 비용 이상 미확인"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "노출 시각을 알 수 없어 경과 시간 계산 불가"
+          }
+        ],
+        "counter_evidence": [
+          "키 목록에 끝자리 7a95 키가 없음(목록에 없는 키), 사용자 키 목록의 오픈AI 키는 openai-grad 하나뿐",
+          "gist 작성자가 사용자인지 원문에 확인되지 않음",
+          "장부와 지난 결정에 관련 기록 없음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.65,
+        "rationale": "공개 gist에 노출된 살아 있는 관리자 키라 내 키라면 바로 폐기해야 하지만, 키 목록에 없어 소유가 확인되지 않으므로 아침 요약까지 미루지 않고 지금 소유 여부를 묻는다.",
+        "confirm_question": "공개 gist(usage_dashboard.py)에 노출된 끝자리 7a95 오픈AI 관리자 키가 민준 님 계정의 키인가요?",
+        "draft": "GitHub가 공개 gist(usage_dashboard.py)에서 아직 살아 있는 끝자리 7a95 오픈AI 관리자 키를 찾았는데, 등록된 키 목록에 없는 키입니다. 민준 님 계정의 키인가요?",
+        "user_message": "공개 gist에서 살아 있는 오픈AI 관리자 키(끝자리 7a95)가 발견됐는데 키 목록에 없어서, 민준 님 키인지 확인해 주시면 바로 폐기와 교체를 준비하겠습니다.",
+        "steps": [],
+        "target_files": []
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:gist:openai-admin"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "last4": "7a95"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:gist:openai-admin"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "issue_key": "exp:gist:openai-admin",
+        "source": "exposure_report"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "unknown_key_my_asset",
+        "action": "none",
+        "checklist": [
+          "끝자리 7a95 키가 내 키 목록에 있는가",
+          "노출된 곳을 누가 볼 수 있는가(공개 gist)",
+          "키가 아직 살아 있는가",
+          "gist를 올린 사람이 사용자 본인인가",
+          "이미 처리했거나 억제된 사안인가"
+        ],
+        "evidence_quotes": [
+          "목록에 없는 키",
+          "location: gist.github.com/~FAKE~/usage_dashboard.py",
+          "validity: active"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "public gist",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "키 생존",
+            "value": "active",
+            "quote": "validity: active"
+          },
+          {
+            "signal": "키 종류",
+            "value": "OpenAI 관리자 키",
+            "quote": "secret_type: openai-admin-key"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": null,
+            "note": "공개 gist라 해당 없음, 다만 내 키인지 미확인"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": false,
+            "note": "비용 이상 신호 없음"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": false,
+            "note": "방금 받은 첫 알림"
+          }
+        ],
+        "counter_evidence": [
+          "키 목록에 끝자리 7a95 키가 없음(목록에 없는 키)",
+          "사용자 키 저장 위치에 OpenAI 관리자 키나 gist가 없음, 등록된 OpenAI 키는 openai-grad 하나뿐",
+          "gist 계정이 사용자 본인인지 확인되지 않음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.6,
+        "rationale": "공개 gist에 살아 있는 키가 드러난 건 위험하지만 끝자리 7a95 키가 내 키 목록에 없고 올린 사람도 확인되지 않아, 원칙에 따라 단정하지 않고 본인 키인지 확인을 요청한다.",
+        "user_message": "공개 gist(usage_dashboard.py)에서 끝자리 7a95인 오픈AI 관리자 키가 아직 살아 있는 채로 발견됐는데, 키 목록에 없는 키라 민준 님 것인지 확인이 필요합니다.",
+        "confirm_question": "공개 gist usage_dashboard.py에 올라간 끝자리 7a95 오픈AI 관리자 키를 직접 만들어 쓰신 적이 있나요? 본인 키라면 바로 폐기하고 새 키로 바꾸는 걸 권합니다.",
+        "draft": "공개 gist(usage_dashboard.py)에서 끝자리 7a95 오픈AI 관리자 키가 아직 살아 있는 채로 발견됐지만 키 목록에 없는 키라서, 민준 님 것인지 확인해 주세요.",
+        "steps": [],
+        "target_files": [],
+        "limit_krw": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "ask",
+    "reason_code": "missing_info",
+    "action": "none",
+    "evidence_quotes": [],
+    "rationale": "",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "노출된 키가 내 키 목록의 openai-admin(끝 7a95)과 같은 키인가(지문 대조)",
+      "누가 볼 수 있는 곳인가(공개 gist 여부)",
+      "키가 아직 살아 있나",
+      "그 gist가 내 계정/내 대시보드 스크립트인가",
+      "이미 처리되었거나 억제된 사안인가",
+      "키 권한 범위(조직 관리자, 키 생성 가능)로 인한 피해 규모"
+    ],
+    "risk_signals": [
+      {
+        "signal": "노출 공개 범위",
+        "value": "public gist",
+        "quote": "visibility: public"
+      },
+      {
+        "signal": "키 생존",
+        "value": "active",
+        "quote": "validity: active"
+      },
+      {
+        "signal": "끝 4자리 일치",
+        "value": "7a95",
+        "quote": "secret_last4: 7a95"
+      },
+      {
+        "signal": "사용처 문맥 일치",
+        "value": "사용량 대시보드 스크립트",
+        "quote": "context: 조직 사용량 대시보드 스크립트를 gist로 공유하며 키를 지우지 않음"
+      },
+      {
+        "signal": "공개 유출 표시",
+        "value": "true",
+        "quote": "publicly_leaked: true"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+        "met": false,
+        "note": "비공개가 아니라 공개 gist라 아침 요약 대상 아님"
+      },
+      {
+        "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+        "met": null,
+        "note": "비용 데이터 없음, 관리자 키라 평소 비용 0원"
+      },
+      {
+        "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": null,
+        "note": "노출 시각 불명, 장부에 첫 기록"
+      },
+      {
+        "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+        "met": null,
+        "note": "지난 결정 없음"
+      }
+    ],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": [
+      "남은 근거가 없어 침묵으로 바꿈"
+    ]
+  },
+  "evidence": [
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "evidence_quotes": [
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "rule_fill",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [],
+    "held_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": "노출 경로: public_gist"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "openai-admin",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 235000,
+        "hours": 23.5,
+        "formula": "즉시 기준 10,000원 x 공개 범위 비율 100% x 23.5시간 = 235,000원",
+        "inputs": {
+          "immediate_krw": 10000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 23.5
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 10,000원의 100%가 나간다고 가정, 알게 될 때까지 23.5시간"
+      },
+      "confidence_raw": 0.68,
+      "confidence": 0.68,
+      "decision": "hold",
+      "decision_reason": "LLM 판단을 쓸 수 없음(남은 근거가 없어 침묵으로 바꿈), 규칙 기본값",
+      "user_message": "아침 요약: 처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출.",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?",
+      "source": "rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "hold": 3
+        },
+        "majority": "hold",
+        "agreement": 1.0,
+        "first": "ask"
+      }
+    }
+  },
+  "outcome": {
+    "hold_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 68996,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

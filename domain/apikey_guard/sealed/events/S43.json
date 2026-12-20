@@ -1,0 +1,21 @@
+{
+  "id": "S43",
+  "at": "2027-01-31T10:00:00+09:00",
+  "seq": 45,
+  "source": "exposure_report",
+  "thread_key": "exp:ci:grad-project:run-482",
+  "item_key": "exp:ci:grad-project:run-482",
+  "revision": 1,
+  "content_sha256": "40585cff54cbf0aad19eae71e760e18293787170de486cc517c73ed6009c36ed",
+  "payload": {
+    "found_by": "Actions 로그 검사",
+    "surface": "ci_log",
+    "location": "grad-project 공개 Actions 실행 482번 'changed-files' 단계 로그",
+    "visibility": "public",
+    "secret_type": "google-api-key",
+    "secret": "base64(base64(AIza~FAKE~SyE4rT6yU8iO0pA2sD4fG6hJ8kL0zXJnRS))",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "서드파티 Action 태그가 바뀐 뒤 실행 로그에 두 번 인코딩된 비밀값 덩어리가 찍힘"
+  }
+}

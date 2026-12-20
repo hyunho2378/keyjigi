@@ -1,0 +1,17 @@
+{
+  "id": "T51",
+  "at": "2027-01-09T09:30:00+09:00",
+  "seq": 16,
+  "source": "deprecation_notice",
+  "thread_key": "dep:gemini-3-flash-preview-img:0126",
+  "item_key": "dep:gemini-3-flash-preview-img:0126",
+  "revision": 1,
+  "content_sha256": "e53a99e5b2c0e96874ad16e4092329a0ecb4121a0359b4376a543aafe4eebbba",
+  "payload": {
+    "provider": "google",
+    "model": "gemini-3-flash-image-preview",
+    "shutdown_at": "2027-01-26T09:00:00+09:00",
+    "replacement": "gemini-3-flash-image",
+    "used_by": "hackathon-app 썸네일 기능"
+  }
+}

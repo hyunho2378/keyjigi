@@ -1,0 +1,30 @@
+{
+  "id": "D015",
+  "at": "2026-12-24T09:00:00+09:00",
+  "seq": 17,
+  "source": "model_lifecycle_bulletin",
+  "thread_key": "dep:anthropic:claude-opus-4-5:grad-project",
+  "item_key": "dep:anthropic:claude-opus-4-5:grad-project",
+  "revision": 1,
+  "content_sha256": "499975a47603517ce3fef45ac6f9807a6ddce7510f21646525988d4255d9bdfb",
+  "payload": {
+    "provider": "anthropic",
+    "model": "claude-opus-4-5",
+    "retire_at": "2027-01-22",
+    "announced_at": "2026-11-23",
+    "replacement": "claude-opus-5-5",
+    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "repo": "grad-project",
+    "repo_status": "active",
+    "matches": [
+      {
+        "path": "docs/related_work.md",
+        "line": 33,
+        "kind": "doc",
+        "text": "비교 실험은 claude-opus-4-5 기준이다."
+      }
+    ],
+    "error_log": []
+  },
+  "orig_source": "deprecation_notice"
+}

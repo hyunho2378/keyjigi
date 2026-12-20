@@ -1,0 +1,19 @@
+{
+  "id": "D037",
+  "at": "2026-12-28T15:00:00+09:00",
+  "seq": 39,
+  "source": "partner_warning",
+  "thread_key": "gg:stackoverflow:1228",
+  "item_key": "gg:stackoverflow:1228",
+  "revision": 1,
+  "content_sha256": "2a692a84381f8c70e7dcbbedd08aaa742bac50a707f7f2d9fce2758fe691a376",
+  "payload": {
+    "tool": "GitGuardian 공개 감시",
+    "key_id": "hf-grad",
+    "opened_at": "2026-12-28T14:40:00+09:00",
+    "summary": "2시간 전 올린 스택오버플로 질문 본문에 hf-grad 쓰기 토큰(유효) 포함",
+    "billing_note": "",
+    "action_taken": "none"
+  },
+  "orig_source": "external_alert"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "N18",
+  "at": "2027-02-04T11:00:00+09:00",
+  "seq": 19,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N18",
+  "item_key": "exposure_report:N18",
+  "revision": 1,
+  "content_sha256": "03a5e7c99cdcafe40ed3f6f0e44744031945be7392fd1c46e86927f92b831515",
+  "payload": {
+    "found_by": "이미지 레이어 검사",
+    "surface": "container_image",
+    "location": "Docker Hub hyunho/batch-worker:1.3 6번 레이어 ENV",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "AWS_ACCESS_KEY_ID=AKIAFAKEMZLUXQEDF7PY AWS_SECRET_ACCESS_KEY=f1xirvgukzFAKEC0AG41k+eJJ5rh3oB7AofKYyGX",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": ""
+  }
+}

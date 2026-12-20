@@ -1,0 +1,17 @@
+{
+  "id": "T49",
+  "at": "2027-01-12T02:30:00+09:00",
+  "seq": 44,
+  "source": "batch_job",
+  "thread_key": "batch:openai:proj_grad:0112a",
+  "item_key": "batch:openai:proj_grad:0112a",
+  "revision": 2,
+  "content_sha256": "44f63ff2da4f71d1f9186913b413eaf8a88205e9ff33ac405c3056dab2baf07a",
+  "payload": {
+    "provider": "openai",
+    "key_id": "openai-grad",
+    "status": "cancelled",
+    "cancelled_by": "사용자(대시보드)",
+    "cost_krw": 1200
+  }
+}

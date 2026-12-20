@@ -1,0 +1,18 @@
+{
+  "id": "T61",
+  "at": "2027-01-12T18:00:00+09:00",
+  "seq": 51,
+  "source": "external_alert",
+  "thread_key": "ext:gcp:anomaly:gemini-lab:0112",
+  "item_key": "ext:gcp:anomaly:gemini-lab:0112",
+  "revision": 1,
+  "content_sha256": "86e62504719b1eb9f526be7cadbc55c9bbc16112f4a9dae4effd6ebf188eb276",
+  "payload": {
+    "tool": "Google Cloud 이상 탐지",
+    "key_id": "gemini-lab",
+    "raised_at": "2027-01-12T17:00:00+09:00",
+    "status": "open",
+    "acknowledged": false,
+    "detail": "호출 수 평소의 2배"
+  }
+}

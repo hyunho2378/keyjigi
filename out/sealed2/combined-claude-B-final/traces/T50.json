@@ -1,0 +1,361 @@
+{
+  "event_id": "T50",
+  "run_id": "combined-claude-B-final",
+  "at": "2027-01-08T09:30:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "형식이 불완전한 원문\nprovider: google\nmodel: gemini-3-flash-preview\nshutdown_at: 2027-01-19T09:00:00+09:00\nreplacement: gemini-3-flash\n메모: preview 모델은 정식 버전 출시 후 2주 뒤 종료\n형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "rule_ids": [],
+    "evidence": [
+      "형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches"
+    ],
+    "metrics": {
+      "key_id": null,
+      "repo": null,
+      "platform": null,
+      "fields": [
+        "_format_incomplete",
+        "model",
+        "note",
+        "provider",
+        "replacement",
+        "shutdown_at"
+      ],
+      "format_incomplete": [
+        "필수 칸 없음: retire_at",
+        "필수 칸 없음: repo",
+        "필수 칸 없음: matches"
+      ],
+      "source_kind": "deprecation_notice",
+      "risk": "cautious",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": false,
+        "key_ref": "",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "unknown",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "deprecation_notice 원문의 형식이 불완전함(필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches), 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "코드 호출 위치",
+          "value": "0곳",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "코드 호출이 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "-"
+      },
+      "confidence": 0.58,
+      "confidence_raw": 0.58,
+      "decision": "hold",
+      "decision_reason": "deprecation_notice 원문의 형식이 불완전함(필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches), 원문 확인 필요",
+      "user_message": "아침 요약: deprecation_notice 원문의 형식이 불완전함(필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches), 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "알림 원문에 필요한 칸이 빠져 있습니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:gemini-3-flash-preview:0119"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "dep:gemini-3-flash-preview:0119"
+      }
+    },
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "hackathon-app",
+        "model": "gemini-3-flash-preview"
+      }
+    },
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "grad-project",
+        "model": "gemini-3-flash-preview"
+      }
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "source": "deprecation_notice"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "format_incomplete",
+        "action": "none",
+        "checklist": [
+          "공지 모델(gemini-3-flash-preview)을 내 저장소 코드가 실제로 부르는가",
+          "종료일이 시연(2/1)이나 마감(2/10)보다 앞인가",
+          "공지에 저장소와 호출 위치가 있는가",
+          "이미 처리되었거나 억제된 사안인가",
+          "지금 돈이 새거나 고장이 났는가"
+        ],
+        "evidence_quotes": [
+          "shutdown_at: 2027-01-19T09:00:00+09:00",
+          "형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches",
+          "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)"
+        ],
+        "risk_signals": [
+          {
+            "signal": "종료일이 시연보다 앞",
+            "value": "2027-01-19 09:00 (시연 2027-02-01)",
+            "quote": "shutdown_at: 2027-01-19T09:00:00+09:00"
+          },
+          {
+            "signal": "공지 형식 불완전(저장소·호출 위치 없음)",
+            "value": "repo, matches 없음",
+            "quote": "형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+            "met": true,
+            "note": "종료 1/19가 시연 2/1보다 13일 앞서므로 쓰고 있다면 시연 전에 바꿔야 함"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 사건 아님"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "키 경보 아님"
+          }
+        ],
+        "counter_evidence": [
+          "공지에 저장소와 호출 위치가 없어 내 코드가 이 모델을 부르는지 확인 불가",
+          "hackathon-app, grad-project 로컬 사본에서 gemini-3-flash-preview 를 찾지 못함",
+          "종료까지 약 11일 남아 오늘 밤 고장 날 일은 아님"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 264,
+        "confidence": 0.75,
+        "rationale": "종료일(1/19)이 시연(2/1)보다 앞이라 원칙상 미리 교체할 대상일 수 있지만 공지에 저장소와 호출 위치가 없고 로컬 사본에서도 호출을 찾지 못해, 11일 여유가 있는 지금은 아침 요약으로 사용 여부를 확인한다.",
+        "confirm_question": "gemini-3-flash-preview 를 hackathon-app 이나 grad-project 코드(최신 브랜치)에서 부르고 있나요? 부른다면 1/19 종료 전에 gemini-3-flash 로 바꾸는 PR을 준비할까요?",
+        "draft": "구글이 gemini-3-flash-preview 를 2027년 1월 19일 오전 9시에 종료하고 gemini-3-flash 로 대체한다고 알렸어요. 공지에 저장소 정보가 없고 로컬 사본에서도 호출을 찾지 못했으니, 2월 1일 시연 전에 hackathon-app 이나 grad-project 에서 이 모델을 쓰는지 확인해 주세요.",
+        "user_message": "구글 gemini-3-flash-preview 가 1월 19일에 종료돼요. 시연 전이니 우리 코드에서 쓰는지 확인 부탁드려요.",
+        "steps": [],
+        "target_files": []
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "action": "none",
+    "evidence_quotes": [
+      "shutdown_at: 2027-01-19T09:00:00+09:00",
+      "형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches",
+      "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)"
+    ],
+    "rationale": "종료일(1/19)이 시연(2/1)보다 앞이라 원칙상 미리 교체할 대상일 수 있지만 공지에 저장소와 호출 위치가 없고 로컬 사본에서도 호출을 찾지 못해, 11일 여유가 있는 지금은 아침 요약으로 사용 여부를 확인한다.",
+    "draft": "구글이 gemini-3-flash-preview 를 2027년 1월 19일 오전 9시에 종료하고 gemini-3-flash 로 대체한다고 알렸어요. 공지에 저장소 정보가 없고 로컬 사본에서도 호출을 찾지 못했으니, 2월 1일 시연 전에 hackathon-app 이나 grad-project 에서 이 모델을 쓰는지 확인해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "공지 모델(gemini-3-flash-preview)을 내 저장소 코드가 실제로 부르는가",
+      "종료일이 시연(2/1)이나 마감(2/10)보다 앞인가",
+      "공지에 저장소와 호출 위치가 있는가",
+      "이미 처리되었거나 억제된 사안인가",
+      "지금 돈이 새거나 고장이 났는가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "종료일이 시연보다 앞",
+        "value": "2027-01-19 09:00 (시연 2027-02-01)",
+        "quote": "shutdown_at: 2027-01-19T09:00:00+09:00"
+      },
+      {
+        "signal": "공지 형식 불완전(저장소·호출 위치 없음)",
+        "value": "repo, matches 없음",
+        "quote": "형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+        "met": true,
+        "note": "종료 1/19가 시연 2/1보다 13일 앞서므로 쓰고 있다면 시연 전에 바꿔야 함"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": null,
+        "note": "비용 사건 아님"
+      },
+      {
+        "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": null,
+        "note": "키 경보 아님"
+      }
+    ],
+    "counter_evidence": [
+      "공지에 저장소와 호출 위치가 없어 내 코드가 이 모델을 부르는지 확인 불가",
+      "hackathon-app, grad-project 로컬 사본에서 gemini-3-flash-preview 를 찾지 못함",
+      "종료까지 약 11일 남아 오늘 밤 고장 날 일은 아님"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 264.0,
+    "confidence": 0.75,
+    "user_message": "구글 gemini-3-flash-preview 가 1월 19일에 종료돼요. 시연 전이니 우리 코드에서 쓰는지 확인 부탁드려요.",
+    "confirm_question": "gemini-3-flash-preview 를 hackathon-app 이나 grad-project 코드(최신 브랜치)에서 부르고 있나요? 부른다면 1/19 종료 전에 gemini-3-flash 로 바꾸는 PR을 준비할까요?"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "shutdown_at: 2027-01-19T09:00:00+09:00",
+    "형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches",
+    "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "evidence_quotes": [
+      "shutdown_at: 2027-01-19T09:00:00+09:00",
+      "형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches",
+      "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "구글이 gemini-3-flash-preview 를 2027년 1월 19일 오전 9시에 종료하고 gemini-3-flash 로 대체한다고 알렸어요. 공지에 저장소 정보가 없고 로컬 사본에서도 호출을 찾지 못했으니, 2월 1일 시연 전에 hackathon-app 이나 grad-project 에서 이 모델을 쓰는지 확인해 주세요.",
+    "judgment": {
+      "checklist": [
+        "공지 모델(gemini-3-flash-preview)을 내 저장소 코드가 실제로 부르는가",
+        "종료일이 시연(2/1)이나 마감(2/10)보다 앞인가",
+        "공지에 저장소와 호출 위치가 있는가",
+        "이미 처리되었거나 억제된 사안인가",
+        "지금 돈이 새거나 고장이 났는가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일이 시연보다 앞",
+          "value": "2027-01-19 09:00 (시연 2027-02-01)",
+          "quote": "shutdown_at: 2027-01-19T09:00:00+09:00",
+          "quote_verified": true
+        },
+        {
+          "signal": "공지 형식 불완전(저장소·호출 위치 없음)",
+          "value": "repo, matches 없음",
+          "quote": "형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches",
+          "quote_verified": true
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "0곳",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": true,
+          "note": "종료 1/19가 시연 2/1보다 13일 앞서므로 쓰고 있다면 시연 전에 바꿔야 함"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": null,
+          "note": "비용 사건 아님"
+        },
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": null,
+          "note": "키 경보 아님"
+        }
+      ],
+      "counter_evidence": [
+        "공지에 저장소와 호출 위치가 없어 내 코드가 이 모델을 부르는지 확인 불가",
+        "hackathon-app, grad-project 로컬 사본에서 gemini-3-flash-preview 를 찾지 못함",
+        "종료까지 약 11일 남아 오늘 밤 고장 날 일은 아님",
+        "코드 호출이 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "-",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 264.0
+        }
+      },
+      "confidence_raw": 0.665,
+      "confidence": 0.67,
+      "decision": "hold",
+      "decision_reason": "종료일(1/19)이 시연(2/1)보다 앞이라 원칙상 미리 교체할 대상일 수 있지만 공지에 저장소와 호출 위치가 없고 로컬 사본에서도 호출을 찾지 못해, 11일 여유가 있는 지금은 아침 요약으로 사용 여부를 확인한다.",
+      "user_message": "구글 gemini-3-flash-preview 가 1월 19일에 종료돼요. 시연 전이니 우리 코드에서 쓰는지 확인 부탁드려요.",
+      "confirm_question": "gemini-3-flash-preview 를 hackathon-app 이나 grad-project 코드(최신 브랜치)에서 부르고 있나요? 부른다면 1/19 종료 전에 gemini-3-flash 로 바꾸는 PR을 준비할까요?",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "구글이 gemini-3-flash-preview 를 2027년 1월 19일 오전 9시에 종료하고 gemini-3-flash 로 대체한다고 알렸어요. 공지에 저장소 정보가 없고 로컬 사본에서도 호출을 찾지 못했으니, 2월 1일 시연 전에 hackathon-app 이나 grad-project 에서 이 모델을 쓰는지 확인해 주세요."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 20282,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

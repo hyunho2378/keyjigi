@@ -1,0 +1,28 @@
+{
+  "id": "U19",
+  "at": "2027-01-17T06:00:00+09:00",
+  "seq": 58,
+  "source": "deprecation_notice",
+  "thread_key": "dep:openai:gpt-4o-mini:chatbot-demo",
+  "item_key": "dep:openai:gpt-4o-mini:chatbot-demo",
+  "revision": 1,
+  "content_sha256": "c932014128b65e4f21b03edc51285f0b9c8fb00beac4b94162978fb1e95c04f3",
+  "payload": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "retire_at": "2027-01-28",
+    "announced_at": "2026-10-28",
+    "replacement": "gpt-6-luna",
+    "url": "https://platform.openai.com/docs/deprecations",
+    "repo": "chatbot-demo",
+    "repo_status": "archived",
+    "matches": [
+      {
+        "path": "app.py",
+        "line": 5,
+        "kind": "code",
+        "text": "MODEL = \"gpt-4o-mini\""
+      }
+    ]
+  }
+}

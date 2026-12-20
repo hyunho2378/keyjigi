@@ -1,0 +1,5 @@
+--- a/src/narrate.ts
++++ b/src/narrate.ts
+@@ -1 +1 @@
+-const AUDIO_MODEL = "gpt-audio";
++const AUDIO_MODEL = "gpt-audio-1.5";

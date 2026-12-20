@@ -1,0 +1,18 @@
+{
+  "id": "U10",
+  "at": "2027-01-17T02:10:00+09:00",
+  "seq": 15,
+  "source": "usage_log",
+  "thread_key": "usage:openai-ext:probe",
+  "item_key": "usage:openai-ext:probe",
+  "revision": 1,
+  "content_sha256": "0788ba33e556325635b4271d3c29b50aac4cf707e89ad636126c1c9e79b1cc44",
+  "payload": {
+    "key_id": "openai-ext",
+    "raw": "{\"ts\": \"2027-01-17T01:31:02+09:00\", \"ip\": \"91.92.240.11\", \"path\": \"/v1/models\", \"status\": 200}\n{\"ts\": \"2027-01-17T01:31:09+09:00\", \"ip\": \"91.92.240.11\", \"path\": \"/v1/chat/completions\", \"max_tokens\": 1, \"status\": 200}\n{\"ts\": \"2027-01-17T01:47:30+09:00\", \"ip\": \"5.181.80.7\", \"path\": \"/v1/chat/completions\", \"max_tokens\": 1, \"status\": 200}\n{\"ts\": \"2027-01-17T02:05:12+09:00\", \"ip\": \"38.180.9.4\", \"path\": \"/v1/models\", \"status\": 200}",
+    "cost_krw": 6,
+    "expected_callers": [
+      "tab-summarizer backend (fly.io, 1 IP)"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "N19",
+  "at": "2027-02-04T13:00:00+09:00",
+  "seq": 20,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N19",
+  "item_key": "exposure_report:N19",
+  "revision": 1,
+  "content_sha256": "b3a6f74915b6f1a8af47c6252e8d79814fe3280fea3e1c30375a25ea6f45fbd4",
+  "payload": {
+    "found_by": "gist 검사",
+    "surface": "public_gist",
+    "location": "gist.github.com/hyunho/9ac2 'aws config'",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "[default]\naws_access_key_id = AKIAFAKEWX2DDEDXJSRQ\naws_secret_access_key = f9XY8e+w+BFAKE6QJWmuzZw58KcdeIWVWsZ5mMO2\nregion = ap-northeast-2",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": ""
+  }
+}

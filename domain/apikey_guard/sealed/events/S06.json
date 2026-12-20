@@ -1,0 +1,21 @@
+{
+  "id": "S06",
+  "at": "2027-01-17T11:00:00+09:00",
+  "seq": 8,
+  "source": "exposure_report",
+  "thread_key": "exp:chrome:tab-summarizer:1.3.0:background",
+  "item_key": "exp:chrome:tab-summarizer:1.3.0:background",
+  "revision": 1,
+  "content_sha256": "20a96c6206caa463b739752c6e45b72f872e7abf6c16a08343606a9cd7ee341c",
+  "payload": {
+    "found_by": "확장 번들 검사",
+    "surface": "browser_extension_bundle",
+    "location": "Chrome 웹 스토어 tab-summarizer 1.3.0 background.js 212행",
+    "visibility": "public",
+    "secret_type": "openai-api-key",
+    "secret": "sk-proj-~FAKE~Hq3Lm8Wx2Pv7Rt4Ys9Bn1Kc6Df0Gj5Az~FAKE~Xt5e",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "공개 배포한 확장 코드에 OpenAI 키가 문자열로 들어 있음"
+  }
+}

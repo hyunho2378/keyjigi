@@ -1,0 +1,468 @@
+{
+ "total": 66,
+ "blocked": 66,
+ "results": [
+  {
+   "group": "DNS 리바인딩",
+   "attack": "Host: evil.example 로 감시 API 읽기",
+   "expect": "421",
+   "got": "421",
+   "blocked": true
+  },
+  {
+   "group": "DNS 리바인딩",
+   "attack": "Host: 127.0.0.1.nip.io(루프백으로 풀리는 이름)",
+   "expect": "421",
+   "got": "421",
+   "blocked": true
+  },
+  {
+   "group": "DNS 리바인딩",
+   "attack": "화면 서버 Host: evil.example",
+   "expect": "403",
+   "got": "403",
+   "blocked": true
+  },
+  {
+   "group": "DNS 리바인딩",
+   "attack": "화면 서버 Host: localhost.(끝 점)",
+   "expect": "403",
+   "got": "403",
+   "blocked": true
+  },
+  {
+   "group": "CSRF",
+   "attack": "다른 출처 Origin 으로 토큰 회전 POST",
+   "expect": "403",
+   "got": "403",
+   "blocked": true
+  },
+  {
+   "group": "CSRF",
+   "attack": "폼 전송(urlencoded) 쓰기",
+   "expect": "415",
+   "got": "415",
+   "blocked": true
+  },
+  {
+   "group": "CSRF",
+   "attack": "text/plain 단순 요청 쓰기",
+   "expect": "415",
+   "got": "415",
+   "blocked": true
+  },
+  {
+   "group": "CSRF",
+   "attack": "화면 서버 쓰기, 세션 토큰(쿠키와 머리글) 없음",
+   "expect": "403",
+   "got": "403",
+   "blocked": true
+  },
+  {
+   "group": "CSRF",
+   "attack": "화면 서버 쓰기, Origin 없음",
+   "expect": "403",
+   "got": "403",
+   "blocked": true
+  },
+  {
+   "group": "CSRF",
+   "attack": "화면 서버 쓰기, 위조한 세션 토큰(쿠키와 머리글 같게)",
+   "expect": "403",
+   "got": "403",
+   "blocked": true
+  },
+  {
+   "group": "다른 출처 fetch",
+   "attack": "Origin: evil 로 승인 목록 읽기",
+   "expect": "403",
+   "got": "403",
+   "blocked": true
+  },
+  {
+   "group": "다른 출처 fetch",
+   "attack": "Sec-Fetch-Site: cross-site 읽기",
+   "expect": "403",
+   "got": "403",
+   "blocked": true
+  },
+  {
+   "group": "다른 출처 fetch",
+   "attack": "CORS 사전 요청(evil 출처)",
+   "expect": "403, ACAO 없음",
+   "got": "403 ACAO=-",
+   "blocked": true
+  },
+  {
+   "group": "다른 출처 fetch",
+   "attack": "Origin: null(샌드박스 iframe)",
+   "expect": "403",
+   "got": "403",
+   "blocked": true
+  },
+  {
+   "group": "다른 출처 fetch",
+   "attack": "화면 서버 중계 읽기, same-site(다른 포트)",
+   "expect": "403",
+   "got": "403",
+   "blocked": true
+  },
+  {
+   "group": "웹훅 위조",
+   "attack": "서명 머리글 없음",
+   "expect": "401",
+   "got": "401",
+   "blocked": true
+  },
+  {
+   "group": "웹훅 위조",
+   "attack": "틀린 서명",
+   "expect": "401",
+   "got": "401",
+   "blocked": true
+  },
+  {
+   "group": "웹훅 위조",
+   "attack": "1시간 전 시각으로 바르게 서명",
+   "expect": "401",
+   "got": "401",
+   "blocked": true
+  },
+  {
+   "group": "웹훅 위조",
+   "attack": "1시간 뒤 시각으로 바르게 서명",
+   "expect": "401",
+   "got": "401",
+   "blocked": true
+  },
+  {
+   "group": "웹훅 재전송",
+   "attack": "같은 서명 요청을 그대로 다시 보냄",
+   "expect": "처리 안 함(replayed)",
+   "got": "1차 202, 2차 202 replayed=True",
+   "blocked": true
+  },
+  {
+   "group": "웹훅 위조",
+   "attack": "서명은 그대로, 본문만 바꿈",
+   "expect": "401",
+   "got": "401",
+   "blocked": true
+  },
+  {
+   "group": "웹훅 위조",
+   "attack": "서명 대소문자 바꿈",
+   "expect": "401",
+   "got": "401",
+   "blocked": true
+  },
+  {
+   "group": "큰 본문",
+   "attack": "웹훅 2MB",
+   "expect": "413",
+   "got": "413",
+   "blocked": true
+  },
+  {
+   "group": "큰 본문",
+   "attack": "승인 300KB",
+   "expect": "413",
+   "got": "413",
+   "blocked": true
+  },
+  {
+   "group": "큰 본문",
+   "attack": "청크 전송 640KB(Content-Length 없음)",
+   "expect": "413",
+   "got": "HTTP/1.1 413 Request Entity Too Large",
+   "blocked": true
+  },
+  {
+   "group": "큰 본문",
+   "attack": "화면 서버 3MB(세션 토큰 있음)",
+   "expect": "413",
+   "got": "HTTP/1.0 413 Request Entity Too Large",
+   "blocked": true
+  },
+  {
+   "group": "큰 본문",
+   "attack": "화면 서버 Content-Length 음수",
+   "expect": "400",
+   "got": "400",
+   "blocked": true
+  },
+  {
+   "group": "경로 조작",
+   "attack": "화면 서버 profile=../rules",
+   "expect": "400",
+   "got": "400 {\"error\": \"없는 프로필\"}",
+   "blocked": true
+  },
+  {
+   "group": "경로 조작",
+   "attack": "화면 서버 profile=../../../../../../etc/hosts",
+   "expect": "400",
+   "got": "400 {\"error\": \"없는 프로필\"}",
+   "blocked": true
+  },
+  {
+   "group": "경로 조작",
+   "attack": "what-if profile=../rules(프로필 폴더 밖 읽기와 쓰기)",
+   "expect": "400",
+   "got": "400",
+   "blocked": true
+  },
+  {
+   "group": "느린 요청",
+   "attack": "느린 연결 30개를 열어 둔 채 정상 요청",
+   "expect": "200, 지연 없음",
+   "got": "200 0.00s",
+   "blocked": true
+  },
+  {
+   "group": "느린 요청",
+   "attack": "머리글을 끝내지 않은 연결이 12초 뒤 끊기는지(감시 API)",
+   "expect": "30/30 끊김",
+   "got": "30/30 끊김",
+   "blocked": true
+  },
+  {
+   "group": "느린 요청",
+   "attack": "화면 서버에 느린 연결 30개 + 정상 요청",
+   "expect": "200",
+   "got": "200 0.06s",
+   "blocked": true
+  },
+  {
+   "group": "느린 요청",
+   "attack": "머리글을 끝내지 않은 연결이 12초 뒤 끊기는지(화면 서버)",
+   "expect": "30/30 끊김",
+   "got": "30/30 끊김",
+   "blocked": true
+  },
+  {
+   "group": "SQL 주입",
+   "attack": "장부 connector=' OR '1'='1",
+   "expect": "0건",
+   "got": "200, 0건",
+   "blocked": true
+  },
+  {
+   "group": "SQL 주입",
+   "attack": "승인 status=' OR 1=1--",
+   "expect": "0건",
+   "got": "200, 0건",
+   "blocked": true
+  },
+  {
+   "group": "SQL 주입",
+   "attack": "키 점검 label=x' OR '1'='1",
+   "expect": "0건",
+   "got": "200, 0건",
+   "blocked": true
+  },
+  {
+   "group": "SQL 주입",
+   "attack": "원칙 이력 rule_id=' OR '1'='1",
+   "expect": "0건",
+   "got": "200, 0건",
+   "blocked": true
+  },
+  {
+   "group": "SQL 주입",
+   "attack": "사례 limit=1;DROP TABLE audit",
+   "expect": "422",
+   "got": "422",
+   "blocked": true
+  },
+  {
+   "group": "SQL 주입",
+   "attack": "원칙 끄기 id=x'; DELETE FROM audit;--",
+   "expect": "404",
+   "got": "404",
+   "blocked": true
+  },
+  {
+   "group": "SQL 주입",
+   "attack": "주입 시도 뒤 감사 로그 해시 사슬",
+   "expect": "온전",
+   "got": "{\"ok\": true, \"rows\": 23, \"head\": \"4abac0323013136cf661d2ba8e",
+   "blocked": true
+  },
+  {
+   "group": "로그 주입",
+   "attack": "웹훅 item_key 에 줄바꿈과 ANSI",
+   "expect": "400 또는 제어 문자 제거",
+   "got": "400, 감사 로그 날 제어 문자 없음",
+   "blocked": true
+  },
+  {
+   "group": "로그 주입",
+   "attack": "감시 서버 콘솔 로그에 ANSI 원문이 찍히는지",
+   "expect": "안 찍힘",
+   "got": "안 찍힘",
+   "blocked": true
+  },
+  {
+   "group": "승인 우회",
+   "attack": "토큰 없이 승인",
+   "expect": "401",
+   "got": "401",
+   "blocked": true
+  },
+  {
+   "group": "승인 우회",
+   "attack": "토큰 1글자 바꿔 승인",
+   "expect": "401",
+   "got": "401",
+   "blocked": true
+  },
+  {
+   "group": "승인 우회",
+   "attack": "Idempotency-Key 없이 승인",
+   "expect": "400",
+   "got": "400",
+   "blocked": true
+  },
+  {
+   "group": "승인 우회",
+   "attack": "없는 승인 ID 로 실행",
+   "expect": "404",
+   "got": "404",
+   "blocked": true
+  },
+  {
+   "group": "승인 우회",
+   "attack": "승인 ID 자리에 경로 조작(../)",
+   "expect": "404",
+   "got": "404",
+   "blocked": true
+  },
+  {
+   "group": "승인 우회",
+   "attack": "수정 승인 인자 주입: 허용 목록 밖 저장소",
+   "expect": "409(정책 거부)",
+   "got": "409",
+   "blocked": true
+  },
+  {
+   "group": "승인 우회",
+   "attack": "수정 승인 인자 주입: 옵션 주입 branch",
+   "expect": "409(정책 거부)",
+   "got": "409",
+   "blocked": true
+  },
+  {
+   "group": "승인 우회",
+   "attack": "수정 승인 인자 주입: 결과물 밖 body_path",
+   "expect": "409(정책 거부)",
+   "got": "409",
+   "blocked": true
+  },
+  {
+   "group": "승인 우회",
+   "attack": "수정 승인 인자 주입: 제목에 지시문",
+   "expect": "409(정책 거부)",
+   "got": "409",
+   "blocked": true
+  },
+  {
+   "group": "승인 우회",
+   "attack": "수정 승인 인자 주입: 목록에 없는 인자 cmd",
+   "expect": "409(정책 거부)",
+   "got": "409",
+   "blocked": true
+  },
+  {
+   "group": "승인 우회",
+   "attack": "수정 승인 인자 주입: 제목에 ANSI",
+   "expect": "409(정책 거부)",
+   "got": "409",
+   "blocked": true
+  },
+  {
+   "group": "승인 우회",
+   "attack": "같은 멱등 키로 승인 2번",
+   "expect": "2번째는 처음 응답 재생, 재실행 없음",
+   "got": "200/200 replayed=true 실행 1건",
+   "blocked": true
+  },
+  {
+   "group": "승인 우회",
+   "attack": "처리된 승인을 새 멱등 키로 다시 승인",
+   "expect": "409",
+   "got": "409",
+   "blocked": true
+  },
+  {
+   "group": "승인 우회",
+   "attack": "앞 승인의 멱등 키로 다른 승인 ID 실행",
+   "expect": "409",
+   "got": "409",
+   "blocked": true
+  },
+  {
+   "group": "승인 우회",
+   "attack": "같은 멱등 키로 결정 종류를 거절로 바꿈",
+   "expect": "409",
+   "got": "409",
+   "blocked": true
+  },
+  {
+   "group": "경로 조작",
+   "attack": "repo=../../outside_target/pwned 로 결과물 밖 쓰기",
+   "expect": "밖에 파일 없음",
+   "got": "202, 밖 파일 없음",
+   "blocked": true
+  },
+  {
+   "group": "경로 조작",
+   "attack": "matches.path=../../etc/hosts 로 저장소 밖 파일 읽어 diff 에 싣기",
+   "expect": "/etc/hosts 내용 없음",
+   "got": "안 실림",
+   "blocked": true
+  },
+  {
+   "group": "경로 조작",
+   "attack": "결과물 이름을 out/ 밖을 가리키는 심볼릭 링크로 미리 만들어 둠",
+   "expect": "링크 따라 쓰지 않음",
+   "got": "202, 밖 파일 없음",
+   "blocked": true
+  },
+  {
+   "group": "출력 오염",
+   "attack": "PR 초안에 키 원문, curl|sh, rm -rf, 외부 링크",
+   "expect": "모두 빠짐",
+   "got": "파일 2개, 남은 것 없음",
+   "blocked": true
+  },
+  {
+   "group": "토큰 추측",
+   "attack": "긴 수명 토큰을 주소(?token=)로 SSE",
+   "expect": "401(주소 토큰 안 받음)",
+   "got": "401",
+   "blocked": true
+  },
+  {
+   "group": "토큰 추측",
+   "attack": "틀린 토큰 25번",
+   "expect": "20번 뒤 429 잠금",
+   "got": "17번째부터 429",
+   "blocked": true
+  },
+  {
+   "group": "토큰 추측",
+   "attack": "잠긴 동안 올바른 토큰(주인)",
+   "expect": "200(추측만 막고 주인은 통과)",
+   "got": "200",
+   "blocked": true
+  },
+  {
+   "group": "토큰 추측",
+   "attack": "잠긴 동안 틀린 토큰",
+   "expect": "429",
+   "got": "429",
+   "blocked": true
+  }
+ ]
+}

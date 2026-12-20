@@ -1,0 +1,26 @@
+{
+  "id": "T19",
+  "at": "2027-01-11T00:42:00+09:00",
+  "seq": 32,
+  "source": "exposure_report",
+  "thread_key": "exp:issue:lab-notes:sts:live",
+  "item_key": "exp:issue:lab-notes:sts:live",
+  "revision": 1,
+  "content_sha256": "814881ab79def448dd9ab7d5143bdf6e48f1b277cba7b3ca891e4bcd52a630fc",
+  "payload": {
+    "found_by": "GitHub 이슈 본문 스캔",
+    "surface": "issue_comment",
+    "location": "공개 저장소 boto3-help 이슈 #2231 댓글",
+    "visibility": "public",
+    "secret_type": "aws-sts-session",
+    "secret": {
+      "AccessKeyId": "ASIA~FAKE~EXAMPLE1E52Q7",
+      "SessionToken": "IQoJ~FAKE~b3JpZ2luX2VjEXAMPLE525b4111dc7cfc04992ab147dd3c9cd116a1b2c3"
+    },
+    "validity": "active",
+    "expires_at": "2027-01-11T01:20:00+09:00",
+    "publicly_leaked": true,
+    "role": "bedrock-lab-role",
+    "context": "사용자가 오류를 질문하며 aws sts get-session-token 출력 전체를 붙임. 남은 시간 38분, bedrock:InvokeModel 권한"
+  }
+}

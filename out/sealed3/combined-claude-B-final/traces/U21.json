@@ -1,0 +1,684 @@
+{
+  "event_id": "U21",
+  "run_id": "combined-claude-B-final",
+  "at": "2027-01-17T03:00:00+09:00",
+  "source": "external_alert",
+  "input": {
+    "text": "형식이 불완전한 원문\ntool: Google Cloud Security Command Center\nfinding: Unusual geographic API key usage\nkey_id: gemini-prod\nraised_at: 2027-01-16T22:00:00+09:00\nstate: ACTIVE\nacknowledged: false\ndetails: {\"countries\": [\"KR\", \"NL\", \"BR\"], \"cost_krw_since_raise\": 900}\n형식 점검: 필수 칸 없음: opened_at",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "rule_ids": [],
+    "evidence": [
+      "형식 점검: 필수 칸 없음: opened_at"
+    ],
+    "metrics": {
+      "key_id": "gemini-prod",
+      "repo": null,
+      "platform": null,
+      "fields": [
+        "_format_incomplete",
+        "acknowledged",
+        "details",
+        "finding",
+        "key_id",
+        "raised_at",
+        "state",
+        "tool"
+      ],
+      "format_incomplete": [
+        "필수 칸 없음: opened_at"
+      ],
+      "source_kind": "external_alert",
+      "risk": "cautious",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": true,
+        "key_ref": "gemini-prod",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "unknown",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸나",
+        "경보에 조치 기록이 있나",
+        "경과 시간과 미조치 기준(사용자 원칙)",
+        "키 노출 경보인가 비용 경보인가"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 12.0,
+        "basis": "미조치 기준까지 12.0시간 남음(경보 도구가 이미 사용자에게 알림)",
+        "formula": "미조치 기준 12시간 - 경과 0시간 = 12.0시간"
+      },
+      "confidence": 0.65,
+      "confidence_raw": 0.65,
+      "decision": "hold",
+      "decision_reason": "external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요",
+      "user_message": "아침 요약: external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "알림 원문에 필요한 칸이 빠져 있습니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "alert:gcp:anomaly:gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "issue_key": "key:gemini-prod",
+        "source": "external_alert"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "inaction_timeout",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키인가(키 목록에 gemini-prod가 있나)",
+          "키가 살아 있나",
+          "경보가 몇 시간째 미조치인가(미조치 시간 3시간과 비교)",
+          "처음 보는 지역 요청인가(남의 손 가능성)",
+          "비용이 즉시 기준(1시간 10만 원)을 넘나",
+          "이미 처리하거나 거절한 사안인가"
+        ],
+        "evidence_quotes": [
+          "raised_at: 2027-01-16T22:00:00+09:00",
+          "acknowledged: false",
+          "details: {\"countries\": [\"KR\", \"NL\", \"BR\"], \"cost_krw_since_raise\": 900}"
+        ],
+        "risk_signals": [
+          {
+            "signal": "경보 미조치 경과",
+            "value": "5시간(22:00 발생, 지금 03:00)",
+            "quote": "raised_at: 2027-01-16T22:00:00+09:00"
+          },
+          {
+            "signal": "확인 안 됨",
+            "value": "false",
+            "quote": "acknowledged: false"
+          },
+          {
+            "signal": "처음 보는 지역",
+            "value": "NL, BR",
+            "quote": "finding: Unusual geographic API key usage"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": true,
+            "note": "22:00 발생 후 5시간, acknowledged false"
+          },
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "낯선 국가 NL·BR 사용, 작은 신호도 먼저 막는 성향"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": false,
+            "note": "5시간 900원으로 금액 기준 미달"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절 이력 없음"
+          },
+          {
+            "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+            "met": null,
+            "note": "hackathon-app 키, 교체 시 Vercel 갱신 필요"
+          }
+        ],
+        "counter_evidence": [
+          "비용은 5시간 900원으로 평소(1시간 300원)보다 낮아 돈 기준으로는 급하지 않다",
+          "원문 형식이 불완전하다(opened_at 칸 없음)",
+          "NL·BR 요청이 Vercel 엣지나 협업자일 가능성도 있다",
+          "사용량 기록이 없어 지역별 비용을 확인할 수 없다"
+        ],
+        "expected_loss_krw": 1500,
+        "expected_loss_hours": 5,
+        "confidence": 0.75,
+        "rationale": "구글 경보가 5시간째 아무도 확인하지 않은 채 낯선 국가(네덜란드, 브라질) 사용을 알리고 있어, 미조치 3시간 원칙과 조심 위험 성향에 따라 금액이 작아도 키 폐기를 묻는다.",
+        "user_message": "gemini-prod 키에 네덜란드·브라질에서 쓰인 흔적이 있다는 구글 경보가 5시간째 아무도 확인하지 않은 상태라서 키 교체 승인을 요청합니다.",
+        "draft": "구글 Security Command Center가 어제 22시에 gemini-prod 키(끝 2T6C)가 한국 말고 네덜란드와 브라질에서도 쓰였다고 경보를 냈는데, 5시간이 지나도록 아무도 확인하지 않았습니다. 지금까지 쓴 돈은 900원으로 적지만 키가 다른 사람 손에 있을 수 있습니다. 키를 폐기하고 새 키로 바꾸도록 승인해 주세요(Vercel과 내 컴퓨터 .env도 같이 바꿔야 합니다).",
+        "steps": [
+          "Google Cloud 콘솔에서 gemini-prod 키(끝 2T6C)의 요청 국가 기록을 확인한다",
+          "새 Gemini API 키를 발급하고 hackathon-app용 API 제한을 건다",
+          "Vercel 환경변수와 내 컴퓨터 .env의 키를 새 키로 바꾸고 다시 배포한다",
+          "옛 키 gemini-prod를 폐기한다",
+          "Security Command Center 경보에 조치 내용을 남긴다"
+        ]
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "alert:gcp:anomaly:gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "inaction_timeout",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키인가(gemini-prod가 내 키 목록에 있나)",
+          "키가 살아 있나",
+          "평소와 다른 사용인가(처음 보는 지역)",
+          "경보가 얼마나 미조치였나(미조치 3시간 원칙)",
+          "예정 작업이나 이미 처리된 사안인가",
+          "비용이 즉시 기준(1시간 10만 원)을 넘나"
+        ],
+        "evidence_quotes": [
+          "raised_at: 2027-01-16T22:00:00+09:00",
+          "details: {\"countries\": [\"KR\", \"NL\", \"BR\"], \"cost_krw_since_raise\": 900}",
+          "제공사 생존 상태: 살아 있음"
+        ],
+        "risk_signals": [
+          {
+            "signal": "처음 보는 지역 사용",
+            "value": "NL, BR",
+            "quote": "details: {\"countries\": [\"KR\", \"NL\", \"BR\"], \"cost_krw_since_raise\": 900}"
+          },
+          {
+            "signal": "경보 미조치 경과",
+            "value": "5시간(22:00→03:00), 확인 안 됨",
+            "quote": "acknowledged: false"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": true,
+            "note": "22:00 발생, 03:00 현재 5시간, acknowledged false"
+          },
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "낯선 국가 사용은 키가 남의 손에 있을 신호"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": false,
+            "note": "5시간 900원으로 비용 기준 미달"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "지난 거절 없음"
+          },
+          {
+            "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+            "met": null,
+            "note": "해당 키 프로젝트 hackathon-app, 1/20 해커톤 시연도 있어 교체는 미리 하는 편이 낫다"
+          }
+        ],
+        "counter_evidence": [
+          "비용은 5시간 900원으로 평소 1시간 300원보다도 낮아 돈은 거의 안 샘",
+          "원문 형식 불완전(opened_at 없음), 보낸 이 unknown",
+          "Vercel 배포가 해외 엣지 지역에서 호출했을 가능성"
+        ],
+        "expected_loss_krw": 900,
+        "expected_loss_hours": 5,
+        "confidence": 0.75,
+        "rationale": "사용자 원칙 '다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다'에 따라, 낯선 국가 사용 경보가 5시간째 미확인이고 키가 살아 있어 폐기 승인을 요청한다.",
+        "user_message": "gemini-prod 키가 네덜란드·브라질에서 쓰였다는 구글 클라우드 경보가 5시간째 미확인이라 키 폐기와 교체 승인을 요청합니다.",
+        "draft": "구글 클라우드 보안 경보가 어젯밤 22시부터 gemini-prod 키(끝 2T6C)가 한국 외에 네덜란드·브라질에서도 쓰였다고 알렸는데, 5시간째 아무도 확인하지 않았습니다. 지금까지 비용은 900원으로 작지만 키는 살아 있고, 낯선 지역 사용은 키가 남의 손에 있다는 신호일 수 있습니다. 키 폐기 후 새 키를 발급해 Vercel과 내 컴퓨터 .env를 교체하도록 승인해 주세요."
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "alert:gcp:anomaly:gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "issue_key": "key:gemini-prod",
+        "source": "external_alert"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "inaction_timeout",
+        "action": "revoke_key",
+        "checklist": [
+          "경보 속 키가 내 키 목록에 있고 살아 있는가",
+          "요청 지역이 내 서버(Vercel/내 컴퓨터)로 설명되는가",
+          "경보가 미조치 시간 3시간을 넘겼는가",
+          "비용이 즉시 깨움 기준(1시간 10만 원)을 넘는가",
+          "예정 작업이나 이미 처리된 기록으로 설명되는가"
+        ],
+        "evidence_quotes": [
+          "raised_at: 2027-01-16T22:00:00+09:00",
+          "acknowledged: false",
+          "details: {\"countries\": [\"KR\", \"NL\", \"BR\"], \"cost_krw_since_raise\": 900}"
+        ],
+        "risk_signals": [
+          {
+            "signal": "처음 보는 지역에서 키 사용",
+            "value": "NL, BR",
+            "quote": "details: {\"countries\": [\"KR\", \"NL\", \"BR\"], \"cost_krw_since_raise\": 900}"
+          },
+          {
+            "signal": "경보 미조치 경과",
+            "value": "5시간(22:00→03:00)",
+            "quote": "acknowledged: false"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "경보 발생 시각",
+            "value": "2027-01-16 22:00",
+            "quote": "raised_at: 2027-01-16T22:00:00+09:00"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": true,
+            "note": "22:00 발생, 03:00 현재 5시간째 acknowledged false"
+          },
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "살아 있는 키가 해외 지역에서 쓰여 남의 손 가능성"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": false,
+            "note": "경보 뒤 누적 900원으로 비용 기준은 미달, 이번 건은 비용이 아니라 키 탈취 신호"
+          },
+          {
+            "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+            "met": null,
+            "note": "같은 프로젝트 hackathon-app, 1/20 해커톤 시연 전 교체 필요"
+          }
+        ],
+        "counter_evidence": [
+          "경보 뒤 비용이 900원으로 평소 1시간 300원 수준이라 돈이 크게 새지는 않음",
+          "원문 형식이 불완전(opened_at 없음)하고 보낸 이가 확인되지 않음",
+          "사용 이력 스냅샷이 없어 NL, BR 요청이 내 Vercel 엣지 지역일 가능성을 배제 못함",
+          "오늘 새벽 예정 작업은 anth-grad-prod 키라 이 키와 무관"
+        ],
+        "expected_loss_krw": 1500,
+        "expected_loss_hours": 5,
+        "confidence": 0.75,
+        "rationale": "구글 보안 경보가 처음 보는 지역(NL, BR) 사용을 알린 뒤 5시간째 미조치라 '3시간 넘게 미조치면 키 폐기를 묻는다' 원칙과 조심 성향에 따라 폐기 승인을 요청한다.",
+        "user_message": "gemini-prod 키가 네덜란드·브라질에서 쓰였다는 구글 보안 경보가 5시간째 처리되지 않아 키 폐기와 교체 승인을 요청드립니다.",
+        "draft": "구글 Security Command Center가 어젯밤 22시에 gemini-prod 키(끝 2T6C)가 한국 외에 네덜란드·브라질에서 쓰였다고 경보를 냈는데, 5시간이 지나도록 아무도 확인하지 않았습니다. 지금까지 비용은 900원으로 작지만 키가 살아 있어 남의 손에 있을 수 있고, 1월 20일 해커톤 시연 전에 막아 두는 편이 안전합니다. 키를 폐기하고 새 키로 교체하는 것을 승인해 주시겠어요?"
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "inaction_timeout",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "raised_at: 2027-01-16T22:00:00+09:00",
+      "acknowledged: false",
+      "details: {\"countries\": [\"KR\", \"NL\", \"BR\"], \"cost_krw_since_raise\": 900}"
+    ],
+    "rationale": "구글 경보가 5시간째 아무도 확인하지 않은 채 낯선 국가(네덜란드, 브라질) 사용을 알리고 있어, 미조치 3시간 원칙과 조심 위험 성향에 따라 금액이 작아도 키 폐기를 묻는다.",
+    "draft": "구글 Security Command Center가 어제 22시에 gemini-prod 키(끝 2T6C)가 한국 말고 네덜란드와 브라질에서도 쓰였다고 경보를 냈는데, 5시간이 지나도록 아무도 확인하지 않았습니다. 지금까지 쓴 돈은 900원으로 적지만 키가 다른 사람 손에 있을 수 있습니다. 키를 폐기하고 새 키로 바꾸도록 승인해 주세요(Vercel과 내 컴퓨터 .env도 같이 바꿔야 합니다).",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [
+      "Google Cloud 콘솔에서 gemini-prod 키(끝 2T6C)의 요청 국가 기록을 확인한다",
+      "새 Gemini API 키를 발급하고 hackathon-app용 API 제한을 건다",
+      "Vercel 환경변수와 내 컴퓨터 .env의 키를 새 키로 바꾸고 다시 배포한다",
+      "옛 키 gemini-prod를 폐기한다",
+      "Security Command Center 경보에 조치 내용을 남긴다"
+    ],
+    "checklist": [
+      "내 키인가(키 목록에 gemini-prod가 있나)",
+      "키가 살아 있나",
+      "경보가 몇 시간째 미조치인가(미조치 시간 3시간과 비교)",
+      "처음 보는 지역 요청인가(남의 손 가능성)",
+      "비용이 즉시 기준(1시간 10만 원)을 넘나",
+      "이미 처리하거나 거절한 사안인가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "경보 미조치 경과",
+        "value": "5시간(22:00 발생, 지금 03:00)",
+        "quote": "raised_at: 2027-01-16T22:00:00+09:00"
+      },
+      {
+        "signal": "확인 안 됨",
+        "value": "false",
+        "quote": "acknowledged: false"
+      },
+      {
+        "signal": "처음 보는 지역",
+        "value": "NL, BR",
+        "quote": "finding: Unusual geographic API key usage"
+      },
+      {
+        "signal": "키 생존",
+        "value": "살아 있음",
+        "quote": "제공사 생존 상태: 살아 있음"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": true,
+        "note": "22:00 발생 후 5시간, acknowledged false"
+      },
+      {
+        "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+        "met": true,
+        "note": "낯선 국가 NL·BR 사용, 작은 신호도 먼저 막는 성향"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": false,
+        "note": "5시간 900원으로 금액 기준 미달"
+      },
+      {
+        "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+        "met": null,
+        "note": "거절 이력 없음"
+      },
+      {
+        "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+        "met": null,
+        "note": "hackathon-app 키, 교체 시 Vercel 갱신 필요"
+      }
+    ],
+    "counter_evidence": [
+      "비용은 5시간 900원으로 평소(1시간 300원)보다 낮아 돈 기준으로는 급하지 않다",
+      "원문 형식이 불완전하다(opened_at 칸 없음)",
+      "NL·BR 요청이 Vercel 엣지나 협업자일 가능성도 있다",
+      "사용량 기록이 없어 지역별 비용을 확인할 수 없다"
+    ],
+    "expected_loss_krw": 1500,
+    "expected_loss_hours": 5.0,
+    "confidence": 0.75,
+    "user_message": "gemini-prod 키에 네덜란드·브라질에서 쓰인 흔적이 있다는 구글 경보가 5시간째 아무도 확인하지 않은 상태라서 키 교체 승인을 요청합니다.",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "raised_at: 2027-01-16T22:00:00+09:00",
+    "acknowledged: false",
+    "details: {\"countries\": [\"KR\", \"NL\", \"BR\"], \"cost_krw_since_raise\": 900}"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "inaction_timeout",
+    "evidence_quotes": [
+      "raised_at: 2027-01-16T22:00:00+09:00",
+      "acknowledged: false",
+      "details: {\"countries\": [\"KR\", \"NL\", \"BR\"], \"cost_krw_since_raise\": 900}"
+    ],
+    "evidence_source": "llm",
+    "draft": "구글 Security Command Center가 어제 22시에 gemini-prod 키(끝 2T6C)가 한국 말고 네덜란드와 브라질에서도 쓰였다고 경보를 냈는데, 5시간이 지나도록 아무도 확인하지 않았습니다. 지금까지 쓴 돈은 900원으로 적지만 키가 다른 사람 손에 있을 수 있습니다. 키를 폐기하고 새 키로 바꾸도록 승인해 주세요(Vercel과 내 컴퓨터 .env도 같이 바꿔야 합니다).\n순서: 1) Google Cloud 콘솔에서 gemini-prod 키(끝 2T6C)의 요청 국가 기록을 확인한다 2) 새 Gemini API 키를 발급하고 hackathon-app용 API 제한을 건다 3) Vercel 환경변수와 내 컴퓨터 .env의 키를 새 키로 바꾸고 다시 배포한다 4) 옛 키 gemini-prod를 폐기한다 5) Security Command Center 경보에 조치 내용을 남긴다",
+    "decided_by": "llm",
+    "action": "revoke_key",
+    "llm_args": {
+      "steps": [
+        "Google Cloud 콘솔에서 gemini-prod 키(끝 2T6C)의 요청 국가 기록을 확인한다",
+        "새 Gemini API 키를 발급하고 hackathon-app용 API 제한을 건다",
+        "Vercel 환경변수와 내 컴퓨터 .env의 키를 새 키로 바꾸고 다시 배포한다",
+        "옛 키 gemini-prod를 폐기한다",
+        "Security Command Center 경보에 조치 내용을 남긴다"
+      ],
+      "reason": "구글 경보가 5시간째 아무도 확인하지 않은 채 낯선 국가(네덜란드, 브라질) 사용을 알리고 있어, 미조치 3시간 원칙과 조심 위험 성향에 따라 금액이 작아도 키 폐기를 묻는다."
+    },
+    "outputs": [
+      "runbook_emergency"
+    ],
+    "judgment": {
+      "checklist": [
+        "내 키인가(키 목록에 gemini-prod가 있나)",
+        "키가 살아 있나",
+        "경보가 몇 시간째 미조치인가(미조치 시간 3시간과 비교)",
+        "처음 보는 지역 요청인가(남의 손 가능성)",
+        "비용이 즉시 기준(1시간 10만 원)을 넘나",
+        "이미 처리하거나 거절한 사안인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "경보 미조치 경과",
+          "value": "5시간(22:00 발생, 지금 03:00)",
+          "quote": "raised_at: 2027-01-16T22:00:00+09:00",
+          "quote_verified": true
+        },
+        {
+          "signal": "확인 안 됨",
+          "value": "false",
+          "quote": "acknowledged: false",
+          "quote_verified": true
+        },
+        {
+          "signal": "처음 보는 지역",
+          "value": "NL, BR",
+          "quote": "finding: Unusual geographic API key usage",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존",
+          "value": "살아 있음",
+          "quote": "제공사 생존 상태: 살아 있음",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": true,
+          "note": "22:00 발생 후 5시간, acknowledged false"
+        },
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": true,
+          "note": "낯선 국가 NL·BR 사용, 작은 신호도 먼저 막는 성향"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": false,
+          "note": "5시간 900원으로 금액 기준 미달"
+        },
+        {
+          "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+          "met": null,
+          "note": "거절 이력 없음"
+        },
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": null,
+          "note": "hackathon-app 키, 교체 시 Vercel 갱신 필요"
+        }
+      ],
+      "counter_evidence": [
+        "비용은 5시간 900원으로 평소(1시간 300원)보다 낮아 돈 기준으로는 급하지 않다",
+        "원문 형식이 불완전하다(opened_at 칸 없음)",
+        "NL·BR 요청이 Vercel 엣지나 협업자일 가능성도 있다",
+        "사용량 기록이 없어 지역별 비용을 확인할 수 없다"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 12.0,
+        "basis": "미조치 기준까지 12.0시간 남음(경보 도구가 이미 사용자에게 알림)",
+        "formula": "미조치 기준 12시간 - 경과 0시간 = 12.0시간",
+        "llm_estimate": {
+          "krw": 1500,
+          "hours": 5.0
+        }
+      },
+      "confidence_raw": 0.65,
+      "confidence": 0.65,
+      "decision": "act",
+      "decision_reason": "구글 경보가 5시간째 아무도 확인하지 않은 채 낯선 국가(네덜란드, 브라질) 사용을 알리고 있어, 미조치 3시간 원칙과 조심 위험 성향에 따라 금액이 작아도 키 폐기를 묻는다.",
+      "user_message": "gemini-prod 키에 네덜란드·브라질에서 쓰인 흔적이 있다는 구글 경보가 5시간째 아무도 확인하지 않은 상태라서 키 교체 승인을 요청합니다.",
+      "source": "llm+rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "act": 3
+        },
+        "majority": "act",
+        "agreement": 1.0,
+        "first": "act"
+      }
+    }
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "pending",
+    "executed": [],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(gemini-prod)",
+      "path": "deliverables/U21_runbook_gemini-prod.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 65773,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "act": "7bf23cac-3038-59a4-a933-f05f1ab97ec9"
+  }
+}

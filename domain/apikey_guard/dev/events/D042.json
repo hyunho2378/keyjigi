@@ -1,0 +1,17 @@
+{
+  "id": "D042",
+  "at": "2026-12-29T15:00:00+09:00",
+  "seq": 44,
+  "source": "user_reply",
+  "thread_key": "reply:D041",
+  "item_key": "reply:D041",
+  "revision": 1,
+  "content_sha256": "6a5512c2e1c974a133ec26f57c915cad8e8979687ee82a797649da15975e9336",
+  "payload": {
+    "key_id": null,
+    "request_event": "D041",
+    "action": "ask_owner",
+    "response": "not_mine",
+    "message": "연구실 동료 키야. 동료가 직접 처리한다고 함"
+  }
+}

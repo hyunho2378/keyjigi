@@ -1,0 +1,21 @@
+{
+  "id": "S33",
+  "at": "2027-01-27T13:00:00+09:00",
+  "seq": 35,
+  "source": "exposure_report",
+  "thread_key": "exp:local:screen-history",
+  "item_key": "exp:local:screen-history",
+  "revision": 1,
+  "content_sha256": "2192b5ef856fb1597e667a3ba66d64882a3c539a46de7f6913ef958c40e9c003",
+  "payload": {
+    "found_by": "화면 기록 앱 점검",
+    "surface": "screenshot_ocr",
+    "location": "이 노트북의 화면 기록 색인(로컬 저장, 암호화)",
+    "visibility": "local",
+    "secret_type": "anthropic-api-key",
+    "secret": "sk-ant-api03-~FAKE~Mj6Nh5Bg4Vf3Cd2Xs1Za0Lk9Jh8Gf7Ds-FRAA",
+    "validity": "active",
+    "publicly_leaked": false,
+    "context": "콘솔 키 발급 화면이 2027. 1. 27. 12:41 스냅샷에 남아 글자 인식으로 검색됨"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "T59",
+  "at": "2027-01-13T09:00:00+09:00",
+  "seq": 57,
+  "source": "deprecation_notice",
+  "thread_key": "dep:gemini-3-flash-preview-img:0126",
+  "item_key": "dep:gemini-3-flash-preview-img:0126",
+  "revision": 2,
+  "content_sha256": "d063075af0d990dea89cc0cd90cfb8a3c6536691d6606f2c4f34d091e20dd368",
+  "payload": {
+    "provider": "google",
+    "model": "gemini-3-flash-image-preview",
+    "shutdown_at": "2027-02-15T09:00:00+09:00",
+    "replacement": "gemini-3-flash-image",
+    "used_by": "hackathon-app 썸네일 기능",
+    "change": "종료일 1. 26.에서 2. 15.로 연기"
+  }
+}

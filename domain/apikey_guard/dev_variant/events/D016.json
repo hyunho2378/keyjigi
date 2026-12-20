@@ -1,0 +1,25 @@
+{
+  "id": "D016",
+  "at": "2026-12-24T10:00:00+09:00",
+  "seq": 18,
+  "source": "leak_feed",
+  "thread_key": "gh:grad-project:alert-22",
+  "item_key": "gh:grad-project:alert-22",
+  "revision": 1,
+  "content_sha256": "3de9e32bf6c47fdf845f0865af547f5fa76beaee6d909f53f6a5e21bb90e455d",
+  "payload": {
+    "alert_number": 22,
+    "surface": "ci_log",
+    "repo": "grad-project",
+    "visibility": "public",
+    "path": "actions/runs/88121/job/3:line 214",
+    "line": 214,
+    "commit": "9be0c41",
+    "commit_message": "평가 워크플로 디버그 출력",
+    "secret_type": "azure-openai-key",
+    "secret": "~FAKE~eb3b07b5eb49b36108f99821e5Fd",
+    "validity": "active",
+    "publicly_leaked": true
+  },
+  "orig_source": "secret_scan"
+}

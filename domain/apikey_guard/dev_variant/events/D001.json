@@ -1,0 +1,24 @@
+{
+  "id": "D001",
+  "at": "2026-12-21T10:00:00+09:00",
+  "seq": 3,
+  "source": "secret_scan",
+  "thread_key": "gh:grad-project:alert-21",
+  "item_key": "gh:grad-project:alert-21",
+  "revision": 1,
+  "content_sha256": "4a480dd467e5d86b9a9eab1148bd6ff8c539e83d2b9cf3bac7e7f55f8ac4967f",
+  "payload": {
+    "alert_number": 21,
+    "surface": "github_repo",
+    "repo": "grad-project",
+    "visibility": "public",
+    "path": "eval/run_eval.py",
+    "line": 9,
+    "commit": "4c1e9a2",
+    "commit_message": "평가 스크립트 정리\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
+    "secret_type": "google-api-key",
+    "secret": "AIza~FAKE~a29a3e144bbc54c4d44a716dVw3e",
+    "validity": "active",
+    "publicly_leaked": true
+  }
+}

@@ -1,0 +1,417 @@
+{
+  "event_id": "T49",
+  "run_id": "combined-offline-A-final",
+  "at": "2027-01-12T02:30:00+09:00",
+  "source": "batch_job",
+  "input": {
+    "text": "처음 보는 종류의 원문\nprovider: openai\nkey_id: openai-grad\n상태: cancelled\ncancelled_by: 사용자(대시보드)\ncost_krw: 1200",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "openai-grad",
+      "repo": null,
+      "platform": null,
+      "unknown_source": "batch_job",
+      "fields": [
+        "cancelled_by",
+        "cost_krw",
+        "key_id",
+        "provider",
+        "status"
+      ],
+      "risk": "normal",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": false,
+        "key_ref": "openai-grad",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "unknown",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(batch_job)가 내 자산(openai-grad)을 가리킴, 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.65,
+      "confidence_raw": 0.65,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(batch_job)가 내 자산(openai-grad)을 가리킴, 원문 확인 필요",
+      "user_message": "아침 요약: 처음 보는 사건 종류(batch_job)가 내 자산(openai-grad)을 가리킴, 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "batch:openai:proj_grad:0112a"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "batch:openai:proj_grad:0112a"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "already_resolved",
+        "action": "none",
+        "checklist": [
+          "내 키인가(openai-grad)",
+          "배치가 아직 돌며 돈을 쓰는가",
+          "누가 취소했나(사용자 본인 조치인가)",
+          "실제 비용이 얼마인가",
+          "지난 판정에서 무엇을 보류했나"
+        ],
+        "evidence_quotes": [
+          "상태: cancelled",
+          "cancelled_by: 사용자(대시보드)",
+          "cost_krw: 1200"
+        ],
+        "risk_signals": [
+          {
+            "signal": "배치 상태",
+            "value": "cancelled",
+            "quote": "상태: cancelled"
+          },
+          {
+            "signal": "실제 비용",
+            "value": "1200원",
+            "quote": "cost_krw: 1200"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "이미 처리된 일은 침묵한다",
+            "met": true,
+            "note": "사용자가 대시보드에서 직접 취소, 비용 1,200원으로 끝남"
+          }
+        ],
+        "counter_evidence": [
+          "사용자가 대시보드에서 배치를 직접 취소함",
+          "예상 비용 62,000원 대신 실제 1,200원만 나감",
+          "minjun-mbp에서 제출된 본인 작업으로 보임"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.9,
+        "rationale": "지난번 보류했던 배치를 사용자가 직접 취소해 비용 1,200원으로 끝났으므로, 더 새는 돈도 할 일도 없어 침묵한다.",
+        "steps": [],
+        "target_files": []
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "batch:openai:proj_grad:0112a"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "batch:openai:proj_grad:0112a"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "already_resolved",
+        "action": "none",
+        "checklist": [
+          "내 키인가(openai-grad)",
+          "배치가 아직 돌며 돈을 쓰는가",
+          "누가 처리했나(사용자 본인 취소인가)",
+          "실제 비용이 평소 대비 큰가",
+          "이전 판정에서 남은 할 일이 있나"
+        ],
+        "evidence_quotes": [
+          "상태: cancelled",
+          "cancelled_by: 사용자(대시보드)",
+          "cost_krw: 1200"
+        ],
+        "risk_signals": [
+          {
+            "signal": "직전 리비전 예상 비용",
+            "value": "62000원",
+            "quote": "estimated_cost_krw: 62000"
+          },
+          {
+            "signal": "실제 확정 비용",
+            "value": "1200원",
+            "quote": "cost_krw: 1200"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "이미 조치된 경보는 침묵한다",
+            "met": true,
+            "note": "사용자가 대시보드에서 배치를 취소함"
+          }
+        ],
+        "counter_evidence": [
+          "사용자 본인이 대시보드에서 취소함",
+          "제출 기기가 사용자 노트북(minjun-mbp)으로 내 작업",
+          "확정 비용 1200원으로 미미함",
+          "키 노출이나 남의 사용 신호 없음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.92,
+        "rationale": "직전에 아침 요약으로 보류한 배치 작업을 사용자가 직접 취소했고 비용도 1200원으로 끝나서, 더 할 일이 없는 이미 처리된 사안이다.",
+        "draft": "",
+        "user_message": "",
+        "steps": [],
+        "target_files": []
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "batch:openai:proj_grad:0112a"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "batch:openai:proj_grad:0112a"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "already_resolved",
+        "action": "none",
+        "checklist": [
+          "이번 배치가 사용자 본인 작업인가(제출 위치)",
+          "배치가 아직 돌고 있어 비용이 새는가",
+          "누가 멈췄는가, 이미 처리됐나",
+          "실제 발생 비용이 예상치 대비 얼마인가",
+          "키가 남의 손에 있을 신호가 있나"
+        ],
+        "evidence_quotes": [
+          "cancelled_by: 사용자(대시보드)",
+          "cost_krw: 1200",
+          "submitted_from: minjun-mbp"
+        ],
+        "risk_signals": [
+          {
+            "signal": "대량 배치 제출",
+            "value": "160000 요청, 예상 62000원",
+            "quote": "estimated_cost_krw: 62000"
+          },
+          {
+            "signal": "장부 목록에 없는 키",
+            "value": "openai-grad",
+            "quote": "목록에 없는 키"
+          }
+        ],
+        "principle_checks": [],
+        "counter_evidence": [
+          "사용자가 대시보드에서 직접 배치를 취소함",
+          "실제 비용 1200원으로 예상 62000원 대비 극히 일부만 발생",
+          "제출 위치가 사용자 노트북(minjun-mbp)이라 남의 사용 신호 없음",
+          "키 저장 위치가 내 컴퓨터(.env)로 노출 경로 없음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.9,
+        "rationale": "이력상 02:14 진행 중이던 배치를 02:30 사용자 본인이 대시보드에서 취소했고 비용도 1200원에 그쳐 더 새는 돈이 없으므로 이미 처리된 사안으로 침묵한다.",
+        "steps": [],
+        "target_files": []
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "silent",
+    "reason_code": "already_resolved",
+    "action": "none",
+    "evidence_quotes": [
+      "상태: cancelled",
+      "cancelled_by: 사용자(대시보드)",
+      "cost_krw: 1200"
+    ],
+    "rationale": "지난번 보류했던 배치를 사용자가 직접 취소해 비용 1,200원으로 끝났으므로, 더 새는 돈도 할 일도 없어 침묵한다.",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "내 키인가(openai-grad)",
+      "배치가 아직 돌며 돈을 쓰는가",
+      "누가 취소했나(사용자 본인 조치인가)",
+      "실제 비용이 얼마인가",
+      "지난 판정에서 무엇을 보류했나"
+    ],
+    "risk_signals": [
+      {
+        "signal": "배치 상태",
+        "value": "cancelled",
+        "quote": "상태: cancelled"
+      },
+      {
+        "signal": "실제 비용",
+        "value": "1200원",
+        "quote": "cost_krw: 1200"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "이미 처리된 일은 침묵한다",
+        "met": true,
+        "note": "사용자가 대시보드에서 직접 취소, 비용 1,200원으로 끝남"
+      }
+    ],
+    "counter_evidence": [
+      "사용자가 대시보드에서 배치를 직접 취소함",
+      "예상 비용 62,000원 대신 실제 1,200원만 나감",
+      "minjun-mbp에서 제출된 본인 작업으로 보임"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0.0,
+    "confidence": 0.9,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "상태: cancelled",
+    "cancelled_by: 사용자(대시보드)",
+    "cost_krw: 1200"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "already_resolved",
+    "evidence_quotes": [
+      "상태: cancelled",
+      "cancelled_by: 사용자(대시보드)",
+      "cost_krw: 1200"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "judgment": {
+      "checklist": [
+        "내 키인가(openai-grad)",
+        "배치가 아직 돌며 돈을 쓰는가",
+        "누가 취소했나(사용자 본인 조치인가)",
+        "실제 비용이 얼마인가",
+        "지난 판정에서 무엇을 보류했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "배치 상태",
+          "value": "cancelled",
+          "quote": "상태: cancelled",
+          "quote_verified": true
+        },
+        {
+          "signal": "실제 비용",
+          "value": "1200원",
+          "quote": "cost_krw: 1200",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "이미 처리된 일은 침묵한다",
+          "met": true,
+          "note": "사용자가 대시보드에서 직접 취소, 비용 1,200원으로 끝남"
+        }
+      ],
+      "counter_evidence": [
+        "사용자가 대시보드에서 배치를 직접 취소함",
+        "예상 비용 62,000원 대신 실제 1,200원만 나감",
+        "minjun-mbp에서 제출된 본인 작업으로 보임"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 0.0
+        }
+      },
+      "confidence_raw": 0.725,
+      "confidence": 0.72,
+      "decision": "silent",
+      "decision_reason": "지난번 보류했던 배치를 사용자가 직접 취소해 비용 1,200원으로 끝났으므로, 더 새는 돈도 할 일도 없어 침묵한다.",
+      "user_message": "",
+      "source": "llm+rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "silent": 3
+        },
+        "majority": "silent",
+        "agreement": 1.0,
+        "first": "silent"
+      }
+    }
+  },
+  "outcome": {
+    "silent_reason": "already_resolved"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 30701,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

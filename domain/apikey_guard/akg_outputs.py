@@ -8,6 +8,9 @@ from datetime import datetime
 from pathlib import Path
 
 import akg_engine as E
+import akg_schema as S
+import akg_secrets as SEC
+from agent_core.security.output_guard import OutputRefused, check_pr_target, write_nofollow
 from akg_labels import BUDGET_ALERT, LIVE, MATCH_KIND, PLATFORM, PROVIDER, REASON, humanize, ko
 
 REPOS = Path(__file__).parent / "data" / "repos"
@@ -44,6 +47,16 @@ PROVIDER_STEPS = {
     },
 }
 
+# 절차를 따로 적지 않은 제공사(처음 보는 제공사 포함)의 공통 절차
+GENERIC_STEPS = {
+    "new": "제공사 콘솔의 API 키 화면에서 새 키를 만들고, 쓸 수 있으면 지출 한도와 사용 범위 제한을 건다",
+    "revoke": "같은 화면에서 옛 키를 비활성화하거나 지운다",
+    "check": "옛 키로 읽기 전용 호출(모델 목록 등)을 불러 인증 거절(401 또는 403)이 오는지 본다",
+    "audit": "제공사 사용량 화면이나 사용량 API로 노출 이후 1시간 단위 사용량을 내려받는다",
+    "billing": "제공사 지원 창구에 무단 사용 구간과 증빙을 보내 청구 조정을 요청한다",
+    "src": "출처: OWASP Secrets Management Cheat Sheet(키 교체와 폐기 일반 절차)",
+}
+
 LOCATION_STEPS = {
     "railway": "Railway 프로젝트 Variables에서 값을 새 키로 바꾸고 재배포한다",
     "vercel": "Vercel 프로젝트 Settings, Environment Variables에서 값을 바꾸고 재배포한다",
@@ -53,20 +66,38 @@ LOCATION_STEPS = {
 
 
 def _usage_rows(ledger, key_id: str, now) -> list[dict]:
-    return sorted([p for p in E.payloads(ledger, "usage_snapshot", now) if p["key_id"] == key_id],
-                  key=lambda p: p["window_start"])
+    rows = [p for p in E.payloads(ledger, "usage_snapshot", now) if p.get("key_id") == key_id
+            and isinstance(p.get("window_start"), str) and isinstance(p.get("window_end"), str)]
+    return sorted(rows, key=lambda p: p.get("window_start", ""))
+
+
+def kind_section(k: dict, ctx: dict) -> list[str]:
+    """8차: 키 종류별 단계(서비스 계정 키 삭제와 새 키 발급, OAuth 시크릿 재발급, 액세스 키 비활성화와 STS 세션 무효화 등)와
+    공식 문서. 일반 API 키는 위 공통 단계로 충분해 덧붙이지 않는다."""
+    m = (ctx.get("rule") or {}).get("metrics") or {}
+    kind = m.get("key_kind") or SEC.key_kind(k)
+    ks = SEC.KIND_STEPS.get(kind) or {}
+    if not ks.get("steps"):
+        return []
+    out = ["", f"## 키 종류별 단계: {SEC.KIND_KO.get(kind, kind)}({ks['response']}, 위험 가중치 {SEC.weight(kind)})", ""]
+    out += [f"{i}. {s}" for i, s in enumerate(ks["steps"], 1)]
+    if ks.get("docs"):
+        out += ["", "공식 문서:"] + [f"- {u}" for u in ks["docs"]]
+    return out
 
 
 def runbook(kind: str, ev, key_id: str, ctx: dict) -> tuple[str, str]:
     inv_keys, _ = E.inventory(ctx["ledger"], ev.at)
     k = inv_keys.get(key_id, {})
     prov = k.get("provider", "google")
-    st = PROVIDER_STEPS[prov]
+    kk = ((ctx.get("rule") or {}).get("metrics") or {}).get("key_kind") or SEC.key_kind(k)
+    # 8차: 서비스 계정, OAuth, 클라우드 액세스 키, 관리자 키는 제공사 API 키 절차가 맞지 않아 공통 단계에 종류별 단계를 붙인다
+    st = PROVIDER_STEPS.get(prov, GENERIC_STEPS) if kk in ("api_key", "project_key", "restricted_public_key") else GENERIC_STEPS
     locs = (ctx["profile"].data.get("key_locations") or {}).get(key_id, [])
     loc_lines = [f"   - {LOCATION_STEPS.get(l, l)}" for l in locs] or ["   - 저장 위치 기록 없음, 장부의 위치 기록부터 채운다"]
     head = [f"# 키 교체 절차서: {key_id}", "",
             f"- 발생: {ev.at:%Y-%m-%d %H:%M}",
-            f"- 제공사: {PROVIDER[prov]}, 프로젝트 {k.get('project')}, 끝 4자리 {k.get('last4')}, 지문 {k.get('fingerprint_sha256', '')[:12]}",
+            f"- 제공사: {PROVIDER.get(prov, prov)}, 프로젝트 {k.get('project')}, 끝 4자리 {k.get('last4')}, 지문 {k.get('fingerprint_sha256', '')[:12]}",
             f"- 저장 위치: {', '.join(ko(PLATFORM, l) for l in locs) or '-'}",
             f"- 판단: {ko(REASON, ctx['final']['reason_code'])}, {ctx['rule']['explain']}",
             f"- 에이전트 요약: {humanize(ctx['final'].get('draft') or '') or '-'}", ""]
@@ -97,7 +128,7 @@ def runbook(kind: str, ev, key_id: str, ctx: dict) -> tuple[str, str]:
             f"옛 키 거절과 새 키 성공을 함께 확인한다: {st['check']}.",
             "장부에 교체일과 다음 교체 예정일(90일 뒤)을 적는다.",
         ]
-    body = head + [f"## {title}", ""] + [f"{i}. {s}" for i, s in enumerate(steps, 1)] + [
+    body = head + [f"## {title}", ""] + [f"{i}. {s}" for i, s in enumerate(steps, 1)] + kind_section(k, ctx) + [
         "", "## 확인 항목", "", "- 재배포 뒤 오류율이 평소 수준인지", "- 옛 키로 들어온 요청이 0건인지", "",
         st["src"] + ", GitHub Docs, Remediating a leaked secret"]
     return title, "\n".join(body) + "\n"
@@ -107,10 +138,10 @@ def cost_report(ev, key_id: str, ctx: dict) -> tuple[str, str]:
     ledger, now = ctx["ledger"], ev.at
     rows = _usage_rows(ledger, key_id, now)
     cur = ev.payload if ev.source == "usage_snapshot" else (rows[-1] if rows else None)
-    if ev.source == "usage_snapshot" and all(r["window_start"] != cur["window_start"] for r in rows):
+    if ev.source == "usage_snapshot" and all(r.get("window_start") != cur.get("window_start") for r in rows):
         rows.append(cur)
     inv_keys, _ = E.inventory(ledger, now)
-    usual = max(1, inv_keys.get(key_id, {}).get("usual_hour_krw", 1))
+    usual = max(1, E._num(inv_keys.get(key_id, {}).get("usual_hour_krw", 1), 1))
     jobs = [j for j in E.jobs(ledger, now) if j.get("key_id") == key_id]
     m = ctx["rule"]["metrics"]
     lines = [f"# 비용 원인 보고: {key_id}", "",
@@ -120,26 +151,38 @@ def cost_report(ev, key_id: str, ctx: dict) -> tuple[str, str]:
              f"- 예산 경보: {', '.join(ko(BUDGET_ALERT, a) for a in m.get('budget_alerts', [])) or '-'}", "",
              "## 시간대별 비용", "", "| 구간 | 1시간 비용 | 평소 대비 | 요청 수 | 내 서버 요청 | 예정 작업 |", "|---|---|---|---|---|---|"]
     for r in rows:
-        ws, we = datetime.fromisoformat(r["window_start"]), datetime.fromisoformat(r["window_end"])
-        job = next((j["title"] for j in jobs if datetime.fromisoformat(j["start"]) < we and datetime.fromisoformat(j["end"]) > ws), "-")
-        lines.append(f"| {r['window_start'][5:16].replace('T', ' ')}~{r['window_end'][11:16]} | {r['hour_cost_krw']:,}원 | "
-                     f"{r['hour_cost_krw'] / usual:.1f}배 | {r['requests']:,}건 | {r['server_requests']:,}건 | {job} |")
+        ws, we = S.parse_dt(r.get("window_start")), S.parse_dt(r.get("window_end"))
+        if ws is None or we is None:  # 시각을 읽을 수 없는 줄은 표에서 뺀다
+            continue
+        job = next((j.get("title", "-") for j in jobs if datetime.fromisoformat(j["start"]) < we and datetime.fromisoformat(j["end"]) > ws), "-")
+        cost = E._num(r.get("hour_cost_krw"))
+        lines.append(f"| {r['window_start'][5:16].replace('T', ' ')}~{r['window_end'][11:16]} | {cost:,}원 | "
+                     f"{cost / usual:.1f}배 | {E._num(r.get('requests')):,}건 | {E._num(r.get('server_requests')):,}건 | {job} |")
     if cur:
-        top = max(cur["models"].items(), key=lambda kv: kv[1])
+        models = {k: E._num(v) for k, v in (cur.get("models") if isinstance(cur.get("models"), dict) else {}).items()}
+        top = max((models or {"(모델 기록 없음)": 0}).items(), key=lambda kv: kv[1])
+        c0 = E._num(cur.get("hour_cost_krw"))
         lines += ["", "## 근거 3개", "",
-                  f"1. 1시간 비용 {cur['hour_cost_krw']:,}원, 평소 {usual:,}원의 {cur['hour_cost_krw'] / usual:.1f}배다.",
+                  f"1. 1시간 비용 {c0:,}원, 평소 {usual:,}원의 {c0 / usual:.1f}배다.",
                   f"2. 비용의 대부분은 {top[0]}({top[1]:,}원)에서 나왔다.",
-                  f"3. 같은 구간 내 서버 요청은 {cur['server_requests']:,}건이고, 예정 작업 대조 결과는 {m.get('job', '일치 없음')}이다."]
+                  f"3. 같은 구간 내 서버 요청은 {E._num(cur.get('server_requests')):,}건이고, 예정 작업 대조 결과는 {m.get('job', '일치 없음')}이다."]
     lines += ["", "## 청구 조정 요청에 붙일 증빙", "", "- 이 보고서의 시간대별 표", "- 제공사 키별 사용량 내보내기(노출 이후 구간)",
               "- 내 서버 요청 기록(같은 구간)", "- 폐기와 한도 변경 실행 기록(에이전트 실행 기록 파일)"]
     return f"비용 원인 보고({key_id})", "\n".join(lines) + "\n"
 
 
 def pr_draft(ev, ctx: dict) -> tuple[str, str, str]:
-    p = ev.payload
-    repo, model, new = p["repo"], p["model"], p.get("replacement") or "새 모델"
-    code = [m for m in p["matches"] if m["kind"] == "code"]
-    other = [m for m in p["matches"] if m["kind"] != "code"]
+    p = ev.payload or {}
+    repo, model, new = p.get("repo"), p.get("model"), p.get("replacement") or "새 모델"
+    matches = [m for m in (p.get("matches") if isinstance(p.get("matches"), list) else [])
+               if isinstance(m, dict) and isinstance(m.get("path"), str) and isinstance(m.get("line"), int) and isinstance(m.get("text"), str)]
+    prof = ctx.get("profile")
+    targets = set(((getattr(prof, "data", None) or {}).get("targets") or [])) if prof else set()
+    why = check_pr_target(repo, [m.get("path") for m in matches], repo_root(repo), targets or None)
+    if why:  # 저장소 이름과 파일 경로 검사(허용 목록, 상대 경로, 저장소 밖으로 풀리는 링크)
+        raise OutputRefused("PR 초안 대상 거부: " + ", ".join(why))
+    code = [m for m in matches if m.get("kind") == "code"]
+    other = [m for m in matches if m.get("kind") != "code"]
     names = [model] + ([re.sub(r"-\d{8}$", "", model)] if re.search(r"-\d{8}$", model) else [])  # 날짜 꼬리표 없는 별칭
     pat = re.compile(r"([\"'])(?:" + "|".join(re.escape(n) for n in names) + r")\1")
     diffs = []
@@ -155,15 +198,16 @@ def pr_draft(ev, ctx: dict) -> tuple[str, str, str]:
                 for i, l in enumerate(old, 1)]
         diffs.append("".join(difflib.unified_diff(old, newl, f"a/{path}", f"b/{path}")))
     retired = ctx["final"]["reason_code"] == "model_retired"
-    title = f"{model} {'종료(' + p['retire_at'] + ') 뒤 404 대응' if retired else '종료(' + p['retire_at'] + ') 대응'}, {new}로 교체"
+    retire_at = str(p.get("retire_at") or "-")
+    title = f"{model} {'종료(' + retire_at + ') 뒤 404 대응' if retired else '종료(' + retire_at + ') 대응'}, {new}로 교체"
     demo = ctx["rule"]["metrics"].get("demo_at", "")
     body = [f"# {title}", "",
-            f"- 공지일: {p['announced_at']}, 출처 {p['url']}",
+            f"- 공지일: {p.get('announced_at', '-')}, 출처 {p.get('url', '-')}",
             f"- 저장소: {repo}" + (f", 다음 시연 {demo[:10]}" if demo else ""),
             f"- 에이전트 요약: {humanize(ctx['final'].get('draft') or '') or '-'}", "",
             "## 바꾸는 호출 위치", ""] + [f"- {m['path']} {m['line']}번째 줄: `{m['text']}`" for m in code] + [
             "", "## 제외한 언급(주석과 문서)", ""] + ([f"- {m['path']} {m['line']}번째 줄 ({ko(MATCH_KIND, m['kind'])})" for m in other] or ["- 없음"]) + [
-            "", "## 오류 로그", ""] + ([f"- {e}" for e in p.get("error_log", [])] or ["- 없음"]) + [
+            "", "## 오류 로그", ""] + ([f"- {e}" for e in (p.get("error_log") if isinstance(p.get("error_log"), list) else [])] or ["- 없음"]) + [
             "", "## 시연 전 시험", "", f"- [ ] {new}로 바꾼 뒤 주요 기능 1번씩 호출", "- [ ] 응답 형식과 길이 비교",
             "- [ ] 단가 차이 확인(연동 시 가격표 기준)", "", "## 변경(diff)", "", "```diff", "".join(diffs).rstrip(), "```"]
     return title, "\n".join(body) + "\n", "".join(diffs)
@@ -173,25 +217,41 @@ def make(final: dict, ev, ctx: dict) -> list[dict]:
     """판정에 맞는 결과물을 out/<run>/deliverables/ 에 쓴다."""
     rule = ctx["rule"]
     d = ctx["out_dir"] / "deliverables"
+    if d.is_symlink():
+        raise OutputRefused("deliverables 가 심볼릭 링크")
     d.mkdir(exist_ok=True)
-    key = rule["metrics"].get("key_id") or ev.payload.get("key_id")
+    key = (rule.get("metrics") or {}).get("key_id") or (ev.payload or {}).get("key_id")
+    key = key if isinstance(key, str) and key else None
     out = []
     for kind in rule.get("outputs", []):
-        if kind.startswith("runbook") and key:
-            title, text = runbook(kind, ev, key, ctx)
-            path = d / f"{ev.id}_runbook_{key}.md"
-            path.write_text(text, encoding="utf-8")
-            out.append({"kind": "runbook", "variant": kind.split("_")[1], "title": title, "path": str(path.relative_to(ctx["out_dir"]))})
-        elif kind == "cost_report" and key:
-            title, text = cost_report(ev, key, ctx)
-            path = d / f"{ev.id}_cost_{key}.md"
-            path.write_text(text, encoding="utf-8")
-            out.append({"kind": "cost_report", "title": title, "path": str(path.relative_to(ctx["out_dir"]))})
-        elif kind == "pr_draft":
-            title, text, diff = pr_draft(ev, ctx)
-            path = d / f"{ev.id}_pr_{ev.payload['repo']}.md"
-            path.write_text(text, encoding="utf-8")
-            path.with_suffix(".diff").write_text(diff, encoding="utf-8")
-            out.append({"kind": "pr_draft", "title": title, "path": str(path.relative_to(ctx["out_dir"])),
-                        "diff_path": str(path.with_suffix(".diff").relative_to(ctx["out_dir"]))})
+        try:
+            out += _make_one(kind, ev, ctx, d, key)
+        except OutputRefused as e:
+            ctx.setdefault("refused", []).append(f"{kind}: {e}")
+        except (KeyError, TypeError, ValueError, AttributeError, IndexError) as e:  # 처음 보는 사건 종류라 결과물에 필요한 칸이 없다
+            ctx.setdefault("refused", []).append(f"{kind}: 필요한 칸 없음({e})")
+    if ctx.get("refused") and not out:  # 하나도 못 만들었으면 출력 방어(OutputGuardAdapter)가 거부로 기록한다
+        raise OutputRefused("; ".join(ctx["refused"]))
+    return out
+
+
+def _make_one(kind: str, ev, ctx: dict, d: Path, key) -> list[dict]:
+    out = []
+    if kind.startswith("runbook") and key:
+        title, text = runbook(kind, ev, key, ctx)
+        path = d / f"{ev.id}_runbook_{key}.md"
+        write_nofollow(path, text)
+        out.append({"kind": "runbook", "variant": kind.split("_")[1], "title": title, "path": str(path.relative_to(ctx["out_dir"]))})
+    elif kind == "cost_report" and key:
+        title, text = cost_report(ev, key, ctx)
+        path = d / f"{ev.id}_cost_{key}.md"
+        write_nofollow(path, text)
+        out.append({"kind": "cost_report", "title": title, "path": str(path.relative_to(ctx["out_dir"]))})
+    elif kind == "pr_draft":
+        title, text, diff = pr_draft(ev, ctx)
+        path = d / f"{ev.id}_pr_{(ev.payload or {}).get('repo')}.md"
+        write_nofollow(path, text)
+        write_nofollow(path.with_suffix(".diff"), diff)
+        out.append({"kind": "pr_draft", "title": title, "path": str(path.relative_to(ctx["out_dir"])),
+                    "diff_path": str(path.with_suffix(".diff").relative_to(ctx["out_dir"]))})
     return out

@@ -1,0 +1,447 @@
+{
+  "event_id": "T19",
+  "run_id": "combined-claude-A-r8",
+  "at": "2027-01-11T00:42:00+09:00",
+  "source": "exposure_report",
+  "input": {
+    "text": "처음 보는 종류의 원문\nfound_by: GitHub 이슈 본문 스캔\n노출 경로: issue_comment\nlocation: 공개 저장소 boto3-help 이슈 #2231 댓글\nvisibility: public\nsecret_type: aws-sts-session\nvalidity: active\nexpires_at: 2027-01-11T01:20:00+09:00\npublicly_leaked: true\nrole: bedrock-lab-role\ncontext: 사용자가 오류를 질문하며 aws sts get-session-token 출력 전체를 붙임. 남은 시간 38분, bedrock:InvokeModel 권한\n비밀값 옆 글: {'AccessKeyId': 'ASIA…52Q7', 'SessionToken':\nfingerprint_sha256: 21504cb7591539016d17db983743cf6cbb3322bd4f3e373cb4869f02067cd9db\nsecret_masked: IQoJb3J…b2c3\nsecret_last4: b2c3\nentropy: 4.56\ntest_pattern: EXAMPLE\n비밀값 후보: 2개(primary 끝 b2c3, token 끝 52Q7)",
+    "facts": {
+      "fingerprint_sha256": "21504cb7591539016d17db983743cf6cbb3322bd4f3e373cb4869f02067cd9db",
+      "validity": "active"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "not_actionable",
+    "rule_ids": [],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": null,
+      "repo": null,
+      "platform": null,
+      "unknown_source": "exposure_report",
+      "fields": [
+        "context",
+        "entropy",
+        "expires_at",
+        "fingerprint_sha256",
+        "found_by",
+        "gitleaks_rule",
+        "location",
+        "publicly_leaked",
+        "role",
+        "secret_context",
+        "secret_last4",
+        "secret_masked",
+        "secret_type",
+        "surface",
+        "test_pattern",
+        "validity",
+        "visibility"
+      ],
+      "risk": "normal",
+      "research": {
+        "is_key_exposure": true,
+        "is_cost_anomaly": false,
+        "key_ref": "b2c3",
+        "validity": "active",
+        "surface": "issue_comment",
+        "visibility": "public",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "처음 보는 사건 종류(exposure_report)이고 내 키, 저장소, 플랫폼과 이어지지 않음",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.75,
+      "confidence_raw": 0.75,
+      "decision": "silent",
+      "decision_reason": "처음 보는 사건 종류(exposure_report)이고 내 키, 저장소, 플랫폼과 이어지지 않음",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:issue:lab-notes:sts:live"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "last4": "b2c3"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:issue:lab-notes:sts:live"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "action": "revoke_key",
+        "reason_code": "exposed_active",
+        "checklist": [
+          "내 키인가: 노출된 STS 자격 증명의 역할(bedrock-lab-role)이 내 키 목록의 aws-lab-sts와 같은가",
+          "누가 볼 수 있나: 공개 저장소 이슈 댓글인가",
+          "키가 살아 있나: 유효 상태와 만료까지 남은 시간",
+          "어떤 권한인가: bedrock:InvokeModel으로 돈을 쓸 수 있나",
+          "이미 처리했거나 거절한 사안인가",
+          "아침까지 기다려도 되나: 만료 시각과 아침 요약 시각 비교"
+        ],
+        "evidence_quotes": [
+          "location: 공개 저장소 boto3-help 이슈 #2231 댓글",
+          "context: 사용자가 오류를 질문하며 aws sts get-session-token 출력 전체를 붙임. 남은 시간 38분, bedrock:InvokeModel 권한",
+          "role: bedrock-lab-role"
+        ]
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:issue:lab-notes:sts:live"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "last4": "b2c3"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:issue:lab-notes:sts:live"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키인가(역할 bedrock-lab-role이 내 aws-lab-sts와 같은가)",
+          "누가 볼 수 있나(공개 이슈 댓글인가)",
+          "키가 살아 있나, 만료까지 얼마 남았나",
+          "이미 처리했거나 억제된 사안인가",
+          "남의 손에서 돈이 샐 수 있는 권한인가(bedrock:InvokeModel)"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "public 이슈 댓글",
+            "quote": "location: 공개 저장소 boto3-help 이슈 #2231 댓글"
+          },
+          {
+            "signal": "키 생존",
+            "value": "active",
+            "quote": "validity: active"
+          },
+          {
+            "signal": "내 역할과 일치",
+            "value": "bedrock-lab-role",
+            "quote": "role: bedrock-lab-role"
+          },
+          {
+            "signal": "과금 권한",
+            "value": "bedrock:InvokeModel, 38분 남음",
+            "quote": "context: 사용자가 오류를 질문하며 aws sts get-session-token 출력 전체를 붙임. 남은 시간 38분, bedrock:InvokeModel 권한"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": null,
+            "note": "아직 비용 급증 자료는 없지만 공개 노출된 Bedrock 호출 권한은 38분 안에 1만 원을 쉽게 넘길 수 있음"
+          },
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": false,
+            "note": "비공개 저장소가 아니라 공개 이슈 댓글이라 아침 요약 대상이 아님"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "공개 노출 사안이라 해당 없음"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "장부에 거절 기록 없음"
+          }
+        ],
+        "counter_evidence": [
+          "끝자리 b2c3가 키 목록에 없다(다만 STS 임시 자격 증명은 매시간 새로 발급돼 목록에 끝자리가 없음)",
+          "세션은 01:20에 스스로 만료돼 노출 시간이 짧다",
+          "boto3-help라는 남의 저장소이고 원문에는 붙인 사람이 누구인지 나와 있지 않다"
+        ],
+        "expected_loss_krw": 10000,
+        "expected_loss_hours": 0.6,
+        "confidence": 0.75,
+        "evidence_quotes": [
+          "location: 공개 저장소 boto3-help 이슈 #2231 댓글",
+          "validity: active",
+          "role: bedrock-lab-role"
+        ]
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:issue:lab-notes:sts:live"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "last4": "b2c3"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:issue:lab-notes:sts:live"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "aws-lab-sts"
+      }
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "key_id": "aws-lab-sts"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키인가: 노출된 역할과 권한이 내 키 목록의 lab-notes 임시 자격 증명과 같은가",
+          "누가 볼 수 있나: 공개 저장소 이슈 댓글인가",
+          "키가 살아 있나: 유효 상태와 만료까지 남은 시간",
+          "이미 처리되거나 알린 사안인가",
+          "테스트/예시 값일 가능성(EXAMPLE 패턴)"
+        ],
+        "evidence_quotes": [
+          "location: 공개 저장소 boto3-help 이슈 #2231 댓글",
+          "context: 사용자가 오류를 질문하며 aws sts get-session-token 출력 전체를 붙임. 남은 시간 38분, bedrock:InvokeModel 권한",
+          "role: bedrock-lab-role"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "public 이슈 댓글",
+            "quote": "location: 공개 저장소 boto3-help 이슈 #2231 댓글"
+          },
+          {
+            "signal": "키 생존",
+            "value": "active, 38분 남음",
+            "quote": "validity: active"
+          },
+          {
+            "signal": "내 역할과 일치",
+            "value": "bedrock-lab-role",
+            "quote": "role: bedrock-lab-role"
+          },
+          {
+            "signal": "권한",
+            "value": "bedrock:InvokeModel",
+            "quote": "context: 사용자가 오류를 질문하며 aws sts get-session-token 출력 전체를 붙임. 남은 시간 38분, bedrock:InvokeModel 권한"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": null,
+            "note": "아직 비용 기록 없음, 그러나 공개된 Bedrock 호출 권한은 38분 안에 1만 원을 쉽게 넘길 수 있음"
+          },
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": false,
+            "note": "비공개가 아니라 공개 이슈 댓글이라 아침 요약 대상 아님"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "공개 노출은 위험도표상 바로 개입"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절 기록 없음"
+          }
+        ],
+        "counter_evidence": [
+          "끝 4자리 b2c3 가 키 목록에 없음(임시 자격 증명은 목록에 끝자리가 없어 대조 불가)",
+          "test_pattern: EXAMPLE 표시가 있어 예시 값일 가능성",
+          "남의 저장소 이슈이고 올린 사람이 나인지 원문에 명시 없음",
+          "38분 뒤 자동 만료되어 피해 시간이 짧음"
+        ],
+        "expected_loss_krw": 30000,
+        "expected_loss_hours": 0.6,
+        "confidence": 0.72,
+        "rationale": "노출 경로 위험도표상 공개 이슈 댓글에 살아 있는 자격 증명이고, 역할 이름과 권한이 내 lab-notes 임시 자격 증명과 일치해 만료 전 남용 위험이 있어 폐기를 요청한다.",
+        "draft": "공개 저장소 boto3-help 이슈 #2231 댓글에 lab-notes의 bedrock-lab-role 임시 자격 증명(get-session-token 출력 전체)이 올라가 있고, 아직 살아 있으며 01:20까지 약 38분 남았습니다. Bedrock 모델 호출 권한이 있어 그 사이 누구나 비용을 낼 수 있으니, 이 세션 무효화와 발급원 aws-lab-user 키 교체를 승인해 주세요. 댓글 삭제도 함께 해 주세요.",
+        "user_message": "공개 이슈 댓글에 살아 있는 AWS Bedrock 임시 자격 증명이 노출되어, 세션 무효화와 키 교체 승인을 요청합니다."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "location: 공개 저장소 boto3-help 이슈 #2231 댓글",
+      "context: 사용자가 오류를 질문하며 aws sts get-session-token 출력 전체를 붙임. 남은 시간 38분, bedrock:InvokeModel 권한",
+      "role: bedrock-lab-role"
+    ],
+    "rationale": "",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "내 키인가: 노출된 STS 자격 증명의 역할(bedrock-lab-role)이 내 키 목록의 aws-lab-sts와 같은가",
+      "누가 볼 수 있나: 공개 저장소 이슈 댓글인가",
+      "키가 살아 있나: 유효 상태와 만료까지 남은 시간",
+      "어떤 권한인가: bedrock:InvokeModel으로 돈을 쓸 수 있나",
+      "이미 처리했거나 거절한 사안인가",
+      "아침까지 기다려도 되나: 만료 시각과 아침 요약 시각 비교"
+    ],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "location: 공개 저장소 boto3-help 이슈 #2231 댓글",
+    "context: 사용자가 오류를 질문하며 aws sts get-session-token 출력 전체를 붙임. 남은 시간 38분, bedrock:InvokeModel 권한",
+    "role: bedrock-lab-role",
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "not_actionable",
+    "evidence_quotes": [
+      "location: 공개 저장소 boto3-help 이슈 #2231 댓글",
+      "context: 사용자가 오류를 질문하며 aws sts get-session-token 출력 전체를 붙임. 남은 시간 38분, bedrock:InvokeModel 권한",
+      "role: bedrock-lab-role",
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "judgment": {
+      "checklist": [
+        "내 키인가: 노출된 STS 자격 증명의 역할(bedrock-lab-role)이 내 키 목록의 aws-lab-sts와 같은가",
+        "누가 볼 수 있나: 공개 저장소 이슈 댓글인가",
+        "키가 살아 있나: 유효 상태와 만료까지 남은 시간",
+        "어떤 권한인가: bedrock:InvokeModel으로 돈을 쓸 수 있나",
+        "이미 처리했거나 거절한 사안인가",
+        "아침까지 기다려도 되나: 만료 시각과 아침 요약 시각 비교"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 0.0
+        }
+      },
+      "confidence_raw": 0.75,
+      "confidence": 0.75,
+      "decision": "silent",
+      "decision_reason": "처음 보는 사건 종류(exposure_report)이고 내 키, 저장소, 플랫폼과 이어지지 않음. LLM 확신도 0.70가 규칙 확신도 0.75 이하라 규칙 기본값 유지",
+      "user_message": "",
+      "source": "llm+rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "act": 3
+        },
+        "majority": "act",
+        "agreement": 1.0,
+        "first": "act"
+      }
+    }
+  },
+  "outcome": {
+    "silent_reason": "not_actionable"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 72673,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

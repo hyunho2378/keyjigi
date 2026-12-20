@@ -1,0 +1,21 @@
+{
+  "id": "S22",
+  "at": "2027-01-23T14:00:00+09:00",
+  "seq": 24,
+  "source": "exposure_report",
+  "thread_key": "exp:repo:grad-project:.claude-history",
+  "item_key": "exp:repo:grad-project:.claude-history",
+  "revision": 1,
+  "content_sha256": "93fec9658c277b58887b745114c4f4a4ec69a6bb973c78c8bd8f8d6814423986",
+  "payload": {
+    "found_by": "gitleaks 정기 검사",
+    "surface": "agent_log",
+    "location": "grad-project/.claude/history/session-0119.jsonl 88행",
+    "visibility": "public",
+    "secret_type": "anthropic-api-key",
+    "secret": "sk-ant-api03-[REDACTED]-FRAA",
+    "validity": "unknown",
+    "publicly_leaked": true,
+    "context": "대화 기록 저장 때 도구가 키 본문을 가림 처리함"
+  }
+}

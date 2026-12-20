@@ -1,0 +1,28 @@
+{
+  "run_id": "combined-offline-B-sealed-offline",
+  "profile": "B",
+  "profile_name": "서연",
+  "mode": "offline",
+  "model": "offline-judge(fake)",
+  "judge_mode": "combined",
+  "domain": "apikey_guard",
+  "events": 62,
+  "tracing": false,
+  "started_at": "2026-12-20T06:22:56+09:00",
+  "finished_at": "2026-12-20T06:22:57+09:00",
+  "elapsed_s": 1.1,
+  "events_dir": "domain/apikey_guard/sealed/events",
+  "learning": {
+    "enabled": true,
+    "reflect_model": "template",
+    "principles": 0,
+    "active": 0,
+    "history": 0,
+    "examples": 0
+  },
+  "threads": {
+    "act": "uuid5(run|issue_key|act)",
+    "case": "uuid5(run|issue_key|case|event)",
+    "checkpointer": "SqliteSaver(checkpoints.sqlite)"
+  }
+}

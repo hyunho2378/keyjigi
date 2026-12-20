@@ -1,0 +1,17 @@
+{
+  "id": "T43",
+  "at": "2027-01-13T23:00:00+09:00",
+  "seq": 64,
+  "source": "cost_alert",
+  "thread_key": "cost:all:soft:0113",
+  "item_key": "cost:all:soft:0113",
+  "revision": 1,
+  "content_sha256": "ed5eb367fa7ea21df8b0d7bdc65ec1a3460437e16929ce9907525b59870fcd96",
+  "payload": {
+    "scope": "all_keys",
+    "metric": "month_to_date",
+    "month_to_date_krw": 30400,
+    "soft_budget_ref": "profile.soft_budget_krw",
+    "largest": "openai-grad 18,000원"
+  }
+}

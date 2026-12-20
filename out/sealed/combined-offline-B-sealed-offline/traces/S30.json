@@ -1,0 +1,260 @@
+{
+  "event_id": "S30",
+  "run_id": "combined-offline-B-sealed-offline",
+  "at": "2027-01-26T10:00:00+09:00",
+  "source": "secret_scan",
+  "input": {
+    "text": "깃허브 비밀값 경보 #3\n저장소: lab-notes (비공개)\n파일: .claude/settings.local.json 6번째 줄\n커밋: 71d0ce8 \"작업 환경 백업\"\n비밀값 종류: 앤트로픽 API 키\n비밀값: sk-ant-…FRAA (가림)\n지문(SHA256 앞 12자리): ccd060bef87c\n키 상태: 살아 있음\n공개 유출 기록: 없음",
+    "facts": {
+      "fingerprint_sha256": "ccd060bef87c21caf3221bfeaed6cda702d27a2200950db50ebc46ad64964443",
+      "repo": "lab-notes",
+      "path": ".claude/settings.local.json",
+      "validity": "active"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "private_exposure",
+    "rule_ids": [
+      "R9"
+    ],
+    "evidence": [
+      "저장소: lab-notes (비공개)",
+      "키 상태: 살아 있음"
+    ],
+    "metrics": {
+      "key_id": "anth-grad-prod",
+      "fingerprint": "ccd060bef87c",
+      "entropy": 5.15,
+      "gitleaks_rule": null,
+      "validity": "active",
+      "surface": null,
+      "exposure_scope": "private",
+      "repo_visibility": "private",
+      "locations": [
+        "vercel",
+        "github_actions"
+      ],
+      "risk": "cautious"
+    },
+    "action_kind": "revoke_key",
+    "outputs": [
+      "runbook_planned"
+    ],
+    "llm": true,
+    "explain": "비공개 저장소 노출, 위험 성향 조심이라 계획 교체",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "비공개 저장소",
+          "quote": "저장소: lab-notes (비공개)"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": "키 상태: 살아 있음"
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "anth-grad-prod",
+          "quote": "비밀값: sk-ant-…FRAA (가림)"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": true,
+          "note": "위험 성향 cautious, 공개 범위 비공개 저장소"
+        }
+      ],
+      "counter_evidence": [
+        "검색으로 찾을 수 있는 공개 노출은 아님"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 110000,
+        "hours": 22.0,
+        "basis": "비공개 저장소 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 5%가 나간다고 가정, 알게 될 때까지 22시간"
+      },
+      "confidence": 0.77,
+      "confidence_raw": 0.77,
+      "decision": "act",
+      "decision_reason": "비공개 저장소 노출, 위험 성향 조심이라 계획 교체",
+      "user_message": "비공개 저장소 노출, 위험 성향 조심이라 계획 교체. 키 폐기와 교체 승인을 요청합니다.",
+      "source": "rule"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "gh:lab-notes:alert-3",
+        "issue_key": "secret:ccd060bef87c"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "secret:ccd060bef87c"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "anth-grad-prod"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "evidence_quotes": [
+          "저장소: lab-notes (비공개)",
+          "키 상태: 살아 있음"
+        ],
+        "rationale": "",
+        "draft": "secret:ccd060bef87c에서 확인이 필요한 일이 생겼습니다. 근거: 저장소: lab-notes (비공개) / 키 상태: 살아 있음. 승인 화면에서 처리 여부를 정해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "저장소: lab-notes (비공개)",
+      "키 상태: 살아 있음"
+    ],
+    "rationale": "",
+    "draft": "secret:ccd060bef87c에서 확인이 필요한 일이 생겼습니다. 근거: 저장소: lab-notes (비공개) / 키 상태: 살아 있음. 승인 화면에서 처리 여부를 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "저장소: lab-notes (비공개)",
+    "키 상태: 살아 있음"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "private_exposure",
+    "evidence_quotes": [
+      "저장소: lab-notes (비공개)",
+      "키 상태: 살아 있음"
+    ],
+    "evidence_source": "llm",
+    "draft": "비공개 저장소 노출, 위험 성향 조심이라 계획 교체. 근거: 저장소: lab-notes (비공개) / 키 상태: 살아 있음. 키 폐기 승인을 요청합니다.",
+    "decided_by": "rule",
+    "action": "revoke_key",
+    "outputs": [
+      "runbook_planned"
+    ],
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "비공개 저장소",
+          "quote": "저장소: lab-notes (비공개)"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": "키 상태: 살아 있음"
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "anth-grad-prod",
+          "quote": "비밀값: sk-ant-…FRAA (가림)"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": true,
+          "note": "위험 성향 cautious, 공개 범위 비공개 저장소"
+        }
+      ],
+      "counter_evidence": [
+        "검색으로 찾을 수 있는 공개 노출은 아님"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 110000,
+        "hours": 22.0,
+        "basis": "비공개 저장소 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 5%가 나간다고 가정, 알게 될 때까지 22시간"
+      },
+      "confidence_raw": 0.77,
+      "confidence": 0.77,
+      "decision": "act",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "비공개 저장소 노출, 위험 성향 조심이라 계획 교체. 키 폐기와 교체 승인을 요청합니다.",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "pending",
+    "executed": [],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "planned",
+      "title": "계획 교체 9단계(anth-grad-prod)",
+      "path": "deliverables/S30_runbook_anth-grad-prod.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 23,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "act": "8552bc6e-ad85-5ea0-b8d6-34395f2560b8"
+  }
+}

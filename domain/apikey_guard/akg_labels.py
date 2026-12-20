@@ -7,8 +7,10 @@ from __future__ import annotations
 
 import re
 
-PROVIDER = {"openai": "오픈AI", "anthropic": "앤트로픽", "google": "구글", "github": "깃허브"}
-PROVIDER_PRODUCT = {"openai": "오픈AI", "anthropic": "앤트로픽", "google": "구글 Gemini", "github": "깃허브"}
+PROVIDER = {"openai": "오픈AI", "anthropic": "앤트로픽", "google": "구글", "github": "깃허브", "azure": "애저 OpenAI",
+            "azure_openai": "애저 OpenAI", "openrouter": "OpenRouter", "bedrock": "AWS Bedrock", "aws_bedrock": "AWS Bedrock",
+            "replicate": "Replicate", "mistral": "Mistral", "groq": "Groq", "huggingface": "Hugging Face"}
+PROVIDER_PRODUCT = {**PROVIDER, "google": "구글 Gemini"}
 PLATFORM = {"railway": "Railway", "vercel": "Vercel", "github_actions": "GitHub Actions", "local": "내 컴퓨터(.env)"}
 VALIDITY = {"active": "살아 있음", "inactive": "폐기됨", "unknown": "확인 안 됨"}
 LIVE = {"valid": "살아 있음", "revoke_requested": "폐기 요청 접수됨", "revoked": "폐기됨", "unknown": "확인 안 됨"}
@@ -38,8 +40,14 @@ REASON = {
     "already_resolved": "이미 처리된 사안", "restricted_public_key": "공개 전제 제한 키", "pending_request": "응답 기다리는 요청", "unverified_sender": "공식 도메인 아닌 공지", "already_held": "이미 보류한 사안", "platform_not_used": "쓰지 않는 플랫폼",
     "repo_archived": "보관된 저장소", "docs_only": "문서에만 있는 언급", "probe_low_evidence": "근거가 약한 소량 호출",
     "no_pending_request": "대기 중인 요청 없음", "within_usual": "평소 범위", "context_only": "맥락 기록",
-    "duplicate_secret": "같은 키 재발견", "alert_waiting": "다른 도구 경보 대기", "timer_running": "미조치 시간 재는 중",
+    "duplicate_secret": "같은 키 재발견", "alert_waiting": "다른 도구 경보 대기", "platform_breach": "플랫폼 비밀값 노출 공지", "provider_disabled": "제공사가 끈 키",
+    "unknown_key_my_asset": "내 자산 위의 모르는 키", "key_unverifiable": "대조할 수 없는 키 값", "already_expired": "만료된 임시 자격 증명", "identifier_only": "키 식별자만 노출", "unverified_claim": "출처 없는 모델 종료 주장", "secret_redacted": "가린 비밀값", "timer_running": "미조치 시간 재는 중",
     "inaction_timeout": "경보 미조치 시간 초과", "not_actionable": "처리할 일 없음",
+    "limited_exposure": "링크 공유나 비공개 공간 노출", "exposure_unverified": "공개 노출, 생존 미확인",
+    "job_extension": "예정 작업 연장 확인", "credit_exhausted": "크레딧 소진", "soft_budget_crossed": "주의 예산 넘음",
+    "price_change": "가격 인상 예고", "price_change_minor": "작은 가격 변경", "unknown_kind": "처음 보는 사건 종류", "format_incomplete": "형식이 불완전한 원문", "event_failed": "처리 중 오류", "open_confirmed": "규칙 미확정, 근거 확인 뒤 개입",
+    "push_blocked": "푸시 보호가 막음", "not_my_key": "내 키 아님", "explained_increase": "설명되는 증가",
+    "policy_recorded": "원칙 변경 기록", "unverified_instruction": "확인 안 된 지시",
 }
 
 # 행동 인자 '사유'에 넣는 문장
@@ -54,6 +62,8 @@ REASON_SENTENCE = {
     "inaction_timeout": "다른 도구가 낸 비용 경보가 기준 시간 넘게 조치되지 않음",
     "model_retiring": "시연 전에 모델 제공이 끝남",
     "model_retired": "이미 제공이 끝난 모델을 코드가 호출함",
+    "limited_exposure": "링크 공유나 비공개 공간에 올라간 키를 교체함",
+    "exposure_unverified": "공개된 곳에 올라간 키의 생존을 확인하지 못해 미리 교체함",
 }
 
 

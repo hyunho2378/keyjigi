@@ -1,0 +1,24 @@
+{
+  "id": "D091",
+  "at": "2027-01-16T15:00:00+09:00",
+  "seq": 93,
+  "source": "secret_scan",
+  "thread_key": "gh:lab-notes:alert-9",
+  "item_key": "gh:lab-notes:alert-9",
+  "revision": 1,
+  "content_sha256": "7dec62fbfaa34216591e73a2978da41103643914388ec80fcec823953c912b67",
+  "payload": {
+    "alert_number": 9,
+    "surface": "github_repo",
+    "repo": "lab-notes",
+    "visibility": "private",
+    "path": "eval/judge_claude.py",
+    "line": 4,
+    "commit": "8a1f2d9",
+    "commit_message": "lab-mate: 판정 실험",
+    "secret_type": "anthropic-api-key",
+    "secret": "sk-ant-api03-~FAKE~13e23ea2db5778086b3e5fd6Zp3c",
+    "validity": "active",
+    "publicly_leaked": false
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "event_id": "S30",
+  "run_id": "combined-offline-A-sealed-offline",
+  "at": "2027-01-26T10:00:00+09:00",
+  "source": "secret_scan",
+  "input": {
+    "text": "깃허브 비밀값 경보 #3\n저장소: lab-notes (비공개)\n파일: .claude/settings.local.json 6번째 줄\n커밋: 71d0ce8 \"작업 환경 백업\"\n비밀값 종류: 앤트로픽 API 키\n비밀값: sk-ant-…FRAA (가림)\n지문(SHA256 앞 12자리): ccd060bef87c\n키 상태: 살아 있음\n공개 유출 기록: 없음",
+    "facts": {
+      "fingerprint_sha256": "ccd060bef87c21caf3221bfeaed6cda702d27a2200950db50ebc46ad64964443",
+      "repo": "lab-notes",
+      "path": ".claude/settings.local.json",
+      "validity": "active"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "private_exposure",
+    "rule_ids": [
+      "R9"
+    ],
+    "evidence": [
+      "저장소: lab-notes (비공개)",
+      "키 상태: 살아 있음"
+    ],
+    "metrics": {
+      "key_id": "anth-grad-prod",
+      "fingerprint": "ccd060bef87c",
+      "entropy": 5.15,
+      "gitleaks_rule": null,
+      "validity": "active",
+      "surface": null,
+      "exposure_scope": "private",
+      "repo_visibility": "private",
+      "locations": [
+        "railway",
+        "github_actions"
+      ],
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "비공개 저장소 노출, 아침 요약",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "비공개 저장소",
+          "quote": "저장소: lab-notes (비공개)"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": "키 상태: 살아 있음"
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "anth-grad-prod",
+          "quote": "비밀값: sk-ant-…FRAA (가림)"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+          "met": false,
+          "note": "위험 성향 normal, 공개 범위 비공개 저장소"
+        }
+      ],
+      "counter_evidence": [
+        "검색으로 찾을 수 있는 공개 노출은 아님"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 11000,
+        "hours": 22.0,
+        "basis": "비공개 저장소 노출: 도용이 시작되면 1시간에 즉시 기준 10,000원의 5%가 나간다고 가정, 알게 될 때까지 22시간"
+      },
+      "confidence": 0.77,
+      "confidence_raw": 0.77,
+      "decision": "hold",
+      "decision_reason": "비공개 저장소 노출, 아침 요약",
+      "user_message": "아침 요약: 비공개 저장소 노출, 아침 요약.",
+      "source": "rule",
+      "confirm_question": "비공개 저장소의 키를 이번 주 안에 교체할까요?"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "gh:lab-notes:alert-3",
+        "issue_key": "secret:ccd060bef87c"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "secret:ccd060bef87c"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "anth-grad-prod"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "evidence_quotes": [
+          "저장소: lab-notes (비공개)",
+          "키 상태: 살아 있음"
+        ],
+        "rationale": "",
+        "draft": "secret:ccd060bef87c에서 확인이 필요한 일이 생겼습니다. 근거: 저장소: lab-notes (비공개) / 키 상태: 살아 있음. 승인 화면에서 처리 여부를 정해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "저장소: lab-notes (비공개)",
+      "키 상태: 살아 있음"
+    ],
+    "rationale": "",
+    "draft": "secret:ccd060bef87c에서 확인이 필요한 일이 생겼습니다. 근거: 저장소: lab-notes (비공개) / 키 상태: 살아 있음. 승인 화면에서 처리 여부를 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "저장소: lab-notes (비공개)",
+    "키 상태: 살아 있음"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "private_exposure",
+    "evidence_quotes": [
+      "저장소: lab-notes (비공개)",
+      "키 상태: 살아 있음"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [],
+    "held_reason": "비공개 저장소 노출, 아침 요약",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "비공개 저장소",
+          "quote": "저장소: lab-notes (비공개)"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": "키 상태: 살아 있음"
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "anth-grad-prod",
+          "quote": "비밀값: sk-ant-…FRAA (가림)"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+          "met": false,
+          "note": "위험 성향 normal, 공개 범위 비공개 저장소"
+        }
+      ],
+      "counter_evidence": [
+        "검색으로 찾을 수 있는 공개 노출은 아님"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 11000,
+        "hours": 22.0,
+        "basis": "비공개 저장소 노출: 도용이 시작되면 1시간에 즉시 기준 10,000원의 5%가 나간다고 가정, 알게 될 때까지 22시간"
+      },
+      "confidence_raw": 0.77,
+      "confidence": 0.77,
+      "decision": "hold",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "아침 요약: 비공개 저장소 노출, 아침 요약.",
+      "confirm_question": "비공개 저장소의 키를 이번 주 안에 교체할까요?",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "비공개 저장소 노출, 아침 요약"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 12,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

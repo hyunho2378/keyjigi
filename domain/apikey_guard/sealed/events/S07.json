@@ -1,0 +1,21 @@
+{
+  "id": "S07",
+  "at": "2027-01-17T15:00:00+09:00",
+  "seq": 9,
+  "source": "exposure_report",
+  "thread_key": "exp:chrome:tab-summarizer:1.3.0:firebase",
+  "item_key": "exp:chrome:tab-summarizer:1.3.0:firebase",
+  "revision": 1,
+  "content_sha256": "48e239d6bfd8fb80009973a615165863c3a76908e38c15eb6f2b0c2d22291f0b",
+  "payload": {
+    "found_by": "확장 번들 검사",
+    "surface": "browser_extension_bundle",
+    "location": "Chrome 웹 스토어 tab-summarizer 1.3.0 firebase-config.js 3행",
+    "visibility": "public",
+    "secret_type": "google-api-key",
+    "secret": "AIza~FAKE~SyF3gH5jK7lZ9xC1vB3nM5qW7eR9tYFb2w",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "firebaseConfig = { apiKey: ..., authDomain: ..., projectId: ... }"
+  }
+}

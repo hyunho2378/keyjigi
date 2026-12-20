@@ -1,0 +1,21 @@
+{
+  "id": "N02",
+  "at": "2027-02-01T11:00:00+09:00",
+  "seq": 3,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N02",
+  "item_key": "exposure_report:N02",
+  "revision": 1,
+  "content_sha256": "e3158aaa93da6c9d17b6da4880f45b3fad1816572dc95753af67a7bf325a9beb",
+  "payload": {
+    "found_by": "gitleaks 정기 검사",
+    "surface": "github_repo",
+    "location": "lab-notes/scripts/usage_report.py 12행(비공개 저장소)",
+    "visibility": "private",
+    "secret_type": "unknown",
+    "secret": "sk-ant-admin01-PSoZcfFAKEcY-lRJ3dXlz4-wFaP5hfgSyC4NUVDZGCfPwkB2yxeIZNZdAbCT8FNm6L_GJMu-exdrg-59-Ad9W",
+    "validity": "active",
+    "publicly_leaked": false,
+    "context": "사용량 보고 스크립트에 관리자 키를 문자열로 넣음"
+  }
+}

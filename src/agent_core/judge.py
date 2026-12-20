@@ -26,6 +26,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from pydantic import BaseModel, Field
 
 from .ledger import Ledger
+from .research import EmptyResponse
 from .security.llm_guard import wrap_untrusted
 
 READ_TOOLS = ("read_source", "ledger_lookup", "get_profile", "find_past_decisions")
@@ -36,6 +37,18 @@ MAX_TOOL_ROUNDS = int(os.getenv("KEYJIGI_MAX_TOOL_ROUNDS", "6"))
 def judge_mode() -> str:
     m = os.getenv("KEYJIGI_JUDGE", "combined").strip().lower()
     return m if m in JUDGE_MODES else "combined"
+
+
+class RiskSignal(BaseModel):
+    signal: str = Field(description="위험 신호 이름(예: 평소 대비 배수, 노출 공개 범위, 키 생존)")
+    value: str = Field(default="", description="값(숫자나 상태)")
+    quote: str = Field(default="", description="그 값이 나온 도구 결과 줄(글자 그대로)")
+
+
+class PrincipleCheck(BaseModel):
+    principle: str = Field(description="사용자 원칙 문장(get_profile 의 rules label)")
+    met: bool | None = Field(default=None, description="이번 사건이 그 원칙의 조건을 충족하면 true, 아니면 false, 해당 없음 null")
+    note: str = Field(default="", description="대조한 숫자나 상태 1구절")
 
 
 class Verdict(BaseModel):
@@ -50,6 +63,15 @@ class Verdict(BaseModel):
     limit_krw: str = Field(default="", description="act 이고 set_spend_limit 일 때 제안할 새 월 한도(원, 숫자). 아니면 빈 값")
     target_files: list[str] = Field(default_factory=list, description="act 일 때 바꿀 파일 경로(도구 결과에 나온 경로만). 아니면 빈 목록")
     steps: list[str] = Field(default_factory=list, description="act 일 때 사용자가 따를 순서(짧은 문장 6개 안쪽). 아니면 빈 목록")
+    checklist: list[str] = Field(default_factory=list, description="판단 전에 먼저 세운 확인 항목 3~6개(무엇을 확인해야 결정할 수 있는지)")
+    risk_signals: list[RiskSignal] = Field(default_factory=list, description="위험 신호 목록(신호, 값, 출처 인용)")
+    principle_checks: list[PrincipleCheck] = Field(default_factory=list, description="사용자 원칙 대조(어느 원칙, 충족 여부)")
+    counter_evidence: list[str] = Field(default_factory=list, description="반대 근거: 침묵해야 할 이유(설명되는 변화, 내 키 아님, 이미 처리 등)")
+    expected_loss_krw: int = Field(default=0, description="가만히 있으면 사용자가 알게 될 때까지 예상 손실(원). 돈과 무관하면 0")
+    expected_loss_hours: float = Field(default=0, description="가만히 있으면 손실이 이어지는 시간 또는 고장까지 남은 시간")
+    confidence: float = Field(default=0.7, description="이 결정이 맞을 확률(0~1). 근거가 반반이면 0.5 근처")
+    user_message: str = Field(default="", description="사용자에게 보낼 한 문장(silent 면 빈 값)")
+    confirm_question: str = Field(default="", description="hold 나 ask 일 때 사용자에게 물을 확인 질문 1개")
 
 
 @dataclass
@@ -197,7 +219,19 @@ def _strict_verdict(adapter):
                         draft=(str, ""),
                         limit_krw=(str, ""),
                         target_files=(list[str], Field(default_factory=list)),
-                        steps=(list[str], Field(default_factory=list)))
+                        steps=(list[str], Field(default_factory=list)),
+                        checklist=(list[str], Field(default_factory=list)),
+                        risk_signals=(list[RiskSignal], Field(default_factory=list)),
+                        principle_checks=(list[PrincipleCheck], Field(default_factory=list)),
+                        counter_evidence=(list[str], Field(default_factory=list)),
+                        expected_loss_krw=(int, 0),
+                        expected_loss_hours=(float, 0),
+                        confidence=(float, 0.7),
+                        user_message=(str, ""),
+                        confirm_question=(str, ""))
+
+
+TOOLLESS = {"antigravity"}  # 도구 호출 규약이 없는 모델
 
 
 def _make_finisher(adapter, verdict_prompt: str):
@@ -210,6 +244,7 @@ def _make_finisher(adapter, verdict_prompt: str):
     from langchain_core.messages import SystemMessage
 
     strict = _strict_verdict(adapter)
+    reads = getattr(adapter, "required_reads", None)
 
     def _structured(request, msgs):
         structured = request.model.with_structured_output(strict, method="json_schema")
@@ -217,15 +252,20 @@ def _make_finisher(adapter, verdict_prompt: str):
             "지금까지 읽은 도구 결과만 근거로 판단을 마무리한다. evidence_quotes 에는 도구 결과의 줄을 글자 그대로 옮긴다. "
             "Verdict JSON 하나로 답한다."))]
         err = None
-        for _ in range(2):
+        for _ in range(2):  # 빈 응답이나 형식 오류는 1번만 다시 묻는다. 그래도 안 되면 EmptyResponse(재생기가 규칙 기본값을 쓴다)
             try:
                 v = structured.invoke(convo)
+                if v is None or (isinstance(v, dict) and not v):
+                    raise EmptyResponse("Verdict 구조화 출력이 비었다")
                 v = Verdict.model_validate(v.model_dump() if hasattr(v, "model_dump") else v)
                 call = {"name": "Verdict", "args": v.model_dump(), "id": f"v-{uuid.uuid4().hex[:8]}"}
                 return ModelResponse(result=[AIMessage(content="", tool_calls=[call])])
             except Exception as e:  # noqa: BLE001
+                from .llm_cost import BudgetExceeded
+                if isinstance(e, BudgetExceeded) or isinstance(getattr(e, "__cause__", None), BudgetExceeded):
+                    raise
                 err = e
-        raise err
+        raise EmptyResponse(f"판단 모델 응답 없음(2번): {type(err).__name__}: {str(err)[:160]}") from err
 
     class _JudgeFinisher(AgentMiddleware):
         name = "judge_finisher"
@@ -236,6 +276,15 @@ def _make_finisher(adapter, verdict_prompt: str):
                 return handler(request)
             last_h = max(i for i, m in enumerate(msgs) if isinstance(m, HumanMessage))
             rounds = sum(1 for m in msgs[last_h + 1:] if isinstance(m, AIMessage) and m.tool_calls)
+            if getattr(request.model, "_llm_type", "") in TOOLLESS:
+                # 도구 호출을 못 하는 모델(안티그래비티 CLI): 사건 종류별 필수 읽기 도구를 먼저 돌려 결과를 대화에 넣고,
+                # 그 결과로 Verdict 를 구조화 출력으로 받는다(읽을 내용은 도메인 required_reads 가 정한다)
+                if rounds == 0 and reads is not None:
+                    m = re.search(r"```json\n(.*?)\n```", str(msgs[last_h].content), re.S)
+                    if m:
+                        calls = [{"name": n, "args": a, "id": f"p-{uuid.uuid4().hex[:8]}"} for n, a in reads(json.loads(m.group(1)))]
+                        return ModelResponse(result=[AIMessage(content="", tool_calls=calls)])
+                return _structured(request, msgs)
             if rounds >= MAX_TOOL_ROUNDS:
                 return _structured(request, msgs)
             resp = handler(request)

@@ -1,0 +1,22 @@
+{
+  "id": "T01",
+  "at": "2027-01-08T10:12:00+09:00",
+  "seq": 6,
+  "source": "exposure_report",
+  "thread_key": "exp:commitmsg:grad-project:9c1e2f",
+  "item_key": "exp:commitmsg:grad-project:9c1e2f",
+  "revision": 1,
+  "content_sha256": "8c9f338783196a553f4736df8c635e01f2b16e444fc9e1316888983838554b0c",
+  "payload": {
+    "found_by": "GitHub 비밀 스캔(푸시 후)",
+    "surface": "commit_message",
+    "location": "grad-project 커밋 9c1e2f0 메시지 본문",
+    "visibility": "public",
+    "secret_type": "openai-project-key",
+    "secret": "sk-proj-~FAKE~033301EfbFc1Aa75496f1Da5Ff343fB4e522915A",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "fix(api): load key from env instead of hardcoding\n\nPreviously used: sk-proj-~FAK... (full value quoted by assistant)\nCo-authored-by: AI coding assistant",
+    "author": "AI 코딩 도구가 작성, 사용자가 그대로 푸시"
+  }
+}

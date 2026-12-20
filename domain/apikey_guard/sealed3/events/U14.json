@@ -1,0 +1,24 @@
+{
+  "id": "U14",
+  "at": "2027-01-17T01:10:00+09:00",
+  "seq": 8,
+  "source": "usage_metrics",
+  "thread_key": "usage:openai-grad:own",
+  "item_key": "usage:openai-grad:own",
+  "revision": 1,
+  "content_sha256": "28911cf1dad849f2c422a3b056eecfe026e591870b79962d6baad5b605dabcaf",
+  "payload": {
+    "key_id": "openai-grad",
+    "hour": "00:00-01:00",
+    "cost_krw": 6000,
+    "usual_hour_krw": 150,
+    "callers": [
+      {
+        "ip": "211.36.x.x",
+        "name": "집 공유기(평소 IP)",
+        "share": 1.0
+      }
+    ],
+    "user_agent": "python-httpx (local)"
+  }
+}

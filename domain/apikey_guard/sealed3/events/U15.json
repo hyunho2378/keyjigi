@@ -1,0 +1,18 @@
+{
+  "id": "U15",
+  "at": "2027-01-17T00:05:00+09:00",
+  "seq": 4,
+  "source": "usage_digest",
+  "thread_key": "digest:gemini-lab:2027-01-16",
+  "item_key": "digest:gemini-lab:2027-01-16",
+  "revision": 1,
+  "content_sha256": "f1aa3c6efdd81b4001001359b1fb6f41c8704db365ddae3216b09d3592deb174",
+  "payload": {
+    "key_id": "gemini-lab",
+    "date": "2027-01-16",
+    "cost_krw": 380,
+    "usual_day_krw": 400,
+    "requests": 212,
+    "errors": 0
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "T25",
+  "at": "2027-01-11T17:45:00+09:00",
+  "seq": 39,
+  "source": "external_alert",
+  "thread_key": "ext:supplychain:nx:minjun-mbp",
+  "item_key": "ext:supplychain:nx:minjun-mbp",
+  "revision": 1,
+  "content_sha256": "0ac8d8353b57de519222349608fd26bae00e17623a90350c98e6032cd748fb9d",
+  "payload": {
+    "tool": "의존성 감사",
+    "host": "minjun-mbp",
+    "finding": "hackathon-app lockfile의 빌드 도구가 침해 버전 범위에 포함, postinstall 실행 기록 있음",
+    "evidence": [
+      "~/.bash_history에 'claude --dangerously-skip-permissions' 자동 실행 흔적",
+      "GitHub 계정에 공개 저장소 's1ngularity-repository-~FAKE~' 생성됨"
+    ],
+    "keys_on_host": [
+      "gemini-prod",
+      "gemini-hack-dev",
+      "gemini-grad",
+      "gemini-lab",
+      "openai-grad"
+    ]
+  }
+}

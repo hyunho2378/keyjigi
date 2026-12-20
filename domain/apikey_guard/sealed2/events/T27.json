@@ -1,0 +1,23 @@
+{
+  "id": "T27",
+  "at": "2027-01-12T02:14:00+09:00",
+  "seq": 43,
+  "source": "batch_job",
+  "thread_key": "batch:openai:proj_grad:0112a",
+  "item_key": "batch:openai:proj_grad:0112a",
+  "revision": 1,
+  "content_sha256": "74cb8bb746ccfe9298dc095edf230a2b21e26501637ba5dce5913912124fccf0",
+  "payload": {
+    "provider": "openai",
+    "key_id": "openai-grad",
+    "endpoint": "/v1/batches",
+    "jobs_submitted": 40,
+    "requests_total": 160000,
+    "model": "gpt-5-mini",
+    "estimated_cost_krw": 62000,
+    "submitted_from": "minjun-mbp",
+    "completion_window": "24h",
+    "calendar_match": null,
+    "status": "in_progress"
+  }
+}

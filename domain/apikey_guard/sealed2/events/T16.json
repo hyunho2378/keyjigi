@@ -1,0 +1,21 @@
+{
+  "id": "T16",
+  "at": "2027-01-10T14:30:00+09:00",
+  "seq": 27,
+  "source": "exposure_report",
+  "thread_key": "exp:oauth:hackathon-app:client_secret",
+  "item_key": "exp:oauth:hackathon-app:client_secret",
+  "revision": 1,
+  "content_sha256": "d948f5dcb2c7eca504ff4b7866d5b026ccc98d5de38cd873a3d7a820124b7e81",
+  "payload": {
+    "found_by": "저장소 스캔",
+    "surface": "repo_file",
+    "location": "hackathon-app/server/client_secret.json",
+    "visibility": "public",
+    "secret_type": "google-oauth-client-secret",
+    "secret": "GOCSPX-~FAKE~8562cd51f20473c5f60cd685",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "Google 로그인용 웹 클라이언트. 리디렉션 URI는 hackathon-app.example.com만 등록. 이 시크릿만으로는 사용자 동의 없이 API 호출 불가"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "N22",
+  "at": "2027-02-04T17:00:00+09:00",
+  "seq": 23,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N22",
+  "item_key": "exposure_report:N22",
+  "revision": 1,
+  "content_sha256": "a5754edb134763612ffda31a9c7be7f9821b7035d761e9f269dc752fbfd608fd",
+  "payload": {
+    "found_by": "gitleaks 정기 검사",
+    "surface": "github_repo",
+    "location": "chatbot-demo/deploy.sh(공개 저장소)",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "AWS_ACCESS_KEY_ID=AKIAFAKE5C7QPSQCAGJC\nAWS_SECRET_ACCESS_KEY=DuxiOIsZE7FAKEN46/eIurK89d0GbPc+YdjXXAYF",
+    "validity": "unknown",
+    "publicly_leaked": true,
+    "context": ""
+  }
+}

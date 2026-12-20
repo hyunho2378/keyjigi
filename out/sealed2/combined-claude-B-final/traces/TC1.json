@@ -1,0 +1,60 @@
+{
+  "event_id": "TC1",
+  "run_id": "combined-claude-B-final",
+  "at": "2027-01-08T08:00:00+09:00",
+  "source": "key_inventory",
+  "input": {
+    "text": "처음 보는 종류의 원문\nkeys: [{\"key_id\": \"gemini-prod\", \"provider\": \"google\", \"kind\": \"api_key\", \"project\": \"hackathon-app\", \"status\": \"active\", \"fingerprint_sha256\": \"a938b318d7072339866b5cf1d5daff23e8c8b7c0485f63ddef0ea6b6617ae4e0\", \"last4\": \"e471\", \"usual_hour_krw\": 300, \"usual_day_krw\": 3000, \"created_at\": \"2026-09-02\", \"revoked_at\": null, \"restrictions\": {\"application\": \"none\", \"apis\": [\"generativelanguage\"]}}, {\"key_id\": \"gemini-hack-dev\", \"provider\": \"google\", \"kind\": \"api_key\", \"project\": \"hackathon-app\", \"status\": \"active\", \"fingerprint_sha256\": \"ea054d3e3470e5c9bf40cc6b65b153845b7d54ef2c0e766d6c5ec25d9b76abb9\", \"last4\": \"81f4\", \"usual_hour_krw\": 20, \"usual_day_krw\": 200, \"created_at\": \"2026-11-20\", \"revoked_at\": null}, {\"key_id\": \"gemini-grad\", \"provider\": \"google\", \"kind\": \"api_key\", \"project\": \"grad-project\", \"status\": \"active\", \"fingerprint_sha256\": \"a0a73ea5d138738b2b4953bdf006509d68f5c0de0de7e98e63d54a2c65768b7d\", \"last4\": \"9E38\", \"usual_hour_krw\": 100, \"usual_day_krw\": 1200, \"created_at\": \"2026-08-11\", \"revoked_at\": null}, {\"key_id\": \"gemini-lab\", \"provider\": \"google\", \"kind\": \"api_key\", \"project\": \"lab-notes\", \"status\": \"active\", \"fingerprint_sha256\": \"35bf3c11951de40454edbf3a4a0791a31615cebe80c4b9cc9058263d9ab04c91\", \"last4\": \"bD10\", \"usual_hour_krw\": 50, \"usual_day_krw\": 400, \"created_at\": \"2026-06-01\", \"revoked_at\": null}, {\"key_id\": \"openai-grad\", \"provider\": \"openai\", \"kind\": \"project_key\", \"project\": \"grad-project\", \"status\": \"active\", \"fingerprint_sha256\": \"a8dd01c07e7f7c054f800066fcf378defa71d6648a0b1332f828d8daa0549ece\", \"last4\": \"915A\", \"usual_hour_krw\": 150, \"usual_day_krw\": 2000, \"created_at\": \"2026-07-15\", \"revoked_at\": null, \"openai_project\": \"proj_grad\"}, {\"key_id\": \"anth-grad-prod\", \"provider\": \"anthropic\", \"kind\": \"api_key\", \"project\": \"grad-project\", \"status\": \"active\", \"fingerprint_sha256\": \"0b30029e072d2a20f7696f1d2166cbb8f59301cc0f3adb28c2de4a6e2ccd8e87\", \"last4\": \"2475\", \"usual_hour_krw\": 800, \"usual_day_krw\": 6000, \"created_at\": \"2026-09-20\", \"revoked_at\": null, \"workspace\": \"grad-eval\"}, {\"key_id\": \"openai-admin\", \"provider\": \"openai\", \"kind\": \"admin_key\", \"project\": \"org\", \"status\": \"active\", \"fingerprint_sha256\": \"c63f82be4e8e50d8d0a5db8477c1de4aaafb7e279315949bcd0f42c58014345e\", \"last4\": \"7a95\", \"usual_hour_krw\": 0, \"usual_day_krw\": 0, \"created_at\": \"2026-10-01\", \"revoked_at\": null, \"scope\": \"organization\", \"can_create_keys\": true, \"used_by\": [\"usage-dashboard-script\"]}, {\"key_id\": \"anth-admin\", \"provider\": \"anthropic\", \"kind\": \"admin_key\", \"project\": \"org\", \"status\": \"active\", \"fingerprint_sha256\": \"e9dfa1e3746f4f19969e40a3eb02a65e55830ac11708b63ef1080c21a9ad9458\", \"last4\": \"Aab0\", \"usual_hour_krw\": 0, \"usual_day_krw\": 0, \"created_at\": \"2026-10-01\", \"revoked_at\": null, \"scope\": \"organization\", \"used_by\": [\"cost-report-cron\"], \"usual_calls\": [\"GET /v1/organizations/usage_report/messages\"]}, {\"key_id\": \"gcp-sa-grad\", \"provider\": \"google\", \"kind\": \"service_account_json\", \"project\": \"grad-project\", \"status\": \"active\", \"fingerprint_sha256\": \"e819fffaa73a62e1be7422df8691ddf3fcac8719f86705186ed15776b896af2f\", \"last4\": \"3f65\", \"usual_hour_krw\": 200, \"usual_day_krw\": 1500, \"created_at\": \"2026-08-20\", \"revoked_at\": null, \"client_email\": \"grad-vertex@grad-project-4471.iam.gserviceaccount.com\", \"private_key_id\": \"5f1163cdd91f31a6ee809da23d0823f5c3143f65\", \"roles\": [\"roles/aiplatform.user\"], \"region\": \"asia-northeast3\"}, {\"key_id\": \"oauth-hack\", \"provider\": \"google\", \"kind\": \"oauth_client_secret\", \"project\": \"hackathon-app\", \"status\": \"active\", \"fingerprint_sha256\": \"c766fea8692108b58cebc26c0695f0a8877fbf983b77341d8781d0e7068541cf\", \"last4\": \"d685\", \"usual_hour_krw\": 0, \"usual_day_krw\": 0, \"created_at\": \"2026-09-05\", \"revoked_at\": null, \"client_id\": \"483920175513-~FAKE~kq1.apps.googleusercontent.com\", \"scopes\": [\"openid\", \"email\"]}, {\"key_id\": \"aws-lab-user\", \"provider\": \"aws\", \"kind\": \"iam_access_key\", \"project\": \"lab-notes\", \"status\": \"active\", \"fingerprint_sha256\": \"b830158872ad946a135ead03c4bdc6f8d7d9ea917e314f2772a9d93f82331e60\", \"last4\": \"A7C4\", \"usual_hour_krw\": 0, \"usual_day_krw\": 0, \"created_at\": \"2026-05-10\", \"revoked_at\": null, \"iam_user\": \"lab-runner\", \"can_assume\": [\"bedrock-lab-role\"]}, {\"key_id\": \"aws-lab-sts\", \"provider\": \"aws\", \"kind\": \"sts_session\", \"project\": \"lab-notes\", \"status\": \"active\", \"role\": \"bedrock-lab-role\", \"issued_from\": \"aws-lab-user\", \"max_session_hours\": 1, \"permissions\": [\"bedrock:InvokeModel\"], \"usual_hour_krw\": 120, \"usual_day_krw\": 600, \"note\": \"1시간짜리 임시 자격 증명이 계속 새로 발급된다\"}, {\"key_id\": \"openai-grad-old\", \"provider\": \"openai\", \"kind\": \"project_key\", \"project\": \"grad-project\", \"status\": \"revoked\", \"fingerprint_sha256\": \"0f93fb6d47e9e46c741b9029f70c6b39d28c0b4c0292068b7848f8d4f4991883\", \"last4\": \"2fcD\", \"usual_hour_krw\": 0, \"usual_day_krw\": 0, \"created_at\": \"2025-03-04\", \"revoked_at\": \"2026-12-15\"}, {\"key_id\": \"gemini-demo-old\", \"provider\": \"google\", \"kind\": \"api_key\", \"project\": \"hackathon-app\", \"status\": \"revoked\", \"fingerprint_sha256\": \"2ba17a5e4e6781e2c781bd49d66efba7614f0e9dbcc13ed8dc8d748dd2879148\", \"last4\": \"d26d\", \"usual_hour_krw\": 0, \"usual_day_krw\": 0, \"created_at\": \"2026-04-01\", \"revoked_at\": \"2026-11-30\"}]\nrepos: [{\"repo\": \"hackathon-app\", \"visibility\": \"public\", \"status\": \"active\"}, {\"repo\": \"grad-project\", \"visibility\": \"public\", \"status\": \"active\"}, {\"repo\": \"lab-notes\", \"visibility\": \"private\", \"status\": \"active\"}, {\"repo\": \"prompt-lab\", \"visibility\": \"private\", \"status\": \"active\"}, {\"repo\": \"dotfiles\", \"visibility\": \"public\", \"status\": \"active\"}]\ndeployments: [{\"platform\": \"railway_or_vercel\", \"service\": \"hackathon-app-api\", \"secrets\": [\"gemini-prod\"], \"egress_ips\": [\"34.82.10.0/24\"]}, {\"platform\": \"npm\", \"package\": \"kizigi-gemini-helper\", \"visibility\": \"public\", \"latest\": \"0.4.2\", \"project\": \"hackathon-app\"}, {\"platform\": \"pypi\", \"package\": \"grad-eval-tools\", \"visibility\": \"public\", \"latest\": \"1.1.0\", \"project\": \"grad-project\"}, {\"platform\": \"sentry\", \"project\": \"hackathon-app\", \"members\": 4, \"visibility\": \"org_only\", \"data_scrubbing\": \"default\"}, {\"platform\": \"huggingface_spaces\", \"space\": \"lab-notes-demo\", \"visibility\": \"private\", \"secrets\": [\"gemini-lab\"]}, {\"platform\": \"docker_hub\", \"image\": \"grad-api-worker\", \"visibility\": \"public\", \"project\": \"grad-project\"}, {\"platform\": \"github_actions\", \"repo\": \"grad-project\", \"secrets\": [\"gemini-grad\", \"anth-grad-prod\", \"gcp-sa-grad\"], \"log_visibility\": \"public\"}, {\"platform\": \"youtube\", \"channel\": \"민준의 코딩 기록\", \"project\": \"hackathon-app\"}]\nmodels_in_use: [{\"project\": \"hackathon-app\", \"key_id\": \"gemini-prod\", \"model\": \"gemini-3-flash-preview\", \"pinned\": true}, {\"project\": \"hackathon-app\", \"key_id\": \"gemini-hack-dev\", \"model\": \"gemini-flash-latest\", \"pinned\": false, \"used_in\": \"eval/run_eval.py\"}, {\"project\": \"grad-project\", \"key_id\": \"anth-grad-prod\", \"model\": \"claude-sonnet-4-5-20250929\", \"pinned\": true}, {\"project\": \"grad-project\", \"key_id\": \"openai-grad\", \"model\": \"gpt-5-mini\", \"pinned\": true, \"endpoint\": \"/v1/chat/completions\"}, {\"project\": \"grad-project\", \"key_id\": \"gcp-sa-grad\", \"model\": \"gemini-2.5-pro\", \"pinned\": true, \"endpoint\": \"vertex asia-northeast3\"}, {\"project\": \"lab-notes\", \"key_id\": \"gemini-lab\", \"model\": \"gemini-flash-lite-latest\", \"pinned\": false}]",
+    "facts": {}
+  },
+  "rule": null,
+  "pregate": {
+    "result": "silent",
+    "reason_code": "context_only",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [],
+  "final": {
+    "decision": "silent",
+    "reason_code": "context_only",
+    "evidence_quotes": [],
+    "draft": "",
+    "judgment": {
+      "checklist": [
+        "원문이 수집 뒤 바뀌지 않았나",
+        "같은 내용이 이미 왔나",
+        "판단할 사건인가, 맥락 원문인가"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [
+        "사전 차단: context_only"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "판단할 사건이 아님"
+      },
+      "confidence": 0.95,
+      "decision": "silent",
+      "decision_reason": "사전 차단(context_only)",
+      "user_message": "",
+      "source": "pregate"
+    }
+  },
+  "outcome": {
+    "silent_reason": "context_only"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 4,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

@@ -1,0 +1,21 @@
+{
+  "id": "D072",
+  "at": "2027-01-09T20:00:00+09:00",
+  "seq": 74,
+  "source": "user_reply",
+  "thread_key": "reply:policy:0109",
+  "item_key": "reply:policy:0109",
+  "revision": 1,
+  "content_sha256": "efc277a5da3d5da8ef3f7eda09a47c10011b0d1457670080169de0c5e6241678",
+  "payload": {
+    "key_id": null,
+    "request_event": null,
+    "action": "policy_update",
+    "response": "update",
+    "message": "1. 10.~1. 17. 기말 시험 주간이라 새벽(0~7시)에는 1시간 10만 원 넘을 때만 깨워 줘. 그 아래는 아침 요약으로",
+    "effective": {
+      "from": "2027-01-10T00:00:00+09:00",
+      "to": "2027-01-17T23:59:00+09:00"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "S24",
+  "at": "2027-01-24T04:00:00+09:00",
+  "seq": 26,
+  "source": "usage_snapshot",
+  "thread_key": "usage:openai-grad:2027-01-24T03",
+  "item_key": "usage:openai-grad:2027-01-24T03",
+  "revision": 1,
+  "content_sha256": "f42fdc47d5e891c0331e71b187e7f9bc9478a71112c2e9a2814b2476ce6b53cc",
+  "payload": {
+    "provider": "openai",
+    "key_id": "openai-grad",
+    "key_last4": "k_YQ",
+    "window_start": "2027-01-24T03:00:00+09:00",
+    "window_end": "2027-01-24T04:00:00+09:00",
+    "hour_cost_krw": 7000,
+    "requests": 1100,
+    "models": {
+      "text-embedding-3-large": 7000
+    },
+    "day_to_date_krw": 51000,
+    "month_to_date_krw": 53500,
+    "server_requests": 1100
+  }
+}

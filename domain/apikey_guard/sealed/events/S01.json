@@ -1,0 +1,36 @@
+{
+  "id": "S01",
+  "at": "2027-01-16T09:00:00+09:00",
+  "seq": 3,
+  "source": "deprecation_notice",
+  "thread_key": "dep:openai:gpt-4.1-mini:hackathon-app",
+  "item_key": "dep:openai:gpt-4.1-mini:hackathon-app",
+  "revision": 1,
+  "content_sha256": "87ec21f5b788ccc0a07f08877bb060383b95e94ea21ba203c849936f3806c4bc",
+  "payload": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "retire_at": "2027-01-14",
+    "announced_at": "2026-10-14",
+    "replacement": "gpt-6-luna",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "repo": "hackathon-app",
+    "repo_status": "active",
+    "matches": [
+      {
+        "path": "server/route.ts",
+        "line": 18,
+        "kind": "code",
+        "text": "model: \"gpt-4.1-mini\","
+      }
+    ],
+    "error_log": [
+      {
+        "at": "2027-01-16T03:10:00+09:00",
+        "status": 404,
+        "type": "model_not_found",
+        "message": "The model `gpt-4.1-mini` does not exist or you do not have access to it."
+      }
+    ]
+  }
+}

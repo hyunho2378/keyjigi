@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from ..masking import mask_obj, mask_text
+from ..security.logsafe import clean, clean_obj
 
 SCHEMA = """
 PRAGMA journal_mode=WAL;
@@ -251,7 +252,8 @@ class LiveStore:
             prev = self.db.execute("SELECT hash FROM audit ORDER BY id DESC LIMIT 1").fetchone()
             prev_h = prev["hash"] if prev else "0" * 64
             at = utcnow()
-            d = json.dumps(mask_obj(detail or {}), ensure_ascii=False, sort_keys=True, default=str)
+            actor, action, target = clean(actor, 64), clean(action, 80), clean(target, 300)  # 로그 주입 차단(줄바꿈, ANSI)
+            d = json.dumps(clean_obj(mask_obj(detail or {})), ensure_ascii=False, sort_keys=True, default=str)
             h = sha256(f"{prev_h}|{at}|{actor}|{action}|{target}|{d}")
             self.db.execute("INSERT INTO audit(at, actor, action, target, detail, prev_hash, hash) VALUES (?,?,?,?,?,?,?)",
                             (at, actor, action, target, d, prev_h, h))

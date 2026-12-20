@@ -1,0 +1,226 @@
+{
+  "event_id": "S38",
+  "run_id": "combined-offline-B-sealed-offline",
+  "at": "2027-01-29T09:00:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(오픈AI)\n모델: gpt-image-2\n종료일: 2027-02-10\n공지일: 2026-11-10\n권장 대체: gpt-image-2.6-sunburst\n출처: https://developers.openai.com/api/docs/deprecations\n저장소 대조: grad-project (활성)\n호출 위치: pipeline/figures.py 22번째 줄 (코드) model=\"gpt-image-2\",",
+    "facts": {
+      "model": "gpt-image-2",
+      "retire_at": "2027-02-10",
+      "repo": "grad-project"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "retire_on_demo_day",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "모델: gpt-image-2",
+      "종료일: 2027-02-10"
+    ],
+    "metrics": {
+      "model": "gpt-image-2",
+      "retire_at": "2027-02-10",
+      "repo": "grad-project",
+      "repo_status": "active",
+      "code_sites": 1,
+      "excluded": 0,
+      "already_retired": false,
+      "demo_at": "2027-02-10T18:00:00+09:00",
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "종료일과 시연일이 같은 2027-02-10, 시각 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-02-10",
+          "quote": "종료일: 2027-02-10"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: pipeline/figures.py 22번째 줄 (코드) model=\"gpt-image-2\","
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": false,
+          "note": "종료 2027-02-10, 시연이나 마감 2027-02-10"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 279.0,
+        "basis": "종료까지 12일, 그 뒤 코드 1곳의 호출이 실패"
+      },
+      "confidence": 0.81,
+      "confidence_raw": 0.81,
+      "decision": "hold",
+      "decision_reason": "종료일과 시연일이 같은 2027-02-10, 시각 확인 필요",
+      "user_message": "아침 요약: 종료일과 시연일이 같은 2027-02-10, 시각 확인 필요.",
+      "source": "rule",
+      "confirm_question": "모델 종료 시각이 시연 시각보다 앞인지 확인해 줄 수 있나요?"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:openai:gpt-image-2:grad-project",
+        "issue_key": "model:gpt-image-2:grad-project"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "model:gpt-image-2:grad-project"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "grad-project",
+        "model": "gpt-image-2"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "model_retiring",
+        "action": "create_pr",
+        "evidence_quotes": [
+          "모델: gpt-image-2",
+          "종료일: 2027-02-10"
+        ],
+        "rationale": "",
+        "draft": "grad-project 저장소의 gpt-image-2에서 확인이 필요한 일이 생겼습니다. 근거: 모델: gpt-image-2 / 종료일: 2027-02-10. 승인 화면에서 처리 여부를 정해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "action": "create_pr",
+    "evidence_quotes": [
+      "모델: gpt-image-2",
+      "종료일: 2027-02-10"
+    ],
+    "rationale": "",
+    "draft": "grad-project 저장소의 gpt-image-2에서 확인이 필요한 일이 생겼습니다. 근거: 모델: gpt-image-2 / 종료일: 2027-02-10. 승인 화면에서 처리 여부를 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "모델: gpt-image-2",
+    "종료일: 2027-02-10"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "retire_on_demo_day",
+    "evidence_quotes": [
+      "모델: gpt-image-2",
+      "종료일: 2027-02-10"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [],
+    "held_reason": "종료일과 시연일이 같은 2027-02-10, 시각 확인 필요",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-02-10",
+          "quote": "종료일: 2027-02-10"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: pipeline/figures.py 22번째 줄 (코드) model=\"gpt-image-2\","
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": false,
+          "note": "종료 2027-02-10, 시연이나 마감 2027-02-10"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 279.0,
+        "basis": "종료까지 12일, 그 뒤 코드 1곳의 호출이 실패"
+      },
+      "confidence_raw": 0.81,
+      "confidence": 0.81,
+      "decision": "hold",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "아침 요약: 종료일과 시연일이 같은 2027-02-10, 시각 확인 필요.",
+      "confirm_question": "모델 종료 시각이 시연 시각보다 앞인지 확인해 줄 수 있나요?",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "종료일과 시연일이 같은 2027-02-10, 시각 확인 필요"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 18,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

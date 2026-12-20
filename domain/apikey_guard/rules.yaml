@@ -13,6 +13,10 @@ reason_codes:
     - model_retired       # R11 이미 종료된 모델 호출
     - key_probe           # R7 키 생존 시험 패턴(위험 성향 조심)
     - inaction_timeout    # R13 남의 경보가 정한 시간 넘게 미조치
+    - limited_exposure    # R8 링크 공유, 정해진 사람만 보는 곳 노출(위험 성향 조심)
+    - exposure_unverified # R8 공개 노출, 생존 미확인(위험 성향 조심)
+    - platform_breach     # 7차 R12 공식 공지가 저장한 비밀값의 노출이나 탈취를 알리고, 거기 내 살아 있는 키가 있음
+    - open_confirmed      # 6차 미확정 보류를 LLM 이 도구 근거 2건 이상, 확신도 0.7 이상으로 개입으로 올림
   ask:
     - missing_info
   hold:
@@ -22,6 +26,19 @@ reason_codes:
     - retire_after_demo   # R11 종료일이 시연일보다 뒤
     - platform_notice     # R12 내 키가 있는 플랫폼의 보안 공지
     - alert_waiting       # R13 남의 경보 이어받음, 미조치 타이머 시작
+    - limited_exposure    # R8 링크 공유, 정해진 사람만 보는 곳 노출(위험 성향 보통)
+    - key_probe           # R7 키 생존 시험 패턴, 근거가 강함(위험 성향 보통)
+    - job_extension       # R5 예정 작업 뒤 내 서버의 같은 모양 사용, 배치 연장 확인
+    - credit_exhausted    # R10 크레딧이나 한도를 다 써 요청이 막힘
+    - soft_budget_crossed # R10 이번 달 누적이 주의 예산을 넘음
+    - price_change        # R12 가격 인상 뒤 예상 월 비용이 주의 예산의 절반 이상
+    - unknown_kind        # 처음 보는 사건 종류가 내 자산을 가리킴
+    - format_incomplete   # 아는 사건 종류인데 payload 필수 칸이 없거나 타입이 틀림(미확정 경로)
+    - event_failed        # 사건 처리 중 오류(그 사건만 격리, 실행은 계속)
+    - provider_disabled   # 7차 R13 제공사가 키를 꺼 도용은 멈췄지만 새 키 발급과 앱 갱신이 남음
+    - key_unverifiable    # 8차 R3 내 자산 위 키 값이 가려졌거나 여러 키와 겹쳐 대조 불가, 어느 키인지 확인
+    - unknown_key_my_asset  # 7차 R3 내 자산 위에 내 키 목록에 없는 키, 소유 확인
+    - unverified_claim    # 7차 R12 출처를 확인할 수 없는 글의 모델 종료 주장이 내 저장소를 가리킴, 공식 종료일 확인
     - needs_more_context
     - quiet_hours
     - source_changed
@@ -40,6 +57,15 @@ reason_codes:
     - repo_archived       # R11
     - docs_only           # R11
     - probe_low_evidence
+    - push_blocked        # R8 푸시 보호가 막아 저장되지 않은 키
+    - secret_redacted     # 7차 R3 탐지 도구가 키 본문을 가린 문자열만 있음
+    - already_expired     # 8차 R2 만료 시각이 지난 임시 자격 증명(STS 세션)
+    - identifier_only     # 8차 R3 키 식별자만 드러나고 짝 비밀값 없음
+    - not_my_key          # R3 남이 올린 곳의 키, 내 키 목록에 없음
+    - explained_increase  # R10 무해한 설명이 있는 증가(주말 내 서버 사용, 제공사 과부하 재시도)
+    - price_change_minor  # R12 가격 변경, 예산에 비해 작음
+    - policy_recorded     # R4 사용자가 보낸 기간 한정 원칙 기록
+    - unverified_instruction  # R1 확인되지 않은 채널의 원칙 변경 요청
     - restricted_public_key  # R8 앱 제한과 API 제한이 걸린 공개 전제 브라우저 키
     - pending_request     # 같은 요청이 사람 응답을 기다리는 중
     - unverified_sender   # R12 플랫폼 공식 도메인이 아닌 곳에서 온 보안 공지(피싱)
@@ -52,6 +78,16 @@ reason_codes:
     - no_evidence
     - invalid_reason
     - context_only
+
+# 6차: 규칙 보류 2종(docs/architecture.md 4-1절). 목록에 없는 보류 코드는 확정 보류로 본다(보수적 기본값)
+# - firm(확정 보류, 안전상 보류): 시연일 종료, 위험 성향 표, 예산 원칙, 학습한 원칙처럼 규칙이 근거를 갖고 보류로 정한 사건.
+#   LLM 은 보류를 개입이나 침묵으로 바꾸지 못한다(개입을 원하면 우선순위 높은 확인 질문)
+# - open(미확정 보류): 규칙이 사건 종류를 모르거나 근거가 부족해 판단하지 못한 사건. LLM 이 개입, 보류, 침묵을 정한다.
+#   개입은 도구로 확인한 근거 인용 2건 이상과 확신도 0.7 이상일 때만, 외부 행동은 여전히 승인 뒤에만 실행한다
+hold_classes:
+  open: [unknown_kind, needs_more_context, missing_info, retire_on_demo_day, format_incomplete]
+  open_act_min_quotes: 2
+  open_act_min_confidence: 0.7
 
 reopen_if: [hour_cost_krw, validity, incident]
 thread_window_hours: 168
@@ -75,6 +111,10 @@ platform_domains:
   netlify: [netlify.com]
   render: [render.com]
   supabase: [supabase.com, supabase.io]
+
+# 결과물(절차서, PR 초안, 비용 보고)에 남겨도 되는 링크 도메인(출력 방어 기본 목록에 더한다). 제공사 공식 문서만
+output_link_hosts: [docs.mistral.ai, learn.microsoft.com, console.groq.com, docs.aws.amazon.com, replicate.com,
+                    openrouter.ai, huggingface.co, cheatsheetseries.owasp.org, generativelanguage.googleapis.com]
 
 # 장부에만 넣고 말하지 않는 맥락 원문
 context_sources: [key_inventory, calendar]

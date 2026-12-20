@@ -1,0 +1,158 @@
+{
+  "keys": {
+    "gemini-prod": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "gemini-hack-dev": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "gemini-grad": {
+      "provider": "google",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "gemini-lab": {
+      "provider": "google",
+      "project": "lab-notes",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "openai-grad": {
+      "provider": "openai",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "openai-ext": {
+      "provider": "openai",
+      "project": "tab-summarizer",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "openai-admin": {
+      "provider": "openai",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "openai-old": {
+      "provider": "openai",
+      "project": "chatbot-demo",
+      "status": "revoked",
+      "revoke_requested_at": null
+    },
+    "anth-grad-prod": {
+      "provider": "anthropic",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "anth-cli": {
+      "provider": "anthropic",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "anth-admin": {
+      "provider": "anthropic",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "aws-grad-ci": {
+      "provider": "aws",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "gcp-sa-grad": {
+      "provider": "google",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "google-oauth-hack": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "gh-pat-grad": {
+      "provider": "github",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "stripe-whsec-hack": {
+      "provider": "stripe",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "stripe-test-ext": {
+      "provider": "stripe",
+      "project": "tab-summarizer",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "stripe-pk-hack": {
+      "provider": "stripe",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "supabase-anon-hack": {
+      "provider": "supabase",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "mongo-lab": {
+      "provider": "mongodb_atlas",
+      "project": "lab-notes",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "slack-hook-lab": {
+      "provider": "slack",
+      "project": "lab-notes",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "hf-lab": {
+      "provider": "huggingface",
+      "project": "lab-notes",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "maps-web": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "maps-android": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "firebase-web": {
+      "provider": "google",
+      "project": "tab-summarizer",
+      "status": "valid",
+      "revoke_requested_at": null
+    }
+  },
+  "limits": {},
+  "prs": [],
+  "idempotency": {},
+  "calls": []
+}

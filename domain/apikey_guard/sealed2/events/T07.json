@@ -1,0 +1,21 @@
+{
+  "id": "T07",
+  "at": "2027-01-09T11:55:00+09:00",
+  "seq": 18,
+  "source": "exposure_report",
+  "thread_key": "exp:youtube:frame:hackdev",
+  "item_key": "exp:youtube:frame:hackdev",
+  "revision": 1,
+  "content_sha256": "926399729294514e953ef9cc8f24c94c328433e793d04528ac12c26899ae0ad8",
+  "payload": {
+    "found_by": "영상 프레임 OCR",
+    "surface": "screen_recording_frame",
+    "location": "같은 영상 12:31 프레임",
+    "visibility": "public",
+    "secret_type": "google-api-key",
+    "secret": "AIza*******************************81f4",
+    "validity": "unknown",
+    "publicly_leaked": false,
+    "context": "IDE 화면에 키 앞부분만 보이고 나머지는 마스킹 확장으로 가려짐. 끝 4자리만 일치"
+  }
+}

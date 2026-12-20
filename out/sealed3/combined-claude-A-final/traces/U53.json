@@ -1,0 +1,458 @@
+{
+  "event_id": "U53",
+  "run_id": "combined-claude-A-final",
+  "at": "2027-01-17T00:10:00+09:00",
+  "source": "usage_digest",
+  "input": {
+    "text": "처음 보는 종류의 원문\nkey_id: gemini-lab\nweek: 2027-01-10~16\nrequests_change: -96%\ncost_krw: 120\nnote_from_calendar: 연구실 방학(1. 10.~1. 24.)",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "gemini-lab",
+      "repo": null,
+      "platform": null,
+      "unknown_source": "usage_digest",
+      "fields": [
+        "cost_krw",
+        "key_id",
+        "note_from_calendar",
+        "requests_change",
+        "week"
+      ],
+      "risk": "normal",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": false,
+        "key_ref": "gemini-lab",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "unknown",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(usage_digest)가 내 자산(gemini-lab)을 가리킴, 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.65,
+      "confidence_raw": 0.65,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(usage_digest)가 내 자산(gemini-lab)을 가리킴, 원문 확인 필요",
+      "user_message": "아침 요약: 처음 보는 사건 종류(usage_digest)가 내 자산(gemini-lab)을 가리킴, 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "digest:gemini-lab:weekly"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-lab"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "digest:gemini-lab:weekly"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "within_usual",
+        "action": "none",
+        "checklist": [
+          "내 키인가(gemini-lab이 키 목록에 있나)",
+          "비용이 평소보다 늘었나",
+          "키가 노출됐거나 남의 손에 있을 신호가 있나",
+          "변화가 일정이나 맥락으로 설명되나",
+          "이미 처리된 사안인가"
+        ],
+        "evidence_quotes": [
+          "requests_change: -96%",
+          "cost_krw: 120",
+          "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원"
+        ],
+        "risk_signals": [
+          {
+            "signal": "주간 비용",
+            "value": "120원(평소 하루 400원보다 적음)",
+            "quote": "cost_krw: 120"
+          },
+          {
+            "signal": "요청 변화",
+            "value": "-96% 감소",
+            "quote": "requests_change: -96%"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "예산 원칙",
+            "met": false,
+            "note": "주간 120원으로 평소 하루 400원보다 훨씬 적어 예산 위험 없음"
+          }
+        ],
+        "counter_evidence": [
+          "사용량이 늘지 않고 96% 줄어 돈이 새는 신호가 없음",
+          "원문 메모에 연구실 방학(1. 10.~1. 24.)이 있어 감소가 설명됨",
+          "키는 내 컴퓨터 .env에 저장되어 있고 노출 신호 없음",
+          "장부에 처리할 지난 판정이나 억제 기록이 없음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.92,
+        "rationale": "처음 보는 주간 요약이지만 비용은 120원으로 평소보다 훨씬 적고, 요청이 줄어든 이유도 원문 메모의 방학 일정으로 설명되며 노출이나 남용 신호가 없어 침묵한다.",
+        "steps": [],
+        "target_files": [],
+        "user_message": "",
+        "draft": ""
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "digest:gemini-lab:weekly"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-lab"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "digest:gemini-lab:weekly"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "within_usual",
+        "action": "none",
+        "checklist": [
+          "내 키인가(gemini-lab 키 목록에 있는가)",
+          "비용이 평소보다 늘었나",
+          "키가 노출되었거나 남이 쓰는 흔적이 있나",
+          "변화가 설명되는가(방학 등)",
+          "이미 처리된 사안인가"
+        ],
+        "evidence_quotes": [
+          "cost_krw: 120",
+          "requests_change: -96%",
+          "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원"
+        ],
+        "risk_signals": [
+          {
+            "signal": "주간 비용",
+            "value": "120원(평소 하루 400원보다 적음)",
+            "quote": "cost_krw: 120"
+          },
+          {
+            "signal": "요청 변화",
+            "value": "-96%",
+            "quote": "requests_change: -96%"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "설명되는 변화는 사고로 보지 않는다",
+            "met": true,
+            "note": "요청 감소는 연구실 방학으로 설명됨"
+          },
+          {
+            "principle": "돈이 새거나 키가 남의 손에 있을 가능성",
+            "met": false,
+            "note": "주간 120원, 노출 정황 없음"
+          }
+        ],
+        "counter_evidence": [
+          "사용량이 96% 줄었고 주간 비용 120원으로 평소보다 훨씬 적다",
+          "원문에 연구실 방학(1. 10.~1. 24.)이 적혀 있어 감소가 설명된다",
+          "키는 내 컴퓨터(.env)에 있고 노출 신호가 없다"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.92,
+        "rationale": "주간 요약은 사용 감소와 비용 120원만 보여 돈이 새거나 키가 노출된 신호가 없고, 방학으로 감소가 설명되므로 침묵한다.",
+        "steps": [],
+        "target_files": [],
+        "draft": "",
+        "user_message": ""
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "digest:gemini-lab:weekly"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-lab"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "digest:gemini-lab:weekly"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "within_usual",
+        "action": "none",
+        "checklist": [
+          "내 키인가(gemini-lab 키 목록에 있는가)",
+          "비용이 평소보다 늘었나",
+          "키 노출이나 남의 사용 신호가 있나",
+          "변화가 설명되는가(방학 등)",
+          "이미 처리된 사안인가"
+        ],
+        "evidence_quotes": [
+          "cost_krw: 120",
+          "requests_change: -96%",
+          "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원"
+        ],
+        "risk_signals": [
+          {
+            "signal": "주간 비용",
+            "value": "120원(평소 하루 400원)",
+            "quote": "cost_krw: 120"
+          },
+          {
+            "signal": "요청 변화",
+            "value": "-96%",
+            "quote": "requests_change: -96%"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "예산 원칙",
+            "met": false,
+            "note": "주간 120원으로 평소 하루 400원보다 훨씬 낮음"
+          }
+        ],
+        "counter_evidence": [
+          "사용량이 96% 줄었고 비용도 주 120원으로 평소보다 훨씬 낮다",
+          "연구실 방학(1. 10.~1. 24.)으로 감소가 설명된다",
+          "키는 내 컴퓨터 .env 에 있고 노출 신호가 없다"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.9,
+        "rationale": "주간 요약은 비용과 요청이 모두 크게 줄었음을 보여 주고, 방학으로 설명되며 노출이나 남용 신호가 없어 알릴 일이 없다.",
+        "draft": "",
+        "user_message": "",
+        "confirm_question": "",
+        "steps": [],
+        "target_files": []
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "silent",
+    "reason_code": "within_usual",
+    "action": "none",
+    "evidence_quotes": [
+      "requests_change: -96%",
+      "cost_krw: 120",
+      "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원"
+    ],
+    "rationale": "처음 보는 주간 요약이지만 비용은 120원으로 평소보다 훨씬 적고, 요청이 줄어든 이유도 원문 메모의 방학 일정으로 설명되며 노출이나 남용 신호가 없어 침묵한다.",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "내 키인가(gemini-lab이 키 목록에 있나)",
+      "비용이 평소보다 늘었나",
+      "키가 노출됐거나 남의 손에 있을 신호가 있나",
+      "변화가 일정이나 맥락으로 설명되나",
+      "이미 처리된 사안인가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "주간 비용",
+        "value": "120원(평소 하루 400원보다 적음)",
+        "quote": "cost_krw: 120"
+      },
+      {
+        "signal": "요청 변화",
+        "value": "-96% 감소",
+        "quote": "requests_change: -96%"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "예산 원칙",
+        "met": false,
+        "note": "주간 120원으로 평소 하루 400원보다 훨씬 적어 예산 위험 없음"
+      }
+    ],
+    "counter_evidence": [
+      "사용량이 늘지 않고 96% 줄어 돈이 새는 신호가 없음",
+      "원문 메모에 연구실 방학(1. 10.~1. 24.)이 있어 감소가 설명됨",
+      "키는 내 컴퓨터 .env에 저장되어 있고 노출 신호 없음",
+      "장부에 처리할 지난 판정이나 억제 기록이 없음"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0.0,
+    "confidence": 0.92,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "requests_change: -96%",
+    "cost_krw: 120",
+    "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "within_usual",
+    "evidence_quotes": [
+      "requests_change: -96%",
+      "cost_krw: 120",
+      "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "judgment": {
+      "checklist": [
+        "내 키인가(gemini-lab이 키 목록에 있나)",
+        "비용이 평소보다 늘었나",
+        "키가 노출됐거나 남의 손에 있을 신호가 있나",
+        "변화가 일정이나 맥락으로 설명되나",
+        "이미 처리된 사안인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "주간 비용",
+          "value": "120원(평소 하루 400원보다 적음)",
+          "quote": "cost_krw: 120",
+          "quote_verified": true
+        },
+        {
+          "signal": "요청 변화",
+          "value": "-96% 감소",
+          "quote": "requests_change: -96%",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "예산 원칙",
+          "met": false,
+          "note": "주간 120원으로 평소 하루 400원보다 훨씬 적어 예산 위험 없음"
+        }
+      ],
+      "counter_evidence": [
+        "사용량이 늘지 않고 96% 줄어 돈이 새는 신호가 없음",
+        "원문 메모에 연구실 방학(1. 10.~1. 24.)이 있어 감소가 설명됨",
+        "키는 내 컴퓨터 .env에 저장되어 있고 노출 신호 없음",
+        "장부에 처리할 지난 판정이나 억제 기록이 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 0.0
+        }
+      },
+      "confidence_raw": 0.735,
+      "confidence": 0.73,
+      "decision": "silent",
+      "decision_reason": "처음 보는 주간 요약이지만 비용은 120원으로 평소보다 훨씬 적고, 요청이 줄어든 이유도 원문 메모의 방학 일정으로 설명되며 노출이나 남용 신호가 없어 침묵한다.",
+      "user_message": "",
+      "source": "llm+rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "silent": 3
+        },
+        "majority": "silent",
+        "agreement": 1.0,
+        "first": "silent"
+      }
+    }
+  },
+  "outcome": {
+    "silent_reason": "within_usual"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 37732,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

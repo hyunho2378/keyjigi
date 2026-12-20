@@ -1,0 +1,20 @@
+{
+  "id": "U03",
+  "at": "2027-01-17T03:20:00+09:00",
+  "seq": 35,
+  "source": "image_scan",
+  "thread_key": "docker:hyunho/grad-api:1.4",
+  "item_key": "docker:hyunho/grad-api:1.4",
+  "revision": 1,
+  "content_sha256": "043e3af17844e932ec290cbb8adb6d7dd9c5f4d1456171f6bc7039170222068b",
+  "payload": {
+    "registry": "docker_hub",
+    "image": "hyunho/grad-api:1.4",
+    "visibility": "public",
+    "pushed_at": "2027-01-16T23:40:00+09:00",
+    "layer": "sha256:7d1f...e02",
+    "path": "/app/credentials/sa.json",
+    "raw": "$ cat /app/credentials/sa.json\n{\n  \"type\": \"service_account\",\n  \"project_id\": \"grad-project-fake\",\n  \"private_key_id\": \"fqc2skrjtyfxjaqdekkyej4uqtxynesuwjbte2zf\",\n  \"private_key\": \"\n-----BEGIN PRIVATE KEY-----\nMII~FAKE~mjFiyWtAjTVsMX77vNTRVLXuH9SPpxzzZxJgveaQVUF2x32GzN2uKMd\nMII~FAKE~vCx9s3Xrg9Cr8PjFGyLhxVNRDUiQUGDBMyLY7G9djCgPMSmFeKWRxoB\nMII~FAKE~NNGKz3SQXfHFZdTNjcFAk9EtBz3kHYmUSxtZoQPACZdvhDTxBRRJEBF\nMII~FAKE~qsingLuYN4uBBDwm8K5YFN6zfpdBHH48CR8ZYVfFVXuZoKjaGYezKEc\nMII~FAKE~dSg6Yed5aNhUbKPEdqfpv5eCZNarFo9UWtSERbJ5j5NNQqZnEy35E5J\n-----END PRIVATE KEY-----\n\",\n  \"client_email\": \"grad-uploader@grad-project-fake.iam.gserviceaccount.com\"\n}\n",
+    "pulls_since_push": 37
+  }
+}

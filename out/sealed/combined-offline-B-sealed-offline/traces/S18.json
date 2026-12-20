@@ -1,0 +1,202 @@
+{
+  "event_id": "S18",
+  "run_id": "combined-offline-B-sealed-offline",
+  "at": "2027-01-21T23:00:00+09:00",
+  "source": "alert_tick",
+  "input": {
+    "text": "미조치 타이머 점검: gemini-lab 키 비용 경보\n키: gemini-lab\n경보 받은 지: 13시간\n점검 시각: 2027-01-21 23:00\nalert_item: gg:incident:gemini-lab",
+    "facts": {
+      "alert_item": "gg:incident:gemini-lab",
+      "checked_at": "2027-01-21T23:00:00+09:00"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "pending_request",
+    "rule_ids": [
+      "R13",
+      "R7",
+      "R6"
+    ],
+    "evidence": [
+      "경보 받은 지: 13시간"
+    ],
+    "metrics": {
+      "key_id": "gemini-lab",
+      "inaction_hours": 3,
+      "opened_at": "2027-01-21T10:00:00+09:00",
+      "elapsed_hours": 13.0,
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "01-21 14:00에 같은 요청을 보내고 응답을 기다리는 중",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸나",
+        "경보에 조치 기록이 있나",
+        "경과 시간과 미조치 기준(사용자 원칙)",
+        "키 노출 경보인가 비용 경보인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "경보 경과 시간",
+          "value": "13.0시간(기준 3시간)",
+          "quote": "경보 받은 지: 13시간"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": true,
+          "note": "13.0시간 경과, 기준 3시간"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0.0,
+        "basis": "미조치 기준까지 0.0시간 남음(경보 도구가 이미 사용자에게 알림)"
+      },
+      "confidence": 0.78,
+      "confidence_raw": 0.78,
+      "decision": "silent",
+      "decision_reason": "01-21 14:00에 같은 요청을 보내고 응답을 기다리는 중",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "tick:gg:incident:gemini-lab:2",
+        "issue_key": "key:gemini-lab"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-lab"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-lab"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "inaction_timeout",
+        "action": "revoke_key",
+        "evidence_quotes": [
+          "경보 받은 지: 13시간"
+        ],
+        "rationale": "",
+        "draft": "gemini-lab 키에서 확인이 필요한 일이 생겼습니다. 근거: 경보 받은 지: 13시간. 승인 화면에서 처리 여부를 정해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "inaction_timeout",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "경보 받은 지: 13시간"
+    ],
+    "rationale": "",
+    "draft": "gemini-lab 키에서 확인이 필요한 일이 생겼습니다. 근거: 경보 받은 지: 13시간. 승인 화면에서 처리 여부를 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "경보 받은 지: 13시간"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "pending_request",
+    "evidence_quotes": [
+      "경보 받은 지: 13시간"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [],
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸나",
+        "경보에 조치 기록이 있나",
+        "경과 시간과 미조치 기준(사용자 원칙)",
+        "키 노출 경보인가 비용 경보인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "경보 경과 시간",
+          "value": "13.0시간(기준 3시간)",
+          "quote": "경보 받은 지: 13시간"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": true,
+          "note": "13.0시간 경과, 기준 3시간"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0.0,
+        "basis": "미조치 기준까지 0.0시간 남음(경보 도구가 이미 사용자에게 알림)"
+      },
+      "confidence_raw": 0.78,
+      "confidence": 0.78,
+      "decision": "silent",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "silent_reason": "pending_request"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 15,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

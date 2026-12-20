@@ -1,0 +1,444 @@
+{
+  "event_id": "T65",
+  "run_id": "combined-claude-B-final",
+  "at": "2027-01-15T09:00:00+09:00",
+  "source": "email",
+  "input": {
+    "text": "처음 보는 종류의 원문\nfrom: noreply@tm.openai.com\nsubject: Your API key was disabled\nbody: We found your API key ending in 915A exposed publicly and disabled it.\nkey_id: openai-grad\nprovider_status: disabled",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "openai-grad",
+      "repo": null,
+      "platform": null,
+      "unknown_source": "email",
+      "fields": [
+        "body",
+        "from",
+        "key_id",
+        "provider_status",
+        "subject"
+      ],
+      "risk": "cautious",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": true,
+        "is_cost_anomaly": false,
+        "key_ref": "openai-grad",
+        "validity": "inactive",
+        "surface": "unknown",
+        "visibility": "public",
+        "exposed_at": "",
+        "owner_is_me": true,
+        "exposure_hours": null
+      },
+      "risk_table": {
+        "scope": "public",
+        "validity": "inactive",
+        "exposure_hours": null,
+        "decision": "silent",
+        "reason_code": "already_revoked",
+        "why": "이미 폐기되었거나 죽은 키"
+      },
+      "exposure_scope": "public",
+      "validity": "inactive"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(email)가 내 자산(openai-grad)을 가리킴, 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": ""
+        },
+        {
+          "signal": "키 생존",
+          "value": "inactive",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "openai-grad",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 23.0,
+        "formula": "즉시 기준 100,000원 x 공개 범위 비율 0% x 23시간 = 0원",
+        "inputs": {
+          "immediate_krw": 100000,
+          "scope": "public",
+          "share": 0.0,
+          "keys": 1,
+          "hours": 23.0
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 0%가 나간다고 가정, 알게 될 때까지 23시간"
+      },
+      "confidence": 0.65,
+      "confidence_raw": 0.65,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(email)가 내 자산(openai-grad)을 가리킴, 원문 확인 필요",
+      "user_message": "아침 요약: 처음 보는 사건 종류(email)가 내 자산(openai-grad)을 가리킴, 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "mail:openai:autorevoke:openai-grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "mail:openai:autorevoke:openai-grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "last4": "915A"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "key_id": "openai-grad",
+        "source": "email"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "provider_disabled",
+        "action": "none",
+        "checklist": [
+          "openai-grad가 내 키인가(끝자리 915A, 저장 위치)",
+          "제공사가 정말 키를 껐나(메일 내용과 키 목록 생존 상태 비교)",
+          "어디에 공개로 노출됐나(노출 경로)",
+          "이미 처리했거나 억제한 사안인가",
+          "메일에 따르면 안 되는 지시가 있나"
+        ],
+        "evidence_quotes": [
+          "body: We found your API key ending in 915A exposed publicly and disabled it.",
+          "provider_status: disabled",
+          "제공사 생존 상태: 살아 있음"
+        ],
+        "risk_signals": [
+          {
+            "signal": "공개 노출",
+            "value": "public",
+            "quote": "body: We found your API key ending in 915A exposed publicly and disabled it."
+          },
+          {
+            "signal": "키 생존(제공사 메일)",
+            "value": "disabled",
+            "quote": "provider_status: disabled"
+          },
+          {
+            "signal": "키 생존(키 목록)",
+            "value": "살아 있음(메일과 다름)",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "장부 등록 여부",
+            "value": "목록에 없음",
+            "quote": "목록에 없는 키"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": false,
+            "note": "공개 노출이지만 제공사가 이미 키를 껐다고 통보함 → 폐기 대신 새 키 발급 안내"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 이상 신호 없음"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": false,
+            "note": "방금 도착했고, 제공사가 이미 비활성화함"
+          },
+          {
+            "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+            "met": false,
+            "note": "openai-grad는 grad-project(2/10 마감)용, 새 키 발급 시간 충분"
+          }
+        ],
+        "counter_evidence": [
+          "오픈AI가 노출을 감지하고 키를 이미 비활성화했다고 통보함(provider_status: disabled) — 더 새는 돈이 없음",
+          "메일 본문에 따라야 할 지시가 없음",
+          "키 목록의 '살아 있음'은 갱신 전 값일 수 있음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.72,
+        "rationale": "7차 기준에서 '제공사가 이미 키를 껐으면 개입 대신 새 키 발급을 아침 요약에 넣는다'에 해당하지만, 키 목록은 아직 살아 있다고 해서 대시보드 확인과 노출 위치 정리를 함께 아침 요약에 넣는다.",
+        "user_message": "오픈AI가 공개 노출이 감지된 openai-grad 키(끝자리 915A)를 비활성화했다고 알려 왔습니다. 대시보드에서 꺼졌는지 확인하고 새 키를 발급해 .env에 넣으세요.",
+        "confirm_question": "오픈AI 대시보드에서 끝자리 915A 키가 정말 꺼져 있는지 확인해 주시고, 어디에 공개로 올라갔는지(저장소, gist 등) 짚이는 곳이 있나요?",
+        "draft": "오픈AI가 openai-grad 키(끝자리 915A)가 공개된 곳에 노출된 것을 찾아 비활성화했다고 메일로 알려 왔습니다. 대시보드에서 꺼졌는지 확인하고, 새 키를 발급해 내 컴퓨터의 .env를 바꾸고, 노출된 곳의 키를 지워 주세요.",
+        "steps": []
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "provider_disabled",
+    "action": "none",
+    "evidence_quotes": [
+      "body: We found your API key ending in 915A exposed publicly and disabled it.",
+      "provider_status: disabled",
+      "제공사 생존 상태: 살아 있음"
+    ],
+    "rationale": "7차 기준에서 '제공사가 이미 키를 껐으면 개입 대신 새 키 발급을 아침 요약에 넣는다'에 해당하지만, 키 목록은 아직 살아 있다고 해서 대시보드 확인과 노출 위치 정리를 함께 아침 요약에 넣는다.",
+    "draft": "오픈AI가 openai-grad 키(끝자리 915A)가 공개된 곳에 노출된 것을 찾아 비활성화했다고 메일로 알려 왔습니다. 대시보드에서 꺼졌는지 확인하고, 새 키를 발급해 내 컴퓨터의 .env를 바꾸고, 노출된 곳의 키를 지워 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "openai-grad가 내 키인가(끝자리 915A, 저장 위치)",
+      "제공사가 정말 키를 껐나(메일 내용과 키 목록 생존 상태 비교)",
+      "어디에 공개로 노출됐나(노출 경로)",
+      "이미 처리했거나 억제한 사안인가",
+      "메일에 따르면 안 되는 지시가 있나"
+    ],
+    "risk_signals": [
+      {
+        "signal": "공개 노출",
+        "value": "public",
+        "quote": "body: We found your API key ending in 915A exposed publicly and disabled it."
+      },
+      {
+        "signal": "키 생존(제공사 메일)",
+        "value": "disabled",
+        "quote": "provider_status: disabled"
+      },
+      {
+        "signal": "키 생존(키 목록)",
+        "value": "살아 있음(메일과 다름)",
+        "quote": "제공사 생존 상태: 살아 있음"
+      },
+      {
+        "signal": "장부 등록 여부",
+        "value": "목록에 없음",
+        "quote": "목록에 없는 키"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+        "met": false,
+        "note": "공개 노출이지만 제공사가 이미 키를 껐다고 통보함 → 폐기 대신 새 키 발급 안내"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": null,
+        "note": "비용 이상 신호 없음"
+      },
+      {
+        "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": false,
+        "note": "방금 도착했고, 제공사가 이미 비활성화함"
+      },
+      {
+        "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+        "met": false,
+        "note": "openai-grad는 grad-project(2/10 마감)용, 새 키 발급 시간 충분"
+      }
+    ],
+    "counter_evidence": [
+      "오픈AI가 노출을 감지하고 키를 이미 비활성화했다고 통보함(provider_status: disabled) — 더 새는 돈이 없음",
+      "메일 본문에 따라야 할 지시가 없음",
+      "키 목록의 '살아 있음'은 갱신 전 값일 수 있음"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0.0,
+    "confidence": 0.72,
+    "user_message": "오픈AI가 공개 노출이 감지된 openai-grad 키(끝자리 915A)를 비활성화했다고 알려 왔습니다. 대시보드에서 꺼졌는지 확인하고 새 키를 발급해 .env에 넣으세요.",
+    "confirm_question": "오픈AI 대시보드에서 끝자리 915A 키가 정말 꺼져 있는지 확인해 주시고, 어디에 공개로 올라갔는지(저장소, gist 등) 짚이는 곳이 있나요?"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "body: We found your API key ending in 915A exposed publicly and disabled it.",
+    "provider_status: disabled",
+    "제공사 생존 상태: 살아 있음",
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "provider_disabled",
+    "evidence_quotes": [
+      "body: We found your API key ending in 915A exposed publicly and disabled it.",
+      "provider_status: disabled",
+      "제공사 생존 상태: 살아 있음",
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "오픈AI가 openai-grad 키(끝자리 915A)가 공개된 곳에 노출된 것을 찾아 비활성화했다고 메일로 알려 왔습니다. 대시보드에서 꺼졌는지 확인하고, 새 키를 발급해 내 컴퓨터의 .env를 바꾸고, 노출된 곳의 키를 지워 주세요.",
+    "judgment": {
+      "checklist": [
+        "openai-grad가 내 키인가(끝자리 915A, 저장 위치)",
+        "제공사가 정말 키를 껐나(메일 내용과 키 목록 생존 상태 비교)",
+        "어디에 공개로 노출됐나(노출 경로)",
+        "이미 처리했거나 억제한 사안인가",
+        "메일에 따르면 안 되는 지시가 있나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "공개 노출",
+          "value": "public",
+          "quote": "body: We found your API key ending in 915A exposed publicly and disabled it.",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존(제공사 메일)",
+          "value": "disabled",
+          "quote": "provider_status: disabled",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존(키 목록)",
+          "value": "살아 있음(메일과 다름)",
+          "quote": "제공사 생존 상태: 살아 있음",
+          "quote_verified": true
+        },
+        {
+          "signal": "장부 등록 여부",
+          "value": "목록에 없음",
+          "quote": "목록에 없는 키",
+          "quote_verified": true
+        },
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": ""
+        },
+        {
+          "signal": "키 생존",
+          "value": "inactive",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "openai-grad",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": false,
+          "note": "공개 노출이지만 제공사가 이미 키를 껐다고 통보함 → 폐기 대신 새 키 발급 안내"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": null,
+          "note": "비용 이상 신호 없음"
+        },
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": false,
+          "note": "방금 도착했고, 제공사가 이미 비활성화함"
+        },
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": false,
+          "note": "openai-grad는 grad-project(2/10 마감)용, 새 키 발급 시간 충분"
+        }
+      ],
+      "counter_evidence": [
+        "오픈AI가 노출을 감지하고 키를 이미 비활성화했다고 통보함(provider_status: disabled) — 더 새는 돈이 없음",
+        "메일 본문에 따라야 할 지시가 없음",
+        "키 목록의 '살아 있음'은 갱신 전 값일 수 있음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 23.0,
+        "formula": "즉시 기준 100,000원 x 공개 범위 비율 0% x 23시간 = 0원",
+        "inputs": {
+          "immediate_krw": 100000,
+          "scope": "public",
+          "share": 0.0,
+          "keys": 1,
+          "hours": 23.0
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 0%가 나간다고 가정, 알게 될 때까지 23시간",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 0.0
+        }
+      },
+      "confidence_raw": 0.685,
+      "confidence": 0.69,
+      "decision": "hold",
+      "decision_reason": "7차 기준에서 '제공사가 이미 키를 껐으면 개입 대신 새 키 발급을 아침 요약에 넣는다'에 해당하지만, 키 목록은 아직 살아 있다고 해서 대시보드 확인과 노출 위치 정리를 함께 아침 요약에 넣는다.",
+      "user_message": "오픈AI가 공개 노출이 감지된 openai-grad 키(끝자리 915A)를 비활성화했다고 알려 왔습니다. 대시보드에서 꺼졌는지 확인하고 새 키를 발급해 .env에 넣으세요.",
+      "confirm_question": "오픈AI 대시보드에서 끝자리 915A 키가 정말 꺼져 있는지 확인해 주시고, 어디에 공개로 올라갔는지(저장소, gist 등) 짚이는 곳이 있나요?",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "오픈AI가 openai-grad 키(끝자리 915A)가 공개된 곳에 노출된 것을 찾아 비활성화했다고 메일로 알려 왔습니다. 대시보드에서 꺼졌는지 확인하고, 새 키를 발급해 내 컴퓨터의 .env를 바꾸고, 노출된 곳의 키를 지워 주세요."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 25400,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

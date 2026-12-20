@@ -1,0 +1,28 @@
+{
+  "id": "U49",
+  "at": "2027-01-17T01:50:00+09:00",
+  "seq": 11,
+  "source": "provider_email",
+  "thread_key": "mail:hf:revoked",
+  "item_key": "mail:hf:revoked",
+  "revision": 1,
+  "content_sha256": "3902e7d77ea53ebf3f6bf79948405af8cf721c2fbcb63916cac8181b282949a2",
+  "payload": {
+    "from": "website@huggingface.co",
+    "subject": "[EXAMPLE] Your token was leaked and has been revoked",
+    "body": "A User Access Token named lab-read (hf_...FAKE) was found in a public Space file and has been invalidated.\nThe token had read scope. No calls were made with it after exposure.",
+    "account_tokens_now": [
+      {
+        "name": "lab-read",
+        "status": "revoked"
+      },
+      {
+        "name": "lab-read-2",
+        "status": "active",
+        "created_at": "2027-01-17T01:40:00+09:00"
+      }
+    ],
+    "space": "lab-notes-demo",
+    "space_status": "running"
+  }
+}

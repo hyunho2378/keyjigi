@@ -1,0 +1,680 @@
+{
+  "event_id": "U03",
+  "run_id": "combined-claude-B-final",
+  "at": "2027-01-17T03:20:00+09:00",
+  "source": "image_scan",
+  "input": {
+    "text": "처음 보는 종류의 원문\nregistry: docker_hub\nimage: hyunho/grad-api:1.4\nvisibility: public\npushed_at: 2027-01-16T23:40:00+09:00\nlayer: sha256:7d1f...e02\npath: /app/credentials/sa.json\nraw: $ cat /app/credentials/sa.json\n{\n  \"type\": \"service_account\",\n  \"project_id\": \"grad-project-fake\",\n  \"private_key_id\": \"fqc2skrjtyfxjaqdekkyej4uqtxynesuwjbte2zf\",\n  \"private_key\": \"\n[PEM 가림]\",\n  \"client_email\": \"grad-uploader@grad-project-fake.iam.gserviceaccount.com\"\n}\n\npulls_since_push: 37\n비밀값 후보: 3개(pem 끝 ----, pem_nl 끝 ---\n, pem_body 끝 5E5J)",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [
+      "R8"
+    ],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "gcp-sa-grad",
+      "repo": "grad-project",
+      "platform": null,
+      "unknown_source": "image_scan",
+      "fields": [
+        "image",
+        "layer",
+        "path",
+        "pulls_since_push",
+        "pushed_at",
+        "raw",
+        "registry",
+        "visibility"
+      ],
+      "key_kind": "service_account",
+      "kind_weight": 3,
+      "kind_note": "키 종류 가중치 3(만료 없는 넓은 권한 자격 증명). 공개 노출이면 생존 미확인이어도 교체를 묻고, 공개가 아닌 노출은 사용자 위험 성향 그대로",
+      "key_match": {
+        "status": "matched",
+        "via": "blob"
+      },
+      "surface": null,
+      "exposure_scope": "public",
+      "validity": "unknown",
+      "risk": "cautious",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": true,
+        "is_cost_anomaly": false,
+        "key_ref": "fqc2skrjtyfxjaqdekkyej4uqtxynesuwjbte2zf",
+        "validity": "unknown",
+        "surface": "docker_layer",
+        "visibility": "public",
+        "exposed_at": "2027-01-16T23:40:00+09:00",
+        "owner_is_me": null,
+        "exposure_hours": 3.7
+      },
+      "risk_table": {
+        "scope": "public",
+        "validity": "unknown",
+        "exposure_hours": 3.7,
+        "decision": "act",
+        "reason_code": "exposure_unverified",
+        "why": "공개 노출, 생존 미확인이지만 위험 성향 조심이라 교체를 물음"
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(image_scan)의 키 노출 단서: 공개 노출, 생존 미확인이지만 위험 성향 조심이라 교체를 물음",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": ""
+        },
+        {
+          "signal": "키 생존",
+          "value": "unknown",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "gcp-sa-grad",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "키 생존을 확인하지 못함"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 470000,
+        "hours": 4.7,
+        "formula": "즉시 기준 100,000원 x 공개 범위 비율 100% x 4.7시간 = 470,000원",
+        "inputs": {
+          "immediate_krw": 100000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 4.7
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 100%가 나간다고 가정, 알게 될 때까지 4.7시간"
+      },
+      "confidence": 0.58,
+      "confidence_raw": 0.58,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(image_scan)의 키 노출 단서: 공개 노출, 생존 미확인이지만 위험 성향 조심이라 교체를 물음",
+      "user_message": "아침 요약: 처음 보는 사건 종류(image_scan)의 키 노출 단서: 공개 노출, 생존 미확인이지만 위험 성향 조심이라 교체를 물음.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "docker:hyunho/grad-api:1.4"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gcp-sa-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "docker:hyunho/grad-api:1.4"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "action": "revoke_key",
+        "reason_code": "exposed_active",
+        "checklist": [
+          "드러난 키가 내 키 목록의 키인가(끝 4자리 대조)",
+          "누가 볼 수 있나(공개 도커 이미지인가, 내려받은 수)",
+          "키가 제공사에서 아직 살아 있나",
+          "이미 처리했거나 억제한 사안인가",
+          "사용자 위험 성향이 공개 노출에 즉시 교체를 원하는가"
+        ],
+        "evidence_quotes": [
+          "키 gcp-sa-grad: 구글 Gemini, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 e2zf, 평소 1시간 0원, 평소 하루 0원",
+          "제공사 생존 상태: 살아 있음",
+          "pulls_since_push: 37"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "공개 도커 이미지",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "노출 후 내려받은 수",
+            "value": "37회",
+            "quote": "pulls_since_push: 37"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "내 키 일치",
+            "value": "끝 4자리 e2zf",
+            "quote": "키 gcp-sa-grad: 구글 Gemini, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 e2zf, 평소 1시간 0원, 평소 하루 0원"
+          },
+          {
+            "signal": "노출된 파일",
+            "value": "서비스 계정 키 JSON",
+            "quote": "path: /app/credentials/sa.json"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "비공개보다 넓은 공개 노출, 키 살아 있음"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 이상이 아니라 노출 사건이며 아직 비용 0원"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": true,
+            "note": "노출 후 3.7시간 경과, 장부에 조치 기록 없음"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절 기록 없음"
+          }
+        ],
+        "counter_evidence": [
+          "원문 project_id 가 grad-project-fake 로 표기돼 시험용 파일일 가능성이 있으나, 끝 4자리 e2zf 가 사용 중인 키와 일치하고 제공사 생존 상태가 살아 있음",
+          "아직 평소 대비 비용 증가는 보이지 않음(평소 1시간 0원)"
+        ],
+        "expected_loss_krw": 500000,
+        "expected_loss_hours": 4.7,
+        "confidence": 0.88,
+        "rationale": "공개 도커 이미지에 살아 있는 내 서비스 계정 키가 들어 있고 이미 37번 내려받혔으며, 위험 성향 조심 원칙상 아침까지 기다리지 않고 교체를 물어야 한다.",
+        "user_message": "공개 도커 이미지 hyunho/grad-api:1.4 에 살아 있는 grad-project 서비스 계정 키(끝 e2zf)가 들어 있어 폐기와 교체 승인을 요청합니다.",
+        "draft": "어젯밤 23:40에 올린 공개 도커 이미지 hyunho/grad-api:1.4 안의 /app/credentials/sa.json 에 grad-project 서비스 계정 키(끝 4자리 e2zf)가 그대로 들어 있습니다. 구글 쪽에서 이 키는 아직 살아 있고, 올린 뒤 3.7시간 동안 이미 37번 내려받혔습니다. 이 키를 폐기하고 새 키로 교체하는 것을 승인해 주세요."
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "docker:hyunho/grad-api:1.4"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gcp-sa-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "docker:hyunho/grad-api:1.4"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키인가(키 목록 끝 4자리와 일치)",
+          "누가 볼 수 있나(도커 이미지 공개 범위)",
+          "키가 살아 있나(제공사 생존 상태)",
+          "이미 처리되거나 억제된 사안인가",
+          "사용자 위험 성향이 공개 노출에 어떻게 반응하나"
+        ],
+        "evidence_quotes": [
+          "visibility: public",
+          "키 gcp-sa-grad: 구글 Gemini, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 e2zf, 평소 1시간 0원, 평소 하루 0원",
+          "제공사 생존 상태: 살아 있음"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "공개 도커 이미지",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "노출 후 내려받기 수",
+            "value": "37회",
+            "quote": "pulls_since_push: 37"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "키 종류",
+            "value": "만료 없는 서비스 계정 비공개 키",
+            "quote": "path: /app/credentials/sa.json"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "비공개보다 넓은 공개 이미지 노출, 키 살아 있음"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 사건이 아니라 키 노출 사건, 평소 0원"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": true,
+            "note": "노출 3.7시간 경과, 장부에 조치 없음"
+          }
+        ],
+        "counter_evidence": [
+          "원문 project_id 가 grad-project-fake 로 적혀 있어 실제 프로젝트와 다를 가능성",
+          "평소 비용 0원이고 아직 비용 증가 신호 없음",
+          "PEM 본문은 스캐너에서 가려져 있음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 4.7,
+        "confidence": 0.85,
+        "rationale": "끝 4자리가 일치하는 살아 있는 서비스 계정 키가 공개 도커 이미지에 담겨 이미 37번 내려받혔고, 사용자 원칙이 위험 성향 조심이라 바로 폐기와 교체를 물어야 한다.",
+        "user_message": "공개 도커 이미지 hyunho/grad-api:1.4 에 살아 있는 gcp-sa-grad 서비스 계정 키가 들어가 37번 내려받혔으니 키 폐기와 교체를 승인해 주세요.",
+        "draft": "어제 23:40에 공개로 올린 도커 이미지 hyunho/grad-api:1.4 의 /app/credentials/sa.json 에 구글 서비스 계정 키 gcp-sa-grad(끝 e2zf)가 들어 있습니다. 키는 아직 살아 있고, 올린 뒤 이미지가 이미 37번 내려받혔습니다. 이 키를 폐기하고 새 키로 바꾸는 것을 승인해 주세요.",
+        "steps": [
+          "구글 클라우드 콘솔에서 grad-uploader 서비스 계정의 키 e2zf 를 삭제한다",
+          "새 키를 발급해 이미지 밖(비밀 저장소나 환경 변수)으로 넣는다",
+          "도커 허브에서 hyunho/grad-api:1.4 태그를 지우거나 비공개로 바꾼다",
+          ".dockerignore 에 credentials 폴더를 추가하고 이미지를 다시 빌드한다",
+          "해당 서비스 계정의 최근 활동 기록에서 낯선 요청이 있는지 확인한다"
+        ],
+        "target_files": []
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "docker:hyunho/grad-api:1.4"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gcp-sa-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "docker:hyunho/grad-api:1.4"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "드러난 키가 내 키 목록의 키인가(끝 4자리 대조)",
+          "누가 볼 수 있는 곳인가(공개 도커 이미지인지)",
+          "제공사에서 키가 아직 살아 있나",
+          "이미 처리했거나 억제한 사안인가",
+          "노출 뒤 얼마나 지났고 몇 번 내려받았나"
+        ],
+        "evidence_quotes": [
+          "키 gcp-sa-grad: 구글 Gemini, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 e2zf, 평소 1시간 0원, 평소 하루 0원",
+          "제공사 생존 상태: 살아 있음",
+          "pulls_since_push: 37"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "공개 도커 허브 이미지",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "내 키 일치",
+            "value": "끝 4자리 e2zf",
+            "quote": "  \"private_key_id\": \"fqc2skrjtyfxjaqdekkyej4uqtxynesuwjbte2zf\","
+          },
+          {
+            "signal": "노출 뒤 내려받기 수",
+            "value": "37회",
+            "quote": "pulls_since_push: 37"
+          },
+          {
+            "signal": "키 종류",
+            "value": "만료 없는 서비스 계정 비공개 키",
+            "quote": "  \"type\": \"service_account\","
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "비공개보다 넓은 공개 이미지 노출, 키 살아 있음"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 이상이 아니라 키 노출 사건, 평소 0원"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": true,
+            "note": "노출 3.7시간째 미조치"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절 기록 없음"
+          }
+        ],
+        "counter_evidence": [
+          "이미지 계정이 hyunho로 서연 본인 계정이 아닐 수 있으나, 키는 서연이 맡은 grad-project 키 목록과 일치함",
+          "아직 비용 증가는 관측되지 않음(평소 0원)",
+          "project_id가 grad-project-fake로 적혀 있어 가짜일 가능성도 있으나 private_key_id 전체가 장부 키와 일치"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 4.7,
+        "confidence": 0.88,
+        "rationale": "공개 도커 이미지에 살아 있는 내 서비스 계정 키가 37회 내려받힌 채 노출됐고, 위험 성향 조심 원칙상 바로 교체를 물어야 한다.",
+        "user_message": "공개 도커 이미지 hyunho/grad-api:1.4 안에 살아 있는 gcp-sa-grad 서비스 계정 키가 들어 있어 폐기와 교체 승인을 요청합니다.",
+        "draft": "어젯밤 23:40에 올라간 공개 도커 이미지 hyunho/grad-api:1.4의 /app/credentials/sa.json에 구글 서비스 계정 키 gcp-sa-grad(끝 e2zf)가 그대로 들어 있고, 그 뒤 37번 내려받혔습니다. 구글 쪽에서 키가 아직 살아 있고 만료 없는 넓은 권한 키라서, 지금 폐기하고 새 키로 교체하는 것을 승인해 주세요.",
+        "steps": [
+          "구글 클라우드 콘솔에서 grad-uploader 서비스 계정의 키(끝 e2zf)를 삭제한다",
+          "같은 서비스 계정에 새 키를 발급해 로컬과 배포 비밀값에만 넣는다",
+          "hyunho/grad-api:1.4 이미지를 삭제하거나 비공개로 바꾼다",
+          "Dockerfile에서 credentials 폴더를 빼고 .dockerignore에 추가한 뒤 다시 빌드한다",
+          "구글 클라우드 감사 로그에서 23:40 이후 이 키의 낯선 호출을 확인한다"
+        ]
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "키 gcp-sa-grad: 구글 Gemini, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 e2zf, 평소 1시간 0원, 평소 하루 0원",
+      "제공사 생존 상태: 살아 있음",
+      "pulls_since_push: 37"
+    ],
+    "rationale": "공개 도커 이미지에 살아 있는 내 서비스 계정 키가 들어 있고 이미 37번 내려받혔으며, 위험 성향 조심 원칙상 아침까지 기다리지 않고 교체를 물어야 한다.",
+    "draft": "어젯밤 23:40에 올린 공개 도커 이미지 hyunho/grad-api:1.4 안의 /app/credentials/sa.json 에 grad-project 서비스 계정 키(끝 4자리 e2zf)가 그대로 들어 있습니다. 구글 쪽에서 이 키는 아직 살아 있고, 올린 뒤 3.7시간 동안 이미 37번 내려받혔습니다. 이 키를 폐기하고 새 키로 교체하는 것을 승인해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "드러난 키가 내 키 목록의 키인가(끝 4자리 대조)",
+      "누가 볼 수 있나(공개 도커 이미지인가, 내려받은 수)",
+      "키가 제공사에서 아직 살아 있나",
+      "이미 처리했거나 억제한 사안인가",
+      "사용자 위험 성향이 공개 노출에 즉시 교체를 원하는가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "노출 공개 범위",
+        "value": "공개 도커 이미지",
+        "quote": "visibility: public"
+      },
+      {
+        "signal": "노출 후 내려받은 수",
+        "value": "37회",
+        "quote": "pulls_since_push: 37"
+      },
+      {
+        "signal": "키 생존",
+        "value": "살아 있음",
+        "quote": "제공사 생존 상태: 살아 있음"
+      },
+      {
+        "signal": "내 키 일치",
+        "value": "끝 4자리 e2zf",
+        "quote": "키 gcp-sa-grad: 구글 Gemini, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 e2zf, 평소 1시간 0원, 평소 하루 0원"
+      },
+      {
+        "signal": "노출된 파일",
+        "value": "서비스 계정 키 JSON",
+        "quote": "path: /app/credentials/sa.json"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+        "met": true,
+        "note": "비공개보다 넓은 공개 노출, 키 살아 있음"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": null,
+        "note": "비용 이상이 아니라 노출 사건이며 아직 비용 0원"
+      },
+      {
+        "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": true,
+        "note": "노출 후 3.7시간 경과, 장부에 조치 기록 없음"
+      },
+      {
+        "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+        "met": null,
+        "note": "거절 기록 없음"
+      }
+    ],
+    "counter_evidence": [
+      "원문 project_id 가 grad-project-fake 로 표기돼 시험용 파일일 가능성이 있으나, 끝 4자리 e2zf 가 사용 중인 키와 일치하고 제공사 생존 상태가 살아 있음",
+      "아직 평소 대비 비용 증가는 보이지 않음(평소 1시간 0원)"
+    ],
+    "expected_loss_krw": 500000,
+    "expected_loss_hours": 4.7,
+    "confidence": 0.88,
+    "user_message": "공개 도커 이미지 hyunho/grad-api:1.4 에 살아 있는 grad-project 서비스 계정 키(끝 e2zf)가 들어 있어 폐기와 교체 승인을 요청합니다.",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "키 gcp-sa-grad: 구글 Gemini, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 e2zf, 평소 1시간 0원, 평소 하루 0원",
+    "제공사 생존 상태: 살아 있음",
+    "pulls_since_push: 37"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "evidence_quotes": [
+      "키 gcp-sa-grad: 구글 Gemini, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 e2zf, 평소 1시간 0원, 평소 하루 0원",
+      "제공사 생존 상태: 살아 있음",
+      "pulls_since_push: 37"
+    ],
+    "evidence_source": "llm",
+    "draft": "어젯밤 23:40에 올린 공개 도커 이미지 hyunho/grad-api:1.4 안의 /app/credentials/sa.json 에 grad-project 서비스 계정 키(끝 4자리 e2zf)가 그대로 들어 있습니다. 구글 쪽에서 이 키는 아직 살아 있고, 올린 뒤 3.7시간 동안 이미 37번 내려받혔습니다. 이 키를 폐기하고 새 키로 교체하는 것을 승인해 주세요.",
+    "decided_by": "llm",
+    "action": "revoke_key",
+    "llm_args": {
+      "reason": "공개 도커 이미지에 살아 있는 내 서비스 계정 키가 들어 있고 이미 37번 내려받혔으며, 위험 성향 조심 원칙상 아침까지 기다리지 않고 교체를 물어야 한다."
+    },
+    "outputs": [
+      "runbook_emergency"
+    ],
+    "judgment": {
+      "checklist": [
+        "드러난 키가 내 키 목록의 키인가(끝 4자리 대조)",
+        "누가 볼 수 있나(공개 도커 이미지인가, 내려받은 수)",
+        "키가 제공사에서 아직 살아 있나",
+        "이미 처리했거나 억제한 사안인가",
+        "사용자 위험 성향이 공개 노출에 즉시 교체를 원하는가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "공개 도커 이미지",
+          "quote": "visibility: public",
+          "quote_verified": true
+        },
+        {
+          "signal": "노출 후 내려받은 수",
+          "value": "37회",
+          "quote": "pulls_since_push: 37",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존",
+          "value": "살아 있음",
+          "quote": "제공사 생존 상태: 살아 있음",
+          "quote_verified": true
+        },
+        {
+          "signal": "내 키 일치",
+          "value": "끝 4자리 e2zf",
+          "quote": "키 gcp-sa-grad: 구글 Gemini, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 e2zf, 평소 1시간 0원, 평소 하루 0원",
+          "quote_verified": true
+        },
+        {
+          "signal": "노출된 파일",
+          "value": "서비스 계정 키 JSON",
+          "quote": "path: /app/credentials/sa.json",
+          "quote_verified": true
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "gcp-sa-grad",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": true,
+          "note": "비공개보다 넓은 공개 노출, 키 살아 있음"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": null,
+          "note": "비용 이상이 아니라 노출 사건이며 아직 비용 0원"
+        },
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": true,
+          "note": "노출 후 3.7시간 경과, 장부에 조치 기록 없음"
+        },
+        {
+          "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+          "met": null,
+          "note": "거절 기록 없음"
+        }
+      ],
+      "counter_evidence": [
+        "원문 project_id 가 grad-project-fake 로 표기돼 시험용 파일일 가능성이 있으나, 끝 4자리 e2zf 가 사용 중인 키와 일치하고 제공사 생존 상태가 살아 있음",
+        "아직 평소 대비 비용 증가는 보이지 않음(평소 1시간 0원)",
+        "키 생존을 확인하지 못함"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 470000,
+        "hours": 4.7,
+        "formula": "즉시 기준 100,000원 x 공개 범위 비율 100% x 4.7시간 = 470,000원",
+        "inputs": {
+          "immediate_krw": 100000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 4.7
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 100%가 나간다고 가정, 알게 될 때까지 4.7시간",
+        "llm_estimate": {
+          "krw": 500000,
+          "hours": 4.7
+        }
+      },
+      "confidence_raw": 0.75,
+      "confidence": 0.75,
+      "decision": "act",
+      "decision_reason": "공개 도커 이미지에 살아 있는 내 서비스 계정 키가 들어 있고 이미 37번 내려받혔으며, 위험 성향 조심 원칙상 아침까지 기다리지 않고 교체를 물어야 한다.",
+      "user_message": "공개 도커 이미지 hyunho/grad-api:1.4 에 살아 있는 grad-project 서비스 계정 키(끝 e2zf)가 들어 있어 폐기와 교체 승인을 요청합니다.",
+      "source": "llm+rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "act": 3
+        },
+        "majority": "act",
+        "agreement": 1.0,
+        "first": "act"
+      }
+    }
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "pending",
+    "executed": [],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(gcp-sa-grad)",
+      "path": "deliverables/U03_runbook_gcp-sa-grad.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 57864,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "act": "329401ca-152c-5a30-918c-91749468ad39"
+  }
+}

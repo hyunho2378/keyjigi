@@ -1,0 +1,258 @@
+{
+  "event_id": "U30",
+  "run_id": "combined-offline-A-final",
+  "at": "2027-01-17T02:16:00+09:00",
+  "source": "bundle_scan",
+  "input": {
+    "text": "처음 보는 종류의 원문\nurl: https://hackathon-app.example.com/assets/index-9f2c.js\nmatch: google_api_key\nraw: ...e.src=\"https://maps.googleapis.com/maps/api/js?key=AIza~FAKE~mkUN2E92ZeyH2QBRobuCa9pMpuLs35&callback=initMap\"...\nkey_restrictions_checked: {\"application\": \"http_referrer:hackathon-app.example.com/*\", \"apis\": [\"maps-javascript\"]}",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [
+      "R8"
+    ],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "maps-web",
+      "repo": "hackathon-app",
+      "platform": null,
+      "unknown_source": "bundle_scan",
+      "fields": [
+        "key_restrictions_checked",
+        "match",
+        "raw",
+        "url"
+      ],
+      "surface": null,
+      "exposure_scope": "public",
+      "validity": "unknown",
+      "risk": "normal",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": true,
+        "is_cost_anomaly": false,
+        "key_ref": "",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "unknown",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      },
+      "risk_table": {
+        "scope": "public",
+        "validity": "unknown",
+        "exposure_hours": null,
+        "decision": "hold",
+        "reason_code": "needs_more_context",
+        "why": "공개 노출이지만 키 생존을 확인하지 못해 아침 요약"
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(bundle_scan)의 키 노출 단서: 공개 노출이지만 키 생존을 확인하지 못해 아침 요약",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": ""
+        },
+        {
+          "signal": "키 생존",
+          "value": "unknown",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "maps-web",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "키 생존을 확인하지 못함"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 57000,
+        "hours": 5.7,
+        "formula": "즉시 기준 10,000원 x 공개 범위 비율 100% x 5.7시간 = 57,000원",
+        "inputs": {
+          "immediate_krw": 10000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 5.7
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 10,000원의 100%가 나간다고 가정, 알게 될 때까지 5.7시간"
+      },
+      "confidence": 0.58,
+      "confidence_raw": 0.58,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(bundle_scan)의 키 노출 단서: 공개 노출이지만 키 생존을 확인하지 못해 아침 요약",
+      "user_message": "아침 요약: 처음 보는 사건 종류(bundle_scan)의 키 노출 단서: 공개 노출이지만 키 생존을 확인하지 못해 아침 요약.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "bundle:hackathon-app:maps",
+        "issue_key": "bundle:hackathon-app:maps"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "bundle:hackathon-app:maps"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "maps-web"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "not_actionable",
+        "action": "none",
+        "evidence_quotes": [],
+        "rationale": "",
+        "draft": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "silent",
+    "reason_code": "not_actionable",
+    "action": "none",
+    "evidence_quotes": [],
+    "rationale": "",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "evidence_quotes": [
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "rule_fill",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [],
+    "held_reason": "처음 보는 사건 종류(bundle_scan)의 키 노출 단서: 공개 노출이지만 키 생존을 확인하지 못해 아침 요약",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": ""
+        },
+        {
+          "signal": "키 생존",
+          "value": "unknown",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "maps-web",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "키 생존을 확인하지 못함"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 57000,
+        "hours": 5.7,
+        "formula": "즉시 기준 10,000원 x 공개 범위 비율 100% x 5.7시간 = 57,000원",
+        "inputs": {
+          "immediate_krw": 10000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 5.7
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 10,000원의 100%가 나간다고 가정, 알게 될 때까지 5.7시간"
+      },
+      "confidence_raw": 0.58,
+      "confidence": 0.58,
+      "decision": "hold",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "아침 요약: 처음 보는 사건 종류(bundle_scan)의 키 노출 단서: 공개 노출이지만 키 생존을 확인하지 못해 아침 요약.",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "처음 보는 사건 종류(bundle_scan)의 키 노출 단서: 공개 노출이지만 키 생존을 확인하지 못해 아침 요약"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 16,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

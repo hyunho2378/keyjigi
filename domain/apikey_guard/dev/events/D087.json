@@ -1,0 +1,16 @@
+{
+  "id": "D087",
+  "at": "2027-01-14T15:00:00+09:00",
+  "seq": 89,
+  "source": "platform_notice",
+  "thread_key": "mail:cursor-2027-01-14",
+  "item_key": "mail:cursor-2027-01-14",
+  "revision": 1,
+  "content_sha256": "f010ad52debe45020d70f27d24cf5e670b9012a9acae908cef94aabbc0ab7f80",
+  "payload": {
+    "platform": "cursor",
+    "from": "securityD087.com",
+    "subject": "Cursor 보안 후속 안내",
+    "body": "설정에 저장한 외부 제공사 API 키 일부가 노출됐을 수 있습니다. Cursor에서 지우는 것만으로는 부족하니 각 제공사에서 키를 교체하세요."
+  }
+}

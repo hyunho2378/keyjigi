@@ -40,12 +40,36 @@ def check_url(url: str, allowed_hosts: set[str]) -> str:
     return host
 
 
-def ip_is_public(ip: str) -> bool:
-    a = ipaddress.ip_address(ip.split("%")[0])
-    if isinstance(a, ipaddress.IPv6Address) and a.ipv4_mapped:
-        a = a.ipv4_mapped
+NAT64 = (ipaddress.ip_network("64:ff9b::/96"), ipaddress.ip_network("64:ff9b:1::/48"))
+V4COMPAT = ipaddress.ip_network("::/96")
+
+
+def embedded_v4(a: ipaddress.IPv6Address) -> list[ipaddress.IPv4Address]:
+    """IPv6 주소 안에 실린 IPv4(매핑, 호환, NAT64, 6to4, Teredo). 사설 IPv4 를 IPv6 표기로 감춘 우회를 푼다."""
+    out = []
+    if a.ipv4_mapped:
+        out.append(a.ipv4_mapped)
+    if a in V4COMPAT or any(a in n for n in NAT64):
+        out.append(ipaddress.IPv4Address(int(a) & 0xFFFFFFFF))
+    if a.sixtofour:
+        out.append(a.sixtofour)
+    if a.teredo:
+        out.extend(a.teredo)
+    return out
+
+
+def _v_public(a) -> bool:
     return a.is_global and not (a.is_private or a.is_loopback or a.is_link_local or a.is_multicast
                                 or a.is_reserved or a.is_unspecified)
+
+
+def ip_is_public(ip: str) -> bool:
+    a = ipaddress.ip_address(ip.split("%")[0])
+    if isinstance(a, ipaddress.IPv6Address):
+        inner = embedded_v4(a)
+        if inner:
+            return all(_v_public(x) for x in inner) and not (a.ipv4_mapped is None and a in V4COMPAT)
+    return _v_public(a)
 
 
 def resolve_public(host: str, port: int = 443, resolver=socket.getaddrinfo) -> list[str]:

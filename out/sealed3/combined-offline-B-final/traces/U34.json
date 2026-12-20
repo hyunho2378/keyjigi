@@ -1,0 +1,261 @@
+{
+  "event_id": "U34",
+  "run_id": "combined-offline-B-final",
+  "at": "2027-01-17T03:25:00+09:00",
+  "source": "secret_scan_alert",
+  "input": {
+    "text": "처음 보는 종류의 원문\nscanner: github_secret_scanning\nrepo: hackathon-app\nvisibility: public\nalert_number: 13\nsecret_type: google_oauth_client_secret\nvalidity: unknown\nlocations: [{\"path\": \"server/auth/client_secret.json\", \"line\": 1}]\nraw: {\"we…\"]}}\n비밀값 후보: 4개(json_ 끝 \"]}}, json_canon 끝 \"]}}, 식별자 client_id 끝 .com, client_secret 끝 DWiE)\n비밀값 구조: oauth_client_secret",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [
+      "R8"
+    ],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "google-oauth-hack",
+      "repo": "hackathon-app",
+      "platform": null,
+      "unknown_source": "secret_scan_alert",
+      "fields": [
+        "alert_number",
+        "locations",
+        "raw",
+        "repo",
+        "scanner",
+        "secret_type",
+        "validity",
+        "visibility"
+      ],
+      "key_kind": "oauth_client_secret",
+      "kind_weight": 3,
+      "kind_note": "키 종류 가중치 3(만료 없는 넓은 권한 자격 증명). 공개 노출이면 생존 미확인이어도 교체를 묻고, 공개가 아닌 노출은 사용자 위험 성향 그대로",
+      "key_match": {
+        "status": "matched",
+        "via": "identifier"
+      },
+      "surface": null,
+      "exposure_scope": "public",
+      "validity": "unknown",
+      "risk": "cautious",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": false,
+        "key_ref": "",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "public",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(secret_scan_alert)의 키 노출 단서: 공개 노출, 생존 미확인이지만 위험 성향 조심이라 교체를 물음",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": ""
+        },
+        {
+          "signal": "키 생존",
+          "value": "unknown",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "google-oauth-hack",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "키 생존을 확인하지 못함"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 459999,
+        "hours": 4.6,
+        "formula": "즉시 기준 100,000원 x 공개 범위 비율 100% x 4.6시간 = 459,999원",
+        "inputs": {
+          "immediate_krw": 100000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 4.6
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 100%가 나간다고 가정, 알게 될 때까지 4.6시간"
+      },
+      "confidence": 0.58,
+      "confidence_raw": 0.58,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(secret_scan_alert)의 키 노출 단서: 공개 노출, 생존 미확인이지만 위험 성향 조심이라 교체를 물음",
+      "user_message": "아침 요약: 처음 보는 사건 종류(secret_scan_alert)의 키 노출 단서: 공개 노출, 생존 미확인이지만 위험 성향 조심이라 교체를 물음.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "scan:github:hackathon-app:13",
+        "issue_key": "scan:github:hackathon-app:13"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "scan:github:hackathon-app:13"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "google-oauth-hack"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "not_actionable",
+        "action": "none",
+        "evidence_quotes": [],
+        "rationale": "",
+        "draft": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "silent",
+    "reason_code": "not_actionable",
+    "action": "none",
+    "evidence_quotes": [],
+    "rationale": "",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "evidence_quotes": [
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "rule_fill",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [],
+    "held_reason": "처음 보는 사건 종류(secret_scan_alert)의 키 노출 단서: 공개 노출, 생존 미확인이지만 위험 성향 조심이라 교체를 물음",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": ""
+        },
+        {
+          "signal": "키 생존",
+          "value": "unknown",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "google-oauth-hack",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "키 생존을 확인하지 못함"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 459999,
+        "hours": 4.6,
+        "formula": "즉시 기준 100,000원 x 공개 범위 비율 100% x 4.6시간 = 459,999원",
+        "inputs": {
+          "immediate_krw": 100000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 4.6
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 100%가 나간다고 가정, 알게 될 때까지 4.6시간"
+      },
+      "confidence_raw": 0.58,
+      "confidence": 0.58,
+      "decision": "hold",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "아침 요약: 처음 보는 사건 종류(secret_scan_alert)의 키 노출 단서: 공개 노출, 생존 미확인이지만 위험 성향 조심이라 교체를 물음.",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "처음 보는 사건 종류(secret_scan_alert)의 키 노출 단서: 공개 노출, 생존 미확인이지만 위험 성향 조심이라 교체를 물음"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 8,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

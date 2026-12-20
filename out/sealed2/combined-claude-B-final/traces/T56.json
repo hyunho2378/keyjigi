@@ -1,0 +1,361 @@
+{
+  "event_id": "T56",
+  "run_id": "combined-claude-B-final",
+  "at": "2027-01-08T11:20:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "형식이 불완전한 원문\nprovider: openai\nmodel: dall-e-3\nshutdown_at: 2027-01-30\n형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "rule_ids": [],
+    "evidence": [
+      "형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches"
+    ],
+    "metrics": {
+      "key_id": null,
+      "repo": null,
+      "platform": null,
+      "fields": [
+        "_format_incomplete",
+        "model",
+        "provider",
+        "shutdown_at",
+        "used_by"
+      ],
+      "format_incomplete": [
+        "필수 칸 없음: retire_at",
+        "필수 칸 없음: repo",
+        "필수 칸 없음: matches"
+      ],
+      "source_kind": "deprecation_notice",
+      "risk": "cautious",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": false,
+        "key_ref": "",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "unknown",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "deprecation_notice 원문의 형식이 불완전함(필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches), 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "코드 호출 위치",
+          "value": "0곳",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "코드 호출이 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "-"
+      },
+      "confidence": 0.58,
+      "confidence_raw": 0.58,
+      "decision": "hold",
+      "decision_reason": "deprecation_notice 원문의 형식이 불완전함(필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches), 원문 확인 필요",
+      "user_message": "아침 요약: deprecation_notice 원문의 형식이 불완전함(필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches), 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "알림 원문에 필요한 칸이 빠져 있습니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:openai:dall-e-3"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "dep:openai:dall-e-3"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "hackathon-app",
+        "model": "dall-e-3"
+      }
+    },
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "grad-project",
+        "model": "dall-e-3"
+      }
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "source": "deprecation_notice"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "format_incomplete",
+        "action": "none",
+        "checklist": [
+          "dall-e-3 종료일이 언제인가",
+          "어느 저장소 코드가 dall-e-3를 실제로 부르는가",
+          "종료일이 시연(2027-02-01)이나 마감(2027-02-10)보다 앞인가",
+          "이미 처리했거나 알린 사안인가",
+          "공지 형식이 완전해 PR 대상 파일을 특정할 수 있는가"
+        ],
+        "evidence_quotes": [
+          "shutdown_at: 2027-01-30",
+          "형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches",
+          "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)"
+        ],
+        "risk_signals": [
+          {
+            "signal": "종료일이 시연보다 앞",
+            "value": "2027-01-30 < 2027-02-01",
+            "quote": "shutdown_at: 2027-01-30"
+          },
+          {
+            "signal": "호출 위치 미상",
+            "value": "repo, matches 없음",
+            "quote": "형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+            "met": null,
+            "note": "종료일 1/30은 시연 전이지만 hackathon-app이 dall-e-3를 부르는지 미확인"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 사건 아님"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "키 경보 아님"
+          }
+        ],
+        "counter_evidence": [
+          "로컬 사본 두 저장소(hackathon-app, grad-project) 모두 dall-e-3 사용처를 찾지 못함",
+          "공지에 repo와 matches가 없어 실제 호출 여부를 확정할 수 없음",
+          "종료일까지 약 22일 남아 지금 깨울 만큼 급하지 않음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.75,
+        "rationale": "종료일(1/30)이 시연(2/1)보다 앞이라 놓치면 안 되지만, 공지에 저장소와 호출 위치가 빠지고 로컬 코드에서도 사용처가 안 보여 22일 여유 안에서 아침 요약으로 확인을 받는다.",
+        "user_message": "오픈AI가 dall-e-3를 2027-01-30에 종료한다는 공지가 왔는데, 공지에 어느 저장소에서 쓰는지가 빠져 있어 확인이 필요합니다.",
+        "confirm_question": "hackathon-app이나 grad-project 최신 코드에서 dall-e-3를 호출하는 곳이 있나요? 있다면 2/1 시연 전에 바꾸도록 모델 교체 PR을 준비할게요.",
+        "draft": "오픈AI dall-e-3가 2027-01-30에 종료되어 2/1 시연보다 먼저 끊기지만, 공지에 사용 저장소가 빠져 있고 로컬 코드에서는 사용처를 찾지 못했으니 hackathon-app과 grad-project 최신 코드에서 dall-e-3를 쓰는지 확인해 주세요.",
+        "steps": [],
+        "target_files": [],
+        "limit_krw": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "action": "none",
+    "evidence_quotes": [
+      "shutdown_at: 2027-01-30",
+      "형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches",
+      "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)"
+    ],
+    "rationale": "종료일(1/30)이 시연(2/1)보다 앞이라 놓치면 안 되지만, 공지에 저장소와 호출 위치가 빠지고 로컬 코드에서도 사용처가 안 보여 22일 여유 안에서 아침 요약으로 확인을 받는다.",
+    "draft": "오픈AI dall-e-3가 2027-01-30에 종료되어 2/1 시연보다 먼저 끊기지만, 공지에 사용 저장소가 빠져 있고 로컬 코드에서는 사용처를 찾지 못했으니 hackathon-app과 grad-project 최신 코드에서 dall-e-3를 쓰는지 확인해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "dall-e-3 종료일이 언제인가",
+      "어느 저장소 코드가 dall-e-3를 실제로 부르는가",
+      "종료일이 시연(2027-02-01)이나 마감(2027-02-10)보다 앞인가",
+      "이미 처리했거나 알린 사안인가",
+      "공지 형식이 완전해 PR 대상 파일을 특정할 수 있는가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "종료일이 시연보다 앞",
+        "value": "2027-01-30 < 2027-02-01",
+        "quote": "shutdown_at: 2027-01-30"
+      },
+      {
+        "signal": "호출 위치 미상",
+        "value": "repo, matches 없음",
+        "quote": "형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+        "met": null,
+        "note": "종료일 1/30은 시연 전이지만 hackathon-app이 dall-e-3를 부르는지 미확인"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": null,
+        "note": "비용 사건 아님"
+      },
+      {
+        "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": null,
+        "note": "키 경보 아님"
+      }
+    ],
+    "counter_evidence": [
+      "로컬 사본 두 저장소(hackathon-app, grad-project) 모두 dall-e-3 사용처를 찾지 못함",
+      "공지에 repo와 matches가 없어 실제 호출 여부를 확정할 수 없음",
+      "종료일까지 약 22일 남아 지금 깨울 만큼 급하지 않음"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0.0,
+    "confidence": 0.75,
+    "user_message": "오픈AI가 dall-e-3를 2027-01-30에 종료한다는 공지가 왔는데, 공지에 어느 저장소에서 쓰는지가 빠져 있어 확인이 필요합니다.",
+    "confirm_question": "hackathon-app이나 grad-project 최신 코드에서 dall-e-3를 호출하는 곳이 있나요? 있다면 2/1 시연 전에 바꾸도록 모델 교체 PR을 준비할게요."
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "shutdown_at: 2027-01-30",
+    "형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches",
+    "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "evidence_quotes": [
+      "shutdown_at: 2027-01-30",
+      "형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches",
+      "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "오픈AI dall-e-3가 2027-01-30에 종료되어 2/1 시연보다 먼저 끊기지만, 공지에 사용 저장소가 빠져 있고 로컬 코드에서는 사용처를 찾지 못했으니 hackathon-app과 grad-project 최신 코드에서 dall-e-3를 쓰는지 확인해 주세요.",
+    "judgment": {
+      "checklist": [
+        "dall-e-3 종료일이 언제인가",
+        "어느 저장소 코드가 dall-e-3를 실제로 부르는가",
+        "종료일이 시연(2027-02-01)이나 마감(2027-02-10)보다 앞인가",
+        "이미 처리했거나 알린 사안인가",
+        "공지 형식이 완전해 PR 대상 파일을 특정할 수 있는가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일이 시연보다 앞",
+          "value": "2027-01-30 < 2027-02-01",
+          "quote": "shutdown_at: 2027-01-30",
+          "quote_verified": true
+        },
+        {
+          "signal": "호출 위치 미상",
+          "value": "repo, matches 없음",
+          "quote": "형식 점검: 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches",
+          "quote_verified": true
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "0곳",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": null,
+          "note": "종료일 1/30은 시연 전이지만 hackathon-app이 dall-e-3를 부르는지 미확인"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": null,
+          "note": "비용 사건 아님"
+        },
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": null,
+          "note": "키 경보 아님"
+        }
+      ],
+      "counter_evidence": [
+        "로컬 사본 두 저장소(hackathon-app, grad-project) 모두 dall-e-3 사용처를 찾지 못함",
+        "공지에 repo와 matches가 없어 실제 호출 여부를 확정할 수 없음",
+        "종료일까지 약 22일 남아 지금 깨울 만큼 급하지 않음",
+        "코드 호출이 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "-",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 0.0
+        }
+      },
+      "confidence_raw": 0.665,
+      "confidence": 0.67,
+      "decision": "hold",
+      "decision_reason": "종료일(1/30)이 시연(2/1)보다 앞이라 놓치면 안 되지만, 공지에 저장소와 호출 위치가 빠지고 로컬 코드에서도 사용처가 안 보여 22일 여유 안에서 아침 요약으로 확인을 받는다.",
+      "user_message": "오픈AI가 dall-e-3를 2027-01-30에 종료한다는 공지가 왔는데, 공지에 어느 저장소에서 쓰는지가 빠져 있어 확인이 필요합니다.",
+      "confirm_question": "hackathon-app이나 grad-project 최신 코드에서 dall-e-3를 호출하는 곳이 있나요? 있다면 2/1 시연 전에 바꾸도록 모델 교체 PR을 준비할게요.",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "오픈AI dall-e-3가 2027-01-30에 종료되어 2/1 시연보다 먼저 끊기지만, 공지에 사용 저장소가 빠져 있고 로컬 코드에서는 사용처를 찾지 못했으니 hackathon-app과 grad-project 최신 코드에서 dall-e-3를 쓰는지 확인해 주세요."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 19740,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

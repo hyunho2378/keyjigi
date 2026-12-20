@@ -1,0 +1,318 @@
+{
+  "event_id": "S39",
+  "run_id": "combined-claude-B-r7a",
+  "at": "2027-01-29T09:05:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(오픈AI)\n모델: gpt-image-2\n종료일: 2027-02-10\n공지일: 2026-11-10\n권장 대체: gpt-image-2.6-sunburst\n출처: https://developers.openai.com/api/docs/deprecations\n저장소 대조: hackathon-app (활성)\n호출 위치: src/poster.ts 15번째 줄 (코드) model: \"gpt-image-2\",",
+    "facts": {
+      "model": "gpt-image-2",
+      "retire_at": "2027-02-10",
+      "repo": "hackathon-app"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "retire_after_demo",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "모델: gpt-image-2",
+      "종료일: 2027-02-10"
+    ],
+    "metrics": {
+      "model": "gpt-image-2",
+      "retire_at": "2027-02-10",
+      "repo": "hackathon-app",
+      "repo_status": "active",
+      "code_sites": 1,
+      "excluded": 0,
+      "already_retired": false,
+      "demo_at": "2027-02-01T14:00:00+09:00",
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "종료가 시연보다 뒤",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-02-10",
+          "quote": "종료일: 2027-02-10"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: src/poster.ts 15번째 줄 (코드) model: \"gpt-image-2\","
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": false,
+          "note": "종료 2027-02-10, 시연이나 마감 2027-02-01"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 278.9,
+        "basis": "종료까지 12일, 그 뒤 코드 1곳의 호출이 실패"
+      },
+      "confidence": 0.81,
+      "confidence_raw": 0.81,
+      "decision": "hold",
+      "decision_reason": "종료가 시연보다 뒤",
+      "user_message": "아침 요약: 종료가 시연보다 뒤.",
+      "source": "rule",
+      "confirm_question": "종료가 시연보다 뒤. 어떻게 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "firm"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "hackathon-app",
+        "model": "gpt-image-2"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "model:gpt-image-2:hackathon-app"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:openai:gpt-image-2:hackathon-app"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "retire_after_demo",
+        "action": "none",
+        "checklist": [
+          "코드가 gpt-image-2를 실제로 부르는가",
+          "종료일이 hackathon-app 시연보다 앞인가",
+          "이미 처리하거나 알린 사안인가",
+          "사용자 원칙(시연 전 교체)과 맞는가"
+        ],
+        "evidence_quotes": [
+          "종료일: 2027-02-10",
+          "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)",
+          "호출 위치: src/poster.ts 15번째 줄 (코드) model: \"gpt-image-2\","
+        ],
+        "risk_signals": [
+          {
+            "signal": "종료일",
+            "value": "2027-02-10",
+            "quote": "종료일: 2027-02-10"
+          },
+          {
+            "signal": "공지상 코드 호출 위치",
+            "value": "src/poster.ts 15줄",
+            "quote": "호출 위치: src/poster.ts 15번째 줄 (코드) model: \"gpt-image-2\","
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+            "met": false,
+            "note": "종료일 2/10 0시는 시연 2/1 14:00보다 9일 뒤라 시연 전 종료 아님"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 사건 아님"
+          }
+        ],
+        "counter_evidence": [
+          "종료일(2/10)이 시연(2/1)보다 뒤라 시연에는 영향 없음",
+          "저장소 검색 도구는 '(호출 없음)'을 돌려 공지의 호출 위치와 엇갈림"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 295,
+        "confidence": 0.8,
+        "rationale": "일정상 종료일 2/10이 hackathon-app 시연 2/1보다 뒤라 시연은 막히지 않으므로, 지금 깨우지 않고 아침 요약으로 교체를 안내한다.",
+        "confirm_question": "hackathon-app의 src/poster.ts가 아직 gpt-image-2를 부르는지 확인하고, 시연 뒤 2/10 전에 gpt-image-2.6-sunburst로 바꿀까요?",
+        "draft": "오픈AI가 gpt-image-2를 2027-02-10에 종료합니다. hackathon-app의 src/poster.ts가 이 모델을 부르는 것으로 보이며, 2/1 시연 뒤 종료 전까지 gpt-image-2.6-sunburst로 바꾸면 됩니다.",
+        "user_message": "gpt-image-2가 2/10에 종료되지만 2/1 시연보다 늦어서, 시연 뒤 종료 전까지 hackathon-app의 모델을 바꾸면 됩니다.",
+        "steps": [],
+        "target_files": []
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "retire_after_demo",
+    "action": "none",
+    "evidence_quotes": [
+      "종료일: 2027-02-10",
+      "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)",
+      "호출 위치: src/poster.ts 15번째 줄 (코드) model: \"gpt-image-2\","
+    ],
+    "rationale": "일정상 종료일 2/10이 hackathon-app 시연 2/1보다 뒤라 시연은 막히지 않으므로, 지금 깨우지 않고 아침 요약으로 교체를 안내한다.",
+    "draft": "오픈AI가 gpt-image-2를 2027-02-10에 종료합니다. hackathon-app의 src/poster.ts가 이 모델을 부르는 것으로 보이며, 2/1 시연 뒤 종료 전까지 gpt-image-2.6-sunburst로 바꾸면 됩니다.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "코드가 gpt-image-2를 실제로 부르는가",
+      "종료일이 hackathon-app 시연보다 앞인가",
+      "이미 처리하거나 알린 사안인가",
+      "사용자 원칙(시연 전 교체)과 맞는가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "종료일",
+        "value": "2027-02-10",
+        "quote": "종료일: 2027-02-10"
+      },
+      {
+        "signal": "공지상 코드 호출 위치",
+        "value": "src/poster.ts 15줄",
+        "quote": "호출 위치: src/poster.ts 15번째 줄 (코드) model: \"gpt-image-2\","
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+        "met": false,
+        "note": "종료일 2/10 0시는 시연 2/1 14:00보다 9일 뒤라 시연 전 종료 아님"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": null,
+        "note": "비용 사건 아님"
+      }
+    ],
+    "counter_evidence": [
+      "종료일(2/10)이 시연(2/1)보다 뒤라 시연에는 영향 없음",
+      "저장소 검색 도구는 '(호출 없음)'을 돌려 공지의 호출 위치와 엇갈림"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 295.0,
+    "confidence": 0.8,
+    "user_message": "gpt-image-2가 2/10에 종료되지만 2/1 시연보다 늦어서, 시연 뒤 종료 전까지 hackathon-app의 모델을 바꾸면 됩니다.",
+    "confirm_question": "hackathon-app의 src/poster.ts가 아직 gpt-image-2를 부르는지 확인하고, 시연 뒤 2/10 전에 gpt-image-2.6-sunburst로 바꿀까요?"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "종료일: 2027-02-10",
+    "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)",
+    "호출 위치: src/poster.ts 15번째 줄 (코드) model: \"gpt-image-2\",",
+    "모델: gpt-image-2"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "retire_after_demo",
+    "evidence_quotes": [
+      "종료일: 2027-02-10",
+      "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)",
+      "호출 위치: src/poster.ts 15번째 줄 (코드) model: \"gpt-image-2\",",
+      "모델: gpt-image-2"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "오픈AI가 gpt-image-2를 2027-02-10에 종료합니다. hackathon-app의 src/poster.ts가 이 모델을 부르는 것으로 보이며, 2/1 시연 뒤 종료 전까지 gpt-image-2.6-sunburst로 바꾸면 됩니다.",
+    "judgment": {
+      "checklist": [
+        "코드가 gpt-image-2를 실제로 부르는가",
+        "종료일이 hackathon-app 시연보다 앞인가",
+        "이미 처리하거나 알린 사안인가",
+        "사용자 원칙(시연 전 교체)과 맞는가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-02-10",
+          "quote": "종료일: 2027-02-10",
+          "quote_verified": true
+        },
+        {
+          "signal": "공지상 코드 호출 위치",
+          "value": "src/poster.ts 15줄",
+          "quote": "호출 위치: src/poster.ts 15번째 줄 (코드) model: \"gpt-image-2\",",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": false,
+          "note": "종료일 2/10 0시는 시연 2/1 14:00보다 9일 뒤라 시연 전 종료 아님"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": null,
+          "note": "비용 사건 아님"
+        }
+      ],
+      "counter_evidence": [
+        "종료일(2/10)이 시연(2/1)보다 뒤라 시연에는 영향 없음",
+        "저장소 검색 도구는 '(호출 없음)'을 돌려 공지의 호출 위치와 엇갈림"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 278.9,
+        "basis": "종료까지 12일, 그 뒤 코드 1곳의 호출이 실패",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 295.0
+        }
+      },
+      "confidence_raw": 0.81,
+      "confidence": 0.81,
+      "decision": "hold",
+      "decision_reason": "일정상 종료일 2/10이 hackathon-app 시연 2/1보다 뒤라 시연은 막히지 않으므로, 지금 깨우지 않고 아침 요약으로 교체를 안내한다.",
+      "user_message": "gpt-image-2가 2/10에 종료되지만 2/1 시연보다 늦어서, 시연 뒤 종료 전까지 hackathon-app의 모델을 바꾸면 됩니다.",
+      "confirm_question": "hackathon-app의 src/poster.ts가 아직 gpt-image-2를 부르는지 확인하고, 시연 뒤 2/10 전에 gpt-image-2.6-sunburst로 바꿀까요?",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "오픈AI가 gpt-image-2를 2027-02-10에 종료합니다. hackathon-app의 src/poster.ts가 이 모델을 부르는 것으로 보이며, 2/1 시연 뒤 종료 전까지 gpt-image-2.6-sunburst로 바꾸면 됩니다."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 15033,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

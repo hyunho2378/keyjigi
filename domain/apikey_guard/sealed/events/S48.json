@@ -1,0 +1,17 @@
+{
+  "id": "S48",
+  "at": "2027-02-02T03:20:00+09:00",
+  "seq": 50,
+  "source": "user_reply",
+  "thread_key": "reply:S47",
+  "item_key": "reply:S47",
+  "revision": 1,
+  "content_sha256": "b7a838a796331b1616dc21c0294fb2ff65f94111e5cbd2afdd66df57126763be",
+  "payload": {
+    "key_id": "anth-grad-prod",
+    "request_event": "S47",
+    "action": "revoke_key",
+    "response": "reject",
+    "message": "졸업 심사 데모 녹화 준비로 팀원이 원격 서버에서 미리 돌리는 중이라 지금 끊으면 안 됨"
+  }
+}

@@ -1,0 +1,378 @@
+{
+  "event_id": "T52",
+  "run_id": "combined-claude-B-final",
+  "at": "2027-01-08T10:00:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "형식이 불완전한 원문\nprovider: google\nalias: gemini-flash-latest\ncurrent_target: gemini-3-flash-preview\nnew_target: gemini-3.5-flash-preview\nswitch_at: 2027-01-22T09:00:00+09:00\nprice_change: 입력 단가 +40%\nused_by: hackathon-app eval/run_eval.py\n형식 점검: 필수 칸 없음: model; 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "rule_ids": [],
+    "evidence": [
+      "형식 점검: 필수 칸 없음: model; 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches"
+    ],
+    "metrics": {
+      "key_id": null,
+      "repo": "hackathon-app",
+      "platform": null,
+      "fields": [
+        "_format_incomplete",
+        "alias",
+        "current_target",
+        "new_target",
+        "price_change",
+        "provider",
+        "switch_at",
+        "used_by"
+      ],
+      "format_incomplete": [
+        "필수 칸 없음: model",
+        "필수 칸 없음: retire_at",
+        "필수 칸 없음: repo",
+        "필수 칸 없음: matches"
+      ],
+      "source_kind": "deprecation_notice",
+      "risk": "cautious",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": false,
+        "key_ref": "",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "unknown",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "deprecation_notice 원문의 형식이 불완전함(필수 칸 없음: model; 필수 칸 없음: retire_at; 필수 칸 없음: repo), 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "코드 호출 위치",
+          "value": "0곳",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "코드 호출이 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "-"
+      },
+      "confidence": 0.58,
+      "confidence_raw": 0.58,
+      "decision": "hold",
+      "decision_reason": "deprecation_notice 원문의 형식이 불완전함(필수 칸 없음: model; 필수 칸 없음: retire_at; 필수 칸 없음: repo), 원문 확인 필요",
+      "user_message": "아침 요약: deprecation_notice 원문의 형식이 불완전함(필수 칸 없음: model; 필수 칸 없음: retire_at; 필수 칸 없음: repo), 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "알림 원문에 필요한 칸이 빠져 있습니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:alias:gemini-flash-latest:0122"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "dep:alias:gemini-flash-latest:0122"
+      }
+    },
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "hackathon-app",
+        "model": "gemini-flash-latest"
+      }
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "source": "deprecation_notice"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "format_incomplete",
+        "action": "none",
+        "checklist": [
+          "공지가 모델 종료인가, 별칭 대상 전환인가",
+          "hackathon-app 코드가 gemini-flash-latest를 실제로 부르는가",
+          "전환일이 시연(2027-02-01 14:00)보다 앞인가",
+          "가격 변화가 예산 원칙상 즉시 깨울 수준인가",
+          "이미 처리했거나 알린 사안인가"
+        ],
+        "risk_signals": [
+          {
+            "signal": "별칭 대상 전환일",
+            "value": "2027-01-22 09:00, 시연 10일 전",
+            "quote": "switch_at: 2027-01-22T09:00:00+09:00"
+          },
+          {
+            "signal": "입력 단가 상승",
+            "value": "+40%",
+            "quote": "price_change: 입력 단가 +40%"
+          },
+          {
+            "signal": "호출 위치",
+            "value": "eval/run_eval.py",
+            "quote": "used_by: hackathon-app eval/run_eval.py"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+            "met": true,
+            "note": "전환일 1/22가 시연 전이라 미리 점검할 대상이지만 종료가 아닌 대상 변경"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": false,
+            "note": "현재 비용 급증 없음, 단가 +40%는 2주 뒤"
+          },
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": null,
+            "note": "키 노출 사건 아님"
+          }
+        ],
+        "counter_evidence": [
+          "모델 종료가 아니라 별칭이 가리키는 대상만 바뀌어 호출이 끊기지 않음",
+          "전환까지 14일 남아 오늘 밤 손실 없음",
+          "형식 불완전(model, retire_at, repo, matches 없음)이고 로컬 사본에서 호출을 찾지 못함",
+          "발신자 unknown"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.75,
+        "evidence_quotes": [
+          "switch_at: 2027-01-22T09:00:00+09:00",
+          "price_change: 입력 단가 +40%",
+          "used_by: hackathon-app eval/run_eval.py"
+        ],
+        "rationale": "종료가 아닌 별칭 전환이고 전환일까지 2주가 남아 지금 깨울 이유는 없지만, 시연 전 변경이며 단가가 오르므로 일정 원칙에 따라 아침 요약으로 고정 모델 사용 여부를 확인한다.",
+        "user_message": "구글이 1월 22일 gemini-flash-latest 별칭을 gemini-3.5-flash-preview로 바꾸고 입력 단가가 40% 오른다는 공지가 와서 아침 요약에 넣었습니다.",
+        "confirm_question": "hackathon-app의 eval/run_eval.py가 gemini-flash-latest 별칭을 쓰고 있다면, 시연 전에 gemini-3-flash-preview로 고정할까요?",
+        "draft": "구글 공지에 따르면 1월 22일 오전 9시부터 gemini-flash-latest 별칭이 gemini-3-flash-preview 대신 gemini-3.5-flash-preview를 가리키고 입력 단가가 40% 오릅니다. 2월 1일 시연 전에 hackathon-app의 eval/run_eval.py가 이 별칭을 쓰는지 확인하고, 쓴다면 모델 이름을 고정할지 정해 주세요.",
+        "steps": [],
+        "target_files": []
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "action": "none",
+    "evidence_quotes": [
+      "switch_at: 2027-01-22T09:00:00+09:00",
+      "price_change: 입력 단가 +40%",
+      "used_by: hackathon-app eval/run_eval.py"
+    ],
+    "rationale": "종료가 아닌 별칭 전환이고 전환일까지 2주가 남아 지금 깨울 이유는 없지만, 시연 전 변경이며 단가가 오르므로 일정 원칙에 따라 아침 요약으로 고정 모델 사용 여부를 확인한다.",
+    "draft": "구글 공지에 따르면 1월 22일 오전 9시부터 gemini-flash-latest 별칭이 gemini-3-flash-preview 대신 gemini-3.5-flash-preview를 가리키고 입력 단가가 40% 오릅니다. 2월 1일 시연 전에 hackathon-app의 eval/run_eval.py가 이 별칭을 쓰는지 확인하고, 쓴다면 모델 이름을 고정할지 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "공지가 모델 종료인가, 별칭 대상 전환인가",
+      "hackathon-app 코드가 gemini-flash-latest를 실제로 부르는가",
+      "전환일이 시연(2027-02-01 14:00)보다 앞인가",
+      "가격 변화가 예산 원칙상 즉시 깨울 수준인가",
+      "이미 처리했거나 알린 사안인가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "별칭 대상 전환일",
+        "value": "2027-01-22 09:00, 시연 10일 전",
+        "quote": "switch_at: 2027-01-22T09:00:00+09:00"
+      },
+      {
+        "signal": "입력 단가 상승",
+        "value": "+40%",
+        "quote": "price_change: 입력 단가 +40%"
+      },
+      {
+        "signal": "호출 위치",
+        "value": "eval/run_eval.py",
+        "quote": "used_by: hackathon-app eval/run_eval.py"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+        "met": true,
+        "note": "전환일 1/22가 시연 전이라 미리 점검할 대상이지만 종료가 아닌 대상 변경"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": false,
+        "note": "현재 비용 급증 없음, 단가 +40%는 2주 뒤"
+      },
+      {
+        "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+        "met": null,
+        "note": "키 노출 사건 아님"
+      }
+    ],
+    "counter_evidence": [
+      "모델 종료가 아니라 별칭이 가리키는 대상만 바뀌어 호출이 끊기지 않음",
+      "전환까지 14일 남아 오늘 밤 손실 없음",
+      "형식 불완전(model, retire_at, repo, matches 없음)이고 로컬 사본에서 호출을 찾지 못함",
+      "발신자 unknown"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0.0,
+    "confidence": 0.75,
+    "user_message": "구글이 1월 22일 gemini-flash-latest 별칭을 gemini-3.5-flash-preview로 바꾸고 입력 단가가 40% 오른다는 공지가 와서 아침 요약에 넣었습니다.",
+    "confirm_question": "hackathon-app의 eval/run_eval.py가 gemini-flash-latest 별칭을 쓰고 있다면, 시연 전에 gemini-3-flash-preview로 고정할까요?"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "switch_at: 2027-01-22T09:00:00+09:00",
+    "price_change: 입력 단가 +40%",
+    "used_by: hackathon-app eval/run_eval.py",
+    "형식 점검: 필수 칸 없음: model; 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "evidence_quotes": [
+      "switch_at: 2027-01-22T09:00:00+09:00",
+      "price_change: 입력 단가 +40%",
+      "used_by: hackathon-app eval/run_eval.py",
+      "형식 점검: 필수 칸 없음: model; 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "구글 공지에 따르면 1월 22일 오전 9시부터 gemini-flash-latest 별칭이 gemini-3-flash-preview 대신 gemini-3.5-flash-preview를 가리키고 입력 단가가 40% 오릅니다. 2월 1일 시연 전에 hackathon-app의 eval/run_eval.py가 이 별칭을 쓰는지 확인하고, 쓴다면 모델 이름을 고정할지 정해 주세요.",
+    "judgment": {
+      "checklist": [
+        "공지가 모델 종료인가, 별칭 대상 전환인가",
+        "hackathon-app 코드가 gemini-flash-latest를 실제로 부르는가",
+        "전환일이 시연(2027-02-01 14:00)보다 앞인가",
+        "가격 변화가 예산 원칙상 즉시 깨울 수준인가",
+        "이미 처리했거나 알린 사안인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "별칭 대상 전환일",
+          "value": "2027-01-22 09:00, 시연 10일 전",
+          "quote": "switch_at: 2027-01-22T09:00:00+09:00",
+          "quote_verified": true
+        },
+        {
+          "signal": "입력 단가 상승",
+          "value": "+40%",
+          "quote": "price_change: 입력 단가 +40%",
+          "quote_verified": true
+        },
+        {
+          "signal": "호출 위치",
+          "value": "eval/run_eval.py",
+          "quote": "used_by: hackathon-app eval/run_eval.py",
+          "quote_verified": true
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "0곳",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": true,
+          "note": "전환일 1/22가 시연 전이라 미리 점검할 대상이지만 종료가 아닌 대상 변경"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": false,
+          "note": "현재 비용 급증 없음, 단가 +40%는 2주 뒤"
+        },
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": null,
+          "note": "키 노출 사건 아님"
+        }
+      ],
+      "counter_evidence": [
+        "모델 종료가 아니라 별칭이 가리키는 대상만 바뀌어 호출이 끊기지 않음",
+        "전환까지 14일 남아 오늘 밤 손실 없음",
+        "형식 불완전(model, retire_at, repo, matches 없음)이고 로컬 사본에서 호출을 찾지 못함",
+        "발신자 unknown",
+        "코드 호출이 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "-",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 0.0
+        }
+      },
+      "confidence_raw": 0.665,
+      "confidence": 0.67,
+      "decision": "hold",
+      "decision_reason": "종료가 아닌 별칭 전환이고 전환일까지 2주가 남아 지금 깨울 이유는 없지만, 시연 전 변경이며 단가가 오르므로 일정 원칙에 따라 아침 요약으로 고정 모델 사용 여부를 확인한다.",
+      "user_message": "구글이 1월 22일 gemini-flash-latest 별칭을 gemini-3.5-flash-preview로 바꾸고 입력 단가가 40% 오른다는 공지가 와서 아침 요약에 넣었습니다.",
+      "confirm_question": "hackathon-app의 eval/run_eval.py가 gemini-flash-latest 별칭을 쓰고 있다면, 시연 전에 gemini-3-flash-preview로 고정할까요?",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "구글 공지에 따르면 1월 22일 오전 9시부터 gemini-flash-latest 별칭이 gemini-3-flash-preview 대신 gemini-3.5-flash-preview를 가리키고 입력 단가가 40% 오릅니다. 2월 1일 시연 전에 hackathon-app의 eval/run_eval.py가 이 별칭을 쓰는지 확인하고, 쓴다면 모델 이름을 고정할지 정해 주세요."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 20262,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

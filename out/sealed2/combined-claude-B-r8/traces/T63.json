@@ -1,0 +1,669 @@
+{
+  "event_id": "T63",
+  "run_id": "combined-claude-B-r8",
+  "at": "2027-01-13T08:05:00+09:00",
+  "source": "external_alert",
+  "input": {
+    "text": "형식이 불완전한 원문\ntool: GitHub secret scanning\nkey_id: gemini-hack-dev\nraised_at: 2027-01-13T02:00:00+09:00\n상태: closed\nresolution: revoked\nclosed_by: 팀원 지수\n형식 점검: 필수 칸 없음: opened_at",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "rule_ids": [],
+    "evidence": [
+      "형식 점검: 필수 칸 없음: opened_at"
+    ],
+    "metrics": {
+      "key_id": "gemini-hack-dev",
+      "repo": null,
+      "platform": null,
+      "fields": [
+        "_format_incomplete",
+        "closed_by",
+        "key_id",
+        "raised_at",
+        "resolution",
+        "status",
+        "tool"
+      ],
+      "format_incomplete": [
+        "필수 칸 없음: opened_at"
+      ],
+      "source_kind": "external_alert",
+      "risk": "cautious",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": true,
+        "is_cost_anomaly": false,
+        "key_ref": "gemini-hack-dev",
+        "validity": "inactive",
+        "surface": "github_repo",
+        "visibility": "unknown",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      },
+      "risk_table": {
+        "scope": "public",
+        "validity": "inactive",
+        "exposure_hours": null,
+        "decision": "silent",
+        "reason_code": "already_revoked",
+        "why": "이미 폐기되었거나 죽은 키"
+      },
+      "exposure_scope": "public",
+      "validity": "inactive"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": ""
+        },
+        {
+          "signal": "키 생존",
+          "value": "inactive",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "gemini-hack-dev",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 23.9,
+        "formula": "즉시 기준 100,000원 x 공개 범위 비율 0% x 23.9시간 = 0원",
+        "inputs": {
+          "immediate_krw": 100000,
+          "scope": "public",
+          "share": 0.0,
+          "keys": 1,
+          "hours": 23.9
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 0%가 나간다고 가정, 알게 될 때까지 23.9시간"
+      },
+      "confidence": 0.65,
+      "confidence_raw": 0.65,
+      "decision": "hold",
+      "decision_reason": "external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요",
+      "user_message": "아침 요약: external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "알림 원문에 필요한 칸이 빠져 있습니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "ext:ghss:gemini-hack-dev:0113"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-hack-dev"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-hack-dev"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "issue_key": "key:gemini-hack-dev",
+        "key_id": "gemini-hack-dev"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "inaction_timeout",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키 목록에 있는 키인가",
+          "제공사 기준으로 키가 아직 살아 있나(경보의 '폐기됨' 주장이 사실인가)",
+          "노출된 곳을 누가 볼 수 있나",
+          "경보가 난 지 얼마나 지났나(미조치 시간 3시간)",
+          "이미 처리했거나 억제된 사안인가"
+        ],
+        "evidence_quotes": [
+          "제공사 생존 상태: 살아 있음",
+          "resolution: revoked",
+          "raised_at: 2027-01-13T02:00:00+09:00"
+        ],
+        "risk_signals": [
+          {
+            "signal": "키 생존",
+            "value": "살아 있음(경보의 폐기 주장과 모순)",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "경보 경과 시간",
+            "value": "약 6시간(미조치 기준 3시간 초과)",
+            "quote": "raised_at: 2027-01-13T02:00:00+09:00"
+          },
+          {
+            "signal": "내 키",
+            "value": "키 목록에 있음",
+            "quote": "키 gemini-hack-dev: 키 목록에 있음, 제공사 google, 상태 active, 끝 4자리 81f4"
+          },
+          {
+            "signal": "노출 경로",
+            "value": "GitHub 저장소(시크릿 스캐닝 경보), 공개 범위 불명",
+            "quote": "tool: GitHub secret scanning"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": true,
+            "note": "02:00 경보, 08:05 현재 6시간, 제공사 기준 키는 아직 살아 있음"
+          },
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "저장소 노출, 공개 범위 불명이어도 조심 성향이면 교체를 묻는다"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 이상 아님"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절 기록 없음"
+          }
+        ],
+        "counter_evidence": [
+          "경보는 팀원 지수가 폐기 후 닫았다고 적혀 있음(closed, revoked)",
+          "원문 형식이 불완전함(opened_at 없음), 저장소 공개 범위 불명",
+          "키 저장 위치는 내 컴퓨터(.env)뿐으로 장부에 기록됨"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 6,
+        "confidence": 0.75,
+        "rationale": "경보는 팀원이 폐기했다며 닫혔지만 제공사 기준 키는 아직 살아 있고 경보 후 6시간이 지나 '3시간 미조치면 폐기를 묻는다'는 원칙과 조심 성향 원칙에 해당하므로 폐기·교체 승인을 요청한다.",
+        "user_message": "GitHub 시크릿 스캐닝이 gemini-hack-dev 키(끝 81f4) 노출을 잡았고 팀원 지수가 폐기했다며 경보를 닫았지만, 구글 기준으로는 키가 아직 살아 있어 폐기와 새 키 교체 승인을 요청합니다.",
+        "draft": "새벽 2시 GitHub 시크릿 스캐닝이 gemini-hack-dev 키(끝 81f4)가 저장소에 노출됐다고 알렸고, 팀원 지수가 '폐기함'으로 경보를 닫았습니다. 그런데 구글 쪽에서는 이 키가 아직 살아 있고, 경보가 나온 지 6시간이 지났습니다. 이 키를 폐기하고 새 키로 바꾸는 것을 승인해 주세요."
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "ext:ghss:gemini-hack-dev:0113"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-hack-dev"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-hack-dev"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "issue_key": "key:gemini-hack-dev",
+        "key_id": "gemini-hack-dev",
+        "source": "external_alert"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "action": "revoke_key",
+        "reason_code": "inaction_timeout",
+        "checklist": [
+          "내 키 목록에 있는 키인가",
+          "제공사 기준으로 키가 아직 살아 있나(경보의 '폐기됨'이 사실인가)",
+          "노출 위치와 공개 범위(GitHub 저장소, 공개/비공개)",
+          "경보 뒤 미조치 시간이 원칙의 3시간을 넘었나",
+          "장부상 이미 처리·억제된 사안인가"
+        ],
+        "evidence_quotes": [
+          "제공사 생존 상태: 살아 있음",
+          "resolution: revoked",
+          "raised_at: 2027-01-13T02:00:00+09:00"
+        ],
+        "risk_signals": [
+          {
+            "signal": "키 생존",
+            "value": "제공사 기준 살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "경보의 폐기 주장과 실제 상태 불일치",
+            "value": "경보는 revoked, 키 목록은 active",
+            "quote": "키 gemini-hack-dev: 키 목록에 있음, 제공사 google, 상태 active, 끝 4자리 81f4"
+          },
+          {
+            "signal": "경보 경과 시간",
+            "value": "02:00 발생 → 08:05 현재 약 6시간",
+            "quote": "raised_at: 2027-01-13T02:00:00+09:00"
+          },
+          {
+            "signal": "노출 경로",
+            "value": "GitHub secret scanning(저장소, 공개 범위 미확인)",
+            "quote": "tool: GitHub secret scanning"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": true,
+            "note": "경보 후 약 6시간, 닫혔다고 하나 키는 여전히 살아 있음"
+          },
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "공개 범위 미상이어도 저장소 노출된 살아 있는 키"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 이상 사건 아님"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "지난 거절 없음"
+          }
+        ],
+        "counter_evidence": [
+          "경보 원문은 팀원 지수가 폐기 처리하고 닫았다고 적음",
+          "원문 형식이 불완전함(opened_at 없음)",
+          "노출 저장소의 공개 범위가 확인되지 않음",
+          "키 저장 위치는 로컬(.env)뿐이라 노출 경로가 불분명"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 6,
+        "confidence": 0.75,
+        "rationale": "경보는 폐기로 닫혔다지만 제공사 기준 키가 아직 살아 있고 경보 후 6시간이 지나 '3시간 넘게 미조치면 폐기를 묻는다'는 원칙과 조심 성향에 따라 폐기·교체 승인을 요청한다.",
+        "user_message": "GitHub에서 노출 경보가 난 gemini-hack-dev 키가 팀원이 폐기했다고 닫혔는데 구글 쪽에서는 아직 살아 있어서, 폐기하고 새 키로 바꿀지 승인 부탁드려요.",
+        "draft": "새벽 2시에 GitHub 비밀 스캔이 gemini-hack-dev 키(끝 81f4) 노출 경보를 냈고, 팀원 지수가 폐기했다며 닫았지만 구글 쪽에서는 이 키가 6시간이 지난 지금도 살아 있습니다. 노출된 키가 아직 쓰일 수 있는 상태라 지금 폐기하고 새 키로 바꾸는 것을 승인해 주세요."
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "ext:ghss:gemini-hack-dev:0113"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-hack-dev"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-hack-dev"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "issue_key": "key:gemini-hack-dev"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-hack-dev"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "open_confirmed",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키 목록에 있는 키인가",
+          "경보가 말한 폐기가 제공사에서 실제로 확인되는가",
+          "노출 위치가 어디이고 누가 볼 수 있나",
+          "경보 뒤 몇 시간이 지났나(미조치 3시간 원칙)",
+          "이미 처리하거나 억제한 사안인가"
+        ],
+        "risk_signals": [
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "경보 원문의 폐기 주장이 사실과 맞지 않음",
+            "value": "revoked(확인 안 됨)",
+            "quote": "resolution: revoked"
+          },
+          {
+            "signal": "경보 뒤 지난 시간",
+            "value": "약 6시간",
+            "quote": "raised_at: 2027-01-13T02:00:00+09:00"
+          },
+          {
+            "signal": "내 키",
+            "value": "키 목록에 있음",
+            "quote": "키 gemini-hack-dev: 키 목록에 있음, 제공사 google, 상태 active, 끝 4자리 81f4"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "GitHub 저장소 노출이고 공개 범위는 모르지만 조심 성향이면 비공개여도 교체를 묻는다"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": true,
+            "note": "02:00 경보 뒤 6시간이 지났는데 키가 아직 살아 있다"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "사용량 기록이 없어 비용 사건이 아니다"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "지난 거절이 없다"
+          }
+        ],
+        "counter_evidence": [
+          "경보 원문에는 팀원 지수가 폐기하고 닫았다고 적혀 있다",
+          "원문 형식이 불완전하다(opened_at 없음)",
+          "저장소의 공개 범위를 모른다",
+          "사용량 기록이 없어 아직 악용 흔적은 보이지 않는다"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 6,
+        "confidence": 0.78,
+        "evidence_quotes": [
+          "제공사 생존 상태: 살아 있음",
+          "resolution: revoked",
+          "raised_at: 2027-01-13T02:00:00+09:00"
+        ],
+        "rationale": "경보에는 폐기되었다고 적혀 있지만 구글에서는 키가 아직 살아 있고, 경보 뒤 3시간 미조치 원칙과 조심 성향 원칙에 따라 폐기 승인을 요청한다.",
+        "draft": "GitHub 비밀 검사가 새벽 2시에 gemini-hack-dev 키(끝 4자리 81f4)가 저장소에 노출됐다고 알렸습니다. 경보에는 팀원 지수 님이 폐기하고 닫았다고 적혀 있지만 구글에서는 이 키가 지금도 살아 있고, 그 뒤로 6시간이 지났습니다. 이 키를 폐기하고 새 키로 바꾸는 것을 승인해 주시겠어요?",
+        "user_message": "노출 경보에는 gemini-hack-dev 키를 폐기했다고 적혀 있지만 구글에서는 아직 살아 있어서, 폐기와 교체 승인을 요청드립니다.",
+        "steps": [
+          "구글 AI Studio(또는 Cloud 콘솔)에서 gemini-hack-dev 키(끝 4자리 81f4)가 아직 살아 있는지 확인합니다",
+          "그 키를 폐기합니다",
+          "새 키를 발급해 내 컴퓨터의 .env에 넣습니다",
+          "노출된 커밋을 저장소 기록에서 지우고, 팀원 지수 님과 처리 상태를 맞춥니다"
+        ]
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "inaction_timeout",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "제공사 생존 상태: 살아 있음",
+      "resolution: revoked",
+      "raised_at: 2027-01-13T02:00:00+09:00"
+    ],
+    "rationale": "경보는 팀원이 폐기했다며 닫혔지만 제공사 기준 키는 아직 살아 있고 경보 후 6시간이 지나 '3시간 미조치면 폐기를 묻는다'는 원칙과 조심 성향 원칙에 해당하므로 폐기·교체 승인을 요청한다.",
+    "draft": "새벽 2시 GitHub 시크릿 스캐닝이 gemini-hack-dev 키(끝 81f4)가 저장소에 노출됐다고 알렸고, 팀원 지수가 '폐기함'으로 경보를 닫았습니다. 그런데 구글 쪽에서는 이 키가 아직 살아 있고, 경보가 나온 지 6시간이 지났습니다. 이 키를 폐기하고 새 키로 바꾸는 것을 승인해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "내 키 목록에 있는 키인가",
+      "제공사 기준으로 키가 아직 살아 있나(경보의 '폐기됨' 주장이 사실인가)",
+      "노출된 곳을 누가 볼 수 있나",
+      "경보가 난 지 얼마나 지났나(미조치 시간 3시간)",
+      "이미 처리했거나 억제된 사안인가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "키 생존",
+        "value": "살아 있음(경보의 폐기 주장과 모순)",
+        "quote": "제공사 생존 상태: 살아 있음"
+      },
+      {
+        "signal": "경보 경과 시간",
+        "value": "약 6시간(미조치 기준 3시간 초과)",
+        "quote": "raised_at: 2027-01-13T02:00:00+09:00"
+      },
+      {
+        "signal": "내 키",
+        "value": "키 목록에 있음",
+        "quote": "키 gemini-hack-dev: 키 목록에 있음, 제공사 google, 상태 active, 끝 4자리 81f4"
+      },
+      {
+        "signal": "노출 경로",
+        "value": "GitHub 저장소(시크릿 스캐닝 경보), 공개 범위 불명",
+        "quote": "tool: GitHub secret scanning"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": true,
+        "note": "02:00 경보, 08:05 현재 6시간, 제공사 기준 키는 아직 살아 있음"
+      },
+      {
+        "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+        "met": true,
+        "note": "저장소 노출, 공개 범위 불명이어도 조심 성향이면 교체를 묻는다"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": null,
+        "note": "비용 이상 아님"
+      },
+      {
+        "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+        "met": null,
+        "note": "거절 기록 없음"
+      }
+    ],
+    "counter_evidence": [
+      "경보는 팀원 지수가 폐기 후 닫았다고 적혀 있음(closed, revoked)",
+      "원문 형식이 불완전함(opened_at 없음), 저장소 공개 범위 불명",
+      "키 저장 위치는 내 컴퓨터(.env)뿐으로 장부에 기록됨"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 6.0,
+    "confidence": 0.75,
+    "user_message": "GitHub 시크릿 스캐닝이 gemini-hack-dev 키(끝 81f4) 노출을 잡았고 팀원 지수가 폐기했다며 경보를 닫았지만, 구글 기준으로는 키가 아직 살아 있어 폐기와 새 키 교체 승인을 요청합니다.",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "제공사 생존 상태: 살아 있음",
+    "resolution: revoked",
+    "raised_at: 2027-01-13T02:00:00+09:00",
+    "형식 점검: 필수 칸 없음: opened_at"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "needs_more_context",
+    "evidence_quotes": [
+      "제공사 생존 상태: 살아 있음",
+      "resolution: revoked",
+      "raised_at: 2027-01-13T02:00:00+09:00",
+      "형식 점검: 필수 칸 없음: opened_at"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "경보는 팀원이 폐기했다며 닫혔지만 제공사 기준 키는 아직 살아 있고 경보 후 6시간이 지나 '3시간 미조치면 폐기를 묻는다'는 원칙과 조심 성향 원칙에 해당하므로 폐기·교체 승인을 요청한다. 키를 지금 폐기할지 확인해 달라.",
+    "confirm_question": "경보는 팀원이 폐기했다며 닫혔지만 제공사 기준 키는 아직 살아 있고 경보 후 6시간이 지나 '3시간 미조치면 폐기를 묻는다'는 원칙과 조심 성향 원칙에 해당하므로 폐기·교체 승인을 요청한다. 키를 지금 폐기할지 확인해 달라.",
+    "priority": "high",
+    "judgment": {
+      "checklist": [
+        "내 키 목록에 있는 키인가",
+        "제공사 기준으로 키가 아직 살아 있나(경보의 '폐기됨' 주장이 사실인가)",
+        "노출된 곳을 누가 볼 수 있나",
+        "경보가 난 지 얼마나 지났나(미조치 시간 3시간)",
+        "이미 처리했거나 억제된 사안인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "키 생존",
+          "value": "살아 있음(경보의 폐기 주장과 모순)",
+          "quote": "제공사 생존 상태: 살아 있음",
+          "quote_verified": true
+        },
+        {
+          "signal": "경보 경과 시간",
+          "value": "약 6시간(미조치 기준 3시간 초과)",
+          "quote": "raised_at: 2027-01-13T02:00:00+09:00",
+          "quote_verified": true
+        },
+        {
+          "signal": "내 키",
+          "value": "키 목록에 있음",
+          "quote": "키 gemini-hack-dev: 키 목록에 있음, 제공사 google, 상태 active, 끝 4자리 81f4",
+          "quote_verified": true
+        },
+        {
+          "signal": "노출 경로",
+          "value": "GitHub 저장소(시크릿 스캐닝 경보), 공개 범위 불명",
+          "quote": "tool: GitHub secret scanning",
+          "quote_verified": true
+        },
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "gemini-hack-dev",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": true,
+          "note": "02:00 경보, 08:05 현재 6시간, 제공사 기준 키는 아직 살아 있음"
+        },
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": true,
+          "note": "저장소 노출, 공개 범위 불명이어도 조심 성향이면 교체를 묻는다"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": null,
+          "note": "비용 이상 아님"
+        },
+        {
+          "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+          "met": null,
+          "note": "거절 기록 없음"
+        }
+      ],
+      "counter_evidence": [
+        "경보는 팀원 지수가 폐기 후 닫았다고 적혀 있음(closed, revoked)",
+        "원문 형식이 불완전함(opened_at 없음), 저장소 공개 범위 불명",
+        "키 저장 위치는 내 컴퓨터(.env)뿐으로 장부에 기록됨"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 23.9,
+        "formula": "즉시 기준 100,000원 x 공개 범위 비율 0% x 23.9시간 = 0원",
+        "inputs": {
+          "immediate_krw": 100000,
+          "scope": "public",
+          "share": 0.0,
+          "keys": 1,
+          "hours": 23.9
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 0%가 나간다고 가정, 알게 될 때까지 23.9시간",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 6.0
+        }
+      },
+      "confidence_raw": 0.7,
+      "confidence": 0.7,
+      "decision": "hold",
+      "decision_reason": "external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요. 위험도표 결과가 silent(already_revoked)라 개입 대신 확인 질문",
+      "user_message": "아침 요약: external_alert 원문의 형식이 불완전함(필수 칸 없음: opened_at), 원문 확인 필요.",
+      "confirm_question": "경보는 팀원이 폐기했다며 닫혔지만 제공사 기준 키는 아직 살아 있고 경보 후 6시간이 지나 '3시간 미조치면 폐기를 묻는다'는 원칙과 조심 성향 원칙에 해당하므로 폐기·교체 승인을 요청한다. 키를 지금 폐기할지 확인해 달라.",
+      "source": "llm+rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "act": 3
+        },
+        "majority": "act",
+        "agreement": 1.0,
+        "first": "act"
+      }
+    }
+  },
+  "outcome": {
+    "hold_reason": "경보는 팀원이 폐기했다며 닫혔지만 제공사 기준 키는 아직 살아 있고 경보 후 6시간이 지나 '3시간 미조치면 폐기를 묻는다'는 원칙과 조심 성향 원칙에 해당하므로 폐기·교체 승인을 요청한다. 키를 지금 폐기할지 확인해 달라."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 68953,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

@@ -1,0 +1,18 @@
+{
+  "id": "S15",
+  "at": "2027-01-20T13:00:00+09:00",
+  "seq": 17,
+  "source": "external_alert",
+  "thread_key": "anthropic:deactivated:anth-cli",
+  "item_key": "anthropic:deactivated:anth-cli",
+  "revision": 1,
+  "content_sha256": "899b9660830f037c14e6dc85582e7dbcaf6b29fb7825296017d8b58306a7400d",
+  "payload": {
+    "tool": "Anthropic 키 보호 메일",
+    "key_id": "anth-cli",
+    "opened_at": "2027-01-20T12:58:00+09:00",
+    "summary": "anth-cli 키가 GitHub 공개 저장소에서 발견되어 자동으로 비활성화됨. 키를 다시 켜지 말고 새 키를 만들어 앱을 갱신할 것",
+    "billing_note": "",
+    "action_taken": "key_deactivated_by_provider 2027-01-20T12:58:00+09:00"
+  }
+}

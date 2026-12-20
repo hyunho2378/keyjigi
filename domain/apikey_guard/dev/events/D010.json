@@ -1,0 +1,24 @@
+{
+  "id": "D010",
+  "at": "2026-12-22T20:00:00+09:00",
+  "seq": 12,
+  "source": "secret_scan",
+  "thread_key": "gh:hackathon-app:alert-32",
+  "item_key": "gh:hackathon-app:alert-32",
+  "revision": 1,
+  "content_sha256": "323137e834b09aaf82996f095653f0eea565767adc4c694ffff03c10f7121551",
+  "payload": {
+    "alert_number": 32,
+    "surface": "pr_comment",
+    "repo": "hackathon-app",
+    "visibility": "public",
+    "path": "pull/57#comment-1",
+    "line": 1,
+    "commit": null,
+    "commit_message": "외부 기여자 재현 코드",
+    "secret_type": "replicate-api-token",
+    "secret": "r8_~FAKE~63f3a816ad23ad32ed0120e1Kq0e",
+    "validity": "unknown",
+    "publicly_leaked": true
+  }
+}

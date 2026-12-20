@@ -7,6 +7,7 @@ budget:
   max_budget_krw: 500000
   budget_duration: 1mo
   soft_budget_krw: 300000
+  below_immediate: morning_summary   # 원칙 문장 '그 아래 증가는 아침 요약으로 받는다'를 구조화한 값
   immediate_ratio: 0.2
 risk: cautious
 inaction_hours: 3

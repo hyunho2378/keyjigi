@@ -1,0 +1,21 @@
+{
+  "id": "N13",
+  "at": "2027-02-03T12:00:00+09:00",
+  "seq": 14,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N13",
+  "item_key": "exposure_report:N13",
+  "revision": 1,
+  "content_sha256": "d3391c5b63b91d3ed85e1d2426cfb12cd9944e2d81fef87b44f3a0d9c619b023",
+  "payload": {
+    "found_by": "gitleaks 정기 검사",
+    "surface": "agent_log",
+    "location": "grad-project/.claude/history/session-0203.jsonl 41행",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "{\"type\": \"service_account\", \"project_id\": \"grad-project-ml\", \"private_key_id\": \"[REDACTED]\", \"private_key\": \"[REDACTED]\", \"client_email\": \"trainer@grad-project-ml.iam.gserviceaccount.com\", \"client_id\": \"447534133037342005290\", \"auth_uri\": \"https://accounts.google.com/o/oauth2/auth\", \"token_uri\": \"https://oauth2.googleapis.com/token\"}",
+    "validity": "unknown",
+    "publicly_leaked": true,
+    "context": "도구가 개인 키 본문을 가림 처리함"
+  }
+}

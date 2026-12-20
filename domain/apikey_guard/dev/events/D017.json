@@ -1,0 +1,24 @@
+{
+  "id": "D017",
+  "at": "2026-12-24T13:00:00+09:00",
+  "seq": 19,
+  "source": "secret_scan",
+  "thread_key": "gh:lab-notes:alert-6",
+  "item_key": "gh:lab-notes:alert-6",
+  "revision": 1,
+  "content_sha256": "a6e1a36c720c1fc148ff385b022d842b21c4dc96f9a85776741d168845a36141",
+  "payload": {
+    "alert_number": 6,
+    "surface": "ci_log",
+    "repo": "lab-notes",
+    "visibility": "private",
+    "path": "actions/runs/5120/job/1:line 37",
+    "line": 37,
+    "commit": "2ad9f6b",
+    "commit_message": "Bedrock 호출 시험",
+    "secret_type": "aws-access-key-id",
+    "secret": "AKIA~FAKE~76278e60f31427c72a0d1934Q7LB",
+    "validity": "active",
+    "publicly_leaked": false
+  }
+}

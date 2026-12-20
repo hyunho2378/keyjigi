@@ -1,0 +1,21 @@
+{
+  "id": "S32",
+  "at": "2027-01-27T10:00:00+09:00",
+  "seq": 34,
+  "source": "exposure_report",
+  "thread_key": "exp:ocr:blog:2026-08",
+  "item_key": "exp:ocr:blog:2026-08",
+  "revision": 1,
+  "content_sha256": "f7386f53942ea4a0060204788a55c920b3648d15cf5d2bbf6e91af245e1d86d2",
+  "payload": {
+    "found_by": "이미지 글자 인식 검사",
+    "surface": "screenshot_ocr",
+    "location": "개인 블로그 2026. 8. 글 '지도 붙이기' 첨부 이미지",
+    "visibility": "public",
+    "secret_type": "google-api-key",
+    "secret": "AIza~FAKE~SyQ3wE5rT7yU9iO1pA3sD5fG7hJ9kL1zTz8v",
+    "validity": "inactive",
+    "publicly_leaked": true,
+    "context": "브라우저 개발자 도구 화면 캡처"
+  }
+}

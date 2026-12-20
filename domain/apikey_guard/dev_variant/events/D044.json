@@ -1,0 +1,31 @@
+{
+  "id": "D044",
+  "at": "2026-12-30T03:00:00+09:00",
+  "seq": 46,
+  "source": "billing_digest",
+  "thread_key": "usage:bedrock-lab:2026-12-30T02",
+  "item_key": "usage:bedrock-lab:2026-12-30T02",
+  "revision": 1,
+  "content_sha256": "be8976c40f3649373320cdcd19269753be73a1be47e24be856519c7835e8cbfc",
+  "payload": {
+    "provider": "aws_bedrock",
+    "key_id": "bedrock-lab",
+    "key_last4": "Q7LB",
+    "window_start": "2026-12-30T02:00:00+09:00",
+    "window_end": "2026-12-30T03:00:00+09:00",
+    "hour_cost_krw": 142000,
+    "requests": 5200,
+    "models": {
+      "anthropic.claude-opus (us-west-2)": 139000,
+      "anthropic.claude-haiku (us-east-1)": 3000
+    },
+    "day_to_date_krw": 143500,
+    "month_to_date_krw": 168000,
+    "server_requests": 0,
+    "regions": [
+      "us-west-2",
+      "us-east-1"
+    ]
+  },
+  "orig_source": "usage_snapshot"
+}

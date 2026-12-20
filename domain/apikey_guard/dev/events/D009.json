@@ -1,0 +1,24 @@
+{
+  "id": "D009",
+  "at": "2026-12-22T17:00:00+09:00",
+  "seq": 11,
+  "source": "secret_scan",
+  "thread_key": "gh:hackathon-app:alert-31",
+  "item_key": "gh:hackathon-app:alert-31",
+  "revision": 1,
+  "content_sha256": "5237dfed77aa5215cf3af8595e22465bc8f82ca836b120682596566a6f0e2e02",
+  "payload": {
+    "alert_number": 31,
+    "surface": "issue_comment",
+    "repo": "hackathon-app",
+    "visibility": "public",
+    "path": "issues/42#comment-3",
+    "line": 1,
+    "commit": null,
+    "commit_message": "오류 로그 첨부",
+    "secret_type": "openrouter-api-key",
+    "secret": "sk-or-v1-~FAKE~df5a379612c490eb5e15e710Wb6n",
+    "validity": "active",
+    "publicly_leaked": true
+  }
+}

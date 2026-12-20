@@ -1,0 +1,21 @@
+{
+  "id": "N35",
+  "at": "2027-02-06T14:00:00+09:00",
+  "seq": 36,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N35",
+  "item_key": "exposure_report:N35",
+  "revision": 1,
+  "content_sha256": "777596d98d263b79ba3ae11a6c765bc8e7936cde96bbcb421e0a8c1ebb0f50a5",
+  "payload": {
+    "found_by": "gist 검사",
+    "surface": "public_gist",
+    "location": "gist.github.com/hyunho/7d0e 'oauth test'",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "client_secret: GOCSPX-tJFAKEVenXfcbbRTmjt1f8S4Wb5c",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": ""
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "T22",
+  "at": "2027-01-11T10:35:00+09:00",
+  "seq": 36,
+  "source": "exposure_report",
+  "thread_key": "exp:gha:grad-project:run7740",
+  "item_key": "exp:gha:grad-project:run7740",
+  "revision": 1,
+  "content_sha256": "b80795205b9246207290c9fecd066dc42eaf290caeae0c2ed968da296a8703d9",
+  "payload": {
+    "found_by": "Actions 로그 스캔",
+    "surface": "ci_log",
+    "location": "grad-project Actions 실행 #7740",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "***",
+    "validity": "unknown",
+    "publicly_leaked": false
+  }
+}

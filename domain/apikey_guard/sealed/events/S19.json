@@ -1,0 +1,16 @@
+{
+  "id": "S19",
+  "at": "2027-01-22T11:00:00+09:00",
+  "seq": 21,
+  "source": "platform_notice",
+  "thread_key": "mail:smithery-2027-01-22",
+  "item_key": "mail:smithery-2027-01-22",
+  "revision": 1,
+  "content_sha256": "0443ba3fc5c325ed9ca2486fddadc757e04b6c0124ddf2c97c15516f0a771a48",
+  "payload": {
+    "platform": "smithery",
+    "from": "security@smithery.ai",
+    "subject": "호스팅 MCP 서버 설정 노출 가능성 안내",
+    "body": "빌드 설정 결함으로 호스팅 서버의 설정 파일이 외부에 열렸을 가능성을 확인했습니다. 호스팅 MCP 서버 설정에 넣은 API 키는 모두 교체해 주세요."
+  }
+}

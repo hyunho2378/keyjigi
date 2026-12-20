@@ -1,0 +1,29 @@
+{
+  "id": "D074",
+  "at": "2027-01-10T10:00:00+09:00",
+  "seq": 76,
+  "source": "deprecation_notice",
+  "thread_key": "dep:openai:gpt-4.1:grad-project",
+  "item_key": "dep:openai:gpt-4.1:grad-project",
+  "revision": 1,
+  "content_sha256": "217423814fa636c7651eae990719514c9d0e8c1ed7b1e8a4e2ec2d305405a05f",
+  "payload": {
+    "provider": "openai",
+    "model": "gpt-4.1",
+    "retire_at": "2027-01-14",
+    "announced_at": "2026-10-14",
+    "replacement": "gpt-6-luna",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "repo": "grad-project",
+    "repo_status": "active",
+    "matches": [
+      {
+        "path": "CHANGELOG.md",
+        "line": 4,
+        "kind": "doc",
+        "text": "2026-12-28 gpt-4.1 호출을 gpt-6-luna로 교체 완료"
+      }
+    ],
+    "error_log": []
+  }
+}

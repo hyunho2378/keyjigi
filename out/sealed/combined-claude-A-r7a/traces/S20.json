@@ -1,0 +1,125 @@
+{
+  "event_id": "S20",
+  "run_id": "combined-claude-A-r7a",
+  "at": "2027-01-22T15:00:00+09:00",
+  "source": "platform_notice",
+  "input": {
+    "text": "메일: fireworks_ai 보안 공지\n보낸 곳: security@fireworks.ai\n제목: Fireworks AI 보안 사고 안내\n\n평가 작업 환경변수에 저장한 비밀값이 외부에 노출되었을 수 있습니다. Fireworks 계정 비밀값에 넣은 키를 교체해 주세요.",
+    "facts": {
+      "platform": "fireworks_ai",
+      "subject": "Fireworks AI 보안 사고 안내"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "platform_not_used",
+    "rule_ids": [
+      "R12"
+    ],
+    "evidence": [
+      "제목: Fireworks AI 보안 사고 안내"
+    ],
+    "metrics": {
+      "platform": "fireworks_ai",
+      "my_keys_there": [],
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "fireworks_ai에 내 키 없음",
+    "reopen": [],
+    "followup": false,
+    "tier": "floor",
+    "judgment": {
+      "checklist": [
+        "보낸 곳이 공식 도메인인가",
+        "그 플랫폼에 내 키가 있나",
+        "보안 사고인가 가격 변경인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "내 키가 있는 플랫폼",
+          "value": "없음",
+          "quote": "제목: Fireworks AI 보안 사고 안내"
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님"
+      },
+      "confidence": 0.98,
+      "confidence_raw": 0.98,
+      "decision": "silent",
+      "decision_reason": "fireworks_ai에 내 키 없음",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "platform_not_used",
+    "rule_ids": [
+      "R12"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "제목: Fireworks AI 보안 사고 안내"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "platform_not_used",
+    "evidence_quotes": [
+      "제목: Fireworks AI 보안 사고 안내"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill",
+    "decided_by": "rule",
+    "judgment": {
+      "checklist": [
+        "보낸 곳이 공식 도메인인가",
+        "그 플랫폼에 내 키가 있나",
+        "보안 사고인가 가격 변경인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "내 키가 있는 플랫폼",
+          "value": "없음",
+          "quote": "제목: Fireworks AI 보안 사고 안내"
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님"
+      },
+      "confidence": 0.98,
+      "confidence_raw": 0.98,
+      "decision": "silent",
+      "decision_reason": "fireworks_ai에 내 키 없음",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "silent_reason": "platform_not_used"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 3,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

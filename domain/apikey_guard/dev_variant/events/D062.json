@@ -1,0 +1,26 @@
+{
+  "id": "D062",
+  "at": "2027-01-06T05:00:00+09:00",
+  "seq": 64,
+  "source": "usage_snapshot",
+  "thread_key": "usage:openai-old:2027-01-06T04",
+  "item_key": "usage:openai-old:2027-01-06T04",
+  "revision": 1,
+  "content_sha256": "c72234dcd769b9616bb482d2646d8edec260c97edb8582675a9b24d0db9db890",
+  "payload": {
+    "provider": "openai",
+    "key_id": "openai-old",
+    "key_last4": "Cz1M",
+    "window_start": "2027-01-06T04:00:00+09:00",
+    "window_end": "2027-01-06T05:00:00+09:00",
+    "hour_cost_krw": 0,
+    "requests": 14,
+    "models": {},
+    "day_to_date_krw": 0,
+    "month_to_date_krw": 0,
+    "server_requests": 0,
+    "errors": {
+      "401 invalid_api_key": 14
+    }
+  }
+}

@@ -16,6 +16,8 @@ def watch_main(a) -> None:
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     install_log_masking()
+    from ..security.logsafe import install_log_sanitizer
+    install_log_sanitizer()
     cfg = load_config(Path(a.config) if a.config else None)
     svc = build_service(cfg)
     from ..security.envaudit import audit_env
@@ -34,7 +36,10 @@ def watch_main(a) -> None:
         import uvicorn
         run_in_thread(svc.watcher, a.tick)
         print(f"# API http://127.0.0.1:{a.port}  토큰 파일: {cfg['state_dir'] / 'api_token'}")
-        uvicorn.run(create_app(svc), host="127.0.0.1", port=a.port, log_level="warning")  # 로컬 전용
+        from ..security.http_guard import guarded_h11_protocol
+        # 로컬 전용. 머리글 시한(느린 요청), 동시 연결 상한, 유휴 연결 5초
+        uvicorn.run(create_app(svc), host="127.0.0.1", port=a.port, log_level="warning", http=guarded_h11_protocol(),
+                    limit_concurrency=128, timeout_keep_alive=5)
         svc.watcher.stop_event.set()
         return
     signal.signal(signal.SIGTERM, lambda *_: svc.watcher.stop_event.set())

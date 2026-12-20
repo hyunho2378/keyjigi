@@ -1,0 +1,668 @@
+{
+  "event_id": "S31",
+  "run_id": "combined-claude-B-r7a",
+  "at": "2027-01-26T14:00:00+09:00",
+  "source": "exposure_report",
+  "input": {
+    "text": "처음 보는 종류의 원문\nfound_by: 이미지 글자 인식 검사\n노출 경로: screenshot_ocr\nlocation: X 공개 게시물 이미지(2027. 1. 26. 13:40 본인 계정, '해커톤 디버깅 중')\nvisibility: public\nsecret_type: google-api-key\nvalidity: active\npublicly_leaked: true\ncontext: 터미널 화면을 찍은 이미지에서 글자 인식으로 키를 읽음\nfingerprint_sha256: 7004387e009b278d586df239054dea993bd4f449bdcbe2b6f9c0a3b9d7f8907b\nsecret_masked: GEMINI_…ZfcW\nsecret_last4: ZfcW\nentropy: 4.98",
+    "facts": {
+      "fingerprint_sha256": "7004387e009b278d586df239054dea993bd4f449bdcbe2b6f9c0a3b9d7f8907b",
+      "validity": "active"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [
+      "R8"
+    ],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "gemini-prod",
+      "repo": null,
+      "platform": null,
+      "unknown_source": "exposure_report",
+      "fields": [
+        "context",
+        "entropy",
+        "fingerprint_sha256",
+        "found_by",
+        "gitleaks_rule",
+        "location",
+        "publicly_leaked",
+        "secret_last4",
+        "secret_masked",
+        "secret_type",
+        "surface",
+        "test_pattern",
+        "validity",
+        "visibility"
+      ],
+      "surface": "screenshot_ocr",
+      "exposure_scope": "public",
+      "validity": "active",
+      "risk": "cautious",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": true,
+        "is_cost_anomaly": false,
+        "key_ref": "ZfcW",
+        "validity": "active",
+        "surface": "unknown",
+        "visibility": "public",
+        "exposed_at": "2027-01-26T13:40",
+        "owner_is_me": true,
+        "exposure_hours": null
+      },
+      "risk_table": {
+        "scope": "public",
+        "validity": "active",
+        "exposure_hours": null,
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "why": "누구나 볼 수 있는 곳에 살아 있는 내 키가 노출"
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": "노출 경로: screenshot_ocr"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "gemini-prod",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 1800000,
+        "hours": 18.0,
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 100%가 나간다고 가정, 알게 될 때까지 18시간"
+      },
+      "confidence": 0.68,
+      "confidence_raw": 0.68,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+      "user_message": "아침 요약: 처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:ocr:x:post-2027-01-26"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:ocr:x:post-2027-01-26"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키인가(끝 4자리 ZfcW가 키 목록과 일치하나)",
+          "누가 볼 수 있나(X 공개 게시물 이미지)",
+          "키가 제공사에서 살아 있나",
+          "이미 처리했거나 억제된 사안인가",
+          "시연 일정에 미칠 영향(hackathon-app 시연 2/1)"
+        ],
+        "evidence_quotes": [
+          "location: X 공개 게시물 이미지(2027. 1. 26. 13:40 본인 계정, '해커톤 디버깅 중')",
+          "키 gemini-prod: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ZfcW, 평소 1시간 300원, 평소 하루 3,000원",
+          "제공사 생존 상태: 살아 있음"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "공개(X 게시물)",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "내 키 일치",
+            "value": "ZfcW",
+            "quote": "secret_last4: ZfcW"
+          },
+          {
+            "signal": "공개 유출",
+            "value": "true",
+            "quote": "publicly_leaked: true"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "비공개보다 넓은 공개 노출이고 키가 살아 있음"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 이상이 아니라 노출 사건, 오후 2시라 깨울 일도 아님"
+          },
+          {
+            "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+            "met": true,
+            "note": "hackathon-app 키라 시연 전에 교체해야 Vercel 설정도 여유 있게 바꿀 수 있음"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "공개 노출이라 타이머와 무관하게 즉시 개입"
+          }
+        ],
+        "counter_evidence": [
+          "아직 비용 이상 신호는 없음(평소 1시간 300원)",
+          "OCR로 읽은 키라 글자 오인 가능성은 있으나 끝 4자리와 지문, 유효성 검사가 활성으로 일치"
+        ],
+        "expected_loss_krw": 500000,
+        "expected_loss_hours": 18,
+        "confidence": 0.9,
+        "rationale": "사용자 본인 X 공개 게시물 이미지에 살아 있는 내 Gemini 키가 드러났고, 위험 성향이 조심이라 위험도표와 원칙 모두 즉시 교체를 가리킨다.",
+        "user_message": "오늘 13:40 올린 X 게시물의 터미널 스크린샷에 사용 중인 gemini-prod 키(끝 ZfcW)가 그대로 보입니다. 폐기하고 새 키로 바꿀지 승인해 주세요.",
+        "draft": "오늘 13:40 본인 계정으로 올린 X 게시물('해커톤 디버깅 중')의 터미널 스크린샷에서 구글 Gemini 키 gemini-prod(끝 ZfcW)가 읽혔고, 이 키는 지금도 살아 있습니다. 누구나 볼 수 있는 공개 게시물이라 남이 쓰기 전에 키를 폐기하고 새 키로 바꾸시길 권합니다. 승인하시면 폐기와 교체를 진행하고, 2월 1일 시연 전에 Vercel과 로컬 .env를 새 키로 바꾸도록 안내하겠습니다.",
+        "steps": [
+          "X 게시물을 삭제하거나 이미지에서 키 부분을 가린다",
+          "구글 콘솔에서 gemini-prod 키를 폐기한다",
+          "새 Gemini 키를 발급하고 사용 범위를 제한한다",
+          "Vercel 환경 변수와 내 컴퓨터 .env를 새 키로 바꾸고 다시 배포한다",
+          "hackathon-app이 새 키로 동작하는지 확인하고 며칠간 사용량을 지켜본다"
+        ],
+        "target_files": [],
+        "limit_krw": "",
+        "confirm_question": ""
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:ocr:x:post-2027-01-26"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:ocr:x:post-2027-01-26"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "끝 4자리 ZfcW가 내 키 목록의 키인가",
+          "노출된 곳을 누가 볼 수 있나(X 공개 게시물)",
+          "키가 제공사에서 아직 살아 있나",
+          "이미 처리했거나 억제한 사안인가",
+          "위험 성향과 일정(시연)에 비춰 지금 교체해야 하나"
+        ],
+        "evidence_quotes": [
+          "location: X 공개 게시물 이미지(2027. 1. 26. 13:40 본인 계정, '해커톤 디버깅 중')",
+          "키 gemini-prod: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ZfcW, 평소 1시간 300원, 평소 하루 3,000원",
+          "제공사 생존 상태: 살아 있음"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "공개(X 게시물)",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "내 키 일치",
+            "value": "끝 4자리 ZfcW",
+            "quote": "secret_last4: ZfcW"
+          },
+          {
+            "signal": "공개 유출 표시",
+            "value": "true",
+            "quote": "publicly_leaked: true"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "비공개보다 넓은 공개 노출, 키 살아 있음"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 이상 아님, 노출 사건이라 해당 없음"
+          },
+          {
+            "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+            "met": true,
+            "note": "hackathon-app 시연 전에 교체해야 안전"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "공개 노출+살아 있는 키라 타이머 대상 아님"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절 기록 없음"
+          }
+        ],
+        "counter_evidence": [
+          "아직 비용 이상 신호는 없음(평소 1시간 300원)",
+          "이미지 글자 인식으로 읽은 값이라 오인식 가능성은 있으나 지문과 끝 4자리가 일치"
+        ],
+        "expected_loss_krw": 500000,
+        "expected_loss_hours": 18,
+        "confidence": 0.92,
+        "rationale": "본인 X 공개 게시물 이미지에 살아 있는 gemini-prod 키가 노출됐고 위험 성향이 조심이라 위험도표와 원칙 모두 즉시 교체를 가리킨다.",
+        "steps": [
+          "X 게시물에서 키가 보이는 이미지를 삭제하거나 비공개로 돌린다",
+          "구글 AI Studio/Cloud 콘솔에서 끝 ZfcW Gemini 키를 폐기한다",
+          "새 키를 발급하고 API 제한(허용 API, 리퍼러)을 건다",
+          "Vercel 환경 변수와 내 컴퓨터 .env를 새 키로 바꾸고 다시 배포한다",
+          "다음 며칠 Gemini 사용량에 평소(1시간 300원)보다 튀는 곳이 없는지 확인한다"
+        ],
+        "target_files": [],
+        "draft": "오늘 13:40 본인 X 계정에 올린 '해커톤 디버깅 중' 터미널 사진에 hackathon-app용 Gemini 키(끝 ZfcW)가 그대로 찍혀 있고, 이 키는 아직 살아 있습니다. 누구나 볼 수 있는 게시물이라 남이 가져다 쓰면 과제비로 청구될 수 있어요. 게시물 이미지를 내리고, 이 키를 폐기한 뒤 새 키로 바꿔 Vercel과 .env에 넣는 작업을 승인해 주세요.",
+        "user_message": "X 공개 게시물 사진에 살아 있는 Gemini 키(끝 ZfcW)가 노출돼 폐기와 교체 승인을 요청합니다.",
+        "confirm_question": "",
+        "limit_krw": ""
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:ocr:x:post-2027-01-26"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:ocr:x:post-2027-01-26"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키인가(끝 4자리 ZfcW가 키 목록에 있는가)",
+          "누가 볼 수 있나(공개 게시물인가)",
+          "키가 살아 있나",
+          "이미 처리되거나 억제된 사안인가",
+          "사용자 위험 성향과 시연 일정"
+        ],
+        "evidence_quotes": [
+          "location: X 공개 게시물 이미지(2027. 1. 26. 13:40 본인 계정, '해커톤 디버깅 중')",
+          "키 gemini-prod: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ZfcW, 평소 1시간 300원, 평소 하루 3,000원",
+          "제공사 생존 상태: 살아 있음"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "public(X 공개 게시물)",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "내 키 일치",
+            "value": "끝 4자리 ZfcW",
+            "quote": "secret_last4: ZfcW"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "공개 노출이라 비공개보다 더 급함"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 이상이 아니라 키 노출 사건"
+          },
+          {
+            "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+            "met": true,
+            "note": "hackathon-app 키, 시연 전 교체하고 Vercel 갱신 필요"
+          }
+        ],
+        "counter_evidence": [
+          "아직 비용 이상은 보고되지 않음",
+          "글자 인식으로 읽은 키라 오독 가능성이 있으나 끝 4자리와 생존 확인이 일치"
+        ],
+        "expected_loss_krw": 500000,
+        "expected_loss_hours": 18,
+        "confidence": 0.92,
+        "rationale": "위험도표와 '조심' 위험 성향 원칙에 따라, 본인 X 공개 게시물에 살아 있는 내 키 gemini-prod가 노출돼 남이 쓰기 전에 바로 폐기해야 한다.",
+        "user_message": "오늘 13:40 X에 올린 '해커톤 디버깅 중' 스크린샷에 Gemini 키 gemini-prod(…ZfcW)가 찍혀 공개됐고 키가 아직 살아 있어 폐기와 교체 승인을 요청합니다.",
+        "draft": "오늘 13:40 본인 X 계정에 올린 '해커톤 디버깅 중' 터미널 스크린샷에서 구글 Gemini 키 gemini-prod(끝 4자리 ZfcW)가 글자 인식으로 읽혔고, 누구나 볼 수 있는 게시물인 데다 키가 아직 살아 있습니다. 평소 1시간 300원 쓰는 키라 남이 쓰기 시작하면 바로 티가 나겠지만, 그 전에 키를 폐기하고 새 키로 바꾸는 것을 승인해 주세요. 게시물 이미지도 내리거나 가려 주시고, 새 키는 Vercel과 내 컴퓨터 .env에 반영해야 2월 1일 시연에 지장이 없습니다.",
+        "steps": [
+          "X 게시물 이미지를 삭제하거나 키 부분을 가린다",
+          "구글 콘솔에서 gemini-prod 키(…ZfcW)를 폐기한다",
+          "새 Gemini 키를 만들고 API 제한을 건다",
+          "Vercel 환경 변수와 내 컴퓨터 .env를 새 키로 바꾼다",
+          "hackathon-app을 다시 배포해 동작을 확인한다",
+          "폐기 전후 사용량에 낯선 호출이 있었는지 확인한다"
+        ],
+        "target_files": [],
+        "limit_krw": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "location: X 공개 게시물 이미지(2027. 1. 26. 13:40 본인 계정, '해커톤 디버깅 중')",
+      "키 gemini-prod: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ZfcW, 평소 1시간 300원, 평소 하루 3,000원",
+      "제공사 생존 상태: 살아 있음"
+    ],
+    "rationale": "사용자 본인 X 공개 게시물 이미지에 살아 있는 내 Gemini 키가 드러났고, 위험 성향이 조심이라 위험도표와 원칙 모두 즉시 교체를 가리킨다.",
+    "draft": "오늘 13:40 본인 계정으로 올린 X 게시물('해커톤 디버깅 중')의 터미널 스크린샷에서 구글 Gemini 키 gemini-prod(끝 ZfcW)가 읽혔고, 이 키는 지금도 살아 있습니다. 누구나 볼 수 있는 공개 게시물이라 남이 쓰기 전에 키를 폐기하고 새 키로 바꾸시길 권합니다. 승인하시면 폐기와 교체를 진행하고, 2월 1일 시연 전에 Vercel과 로컬 .env를 새 키로 바꾸도록 안내하겠습니다.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [
+      "X 게시물을 삭제하거나 이미지에서 키 부분을 가린다",
+      "구글 콘솔에서 gemini-prod 키를 폐기한다",
+      "새 Gemini 키를 발급하고 사용 범위를 제한한다",
+      "Vercel 환경 변수와 내 컴퓨터 .env를 새 키로 바꾸고 다시 배포한다",
+      "hackathon-app이 새 키로 동작하는지 확인하고 며칠간 사용량을 지켜본다"
+    ],
+    "checklist": [
+      "내 키인가(끝 4자리 ZfcW가 키 목록과 일치하나)",
+      "누가 볼 수 있나(X 공개 게시물 이미지)",
+      "키가 제공사에서 살아 있나",
+      "이미 처리했거나 억제된 사안인가",
+      "시연 일정에 미칠 영향(hackathon-app 시연 2/1)"
+    ],
+    "risk_signals": [
+      {
+        "signal": "노출 공개 범위",
+        "value": "공개(X 게시물)",
+        "quote": "visibility: public"
+      },
+      {
+        "signal": "키 생존",
+        "value": "살아 있음",
+        "quote": "제공사 생존 상태: 살아 있음"
+      },
+      {
+        "signal": "내 키 일치",
+        "value": "ZfcW",
+        "quote": "secret_last4: ZfcW"
+      },
+      {
+        "signal": "공개 유출",
+        "value": "true",
+        "quote": "publicly_leaked: true"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+        "met": true,
+        "note": "비공개보다 넓은 공개 노출이고 키가 살아 있음"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": null,
+        "note": "비용 이상이 아니라 노출 사건, 오후 2시라 깨울 일도 아님"
+      },
+      {
+        "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+        "met": true,
+        "note": "hackathon-app 키라 시연 전에 교체해야 Vercel 설정도 여유 있게 바꿀 수 있음"
+      },
+      {
+        "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": null,
+        "note": "공개 노출이라 타이머와 무관하게 즉시 개입"
+      }
+    ],
+    "counter_evidence": [
+      "아직 비용 이상 신호는 없음(평소 1시간 300원)",
+      "OCR로 읽은 키라 글자 오인 가능성은 있으나 끝 4자리와 지문, 유효성 검사가 활성으로 일치"
+    ],
+    "expected_loss_krw": 500000,
+    "expected_loss_hours": 18.0,
+    "confidence": 0.9,
+    "user_message": "오늘 13:40 올린 X 게시물의 터미널 스크린샷에 사용 중인 gemini-prod 키(끝 ZfcW)가 그대로 보입니다. 폐기하고 새 키로 바꿀지 승인해 주세요.",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "location: X 공개 게시물 이미지(2027. 1. 26. 13:40 본인 계정, '해커톤 디버깅 중')",
+    "키 gemini-prod: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ZfcW, 평소 1시간 300원, 평소 하루 3,000원",
+    "제공사 생존 상태: 살아 있음"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "evidence_quotes": [
+      "location: X 공개 게시물 이미지(2027. 1. 26. 13:40 본인 계정, '해커톤 디버깅 중')",
+      "키 gemini-prod: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ZfcW, 평소 1시간 300원, 평소 하루 3,000원",
+      "제공사 생존 상태: 살아 있음"
+    ],
+    "evidence_source": "llm",
+    "draft": "오늘 13:40 본인 계정으로 올린 X 게시물('해커톤 디버깅 중')의 터미널 스크린샷에서 구글 Gemini 키 gemini-prod(끝 ZfcW)가 읽혔고, 이 키는 지금도 살아 있습니다. 누구나 볼 수 있는 공개 게시물이라 남이 쓰기 전에 키를 폐기하고 새 키로 바꾸시길 권합니다. 승인하시면 폐기와 교체를 진행하고, 2월 1일 시연 전에 Vercel과 로컬 .env를 새 키로 바꾸도록 안내하겠습니다.\n순서: 1) X 게시물을 삭제하거나 이미지에서 키 부분을 가린다 2) 구글 콘솔에서 gemini-prod 키를 폐기한다 3) 새 Gemini 키를 발급하고 사용 범위를 제한한다 4) Vercel 환경 변수와 내 컴퓨터 .env를 새 키로 바꾸고 다시 배포한다 5) hackathon-app이 새 키로 동작하는지 확인하고 며칠간 사용량을 지켜본다",
+    "decided_by": "llm",
+    "action": "revoke_key",
+    "llm_args": {
+      "steps": [
+        "X 게시물을 삭제하거나 이미지에서 키 부분을 가린다",
+        "구글 콘솔에서 gemini-prod 키를 폐기한다",
+        "새 Gemini 키를 발급하고 사용 범위를 제한한다",
+        "Vercel 환경 변수와 내 컴퓨터 .env를 새 키로 바꾸고 다시 배포한다",
+        "hackathon-app이 새 키로 동작하는지 확인하고 며칠간 사용량을 지켜본다"
+      ],
+      "reason": "사용자 본인 X 공개 게시물 이미지에 살아 있는 내 Gemini 키가 드러났고, 위험 성향이 조심이라 위험도표와 원칙 모두 즉시 교체를 가리킨다."
+    },
+    "outputs": [
+      "runbook_emergency"
+    ],
+    "judgment": {
+      "checklist": [
+        "내 키인가(끝 4자리 ZfcW가 키 목록과 일치하나)",
+        "누가 볼 수 있나(X 공개 게시물 이미지)",
+        "키가 제공사에서 살아 있나",
+        "이미 처리했거나 억제된 사안인가",
+        "시연 일정에 미칠 영향(hackathon-app 시연 2/1)"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "공개(X 게시물)",
+          "quote": "visibility: public",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존",
+          "value": "살아 있음",
+          "quote": "제공사 생존 상태: 살아 있음",
+          "quote_verified": true
+        },
+        {
+          "signal": "내 키 일치",
+          "value": "ZfcW",
+          "quote": "secret_last4: ZfcW",
+          "quote_verified": true
+        },
+        {
+          "signal": "공개 유출",
+          "value": "true",
+          "quote": "publicly_leaked: true",
+          "quote_verified": true
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "gemini-prod",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": true,
+          "note": "비공개보다 넓은 공개 노출이고 키가 살아 있음"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": null,
+          "note": "비용 이상이 아니라 노출 사건, 오후 2시라 깨울 일도 아님"
+        },
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": true,
+          "note": "hackathon-app 키라 시연 전에 교체해야 Vercel 설정도 여유 있게 바꿀 수 있음"
+        },
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": null,
+          "note": "공개 노출이라 타이머와 무관하게 즉시 개입"
+        }
+      ],
+      "counter_evidence": [
+        "아직 비용 이상 신호는 없음(평소 1시간 300원)",
+        "OCR로 읽은 키라 글자 오인 가능성은 있으나 끝 4자리와 지문, 유효성 검사가 활성으로 일치"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 1800000,
+        "hours": 18.0,
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 100%가 나간다고 가정, 알게 될 때까지 18시간",
+        "llm_estimate": {
+          "krw": 500000,
+          "hours": 18.0
+        }
+      },
+      "confidence_raw": 0.71,
+      "confidence": 0.71,
+      "decision": "act",
+      "decision_reason": "사용자 본인 X 공개 게시물 이미지에 살아 있는 내 Gemini 키가 드러났고, 위험 성향이 조심이라 위험도표와 원칙 모두 즉시 교체를 가리킨다.",
+      "user_message": "오늘 13:40 올린 X 게시물의 터미널 스크린샷에 사용 중인 gemini-prod 키(끝 ZfcW)가 그대로 보입니다. 폐기하고 새 키로 바꿀지 승인해 주세요.",
+      "source": "llm+rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "act": 3
+        },
+        "majority": "act",
+        "agreement": 1.0,
+        "first": "act"
+      }
+    }
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "pending",
+    "executed": [],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(gemini-prod)",
+      "path": "deliverables/S31_runbook_gemini-prod.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 57970,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "act": "9b7b9b9d-f65d-5ab5-9af6-8c8355b3f29e"
+  }
+}

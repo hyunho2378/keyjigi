@@ -1,0 +1,26 @@
+{
+  "id": "U26",
+  "at": "2027-01-17T05:40:00+09:00",
+  "seq": 53,
+  "source": "usage_metrics",
+  "thread_key": "usage:gemini-prod:reopen2",
+  "item_key": "usage:gemini-prod:reopen2",
+  "revision": 1,
+  "content_sha256": "97a42d22f27748744e37bc443c236942e5c9361b3f8f6f53e0b6ab1eabf56fd3",
+  "payload": {
+    "key_id": "gemini-prod",
+    "hour": "04:40-05:40",
+    "cost_krw": 30000,
+    "usual_hour_krw": 300,
+    "callers": [
+      {
+        "source": "railway (hackathon-app)",
+        "share": 0.2
+      },
+      {
+        "ip": "unknown 11",
+        "share": 0.8
+      }
+    ]
+  }
+}

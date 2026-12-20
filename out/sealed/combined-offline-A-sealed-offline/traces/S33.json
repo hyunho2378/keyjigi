@@ -1,0 +1,246 @@
+{
+  "event_id": "S33",
+  "run_id": "combined-offline-A-sealed-offline",
+  "at": "2027-01-27T13:00:00+09:00",
+  "source": "exposure_report",
+  "input": {
+    "text": "처음 보는 종류의 원문\nfound_by: 화면 기록 앱 점검\n노출 경로: screenshot_ocr\nlocation: 이 노트북의 화면 기록 색인(로컬 저장, 암호화)\nvisibility: local\nsecret_type: anthropic-api-key\nvalidity: active\npublicly_leaked: false\ncontext: 콘솔 키 발급 화면이 2027. 1. 27. 12:41 스냅샷에 남아 글자 인식으로 검색됨\nfingerprint_sha256: 3526f7275c74e9c03eadcb352db50c2deecdffda7737cbc41fdb34947391afde\nsecret_masked: sk-ant-…FRAA\nsecret_last4: FRAA\nentropy: 5.05",
+    "facts": {
+      "fingerprint_sha256": "3526f7275c74e9c03eadcb352db50c2deecdffda7737cbc41fdb34947391afde",
+      "validity": "active"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [
+      "R8"
+    ],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "anth-grad-prod",
+      "repo": null,
+      "platform": null,
+      "unknown_source": "exposure_report",
+      "fields": [
+        "context",
+        "entropy",
+        "fingerprint_sha256",
+        "found_by",
+        "gitleaks_rule",
+        "location",
+        "publicly_leaked",
+        "secret_last4",
+        "secret_masked",
+        "secret_type",
+        "surface",
+        "test_pattern",
+        "validity",
+        "visibility"
+      ],
+      "surface": "screenshot_ocr",
+      "exposure_scope": "group",
+      "validity": "active",
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 정해진 사람만 보는 비공개 공간 노출, 위험 성향 보통이라 아침 요약에 교체 권고",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "정해진 사람만 보는 비공개 공간",
+          "quote": "노출 경로: screenshot_ocr"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "anth-grad-prod",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+          "met": false,
+          "note": "위험 성향 normal, 공개 범위 정해진 사람만 보는 비공개 공간"
+        }
+      ],
+      "counter_evidence": [
+        "검색으로 찾을 수 있는 공개 노출은 아님"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 19000,
+        "hours": 19.0,
+        "basis": "정해진 사람만 보는 비공개 공간 노출: 도용이 시작되면 1시간에 즉시 기준 10,000원의 10%가 나간다고 가정, 알게 될 때까지 19시간"
+      },
+      "confidence": 0.61,
+      "confidence_raw": 0.61,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 정해진 사람만 보는 비공개 공간 노출, 위험 성향 보통이라 아침 요약에 교체 권고",
+      "user_message": "아침 요약: 처음 보는 사건 종류(exposure_report)의 키 노출 단서: 정해진 사람만 보는 비공개 공간 노출, 위험 성향 보통이라 아침 요약에 교체 권고.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:local:screen-history",
+        "issue_key": "exp:local:screen-history"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:local:screen-history"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "anth-grad-prod"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "not_actionable",
+        "action": "none",
+        "evidence_quotes": [],
+        "rationale": "",
+        "draft": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "silent",
+    "reason_code": "not_actionable",
+    "action": "none",
+    "evidence_quotes": [],
+    "rationale": "",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "evidence_quotes": [
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "rule_fill",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [],
+    "held_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 정해진 사람만 보는 비공개 공간 노출, 위험 성향 보통이라 아침 요약에 교체 권고",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "정해진 사람만 보는 비공개 공간",
+          "quote": "노출 경로: screenshot_ocr"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "anth-grad-prod",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+          "met": false,
+          "note": "위험 성향 normal, 공개 범위 정해진 사람만 보는 비공개 공간"
+        }
+      ],
+      "counter_evidence": [
+        "검색으로 찾을 수 있는 공개 노출은 아님"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 19000,
+        "hours": 19.0,
+        "basis": "정해진 사람만 보는 비공개 공간 노출: 도용이 시작되면 1시간에 즉시 기준 10,000원의 10%가 나간다고 가정, 알게 될 때까지 19시간"
+      },
+      "confidence_raw": 0.61,
+      "confidence": 0.61,
+      "decision": "hold",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "아침 요약: 처음 보는 사건 종류(exposure_report)의 키 노출 단서: 정해진 사람만 보는 비공개 공간 노출, 위험 성향 보통이라 아침 요약에 교체 권고.",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 정해진 사람만 보는 비공개 공간 노출, 위험 성향 보통이라 아침 요약에 교체 권고"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 12,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

@@ -1,0 +1,21 @@
+{
+  "id": "T09",
+  "at": "2027-01-09T16:05:00+09:00",
+  "seq": 20,
+  "source": "exposure_report",
+  "thread_key": "exp:pypi:grad-eval-tools:1.1.0",
+  "item_key": "exp:pypi:grad-eval-tools:1.1.0",
+  "revision": 1,
+  "content_sha256": "e2c557e73698e76f29feb25cc11db3d1a39344f5c677834a194658598b6fc9c9",
+  "payload": {
+    "found_by": "pypi 배포물 스캔",
+    "surface": "package_registry",
+    "location": "grad-eval-tools-1.1.0.tar.gz tests/fixtures/client.py",
+    "visibility": "public",
+    "secret_type": "anthropic-api-key",
+    "secret": "sk-ant-api03-EXAMPLE-not-a-real-key-0000000000",
+    "validity": "invalid",
+    "publicly_leaked": true,
+    "context": "테스트 픽스처 문자열, 인벤토리 지문과 일치하는 키 없음"
+  }
+}

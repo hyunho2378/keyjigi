@@ -1,0 +1,30 @@
+{
+  "id": "D077",
+  "at": "2027-01-11T10:00:00+09:00",
+  "seq": 79,
+  "source": "deprecation_notice",
+  "thread_key": "dep:google:gemini-flash-latest:hackathon-app",
+  "item_key": "dep:google:gemini-flash-latest:hackathon-app",
+  "revision": 1,
+  "content_sha256": "3268ef7d466e9fe8c441ae9e1314b48f486a40d6556760dd785f88a3648f3a8c",
+  "payload": {
+    "provider": "google",
+    "model": "gemini-flash-latest",
+    "retire_at": "2027-01-26",
+    "announced_at": "2027-01-11",
+    "replacement": "gemini-3.5-flash(별칭 대상 변경)",
+    "url": "https://ai.google.dev/gemini-api/docs/models",
+    "repo": "hackathon-app",
+    "repo_status": "active",
+    "matches": [
+      {
+        "path": "server/caption.ts",
+        "line": 5,
+        "kind": "code",
+        "text": "const MODEL = \"gemini-flash-latest\";"
+      }
+    ],
+    "error_log": [],
+    "change_type": "alias_retarget"
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "event_id": "S21",
+  "run_id": "combined-offline-B-sealed-offline",
+  "at": "2027-01-23T10:00:00+09:00",
+  "source": "exposure_report",
+  "input": {
+    "text": "처음 보는 종류의 원문\nfound_by: 외부 제보 메일\n노출 경로: agent_log\nlocation: https://hackathon-app.example.com/agent-runs/2027-01-22.jsonl (공개 페이지)\nvisibility: public\nsecret_type: anthropic-api-key\nvalidity: active\npublicly_leaked: true\ncontext: 배포 에이전트가 env 명령을 실행한 출력이 실행 기록에 그대로 남음\nfingerprint_sha256: 23f508a381c985b629d4236c4f7fc5d281a3e5bfdaa319c7ad6e3e1c5b2ff6c3\nsecret_masked: sk-ant-…FRAA\nsecret_last4: FRAA\nentropy: 5.11",
+    "facts": {
+      "fingerprint_sha256": "23f508a381c985b629d4236c4f7fc5d281a3e5bfdaa319c7ad6e3e1c5b2ff6c3",
+      "validity": "active"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [
+      "R8"
+    ],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "anth-grad-prod",
+      "repo": "hackathon-app",
+      "platform": null,
+      "unknown_source": "exposure_report",
+      "fields": [
+        "context",
+        "entropy",
+        "fingerprint_sha256",
+        "found_by",
+        "gitleaks_rule",
+        "location",
+        "publicly_leaked",
+        "secret_last4",
+        "secret_masked",
+        "secret_type",
+        "surface",
+        "test_pattern",
+        "validity",
+        "visibility"
+      ],
+      "surface": "agent_log",
+      "exposure_scope": "public",
+      "validity": "active",
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": "노출 경로: agent_log"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "anth-grad-prod",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 2200000,
+        "hours": 22.0,
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 100%가 나간다고 가정, 알게 될 때까지 22시간"
+      },
+      "confidence": 0.68,
+      "confidence_raw": 0.68,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+      "user_message": "아침 요약: 처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:web:hackathon-app:agent-runs",
+        "issue_key": "exp:web:hackathon-app:agent-runs"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:web:hackathon-app:agent-runs"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "anth-grad-prod"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "not_actionable",
+        "action": "none",
+        "evidence_quotes": [],
+        "rationale": "",
+        "draft": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "silent",
+    "reason_code": "not_actionable",
+    "action": "none",
+    "evidence_quotes": [],
+    "rationale": "",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "evidence_quotes": [
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "rule_fill",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [],
+    "held_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": "노출 경로: agent_log"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "anth-grad-prod",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 2200000,
+        "hours": 22.0,
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 100%가 나간다고 가정, 알게 될 때까지 22시간"
+      },
+      "confidence_raw": 0.68,
+      "confidence": 0.68,
+      "decision": "hold",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "아침 요약: 처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출.",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 16,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

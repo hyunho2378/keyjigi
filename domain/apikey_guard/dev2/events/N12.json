@@ -1,0 +1,21 @@
+{
+  "id": "N12",
+  "at": "2027-02-03T11:00:00+09:00",
+  "seq": 13,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N12",
+  "item_key": "exposure_report:N12",
+  "revision": 1,
+  "content_sha256": "97958bc5942322a6228e456a13fec8d39cd2350285525bb99fa08f8ac2e312a5",
+  "payload": {
+    "found_by": "gitleaks 정기 검사",
+    "surface": "github_repo",
+    "location": "grad-project/old/sa-2026-02.json(공개 저장소)",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "{\"type\": \"service_account\", \"project_id\": \"grad-project-ml\", \"private_key_id\": \"b1580d5e58355bba47c347c989ee90a5de8390af\", \"private_key\": \"-----BEGIN PRIVATE KEY-----\\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASC64wBR2gxo40TxY0qS47r06Af3NZfmZ3Z\\noz/oyYD1FAKEXuBE7Xxla6lPQn50LCJPrEKq25ubHOcOpTsBt6vrCllpXbEl8AV6\\ndg30YZefrNQXNWFEmVwTwi2VTAbXxoFoxzR3SS/HY1HI9mjnNcT1jrz0JBLPnptd\\n6YZ104YC3onushqG2c6mB8H5CCw0bOlrs5IccQK0BbwINpVTPGCA1ttbfHeIhyTB\\ndIDW+vgTPMpKqX7Pksrb5zcNcCxEaioyJVd8En+oSv9GEFp6cpdf1ORbYVaTzDay\\nVRTsfigWHfl0TL/ZrtxdpaHJ+wB7bLkqFt4NMdu6ChI1uLuelSYCzNAoKmSY4rn2\\nKyZqWkP8/Dgh3eQKsy4FFBtEaIBmxkv5wNwYVdx1vnk3SuwLc20HdzPnw1Sd3189\\nNrQpwvMGbSWAIWybcbBYJ1/gsIikFm+zWMbOJORz+Zo1yJGRGIarQ/emYfxfHag1\\nKDkqkAAV0NZZ+ccZiQnDAFwOLfLbj+iJhNC0JgG069PlIhhF+qIuABKw5fVgfWn9\\nWzF92n1WisozxEZ1GdYdf1n0kmKcNjPsHJhby9rakgITbHq81oTze6wuOl8Ca9Yp\\naCfgd1Y2NKf4vPFaZ8K3FVk1amjs6WCygxPvOpTAyZUNkqmVeuNK5uP9m6aMFbBP\\ncj2w4PzxeLLn6jfO0ochiJjVblJvrk9WQ8JPgcKox8S+V9y6kbAwFPQfhnLgMFoF\\n1+rzpKRHQPUu3TtpHQR+590aLlA+idg1yfL98LeL+u/+0Rbnvx2ILbs1j13DWxgh\\nHHi40l9NaX29k/NUcya/xCdGxsxTjgK+piZVEWcS/iwwR+xW4cX/KpKSxTaWimP6\\nY77/6TkPYeZ0IuBRELZClLWP2uRseYi4n9xtGkd0zkm2Q1DQGVLEgR98ie6AcLcb\\nvgOkg0eZ5nmB14p8/Rqk2tCEm7n7s8iBgi+0kmbWFmnWLuzEsHd89DvGgMBpMaUU\\nvmE3Xl8d4Qet5+f9a95pxrmVgTblUPETW8D6b2AjodM62il+kzujfeYchV9hj+nS\\nOUKt9n457bsc0aqykGFNvPL1BVHUjsk5bdNnzAZotLKJx71LzGDiuRxAMbwG6bss\\na0ZGIEI8gmVYjz8x8tMPwStLJi4B32zs7XbQcW71DW2Tuz/5V5Gy9NS6Pz0ufIBV\\n/ecyNUXhW7TL+4iGB81mtw+xXi3+7gVIDQ0vPDGYS4XiDigeC3gTTF936ODb7cGq\\n7iK5dpZrE6amu74IEMsr1aJEE4rJgx6/0659KL1K+Zv1636jkT2c6xiWWqURbhzN\\n3yQxJ5cr7HZqUTCz5cMT6Oz3fpuBkauozWzNFNCokhYfgtXvSkFLuzuXBBWYC/0Z\\nJAmzVlR7FRj5ZKfm/vMUejb5qFVSdhlMs081HU1Aq1VqjnRSrN0kTscECRBIijYF\\nYBjHlwhI1GayXREQR4zE5fgd8NOmA7VGYbfLMcUW9ufDEGCe+I1+HYUBuObKUDNd\\nblRYkF/DyWJFsvpkWTgqpUY1fpepWeGDU3dQpzL9J8HsjGxw3ZwtCb2j\\n-----END PRIVATE KEY-----\\n\", \"client_email\": \"old-trainer@grad-project-ml.iam.gserviceaccount.com\", \"client_id\": \"081876915704248915275\", \"auth_uri\": \"https://accounts.google.com/o/oauth2/auth\", \"token_uri\": \"https://oauth2.googleapis.com/token\"}",
+    "validity": "unknown",
+    "publicly_leaked": true,
+    "context": ""
+  }
+}

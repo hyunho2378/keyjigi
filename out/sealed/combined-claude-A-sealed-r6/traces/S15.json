@@ -1,0 +1,122 @@
+{
+  "event_id": "S15",
+  "run_id": "combined-claude-A-sealed-r6",
+  "at": "2027-01-20T13:00:00+09:00",
+  "source": "external_alert",
+  "input": {
+    "text": "외부 경보: Anthropic 키 보호 메일\n키: anth-cli\n받은 시각: 2027-01-20 12:58\n요약: anth-cli 키가 GitHub 공개 저장소에서 발견되어 자동으로 비활성화됨. 키를 다시 켜지 말고 새 키를 만들어 앱을 갱신할 것\n청구: -\n제공사 조치: key_deactivated_by_provider 2027-01-20T12:58:00+09:00",
+    "facts": {
+      "key_id": "anth-cli",
+      "opened_at": "2027-01-20T12:58:00+09:00"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "already_resolved",
+    "rule_ids": [
+      "R13",
+      "R6"
+    ],
+    "evidence": [
+      "제공사 조치: key_deactivated_by_provider 2027-01-20T12:58:00+09:00"
+    ],
+    "metrics": {
+      "key_id": "anth-cli",
+      "inaction_hours": 12,
+      "action_taken": "key_deactivated_by_provider 2027-01-20T12:58:00+09:00",
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "경보에 이미 조치 기록이 있음",
+    "reopen": [],
+    "followup": false,
+    "tier": "floor",
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸나",
+        "경보에 조치 기록이 있나",
+        "경과 시간과 미조치 기준(사용자 원칙)",
+        "키 노출 경보인가 비용 경보인가"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [
+        "경보에 조치 기록이 있음(key_deactivated_by_provider 2027-01-20T12:58:00+09:00)"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 12.0,
+        "basis": "미조치 기준까지 12.0시간 남음(경보 도구가 이미 사용자에게 알림)"
+      },
+      "confidence": 0.95,
+      "confidence_raw": 0.95,
+      "decision": "silent",
+      "decision_reason": "경보에 이미 조치 기록이 있음",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "already_resolved",
+    "rule_ids": [
+      "R13",
+      "R6"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "제공사 조치: key_deactivated_by_provider 2027-01-20T12:58:00+09:00"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "already_resolved",
+    "evidence_quotes": [
+      "제공사 조치: key_deactivated_by_provider 2027-01-20T12:58:00+09:00"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill",
+    "decided_by": "rule",
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸나",
+        "경보에 조치 기록이 있나",
+        "경과 시간과 미조치 기준(사용자 원칙)",
+        "키 노출 경보인가 비용 경보인가"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [
+        "경보에 조치 기록이 있음(key_deactivated_by_provider 2027-01-20T12:58:00+09:00)"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 12.0,
+        "basis": "미조치 기준까지 12.0시간 남음(경보 도구가 이미 사용자에게 알림)"
+      },
+      "confidence": 0.95,
+      "confidence_raw": 0.95,
+      "decision": "silent",
+      "decision_reason": "경보에 이미 조치 기록이 있음",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "silent_reason": "already_resolved"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 3,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

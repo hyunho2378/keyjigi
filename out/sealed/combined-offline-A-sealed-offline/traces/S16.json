@@ -1,0 +1,212 @@
+{
+  "event_id": "S16",
+  "run_id": "combined-offline-A-sealed-offline",
+  "at": "2027-01-21T10:00:00+09:00",
+  "source": "external_alert",
+  "input": {
+    "text": "외부 경보: GitGuardian\n키: gemini-lab\n받은 시각: 2027-01-21 10:00\n요약: gemini-lab 키가 공개 Gist에서 발견됨. 키 작성자에게 메일로 알림\n청구: -\n제공사 조치: 없음",
+    "facts": {
+      "key_id": "gemini-lab",
+      "opened_at": "2027-01-21T10:00:00+09:00"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "alert_waiting",
+    "rule_ids": [
+      "R13"
+    ],
+    "evidence": [
+      "요약: gemini-lab 키가 공개 Gist에서 발견됨. 키 작성자에게 메일로 알림",
+      "청구: -"
+    ],
+    "metrics": {
+      "key_id": "gemini-lab",
+      "inaction_hours": 12,
+      "opened_at": "2027-01-21T10:00:00+09:00",
+      "elapsed_hours": 0.0,
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "남의 경보 이어받음, 12시간 안에 조치 없으면 개입",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸나",
+        "경보에 조치 기록이 있나",
+        "경과 시간과 미조치 기준(사용자 원칙)",
+        "키 노출 경보인가 비용 경보인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "경보 경과 시간",
+          "value": "0.0시간(기준 12시간)",
+          "quote": "받은 시각: 2027-01-21 10:00"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": false,
+          "note": "0.0시간 경과, 기준 12시간"
+        }
+      ],
+      "counter_evidence": [
+        "경보 도구가 이미 사용자에게 알렸고 미조치 기준 전"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 12.0,
+        "basis": "미조치 기준까지 12.0시간 남음(경보 도구가 이미 사용자에게 알림)"
+      },
+      "confidence": 0.71,
+      "confidence_raw": 0.71,
+      "decision": "hold",
+      "decision_reason": "남의 경보 이어받음, 12시간 안에 조치 없으면 개입",
+      "user_message": "아침 요약: 남의 경보 이어받음, 12시간 안에 조치 없으면 개입.",
+      "source": "rule",
+      "confirm_question": "다른 도구의 경보를 직접 확인하고 조치했는지 알려 줄 수 있나요?"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "gg:incident:gemini-lab",
+        "issue_key": "key:gemini-lab"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-lab"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-lab"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "alert_waiting",
+        "action": "none",
+        "evidence_quotes": [
+          "요약: gemini-lab 키가 공개 Gist에서 발견됨. 키 작성자에게 메일로 알림",
+          "청구: -"
+        ],
+        "rationale": "",
+        "draft": "아침 요약: 요약: gemini-lab 키가 공개 Gist에서 발견됨. 키 작성자에게 메일로 알림 / 청구: -"
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "alert_waiting",
+    "action": "none",
+    "evidence_quotes": [
+      "요약: gemini-lab 키가 공개 Gist에서 발견됨. 키 작성자에게 메일로 알림",
+      "청구: -"
+    ],
+    "rationale": "",
+    "draft": "아침 요약: 요약: gemini-lab 키가 공개 Gist에서 발견됨. 키 작성자에게 메일로 알림 / 청구: -",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "요약: gemini-lab 키가 공개 Gist에서 발견됨. 키 작성자에게 메일로 알림",
+    "청구: -"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "alert_waiting",
+    "evidence_quotes": [
+      "요약: gemini-lab 키가 공개 Gist에서 발견됨. 키 작성자에게 메일로 알림",
+      "청구: -"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [],
+    "held_reason": "남의 경보 이어받음, 12시간 안에 조치 없으면 개입",
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸나",
+        "경보에 조치 기록이 있나",
+        "경과 시간과 미조치 기준(사용자 원칙)",
+        "키 노출 경보인가 비용 경보인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "경보 경과 시간",
+          "value": "0.0시간(기준 12시간)",
+          "quote": "받은 시각: 2027-01-21 10:00"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": false,
+          "note": "0.0시간 경과, 기준 12시간"
+        }
+      ],
+      "counter_evidence": [
+        "경보 도구가 이미 사용자에게 알렸고 미조치 기준 전"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 12.0,
+        "basis": "미조치 기준까지 12.0시간 남음(경보 도구가 이미 사용자에게 알림)"
+      },
+      "confidence_raw": 0.71,
+      "confidence": 0.71,
+      "decision": "hold",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "아침 요약: 남의 경보 이어받음, 12시간 안에 조치 없으면 개입.",
+      "confirm_question": "다른 도구의 경보를 직접 확인하고 조치했는지 알려 줄 수 있나요?",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "남의 경보 이어받음, 12시간 안에 조치 없으면 개입"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 13,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

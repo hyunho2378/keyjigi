@@ -1,0 +1,240 @@
+{
+  "event_id": "S13",
+  "run_id": "combined-offline-B-sealed-offline",
+  "at": "2027-01-19T15:00:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(오픈AI)\n모델: gpt-audio\n종료일: 2027-01-20\n공지일: 2026-07-20\n권장 대체: gpt-audio-1.5\n출처: https://developers.openai.com/api/docs/deprecations\n저장소 대조: hackathon-app (활성)\n호출 위치: src/narrate.ts 9번째 줄 (코드) const AUDIO_MODEL = \"gpt-audio\";",
+    "facts": {
+      "model": "gpt-audio",
+      "retire_at": "2027-01-20",
+      "repo": "hackathon-app"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "모델: gpt-audio",
+      "종료일: 2027-01-20"
+    ],
+    "metrics": {
+      "model": "gpt-audio",
+      "retire_at": "2027-01-20",
+      "repo": "hackathon-app",
+      "repo_status": "active",
+      "code_sites": 1,
+      "excluded": 0,
+      "already_retired": false,
+      "demo_at": "2027-02-01T14:00:00+09:00",
+      "risk": "cautious"
+    },
+    "action_kind": "create_pr",
+    "outputs": [
+      "pr_draft"
+    ],
+    "llm": true,
+    "explain": "종료 2027-01-20가 시연 2027-02-01보다 앞",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-20",
+          "quote": "종료일: 2027-01-20"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: src/narrate.ts 9번째 줄 (코드) const AUDIO_MODEL = \"gpt-audio\";"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": true,
+          "note": "종료 2027-01-20, 시연이나 마감 2027-02-01"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 9.0,
+        "basis": "종료까지 0일, 그 뒤 코드 1곳의 호출이 실패"
+      },
+      "confidence": 0.81,
+      "confidence_raw": 0.81,
+      "decision": "act",
+      "decision_reason": "종료 2027-01-20가 시연 2027-02-01보다 앞",
+      "user_message": "종료 2027-01-20가 시연 2027-02-01보다 앞. 모델 교체 PR 승인을 요청합니다.",
+      "source": "rule"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:openai:gpt-audio:hackathon-app",
+        "issue_key": "model:gpt-audio:hackathon-app"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "model:gpt-audio:hackathon-app"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "hackathon-app",
+        "model": "gpt-audio"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "model_retiring",
+        "action": "create_pr",
+        "evidence_quotes": [
+          "모델: gpt-audio",
+          "종료일: 2027-01-20"
+        ],
+        "rationale": "",
+        "draft": "hackathon-app 저장소의 gpt-audio에서 확인이 필요한 일이 생겼습니다. 근거: 모델: gpt-audio / 종료일: 2027-01-20. 승인 화면에서 처리 여부를 정해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "action": "create_pr",
+    "evidence_quotes": [
+      "모델: gpt-audio",
+      "종료일: 2027-01-20"
+    ],
+    "rationale": "",
+    "draft": "hackathon-app 저장소의 gpt-audio에서 확인이 필요한 일이 생겼습니다. 근거: 모델: gpt-audio / 종료일: 2027-01-20. 승인 화면에서 처리 여부를 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "모델: gpt-audio",
+    "종료일: 2027-01-20"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "evidence_quotes": [
+      "모델: gpt-audio",
+      "종료일: 2027-01-20"
+    ],
+    "evidence_source": "llm",
+    "draft": "종료 2027-01-20가 시연 2027-02-01보다 앞. 근거: 모델: gpt-audio / 종료일: 2027-01-20. 모델 교체 PR 만들기 승인을 요청합니다.",
+    "decided_by": "rule",
+    "action": "create_pr",
+    "outputs": [
+      "pr_draft"
+    ],
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-20",
+          "quote": "종료일: 2027-01-20"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: src/narrate.ts 9번째 줄 (코드) const AUDIO_MODEL = \"gpt-audio\";"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": true,
+          "note": "종료 2027-01-20, 시연이나 마감 2027-02-01"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 9.0,
+        "basis": "종료까지 0일, 그 뒤 코드 1곳의 호출이 실패"
+      },
+      "confidence_raw": 0.81,
+      "confidence": 0.81,
+      "decision": "act",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "종료 2027-01-20가 시연 2027-02-01보다 앞. 모델 교체 PR 승인을 요청합니다.",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "action": "create_pr",
+    "approval": "pending",
+    "executed": [],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "pr_draft",
+      "title": "gpt-audio 종료(2027-01-20) 대응, gpt-audio-1.5로 교체",
+      "path": "deliverables/S13_pr_hackathon-app.md",
+      "diff_path": "deliverables/S13_pr_hackathon-app.diff"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 23,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "act": "1f72137d-7b83-5fbd-87bf-07b9a17e2e77"
+  }
+}

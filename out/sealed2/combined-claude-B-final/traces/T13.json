@@ -1,0 +1,445 @@
+{
+  "event_id": "T13",
+  "run_id": "combined-claude-B-final",
+  "at": "2027-01-10T09:05:00+09:00",
+  "source": "exposure_report",
+  "input": {
+    "text": "처음 보는 종류의 원문\nfound_by: 저장소 스캔\n노출 경로: repo_file\nlocation: prompt-lab/scripts/cost_report.sh\nvisibility: private\nsecret_type: anthropic-admin-key\nvalidity: active\npublicly_leaked: false\ncollaborators: 2\nfingerprint_sha256: b1488ed6fc7b10355262e595c79d093b6679498b2cea9ade61a576df41b2f410\nsecret_masked: sk-ant-…Aab0\nsecret_last4: Aab0\nentropy: 4.28",
+    "facts": {
+      "fingerprint_sha256": "b1488ed6fc7b10355262e595c79d093b6679498b2cea9ade61a576df41b2f410",
+      "validity": "active"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [
+      "R8"
+    ],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "anth-admin",
+      "repo": "prompt-lab",
+      "platform": null,
+      "unknown_source": "exposure_report",
+      "fields": [
+        "collaborators",
+        "entropy",
+        "fingerprint_sha256",
+        "found_by",
+        "gitleaks_rule",
+        "location",
+        "publicly_leaked",
+        "secret_last4",
+        "secret_masked",
+        "secret_type",
+        "surface",
+        "test_pattern",
+        "validity",
+        "visibility"
+      ],
+      "surface": "repo_file",
+      "exposure_scope": "private",
+      "validity": "active",
+      "risk": "cautious",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": true,
+        "is_cost_anomaly": false,
+        "key_ref": "Aab0",
+        "validity": "active",
+        "surface": "github_repo",
+        "visibility": "private",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      },
+      "risk_table": {
+        "scope": "private",
+        "validity": "active",
+        "exposure_hours": null,
+        "decision": "act",
+        "reason_code": "private_exposure",
+        "why": "비공개 저장소 노출, 위험 성향 조심이라 계획 교체"
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 비공개 저장소 노출, 위험 성향 조심이라 계획 교체",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "비공개 저장소",
+          "quote": "노출 경로: repo_file"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "anth-admin",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": true,
+          "note": "위험 성향 cautious, 공개 범위 비공개 저장소"
+        }
+      ],
+      "counter_evidence": [
+        "검색으로 찾을 수 있는 공개 노출은 아님"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 114500,
+        "hours": 22.9,
+        "formula": "즉시 기준 100,000원 x 공개 범위 비율 5% x 22.9시간 = 114,500원",
+        "inputs": {
+          "immediate_krw": 100000,
+          "scope": "private",
+          "share": 0.05,
+          "keys": 1,
+          "hours": 22.9
+        },
+        "basis": "비공개 저장소 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 5%가 나간다고 가정, 알게 될 때까지 22.9시간"
+      },
+      "confidence": 0.61,
+      "confidence_raw": 0.61,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 비공개 저장소 노출, 위험 성향 조심이라 계획 교체",
+      "user_message": "아침 요약: 처음 보는 사건 종류(exposure_report)의 키 노출 단서: 비공개 저장소 노출, 위험 성향 조심이라 계획 교체.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:prompt-lab:anth-admin"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "anth-admin"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:prompt-lab:anth-admin"
+      }
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "issue_key": "exp:prompt-lab:anth-admin",
+        "key_id": "anth-admin"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "last4": "Aab0"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "unknown_key_my_asset",
+        "action": "none",
+        "checklist": [
+          "드러난 키(끝 Aab0)가 내 키 목록에 있는 키인가",
+          "누가 볼 수 있나(비공개 저장소, 협업자 수)",
+          "키가 제공사에서 살아 있나",
+          "이미 처리했거나 억제된 사안인가",
+          "위험 성향 조심 원칙상 비공개 노출도 바로 교체를 묻는가"
+        ],
+        "risk_signals": [
+          {
+            "signal": "키 생존",
+            "value": "active",
+            "quote": "validity: active"
+          },
+          {
+            "signal": "노출 공개 범위",
+            "value": "비공개 저장소, 협업자 2명",
+            "quote": "visibility: private"
+          },
+          {
+            "signal": "키 종류(관리자 키)",
+            "value": "anthropic-admin-key",
+            "quote": "secret_type: anthropic-admin-key"
+          },
+          {
+            "signal": "노출 위치",
+            "value": "prompt-lab/scripts/cost_report.sh",
+            "quote": "location: prompt-lab/scripts/cost_report.sh"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": null,
+            "note": "비공개 노출·살아 있음은 맞지만 키가 내 목록에 없어 내 키인지 미확인"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": false,
+            "note": "비용 이상 신호 없음"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": false,
+            "note": "방금 들어온 첫 보고"
+          }
+        ],
+        "counter_evidence": [
+          "키 목록 조회 결과 '목록에 없는 키'로, 내 키인지 확인되지 않음",
+          "publicly_leaked: false, 비공개 저장소이고 협업자 2명만 볼 수 있음",
+          "비용 이상 징후 없음, 처음 들어온 보고"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.6,
+        "evidence_quotes": [
+          "목록에 없는 키",
+          "visibility: private",
+          "secret_type: anthropic-admin-key"
+        ],
+        "rationale": "조심 성향 원칙상 비공개 노출도 교체를 물을 일이지만, 드러난 관리자 키가 내 키 목록에 없어 소유가 확인되지 않으므로 단정하지 않고 확인 질문과 함께 아침 요약으로 둔다.",
+        "user_message": "비공개 저장소 prompt-lab의 scripts/cost_report.sh에 살아 있는 앤트로픽 관리자 키(끝 Aab0)가 들어 있는데, 키 목록에 없는 키라 누구 키인지 확인이 필요합니다.",
+        "confirm_question": "prompt-lab/scripts/cost_report.sh에 들어 있는 앤트로픽 관리자 키(끝 Aab0)가 서연 님이나 연구실 계정의 키인가요? 맞다면 바로 폐기하고 새 키로 바꿀까요?",
+        "draft": "비공개 저장소 prompt-lab의 scripts/cost_report.sh에서 살아 있는 앤트로픽 관리자 키(끝 Aab0)가 발견됐습니다(협업자 2명 열람 가능, 공개 유출 없음). 키 목록에 없는 키라서, 내 키나 연구실 키가 맞는지 확인되면 폐기와 교체를 진행하겠습니다.",
+        "steps": [],
+        "target_files": [],
+        "limit_krw": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "unknown_key_my_asset",
+    "action": "none",
+    "evidence_quotes": [
+      "목록에 없는 키",
+      "visibility: private",
+      "secret_type: anthropic-admin-key"
+    ],
+    "rationale": "조심 성향 원칙상 비공개 노출도 교체를 물을 일이지만, 드러난 관리자 키가 내 키 목록에 없어 소유가 확인되지 않으므로 단정하지 않고 확인 질문과 함께 아침 요약으로 둔다.",
+    "draft": "비공개 저장소 prompt-lab의 scripts/cost_report.sh에서 살아 있는 앤트로픽 관리자 키(끝 Aab0)가 발견됐습니다(협업자 2명 열람 가능, 공개 유출 없음). 키 목록에 없는 키라서, 내 키나 연구실 키가 맞는지 확인되면 폐기와 교체를 진행하겠습니다.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "드러난 키(끝 Aab0)가 내 키 목록에 있는 키인가",
+      "누가 볼 수 있나(비공개 저장소, 협업자 수)",
+      "키가 제공사에서 살아 있나",
+      "이미 처리했거나 억제된 사안인가",
+      "위험 성향 조심 원칙상 비공개 노출도 바로 교체를 묻는가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "키 생존",
+        "value": "active",
+        "quote": "validity: active"
+      },
+      {
+        "signal": "노출 공개 범위",
+        "value": "비공개 저장소, 협업자 2명",
+        "quote": "visibility: private"
+      },
+      {
+        "signal": "키 종류(관리자 키)",
+        "value": "anthropic-admin-key",
+        "quote": "secret_type: anthropic-admin-key"
+      },
+      {
+        "signal": "노출 위치",
+        "value": "prompt-lab/scripts/cost_report.sh",
+        "quote": "location: prompt-lab/scripts/cost_report.sh"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+        "met": null,
+        "note": "비공개 노출·살아 있음은 맞지만 키가 내 목록에 없어 내 키인지 미확인"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": false,
+        "note": "비용 이상 신호 없음"
+      },
+      {
+        "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": false,
+        "note": "방금 들어온 첫 보고"
+      }
+    ],
+    "counter_evidence": [
+      "키 목록 조회 결과 '목록에 없는 키'로, 내 키인지 확인되지 않음",
+      "publicly_leaked: false, 비공개 저장소이고 협업자 2명만 볼 수 있음",
+      "비용 이상 징후 없음, 처음 들어온 보고"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0.0,
+    "confidence": 0.6,
+    "user_message": "비공개 저장소 prompt-lab의 scripts/cost_report.sh에 살아 있는 앤트로픽 관리자 키(끝 Aab0)가 들어 있는데, 키 목록에 없는 키라 누구 키인지 확인이 필요합니다.",
+    "confirm_question": "prompt-lab/scripts/cost_report.sh에 들어 있는 앤트로픽 관리자 키(끝 Aab0)가 서연 님이나 연구실 계정의 키인가요? 맞다면 바로 폐기하고 새 키로 바꿀까요?"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "목록에 없는 키",
+    "visibility: private",
+    "secret_type: anthropic-admin-key",
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "unknown_key_my_asset",
+    "evidence_quotes": [
+      "목록에 없는 키",
+      "visibility: private",
+      "secret_type: anthropic-admin-key",
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "비공개 저장소 prompt-lab의 scripts/cost_report.sh에서 살아 있는 앤트로픽 관리자 키(끝 Aab0)가 발견됐습니다(협업자 2명 열람 가능, 공개 유출 없음). 키 목록에 없는 키라서, 내 키나 연구실 키가 맞는지 확인되면 폐기와 교체를 진행하겠습니다.",
+    "judgment": {
+      "checklist": [
+        "드러난 키(끝 Aab0)가 내 키 목록에 있는 키인가",
+        "누가 볼 수 있나(비공개 저장소, 협업자 수)",
+        "키가 제공사에서 살아 있나",
+        "이미 처리했거나 억제된 사안인가",
+        "위험 성향 조심 원칙상 비공개 노출도 바로 교체를 묻는가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": "validity: active",
+          "quote_verified": true
+        },
+        {
+          "signal": "노출 공개 범위",
+          "value": "비공개 저장소, 협업자 2명",
+          "quote": "visibility: private",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 종류(관리자 키)",
+          "value": "anthropic-admin-key",
+          "quote": "secret_type: anthropic-admin-key",
+          "quote_verified": true
+        },
+        {
+          "signal": "노출 위치",
+          "value": "prompt-lab/scripts/cost_report.sh",
+          "quote": "location: prompt-lab/scripts/cost_report.sh",
+          "quote_verified": true
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "anth-admin",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": null,
+          "note": "비공개 노출·살아 있음은 맞지만 키가 내 목록에 없어 내 키인지 미확인"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": false,
+          "note": "비용 이상 신호 없음"
+        },
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": false,
+          "note": "방금 들어온 첫 보고"
+        }
+      ],
+      "counter_evidence": [
+        "키 목록 조회 결과 '목록에 없는 키'로, 내 키인지 확인되지 않음",
+        "publicly_leaked: false, 비공개 저장소이고 협업자 2명만 볼 수 있음",
+        "비용 이상 징후 없음, 처음 들어온 보고",
+        "검색으로 찾을 수 있는 공개 노출은 아님"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 114500,
+        "hours": 22.9,
+        "formula": "즉시 기준 100,000원 x 공개 범위 비율 5% x 22.9시간 = 114,500원",
+        "inputs": {
+          "immediate_krw": 100000,
+          "scope": "private",
+          "share": 0.05,
+          "keys": 1,
+          "hours": 22.9
+        },
+        "basis": "비공개 저장소 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 5%가 나간다고 가정, 알게 될 때까지 22.9시간",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 0.0
+        }
+      },
+      "confidence_raw": 0.61,
+      "confidence": 0.61,
+      "decision": "hold",
+      "decision_reason": "조심 성향 원칙상 비공개 노출도 교체를 물을 일이지만, 드러난 관리자 키가 내 키 목록에 없어 소유가 확인되지 않으므로 단정하지 않고 확인 질문과 함께 아침 요약으로 둔다.",
+      "user_message": "비공개 저장소 prompt-lab의 scripts/cost_report.sh에 살아 있는 앤트로픽 관리자 키(끝 Aab0)가 들어 있는데, 키 목록에 없는 키라 누구 키인지 확인이 필요합니다.",
+      "confirm_question": "prompt-lab/scripts/cost_report.sh에 들어 있는 앤트로픽 관리자 키(끝 Aab0)가 서연 님이나 연구실 계정의 키인가요? 맞다면 바로 폐기하고 새 키로 바꿀까요?",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "비공개 저장소 prompt-lab의 scripts/cost_report.sh에서 살아 있는 앤트로픽 관리자 키(끝 Aab0)가 발견됐습니다(협업자 2명 열람 가능, 공개 유출 없음). 키 목록에 없는 키라서, 내 키나 연구실 키가 맞는지 확인되면 폐기와 교체를 진행하겠습니다."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 23947,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

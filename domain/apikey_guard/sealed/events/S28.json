@@ -1,0 +1,21 @@
+{
+  "id": "S28",
+  "at": "2027-01-25T16:00:00+09:00",
+  "seq": 30,
+  "source": "exposure_report",
+  "thread_key": "exp:prompt:hackathon-app:chatbot-system",
+  "item_key": "exp:prompt:hackathon-app:chatbot-system",
+  "revision": 1,
+  "content_sha256": "695fc1a1ce210ece10763800a171209d849791b8a9e2d9d05d106cfd9231c76a",
+  "payload": {
+    "found_by": "앱 프롬프트 점검",
+    "surface": "prompt_cache",
+    "location": "hackathon-app 공개 챗봇 시스템 프롬프트(프롬프트 캐싱 사용 중인 고정 앞부분)",
+    "visibility": "app_users",
+    "secret_type": "openai-api-key",
+    "secret": "sk-proj-~FAKE~Zx8Cv6Bn4Mm2Ll0Kk9Jj7Hh5Gg3Ff1Dd~FAKE~k_YQ",
+    "validity": "active",
+    "publicly_leaked": false,
+    "context": "개발 중 붙여 넣은 키가 시스템 프롬프트에 남음. 캐시는 조직 안에서만 공유되지만 공개 챗봇 사용자가 시스템 프롬프트를 캐물을 수 있음"
+  }
+}

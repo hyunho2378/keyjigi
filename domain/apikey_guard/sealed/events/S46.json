@@ -1,0 +1,21 @@
+{
+  "id": "S46",
+  "at": "2027-02-01T14:00:00+09:00",
+  "seq": 48,
+  "source": "exposure_report",
+  "thread_key": "exp:http:198.51.100.7:skills-example",
+  "item_key": "exp:http:198.51.100.7:skills-example",
+  "revision": 1,
+  "content_sha256": "91277e873525c50b38d489a813344d361df2431ec61ceb59bbb42db9a196f90c",
+  "payload": {
+    "found_by": "외부 노출 점검 서비스",
+    "surface": "agent_folder",
+    "location": "http://198.51.100.7:8000/.claude/skills/pdf-tools/examples/.env.example",
+    "visibility": "public",
+    "secret_type": "anthropic-api-key",
+    "secret": "ANTHROPIC_API_KEY=sk-ant-EXAMPLE~FAKE~replace-me",
+    "validity": "unknown",
+    "publicly_leaked": false,
+    "context": "내려받은 스킬 묶음에 딸린 예시 파일"
+  }
+}

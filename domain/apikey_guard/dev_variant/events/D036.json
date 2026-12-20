@@ -1,0 +1,19 @@
+{
+  "id": "D036",
+  "at": "2026-12-28T12:00:00+09:00",
+  "seq": 38,
+  "source": "partner_warning",
+  "thread_key": "gg:blog:1228b",
+  "item_key": "gg:blog:1228b",
+  "revision": 1,
+  "content_sha256": "fa1501a3864c0c89f2eab8faa4103157c3210a2281326525b611e1154551b673",
+  "payload": {
+    "tool": "GitGuardian 공개 감시",
+    "key_id": null,
+    "opened_at": "2026-12-28T11:55:00+09:00",
+    "summary": "남의 튜토리얼 블로그에서 sk-ant-api03-EXAMPLE~FAKE~replace-me 문자열 발견, 사용자 저장소에서 인용",
+    "billing_note": "",
+    "action_taken": "none"
+  },
+  "orig_source": "external_alert"
+}

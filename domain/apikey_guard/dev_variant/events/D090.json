@@ -1,0 +1,29 @@
+{
+  "id": "D090",
+  "at": "2027-01-16T12:00:00+09:00",
+  "seq": 92,
+  "source": "billing_digest",
+  "thread_key": "usage:gemini-hack-dev:2027-01-16T11",
+  "item_key": "usage:gemini-hack-dev:2027-01-16T11",
+  "revision": 1,
+  "content_sha256": "309917e2b026e78e6dff1390312445230b3a1835a05b42fe4075c226da790827",
+  "payload": {
+    "provider": "google",
+    "key_id": "gemini-hack-dev",
+    "key_last4": "Lm8c",
+    "window_start": "2027-01-16T11:00:00+09:00",
+    "window_end": "2027-01-16T12:00:00+09:00",
+    "hour_cost_krw": 6200,
+    "requests": 2300,
+    "models": {
+      "gemini-3-flash": 6200
+    },
+    "day_to_date_krw": 6400,
+    "month_to_date_krw": 30500,
+    "server_requests": 0,
+    "source_regions": [
+      "SG"
+    ]
+  },
+  "orig_source": "usage_snapshot"
+}

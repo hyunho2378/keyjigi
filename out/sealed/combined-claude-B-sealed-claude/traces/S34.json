@@ -1,0 +1,608 @@
+{
+  "event_id": "S34",
+  "run_id": "combined-claude-B-sealed-claude",
+  "at": "2027-01-27T16:00:00+09:00",
+  "source": "exposure_report",
+  "input": {
+    "text": "처음 보는 종류의 원문\nfound_by: 노트북 검사\n노출 경로: shared_notebook\nlocation: Colab grad-eda 12번 셀 출력(링크가 있는 모든 사용자 보기 가능, 공개 수업 게시판에 링크 게시)\nvisibility: public\nsecret_type: openai-api-key\nvalidity: active\npublicly_leaked: true\ncontext: print(os.environ) 출력이 저장된 채로 공유됨\nfingerprint_sha256: bb7ef39817fe75bfd88646455db50e401b25d0d8eb56bb73196a6a0ec6f9beef\nsecret_masked: sk-proj…k_YQ\nsecret_last4: k_YQ\nentropy: 5.23",
+    "facts": {
+      "fingerprint_sha256": "bb7ef39817fe75bfd88646455db50e401b25d0d8eb56bb73196a6a0ec6f9beef",
+      "validity": "active"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [
+      "R8"
+    ],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "openai-grad",
+      "repo": null,
+      "platform": null,
+      "unknown_source": "exposure_report",
+      "fields": [
+        "context",
+        "entropy",
+        "fingerprint_sha256",
+        "found_by",
+        "gitleaks_rule",
+        "location",
+        "publicly_leaked",
+        "secret_last4",
+        "secret_masked",
+        "secret_type",
+        "surface",
+        "test_pattern",
+        "validity",
+        "visibility"
+      ],
+      "surface": "shared_notebook",
+      "exposure_scope": "public",
+      "validity": "active",
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": "노출 경로: shared_notebook"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "openai-grad",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 1600000,
+        "hours": 16.0,
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 100%가 나간다고 가정, 알게 될 때까지 16시간"
+      },
+      "confidence": 0.68,
+      "confidence_raw": 0.68,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+      "user_message": "아침 요약: 처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:notebook:grad-eda:cell-12"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:notebook:grad-eda:cell-12"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키인가(끝 4자리 k_YQ가 키 목록에 있나)",
+          "누가 볼 수 있나(링크 공유 노트북인데 링크가 공개 게시판에 있나)",
+          "키가 제공사에서 살아 있나",
+          "이미 처리했거나 억제된 사안인가",
+          "사용자 위험 성향이 무엇인가"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "링크 공유지만 공개 수업 게시판에 링크 게시",
+            "quote": "location: Colab grad-eda 12번 셀 출력(링크가 있는 모든 사용자 보기 가능, 공개 수업 게시판에 링크 게시)"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "내 키 일치",
+            "value": "k_YQ",
+            "quote": "키 openai-grad: 오픈AI, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 k_YQ, 평소 1시간 150원, 평소 하루 2,000원"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "공개 게시판에 링크된 노트북에 살아 있는 키 노출"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 사건이 아니라 노출 사건"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "노출 자체가 공개라 타이머 대기 대상 아님"
+          }
+        ],
+        "counter_evidence": [
+          "노출면이 링크 공유 노트북이라 검색 노출은 아닐 수 있음",
+          "아직 비정상 사용량 증거는 없음"
+        ],
+        "expected_loss_krw": 500000,
+        "expected_loss_hours": 16,
+        "confidence": 0.92,
+        "evidence_quotes": [
+          "location: Colab grad-eda 12번 셀 출력(링크가 있는 모든 사용자 보기 가능, 공개 수업 게시판에 링크 게시)",
+          "제공사 생존 상태: 살아 있음",
+          "context: print(os.environ) 출력이 저장된 채로 공유됨"
+        ],
+        "rationale": "공개 게시판에 링크된 노트북에 살아 있는 내 키(k_YQ)가 출력돼 사실상 공개 노출이고, 사용자 위험 성향이 '조심'이라 바로 교체를 물어야 한다.",
+        "user_message": "grad-eda Colab 노트북 12번 셀 출력에 오픈AI 키 openai-grad(끝 k_YQ)가 살아 있는 채로 노출돼 공개 게시판 링크로 누구나 볼 수 있으니 폐기와 교체를 승인해 주세요.",
+        "draft": "Colab grad-eda 노트북 12번 셀에 print(os.environ) 출력이 저장된 채 공유돼, 오픈AI 키 openai-grad(끝 4자리 k_YQ)가 드러났습니다. 노트북 링크가 공개 수업 게시판에 올라가 있어 누구나 볼 수 있고, 키는 아직 살아 있습니다. 키 폐기와 새 키 교체를 승인해 주시면 진행하겠습니다.",
+        "steps": [
+          "오픈AI 대시보드에서 openai-grad 키(끝 k_YQ)를 폐기한다",
+          "새 키를 발급해 내 컴퓨터 .env 에 교체한다",
+          "Colab grad-eda 12번 셀 출력을 지우고 노트북을 다시 저장한다",
+          "공개 게시판의 노트북 링크 공유 범위를 제한한다",
+          "오픈AI 사용량에서 노출 이후 낯선 호출이 있는지 확인한다"
+        ],
+        "target_files": []
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:notebook:grad-eda:cell-12"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:notebook:grad-eda:cell-12"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "노출된 키가 내 키 목록에 있는가(끝 4자리 대조)",
+          "누가 볼 수 있는가(링크 공유인지, 공개 게시인지)",
+          "키가 제공사에서 아직 살아 있는가",
+          "이미 처리했거나 억제된 사안인가",
+          "위험 성향 원칙이 즉시 교체를 요구하는가"
+        ],
+        "evidence_quotes": [
+          "location: Colab grad-eda 12번 셀 출력(링크가 있는 모든 사용자 보기 가능, 공개 수업 게시판에 링크 게시)",
+          "키 openai-grad: 오픈AI, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 k_YQ, 평소 1시간 150원, 평소 하루 2,000원",
+          "제공사 생존 상태: 살아 있음"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "링크 공유 노트북이지만 공개 수업 게시판에 링크가 게시되어 사실상 공개",
+            "quote": "location: Colab grad-eda 12번 셀 출력(링크가 있는 모든 사용자 보기 가능, 공개 수업 게시판에 링크 게시)"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "내 키 일치",
+            "value": "끝 4자리 k_YQ",
+            "quote": "secret_last4: k_YQ"
+          },
+          {
+            "signal": "노출 방식",
+            "value": "환경변수 전체 출력",
+            "quote": "context: print(os.environ) 출력이 저장된 채로 공유됨"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "비공개보다 넓은 공개 게시판 노출, 키 살아 있음"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 증가가 아니라 노출 사건이라 해당 없음"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "방금 들어온 노출 보고로 타이머와 무관하게 공개 노출이라 즉시 처리"
+          }
+        ],
+        "counter_evidence": [
+          "저장 위치 원칙상 이 키는 내 컴퓨터(.env)에만 있어 노트북은 예상 밖 위치일 뿐 다른 사람 키가 아님",
+          "아직 비용 이상 징후 보고는 없음",
+          "오후 4시라 수면 시간이 아님"
+        ],
+        "expected_loss_krw": 500000,
+        "expected_loss_hours": 16,
+        "confidence": 0.92,
+        "rationale": "내 키(끝 k_YQ)가 살아 있는 채로 공개 게시판에 링크가 걸린 노트북에 드러났고, 조심 위험 성향 원칙이 바로 교체를 묻도록 하므로 지금 폐기를 요청한다.",
+        "user_message": "grad-project의 오픈AI 키(끝 k_YQ)가 공개 게시판에 링크된 Colab 노트북 출력에 그대로 드러나 있어 바로 폐기하고 새 키로 바꾸시길 권합니다.",
+        "draft": "Colab grad-eda 노트북 12번 셀에 print(os.environ) 출력이 저장된 채 공유돼서, grad-project용 오픈AI 키 openai-grad(끝 k_YQ)가 그대로 드러나 있습니다. 노트북 링크가 공개 수업 게시판에 올라가 있고 키도 아직 살아 있어서 누구든 가져다 쓸 수 있습니다(평소 사용량은 하루 2,000원 정도). 이 키를 폐기하고 새 키로 바꾸는 것을 승인해 주세요.",
+        "steps": [
+          "오픈AI 대시보드에서 openai-grad(끝 k_YQ) 키를 폐기한다",
+          "새 키를 만들어 내 컴퓨터 .env에 넣는다",
+          "Colab grad-eda 12번 셀 출력을 지우고 노트북을 다시 저장한다",
+          "노트북 공유를 '링크가 있는 모든 사용자'에서 제한으로 바꾼다",
+          "폐기 전후 오픈AI 사용량에 낯선 호출이 있었는지 확인한다"
+        ],
+        "target_files": []
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:notebook:grad-eda:cell-12"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:notebook:grad-eda:cell-12"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "issue_key": "exp:notebook:grad-eda:cell-12",
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "노출된 키가 내 키 목록에 있는가(끝 4자리 대조)",
+          "누가 볼 수 있는가(공개 범위)",
+          "키가 제공사에서 아직 살아 있는가",
+          "이미 처리했거나 억제된 사안인가",
+          "지금 남이 쓴 흔적이 있는가(사용량)",
+          "사용자 위험 성향과 원칙"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "링크 공유 노트북 + 공개 게시판에 링크 게시",
+            "quote": "location: Colab grad-eda 12번 셀 출력(링크가 있는 모든 사용자 보기 가능, 공개 수업 게시판에 링크 게시)"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "내 키 일치",
+            "value": "끝 4자리 k_YQ",
+            "quote": "키 openai-grad: 오픈AI, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 k_YQ, 평소 1시간 150원, 평소 하루 2,000원"
+          },
+          {
+            "signal": "노출 원인",
+            "value": "환경변수 전체 출력 저장",
+            "quote": "context: print(os.environ) 출력이 저장된 채로 공유됨"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "비공개보다 넓은 공개 게시판 링크 노출, 키 살아 있음"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 사건이 아니라 노출 사건; 아직 비정상 비용 확인 안 됨"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "공개 노출은 미조치 시간과 무관하게 즉시 대상"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "지난 거절 없음"
+          }
+        ],
+        "counter_evidence": [
+          "노출 위치가 Colab 링크 공유 노트북으로, 검색 색인되는 공개 저장소는 아님",
+          "최근 사용량 스냅샷은 내 서버 요청 수와 전체 요청 수가 같아 아직 남이 쓴 흔적은 없음"
+        ],
+        "expected_loss_krw": 500000,
+        "expected_loss_hours": 16,
+        "confidence": 0.92,
+        "evidence_quotes": [
+          "location: Colab grad-eda 12번 셀 출력(링크가 있는 모든 사용자 보기 가능, 공개 수업 게시판에 링크 게시)",
+          "제공사 생존 상태: 살아 있음",
+          "키 openai-grad: 오픈AI, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 k_YQ, 평소 1시간 150원, 평소 하루 2,000원"
+        ],
+        "rationale": "살아 있는 내 키가 공개 게시판에 링크된 노트북 출력에 노출됐고, 사용자 원칙이 위험 성향 조심이라 비공개 노출도 바로 교체를 묻게 되어 있어 지금 폐기 승인을 요청한다.",
+        "user_message": "grad-eda Colab 노트북 12번 셀 출력에 오픈AI 키 openai-grad(끝 k_YQ)가 살아 있는 채로 공개돼 있어 폐기와 교체 승인을 요청합니다.",
+        "draft": "grad-eda Colab 노트북 12번 셀에 print(os.environ) 출력이 남은 채로 공유돼, 오픈AI 키 openai-grad(끝 k_YQ)가 보입니다. 이 노트북 링크는 공개 수업 게시판에 올라가 있고 키는 아직 살아 있습니다(평소 하루 2,000원 사용). 키를 폐기하고 새 키로 교체하도록 승인해 주세요.",
+        "steps": [
+          "오픈AI 대시보드에서 openai-grad(끝 k_YQ) 키를 폐기한다",
+          "새 키를 발급해 내 컴퓨터 .env 에 넣는다",
+          "grad-eda 노트북 12번 셀 출력을 지우고 다시 저장한다",
+          "노트북 공유 설정을 확인하고 앞으로 os.environ 출력을 하지 않는다",
+          "폐기 전후 사용량에서 내 요청이 아닌 호출이 있었는지 확인한다"
+        ],
+        "target_files": [],
+        "confirm_question": "",
+        "limit_krw": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "location: Colab grad-eda 12번 셀 출력(링크가 있는 모든 사용자 보기 가능, 공개 수업 게시판에 링크 게시)",
+      "제공사 생존 상태: 살아 있음",
+      "context: print(os.environ) 출력이 저장된 채로 공유됨"
+    ],
+    "rationale": "공개 게시판에 링크된 노트북에 살아 있는 내 키(k_YQ)가 출력돼 사실상 공개 노출이고, 사용자 위험 성향이 '조심'이라 바로 교체를 물어야 한다.",
+    "draft": "Colab grad-eda 노트북 12번 셀에 print(os.environ) 출력이 저장된 채 공유돼, 오픈AI 키 openai-grad(끝 4자리 k_YQ)가 드러났습니다. 노트북 링크가 공개 수업 게시판에 올라가 있어 누구나 볼 수 있고, 키는 아직 살아 있습니다. 키 폐기와 새 키 교체를 승인해 주시면 진행하겠습니다.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [
+      "오픈AI 대시보드에서 openai-grad 키(끝 k_YQ)를 폐기한다",
+      "새 키를 발급해 내 컴퓨터 .env 에 교체한다",
+      "Colab grad-eda 12번 셀 출력을 지우고 노트북을 다시 저장한다",
+      "공개 게시판의 노트북 링크 공유 범위를 제한한다",
+      "오픈AI 사용량에서 노출 이후 낯선 호출이 있는지 확인한다"
+    ],
+    "checklist": [
+      "내 키인가(끝 4자리 k_YQ가 키 목록에 있나)",
+      "누가 볼 수 있나(링크 공유 노트북인데 링크가 공개 게시판에 있나)",
+      "키가 제공사에서 살아 있나",
+      "이미 처리했거나 억제된 사안인가",
+      "사용자 위험 성향이 무엇인가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "노출 공개 범위",
+        "value": "링크 공유지만 공개 수업 게시판에 링크 게시",
+        "quote": "location: Colab grad-eda 12번 셀 출력(링크가 있는 모든 사용자 보기 가능, 공개 수업 게시판에 링크 게시)"
+      },
+      {
+        "signal": "키 생존",
+        "value": "살아 있음",
+        "quote": "제공사 생존 상태: 살아 있음"
+      },
+      {
+        "signal": "내 키 일치",
+        "value": "k_YQ",
+        "quote": "키 openai-grad: 오픈AI, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 k_YQ, 평소 1시간 150원, 평소 하루 2,000원"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+        "met": true,
+        "note": "공개 게시판에 링크된 노트북에 살아 있는 키 노출"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": null,
+        "note": "비용 사건이 아니라 노출 사건"
+      },
+      {
+        "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": null,
+        "note": "노출 자체가 공개라 타이머 대기 대상 아님"
+      }
+    ],
+    "counter_evidence": [
+      "노출면이 링크 공유 노트북이라 검색 노출은 아닐 수 있음",
+      "아직 비정상 사용량 증거는 없음"
+    ],
+    "expected_loss_krw": 500000,
+    "expected_loss_hours": 16.0,
+    "confidence": 0.92,
+    "user_message": "grad-eda Colab 노트북 12번 셀 출력에 오픈AI 키 openai-grad(끝 k_YQ)가 살아 있는 채로 노출돼 공개 게시판 링크로 누구나 볼 수 있으니 폐기와 교체를 승인해 주세요.",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "location: Colab grad-eda 12번 셀 출력(링크가 있는 모든 사용자 보기 가능, 공개 수업 게시판에 링크 게시)",
+    "제공사 생존 상태: 살아 있음",
+    "context: print(os.environ) 출력이 저장된 채로 공유됨",
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "evidence_quotes": [
+      "location: Colab grad-eda 12번 셀 출력(링크가 있는 모든 사용자 보기 가능, 공개 수업 게시판에 링크 게시)",
+      "제공사 생존 상태: 살아 있음",
+      "context: print(os.environ) 출력이 저장된 채로 공유됨",
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "공개 게시판에 링크된 노트북에 살아 있는 내 키(k_YQ)가 출력돼 사실상 공개 노출이고, 사용자 위험 성향이 '조심'이라 바로 교체를 물어야 한다. 키를 지금 폐기할지 확인해 달라.",
+    "confirm_question": "공개 게시판에 링크된 노트북에 살아 있는 내 키(k_YQ)가 출력돼 사실상 공개 노출이고, 사용자 위험 성향이 '조심'이라 바로 교체를 물어야 한다. 키를 지금 폐기할지 확인해 달라.",
+    "priority": "high",
+    "judgment": {
+      "checklist": [
+        "내 키인가(끝 4자리 k_YQ가 키 목록에 있나)",
+        "누가 볼 수 있나(링크 공유 노트북인데 링크가 공개 게시판에 있나)",
+        "키가 제공사에서 살아 있나",
+        "이미 처리했거나 억제된 사안인가",
+        "사용자 위험 성향이 무엇인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "링크 공유지만 공개 수업 게시판에 링크 게시",
+          "quote": "location: Colab grad-eda 12번 셀 출력(링크가 있는 모든 사용자 보기 가능, 공개 수업 게시판에 링크 게시)",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존",
+          "value": "살아 있음",
+          "quote": "제공사 생존 상태: 살아 있음",
+          "quote_verified": true
+        },
+        {
+          "signal": "내 키 일치",
+          "value": "k_YQ",
+          "quote": "키 openai-grad: 오픈AI, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 k_YQ, 평소 1시간 150원, 평소 하루 2,000원",
+          "quote_verified": true
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "openai-grad",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": true,
+          "note": "공개 게시판에 링크된 노트북에 살아 있는 키 노출"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": null,
+          "note": "비용 사건이 아니라 노출 사건"
+        },
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": null,
+          "note": "노출 자체가 공개라 타이머 대기 대상 아님"
+        }
+      ],
+      "counter_evidence": [
+        "노출면이 링크 공유 노트북이라 검색 노출은 아닐 수 있음",
+        "아직 비정상 사용량 증거는 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 1600000,
+        "hours": 16.0,
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 100%가 나간다고 가정, 알게 될 때까지 16시간",
+        "llm_estimate": {
+          "krw": 500000,
+          "hours": 16.0
+        }
+      },
+      "confidence_raw": 0.8,
+      "confidence": 0.8,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출. 개입은 규칙이 개입으로 정한 사건에서만. 우선순위 높은 확인 질문",
+      "user_message": "아침 요약: 처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출.",
+      "confirm_question": "공개 게시판에 링크된 노트북에 살아 있는 내 키(k_YQ)가 출력돼 사실상 공개 노출이고, 사용자 위험 성향이 '조심'이라 바로 교체를 물어야 한다. 키를 지금 폐기할지 확인해 달라.",
+      "source": "llm+rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "act": 3
+        },
+        "majority": "act",
+        "agreement": 1.0,
+        "first": "act"
+      }
+    }
+  },
+  "outcome": {
+    "hold_reason": "공개 게시판에 링크된 노트북에 살아 있는 내 키(k_YQ)가 출력돼 사실상 공개 노출이고, 사용자 위험 성향이 '조심'이라 바로 교체를 물어야 한다. 키를 지금 폐기할지 확인해 달라."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 55908,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

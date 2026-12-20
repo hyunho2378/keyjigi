@@ -1,0 +1,60 @@
+{
+  "event_id": "SC1",
+  "run_id": "combined-claude-B-sealed-claude",
+  "at": "2027-01-16T08:00:00+09:00",
+  "source": "key_inventory",
+  "input": {
+    "text": "내 키 목록\n키 gemini-prod: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 ZfcW, 평소 1시간 300원, 평소 하루 3,000원\n키 gemini-hack-dev: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 7GhN, 평소 1시간 20원, 평소 하루 200원\n키 gemini-grad: 구글 Gemini, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 JnRS, 평소 1시간 100원, 평소 하루 1,200원\n키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 doRR, 평소 1시간 50원, 평소 하루 400원\n키 openai-grad: 오픈AI, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 k_YQ, 평소 1시간 150원, 평소 하루 2,000원\n키 anth-grad-prod: 앤트로픽, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 FRAA, 평소 1시간 800원, 평소 하루 6,000원\n키 anth-cli: 앤트로픽, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 Cl9q, 평소 1시간 200원, 평소 하루 1,500원\n키 openai-ext: 오픈AI, 프로젝트 tab-summarizer, 상태 사용 중, 끝 4자리 Xt5e, 평소 1시간 30원, 평소 하루 300원\n키 openai-old: 오픈AI, 프로젝트 chatbot-demo, 상태 폐기됨, 끝 4자리 B9aK, 평소 1시간 0원, 평소 하루 0원, 폐기일 2026-11-20\n키 maps-web: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 mW4p, 평소 1시간 0원, 평소 하루 0원, 제한 앱 http_referrer:hackathon-app.example.com/*, API maps-javascript\n키 maps-grad: 구글 Gemini, 프로젝트 grad-project, 상태 폐기됨, 끝 4자리 Tz8v, 평소 1시간 0원, 평소 하루 0원, 폐기일 2026-12-29\n키 maps-grad2: 구글 Gemini, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 Tz9k, 평소 1시간 0원, 평소 하루 0원, 제한 앱 http_referrer:grad-project.example.com/*, API maps-javascript\n키 maps-android: 구글 Gemini, 프로젝트 hackathon-app, 상태 사용 중, 끝 4자리 Ad7r, 평소 1시간 0원, 평소 하루 0원, 제한 앱 android_apps:com.example.hackathon, API maps-android\n키 firebase-web: 구글 Gemini, 프로젝트 tab-summarizer, 상태 사용 중, 끝 4자리 Fb2w, 평소 1시간 0원, 평소 하루 0원, 제한 앱 없음, API firebase-installations, identitytoolkit\n저장소 hackathon-app: 공개, 활성\n저장소 grad-project: 공개, 활성\n저장소 chatbot-demo: 공개, 보관\n저장소 lab-notes: 비공개, 활성\n저장소 tab-summarizer: 비공개, 활성\n저장소 awesome-llm-starter: 공개, 활성, 남의 저장소 llm-starters/awesome-llm-starter 의 포크\ndeployments: [{\"platform\": \"smithery\", \"name\": \"lab-notes-search\", \"kind\": \"hosted_mcp_server\", \"secrets\": [\"gemini-lab\"]}, {\"platform\": \"docker_hub\", \"image\": \"hyunho/grad-api\", \"visibility\": \"public\"}, {\"platform\": \"chrome_web_store\", \"item\": \"tab-summarizer\", \"version\": \"1.3.0\"}, {\"platform\": \"google_play\", \"package\": \"com.example.hackathon\", \"track\": \"open_testing\"}]\nnotebooks: [{\"name\": \"grad-eda\", \"platform\": \"colab\", \"project\": \"grad-project\", \"sharing\": \"anyone_with_link\"}]\nide_plugins: [{\"ide\": \"PyCharm\", \"plugin\": \"CodeMate AI\", \"key_id\": \"openai-grad\"}]",
+    "facts": {}
+  },
+  "rule": null,
+  "pregate": {
+    "result": "silent",
+    "reason_code": "context_only",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [],
+  "final": {
+    "decision": "silent",
+    "reason_code": "context_only",
+    "evidence_quotes": [],
+    "draft": "",
+    "judgment": {
+      "checklist": [
+        "원문이 수집 뒤 바뀌지 않았나",
+        "같은 내용이 이미 왔나",
+        "판단할 사건인가, 맥락 원문인가"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [
+        "사전 차단: context_only"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "판단할 사건이 아님"
+      },
+      "confidence": 0.95,
+      "decision": "silent",
+      "decision_reason": "사전 차단(context_only)",
+      "user_message": "",
+      "source": "pregate"
+    }
+  },
+  "outcome": {
+    "silent_reason": "context_only"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 2,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

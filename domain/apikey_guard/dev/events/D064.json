@@ -1,0 +1,29 @@
+{
+  "id": "D064",
+  "at": "2027-01-06T10:00:00+09:00",
+  "seq": 66,
+  "source": "deprecation_notice",
+  "thread_key": "dep:mistral:open-mistral-nemo:hackathon-app",
+  "item_key": "dep:mistral:open-mistral-nemo:hackathon-app",
+  "revision": 1,
+  "content_sha256": "449b4b034a0b8dcce4a32c89addaeb3cd22c30095435ce8659ca8a114d05ca76",
+  "payload": {
+    "provider": "mistral",
+    "model": "open-mistral-nemo",
+    "retire_at": "2027-03-31",
+    "announced_at": "2026-12-31",
+    "replacement": "mistral-small-latest",
+    "url": "https://docs.mistral.ai/getting-started/models/",
+    "repo": "hackathon-app",
+    "repo_status": "active",
+    "matches": [
+      {
+        "path": "server/translate.py",
+        "line": 6,
+        "kind": "code",
+        "text": "model=\"open-mistral-nemo\""
+      }
+    ],
+    "error_log": []
+  }
+}

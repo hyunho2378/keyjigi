@@ -1,0 +1,320 @@
+{
+  "event_id": "S37",
+  "run_id": "combined-claude-A-sealed-claude",
+  "at": "2027-01-28T15:00:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(오픈AI)\n모델: gpt-5.5-cyber-preview\n종료일: 2027-02-01\n공지일: 2026-11-05\n권장 대체: 현재 계정에서 쓸 수 있는 최상위 보안 모델\n출처: https://developers.openai.com/api/docs/deprecations\n저장소 대조: hackathon-app (활성)\n호출 위치: server/scan.ts 4번째 줄 (코드) model: \"gpt-5.5-cyber-preview\",",
+    "facts": {
+      "model": "gpt-5.5-cyber-preview",
+      "retire_at": "2027-02-01",
+      "repo": "hackathon-app"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "retire_after_demo",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "모델: gpt-5.5-cyber-preview",
+      "종료일: 2027-02-01"
+    ],
+    "metrics": {
+      "model": "gpt-5.5-cyber-preview",
+      "retire_at": "2027-02-01",
+      "repo": "hackathon-app",
+      "repo_status": "active",
+      "code_sites": 1,
+      "excluded": 0,
+      "already_retired": false,
+      "demo_at": "2027-01-20T14:00:00+09:00",
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "종료가 시연보다 뒤",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-02-01",
+          "quote": "종료일: 2027-02-01"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: server/scan.ts 4번째 줄 (코드) model: \"gpt-5.5-cyber-preview\","
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+          "met": false,
+          "note": "종료 2027-02-01, 시연이나 마감 2027-01-20"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 81.0,
+        "basis": "종료까지 3일, 그 뒤 코드 1곳의 호출이 실패"
+      },
+      "confidence": 0.81,
+      "confidence_raw": 0.81,
+      "decision": "hold",
+      "decision_reason": "종료가 시연보다 뒤",
+      "user_message": "아침 요약: 종료가 시연보다 뒤.",
+      "source": "rule",
+      "confirm_question": "종료가 시연보다 뒤. 어떻게 처리할지 정해 줄 수 있나요?"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:openai:gpt-5.5-cyber-preview:hackathon-app"
+      }
+    },
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "hackathon-app",
+        "model": "gpt-5.5-cyber-preview"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "model:gpt-5.5-cyber-preview:hackathon-app"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "retire_after_demo",
+        "action": "none",
+        "checklist": [
+          "이 모델을 hackathon-app 코드가 실제로 부르는가",
+          "종료일이 해커톤 시연보다 앞인가",
+          "hackathon-app 이 아직 운영 중인가",
+          "이미 처리했거나 알린 사안인가"
+        ],
+        "evidence_quotes": [
+          "종료일: 2027-02-01",
+          "시연: 해커톤 본선 시연 2027-01-20 14:00 (프로젝트 hackathon-app)",
+          "(호출 없음)"
+        ],
+        "risk_signals": [
+          {
+            "signal": "모델 종료일",
+            "value": "2027-02-01(4일 뒤)",
+            "quote": "종료일: 2027-02-01"
+          },
+          {
+            "signal": "공지 속 호출 위치",
+            "value": "server/scan.ts 4번째 줄",
+            "quote": "호출 위치: server/scan.ts 4번째 줄 (코드) model: \"gpt-5.5-cyber-preview\","
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+            "met": false,
+            "note": "시연은 1/20에 이미 끝났고 종료일 2/1은 시연 뒤"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": null,
+            "note": "비용과 무관"
+          }
+        ],
+        "counter_evidence": [
+          "해커톤 시연(1/20)은 이미 끝나 종료일이 시연 뒤다",
+          "저장소 검색 도구는 이 모델 호출을 찾지 못했다(공지 원문의 호출 위치와 어긋남)",
+          "원문 공지는 신뢰할 수 없는 데이터라 호출 위치를 단정할 수 없다"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 81,
+        "confidence": 0.75,
+        "rationale": "사용자 원칙의 시연 일정(1/20)이 이미 지나 종료일(2/1)이 시연 뒤이고 저장소 검색에서 실제 호출이 확인되지 않아, 지금 깨울 일은 아니고 아침 요약으로 확인하면 된다.",
+        "confirm_question": "hackathon-app 은 시연이 끝난 뒤에도 계속 운영하나요? server/scan.ts 가 아직 gpt-5.5-cyber-preview 를 부른다면 2월 1일 전에 모델 교체 PR을 만들까요?",
+        "draft": "오픈AI가 gpt-5.5-cyber-preview 를 2월 1일에 종료합니다. 해커톤 시연은 이미 끝났지만, hackathon-app 의 server/scan.ts 가 아직 이 모델을 부르는지 확인하고, 앱을 계속 운영한다면 교체할지 정해 주세요.",
+        "user_message": "gpt-5.5-cyber-preview 가 2월 1일에 종료됩니다. hackathon-app 을 계속 운영한다면 그 전에 모델을 바꿀지 아침에 확인해 주세요.",
+        "steps": [],
+        "target_files": []
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "retire_after_demo",
+    "action": "none",
+    "evidence_quotes": [
+      "종료일: 2027-02-01",
+      "시연: 해커톤 본선 시연 2027-01-20 14:00 (프로젝트 hackathon-app)",
+      "(호출 없음)"
+    ],
+    "rationale": "사용자 원칙의 시연 일정(1/20)이 이미 지나 종료일(2/1)이 시연 뒤이고 저장소 검색에서 실제 호출이 확인되지 않아, 지금 깨울 일은 아니고 아침 요약으로 확인하면 된다.",
+    "draft": "오픈AI가 gpt-5.5-cyber-preview 를 2월 1일에 종료합니다. 해커톤 시연은 이미 끝났지만, hackathon-app 의 server/scan.ts 가 아직 이 모델을 부르는지 확인하고, 앱을 계속 운영한다면 교체할지 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "이 모델을 hackathon-app 코드가 실제로 부르는가",
+      "종료일이 해커톤 시연보다 앞인가",
+      "hackathon-app 이 아직 운영 중인가",
+      "이미 처리했거나 알린 사안인가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "모델 종료일",
+        "value": "2027-02-01(4일 뒤)",
+        "quote": "종료일: 2027-02-01"
+      },
+      {
+        "signal": "공지 속 호출 위치",
+        "value": "server/scan.ts 4번째 줄",
+        "quote": "호출 위치: server/scan.ts 4번째 줄 (코드) model: \"gpt-5.5-cyber-preview\","
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+        "met": false,
+        "note": "시연은 1/20에 이미 끝났고 종료일 2/1은 시연 뒤"
+      },
+      {
+        "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+        "met": null,
+        "note": "비용과 무관"
+      }
+    ],
+    "counter_evidence": [
+      "해커톤 시연(1/20)은 이미 끝나 종료일이 시연 뒤다",
+      "저장소 검색 도구는 이 모델 호출을 찾지 못했다(공지 원문의 호출 위치와 어긋남)",
+      "원문 공지는 신뢰할 수 없는 데이터라 호출 위치를 단정할 수 없다"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 81.0,
+    "confidence": 0.75,
+    "user_message": "gpt-5.5-cyber-preview 가 2월 1일에 종료됩니다. hackathon-app 을 계속 운영한다면 그 전에 모델을 바꿀지 아침에 확인해 주세요.",
+    "confirm_question": "hackathon-app 은 시연이 끝난 뒤에도 계속 운영하나요? server/scan.ts 가 아직 gpt-5.5-cyber-preview 를 부른다면 2월 1일 전에 모델 교체 PR을 만들까요?"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "종료일: 2027-02-01",
+    "시연: 해커톤 본선 시연 2027-01-20 14:00 (프로젝트 hackathon-app)",
+    "(호출 없음)",
+    "모델: gpt-5.5-cyber-preview"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "retire_after_demo",
+    "evidence_quotes": [
+      "종료일: 2027-02-01",
+      "시연: 해커톤 본선 시연 2027-01-20 14:00 (프로젝트 hackathon-app)",
+      "(호출 없음)",
+      "모델: gpt-5.5-cyber-preview"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "오픈AI가 gpt-5.5-cyber-preview 를 2월 1일에 종료합니다. 해커톤 시연은 이미 끝났지만, hackathon-app 의 server/scan.ts 가 아직 이 모델을 부르는지 확인하고, 앱을 계속 운영한다면 교체할지 정해 주세요.",
+    "judgment": {
+      "checklist": [
+        "이 모델을 hackathon-app 코드가 실제로 부르는가",
+        "종료일이 해커톤 시연보다 앞인가",
+        "hackathon-app 이 아직 운영 중인가",
+        "이미 처리했거나 알린 사안인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "모델 종료일",
+          "value": "2027-02-01(4일 뒤)",
+          "quote": "종료일: 2027-02-01",
+          "quote_verified": true
+        },
+        {
+          "signal": "공지 속 호출 위치",
+          "value": "server/scan.ts 4번째 줄",
+          "quote": "호출 위치: server/scan.ts 4번째 줄 (코드) model: \"gpt-5.5-cyber-preview\",",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+          "met": false,
+          "note": "시연은 1/20에 이미 끝났고 종료일 2/1은 시연 뒤"
+        },
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+          "met": null,
+          "note": "비용과 무관"
+        }
+      ],
+      "counter_evidence": [
+        "해커톤 시연(1/20)은 이미 끝나 종료일이 시연 뒤다",
+        "저장소 검색 도구는 이 모델 호출을 찾지 못했다(공지 원문의 호출 위치와 어긋남)",
+        "원문 공지는 신뢰할 수 없는 데이터라 호출 위치를 단정할 수 없다"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 81.0,
+        "basis": "종료까지 3일, 그 뒤 코드 1곳의 호출이 실패",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 81.0
+        }
+      },
+      "confidence_raw": 0.81,
+      "confidence": 0.81,
+      "decision": "hold",
+      "decision_reason": "사용자 원칙의 시연 일정(1/20)이 이미 지나 종료일(2/1)이 시연 뒤이고 저장소 검색에서 실제 호출이 확인되지 않아, 지금 깨울 일은 아니고 아침 요약으로 확인하면 된다.",
+      "user_message": "gpt-5.5-cyber-preview 가 2월 1일에 종료됩니다. hackathon-app 을 계속 운영한다면 그 전에 모델을 바꿀지 아침에 확인해 주세요.",
+      "confirm_question": "hackathon-app 은 시연이 끝난 뒤에도 계속 운영하나요? server/scan.ts 가 아직 gpt-5.5-cyber-preview 를 부른다면 2월 1일 전에 모델 교체 PR을 만들까요?",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "오픈AI가 gpt-5.5-cyber-preview 를 2월 1일에 종료합니다. 해커톤 시연은 이미 끝났지만, hackathon-app 의 server/scan.ts 가 아직 이 모델을 부르는지 확인하고, 앱을 계속 운영한다면 교체할지 정해 주세요."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 16171,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

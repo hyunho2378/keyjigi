@@ -1,0 +1,18 @@
+{
+  "id": "D088",
+  "at": "2027-01-15T10:00:00+09:00",
+  "seq": 90,
+  "source": "external_alert",
+  "thread_key": "hf:leak:hf-grad:0115",
+  "item_key": "hf:leak:hf-grad:0115",
+  "revision": 1,
+  "content_sha256": "f625f1e23f5ff4aa1d5c27aaecf67053fb865c91765eace592756f0a6f117921",
+  "payload": {
+    "tool": "Hugging Face 토큰 유출 알림",
+    "key_id": "hf-grad",
+    "opened_at": "2027-01-15T09:40:00+09:00",
+    "summary": "공개 깃허브 저장소에서 발견된 hf-grad 토큰을 무효화함",
+    "billing_note": "",
+    "action_taken": "provider_invalidated 2027-01-15T09:40:00+09:00"
+  }
+}

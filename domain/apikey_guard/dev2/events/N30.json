@@ -1,0 +1,21 @@
+{
+  "id": "N30",
+  "at": "2027-02-06T09:00:00+09:00",
+  "seq": 31,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N30",
+  "item_key": "exposure_report:N30",
+  "revision": 1,
+  "content_sha256": "e6fd57824b78a18d9c67a8d1a0ceab6f2eb2f27446b75940c2e405674bc5027c",
+  "payload": {
+    "found_by": "노트북 검사",
+    "surface": "shared_notebook",
+    "location": "Kaggle 공개 노트북 grad-eval 출력 셀",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "{\"run\": {\"config\": {\"credentials\": {\"api_key\": \"sk-proj-XGM0f5FAKEAizW7BdLTqbamNyKEgwi5A4T_QnoNDmMaiCKZ_Lr1R6tRwiDSRyC8nLxbqyxNCLjf1KRxMQ7C_DN2fynm_Ln33rSG17C6TqC9usyoV2NHpEkhqPj3m\"}, \"model\": \"gpt-6-luna\"}}}",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "실행 설정 객체를 출력함"
+  }
+}

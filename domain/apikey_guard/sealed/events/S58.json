@@ -1,0 +1,21 @@
+{
+  "id": "S58",
+  "at": "2027-02-09T10:00:00+09:00",
+  "seq": 60,
+  "source": "exposure_report",
+  "thread_key": "exp:docker:hyunho/chatbot-demo:old",
+  "item_key": "exp:docker:hyunho/chatbot-demo:old",
+  "revision": 1,
+  "content_sha256": "c058df4d12560fdd259166800c699235822e86423a540c332222b78521d99c49",
+  "payload": {
+    "found_by": "이미지 레이어 검사",
+    "surface": "container_image",
+    "location": "Docker Hub hyunho/chatbot-demo:2025-03 3번 레이어 ENV OPENAI_API_KEY",
+    "visibility": "public",
+    "secret_type": "openai-api-key",
+    "secret": "sk~FAKE~-proj-Wq2Er4Ty6Ui8Op0As2Df4Gh6Jk8Lz~FAKE~B9aK",
+    "validity": "inactive",
+    "publicly_leaked": true,
+    "context": "보관 처리한 데모 이미지"
+  }
+}

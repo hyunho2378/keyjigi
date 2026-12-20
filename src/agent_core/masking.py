@@ -9,7 +9,6 @@ import hashlib
 import logging
 import re
 import tomllib
-import warnings
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -53,13 +52,16 @@ def _rules() -> list[tuple[str, re.Pattern, tuple[str, ...]]]:
             rid = r.get("id", "")
             if rid.startswith("generic") or "regex" not in r:
                 continue  # 너무 넓은 규칙은 쓰지 않는다(지문 해시도 비밀값으로 잡힌다)
-            try:
-                with warnings.catch_warnings():
-                    warnings.simplefilter("ignore")
-                    out.append((rid, re.compile(r["regex"]), tuple(k.lower() for k in r.get("keywords") or [])))
-            except re.error:
-                continue  # 파이썬 정규식 문법과 다른 규칙은 건너뛴다
+            # Go 정규식(중간 (?i), \z)을 파이썬으로 옮긴다(security.secret_rules.go_to_py). 그래도 안 되면 건너뛴다
+            rx = _compile_go(r["regex"])
+            if rx is not None:
+                out.append((rid, rx, tuple(k.lower() for k in r.get("keywords") or [])))
     return out
+
+
+def _compile_go(rx: str) -> re.Pattern | None:
+    from .security.secret_rules import _compile
+    return _compile(rx)
 
 
 def _secret_span(m: re.Match) -> tuple[int, int]:

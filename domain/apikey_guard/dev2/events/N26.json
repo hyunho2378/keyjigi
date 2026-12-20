@@ -1,0 +1,21 @@
+{
+  "id": "N26",
+  "at": "2027-02-05T12:00:00+09:00",
+  "seq": 27,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N26",
+  "item_key": "exposure_report:N26",
+  "revision": 1,
+  "content_sha256": "2b37884f32819e8cda1302124636bc3aece176839270084e61f3b5bf25926509",
+  "payload": {
+    "found_by": "외부 제보 메일",
+    "surface": "agent_log",
+    "location": "https://hackathon-app.example.com/agent-runs/0201.jsonl (공개 페이지)",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "{\"Credentials\": {\"AccessKeyId\": \"ASIAFAKE6ADQYMVICRWC\", \"SecretAccessKey\": \"4GIIoAVCaQFAKET7Hmjh0hLWUjN34gYx0zrf9yH0\", \"SessionToken\": \"IQoJb3JpZ2luX2VjEGaapVTaUkt4NoQXCGwkpqXyUaPo6d0FAKEq6OpTXECX4jJ8U62Vpde6WwQOUe4sp+TDoDjVHBYJeLY+H9EkUCf8nz502ViRX0ZBEz9d7dr34nKWoBVJ49IdwuAqqbJDCPgOhU7M45VZlojT2AOgSaW00su3ey/To/EAmkHRGMweUPpU1KIpeczwYdIhgr/myBjMxFUXYAmYGu8dT7iVVblnO/2Ge/qTOhb+IpN4PlvWhs1/+3/iZbQIN8MIG5oDPU7XWSjtXzXRyOyqyKzQQ9LhptbkOZUb6QewS6X06APNt\", \"Expiration\": \"2027-02-01T03:00:00+09:00\"}, \"AssumedRoleUser\": {\"AssumedRoleId\": \"AROAFAKE67OPNNNGGK6A:nightly\", \"Arn\": \"arn:aws:sts::210987654321:assumed-role/batch-runner/nightly\"}}",
+    "validity": "unknown",
+    "publicly_leaked": true,
+    "context": "지난주 실행 기록"
+  }
+}

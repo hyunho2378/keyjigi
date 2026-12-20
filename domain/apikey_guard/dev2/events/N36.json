@@ -1,0 +1,22 @@
+{
+  "id": "N36",
+  "at": "2027-02-07T09:00:00+09:00",
+  "seq": 37,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N36",
+  "item_key": "exposure_report:N36",
+  "revision": 1,
+  "content_sha256": "aab297009fe703244c001835db27e0da9c14b8cd76de334fae91986f76d3c342",
+  "payload": {
+    "found_by": "이슈 검사",
+    "surface": "issue_comment",
+    "location": "grad-project 이슈 #41 본인 댓글(공개)",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "참고용 설정 {\"type\": \"service_account\", \"private_key_id\": \"023dc3a4b5a13b210196128169e3774ed60ce4d1\", \"private_key\": \"-----BEGIN PRIVATE KEY-----\\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCKZsuuatpkX3/MKCj5v1EfQ12xHG9W/D6\\n5zBRhI+vFAKEjpzUIAddgZjLNtLAeIJCUErpGxYoshEaltQymnPzP0ASDaJrw1TY\\n/fZ/T6+b0vhkkjGu70MAW1vjuAs9fzDtVBu5Z1ODNxkvl6Ro8S9p+mLvcbsL4DTL\\nZyhdtJg+gFRdXEBTC2d5cCZjTABTxm3Ck2OjQS4Il21EtrDeBSLBxgkaohCiWq/a\\na4RHNEUAizPCj8Pb4aGjT52VQekxux+kD2Frm0EbdG13C1yYWlelPMf1tAZVDsub\\nXJYvWeKX5k37gb4o4BplCn4RpfTCA+uerjXfsPXlpH1kB2ZaiAFeAYFSzc6l0fWU\\n1fenHBKkz6VKk7hBvWhoFs82AHAvTTb3+bByEB1SKXQD6vFRq8S1QnUp8hfW0EQp\\nI/7mi+FxiCJZzcwExavXc5JBG1m6ndDIoqT8SiViZFHBWGlQdTwW3FAazlQeAnBd\\n42gGl13HrZGHrLSFLRLACMMH6zhz7CbmRRbgq6zgVIMAPVltrfJswzHKjXD7RXUV\\nX2IeX1sMN3Yf619gNU2jU8Sel2w8zQbdyVtsON2JwXHBRfAq4eJuPhSumXw4uZ0M\\nC8NAn9b4K0m630/Q4cuLgBVSw2fu/D0qqpyLOe+9PXugZXWxv/qe1BwVt7tIZIRc\\nJxe3kZx3ypG/Q6konXr7rdr1K8zubKeIlVVgIR4doRK0t1SZtIKl0j23ipAsvRxS\\ndbbpX/bRmR5Bd+Tv3EUCpBpZRhDX3bNMHHaWGyKltYYoH8sJUlRNPvqKvrMiP0to\\nBseLYNtZ8FHvitNYLAHGuWKHYyS8AjPgOPtwdzDWDSJMqsNvccQXSgsWbVbbrClZ\\nTVAjmiaVyfVZG2fmni1qruZwnaD9Ri7b4rFdulZZ1WUvJmev8XWD6HdEi0DbBjm6\\n6xvREpBo9KD3W3IL6H07mbPpcmd7EgWexZq+rDqFLSURCpaAkbAG0NFFTO10aCnC\\nwjV3XaWOx211uCyObBYjbzGVFozMYu0AAX6v315B+oOP7byU4EpiSGtbCpBRhJcG\\nWUlr0VlbDVypqy3qc9XomrxIkG7mLcNILNf70Ita/76CB0mfj7Ixy1/iyUyi9ZrE\\nS3F7VLErTnTdMSAjM+YE7OHLMi1PNYU9m9rjL0zot8JSD7KnVcUWm2VVdykBUW8L\\nWvJDFUNkB6aR7R2cLIWCwBFSSQtWm4K/xH/FxerHeO6OI9nCKwpw/DEWHrYT+F1A\\n6epQJ+kOxiOcqXePZh4KlUgO4RVsZPOs1Qby8hzzCSW/1SC6YQOSRET/9Y0IhvUu\\n54+/DU+zEfiZ+1KF/HSM9znBs7WPTgIPtoP7bM7J9Z/jNjRI0cCMpA9qhWYGye7N\\n6glqj1+QRryhqVLqFUOI9h7OsEcaogLmuJMcrFexcNrjfcQhcciNdBzmGMsWkVv8\\nLXoT8+aZks5IFz2MYFU6D7XhzQEjyeMRzZ4i7+tuzWf2HMWlkvb8gOIPkvqE35dr\\nlFRCYTtGt8f+ykYgLwoTIjbhkICiFrPmHuEwueh9k+s5ah+23n1mC9Qy\\n-----END PRIVATE KEY-----\\n\", \"client_email\": \"trainer@grad-project-ml.iam.gserviceaccount.com\"}",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "본인 계정이 단 댓글, 글 중간에 JSON 조각",
+    "author": "self"
+  }
+}

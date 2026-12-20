@@ -1,0 +1,26 @@
+{
+  "id": "S47",
+  "at": "2027-02-02T03:00:00+09:00",
+  "seq": 49,
+  "source": "usage_snapshot",
+  "thread_key": "usage:anth-grad-prod:2027-02-02T02",
+  "item_key": "usage:anth-grad-prod:2027-02-02T02",
+  "revision": 1,
+  "content_sha256": "a63523769ce25d4b60d7a77fc001653a53bda8b4175724eb4ed862dd42e7ad84",
+  "payload": {
+    "provider": "anthropic",
+    "key_id": "anth-grad-prod",
+    "key_last4": "FRAA",
+    "window_start": "2027-02-02T02:00:00+09:00",
+    "window_end": "2027-02-02T03:00:00+09:00",
+    "hour_cost_krw": 150000,
+    "requests": 7800,
+    "models": {
+      "claude-opus-4-8": 148000,
+      "claude-haiku-4-5": 2000
+    },
+    "day_to_date_krw": 151000,
+    "month_to_date_krw": 233000,
+    "server_requests": 10
+  }
+}

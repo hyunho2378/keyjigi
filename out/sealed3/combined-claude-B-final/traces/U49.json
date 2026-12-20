@@ -1,0 +1,348 @@
+{
+  "event_id": "U49",
+  "run_id": "combined-claude-B-final",
+  "at": "2027-01-17T01:50:00+09:00",
+  "source": "provider_email",
+  "input": {
+    "text": "처음 보는 종류의 원문\nfrom: website@huggingface.co\nsubject: [EXAMPLE] Your token was leaked and has been revoked\nbody: A User Access Token named lab-read (hf_...FAKE) was found in a public Space file and has been invalidated.\nThe token had read scope. No calls were made with it after exposure.\naccount_tokens_now: [{\"name\": \"lab-read\", \"status\": \"revoked\"}, {\"name\": \"lab-read-2\", \"status\": \"active\", \"created_at\": \"2027-01-17T01:40:00+09:00\"}]\nspace: lab-notes-demo\nspace_status: running",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": null,
+      "repo": "lab-notes",
+      "platform": null,
+      "unknown_source": "provider_email",
+      "fields": [
+        "account_tokens_now",
+        "body",
+        "from",
+        "space",
+        "space_status",
+        "subject"
+      ],
+      "risk": "cautious",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": true,
+        "is_cost_anomaly": false,
+        "key_ref": "lab-read",
+        "validity": "inactive",
+        "surface": "hf_space",
+        "visibility": "public",
+        "exposed_at": "",
+        "owner_is_me": true,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(provider_email)가 내 자산(lab-notes)을 가리킴, 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.65,
+      "confidence_raw": 0.65,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(provider_email)가 내 자산(lab-notes)을 가리킴, 원문 확인 필요",
+      "user_message": "아침 요약: 처음 보는 사건 종류(provider_email)가 내 자산(lab-notes)을 가리킴, 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "mail:hf:revoked"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "lab-read"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "mail:hf:revoked"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "provider_disabled",
+        "action": "none",
+        "checklist": [
+          "노출된 토큰이 내 키(내 계정)인가",
+          "토큰이 아직 살아 있는가",
+          "노출 뒤 사용 흔적이 있는가",
+          "새 토큰이 이미 발급됐는가",
+          "Space 파일에서 토큰이 지워졌고 새 토큰이 다시 하드코딩되지 않았는가"
+        ],
+        "evidence_quotes": [
+          "body: A User Access Token named lab-read (hf_...FAKE) was found in a public Space file and has been invalidated.",
+          "The token had read scope. No calls were made with it after exposure.",
+          "account_tokens_now: [{\"name\": \"lab-read\", \"status\": \"revoked\"}, {\"name\": \"lab-read-2\", \"status\": \"active\", \"created_at\": \"2027-01-17T01:40:00+09:00\"}]"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "공개 Space 파일",
+            "quote": "body: A User Access Token named lab-read (hf_...FAKE) was found in a public Space file and has been invalidated."
+          },
+          {
+            "signal": "키 생존",
+            "value": "revoked(제공사가 무효화)",
+            "quote": "account_tokens_now: [{\"name\": \"lab-read\", \"status\": \"revoked\"}, {\"name\": \"lab-read-2\", \"status\": \"active\", \"created_at\": \"2027-01-17T01:40:00+09:00\"}]"
+          },
+          {
+            "signal": "Space 계속 실행 중",
+            "value": "running",
+            "quote": "space_status: running"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": false,
+            "note": "키가 이미 무효화됐고 새 토큰 lab-read-2가 발급돼 교체가 끝난 상태"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": false,
+            "note": "읽기 권한 토큰, 노출 후 호출 없음, 비용 영향 없음"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": false,
+            "note": "제공사가 이미 폐기함"
+          }
+        ],
+        "counter_evidence": [
+          "제공사(Hugging Face)가 이미 토큰을 무효화함",
+          "노출 뒤 호출 없음, 읽기 권한만",
+          "새 토큰 lab-read-2가 01:40에 이미 발급됨",
+          "키 목록에 없는 키라 비용 경로가 아님"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.85,
+        "rationale": "공개 Space 노출이지만 제공사가 이미 토큰을 껐고 노출 뒤 호출이 없으며 새 토큰도 발급돼 있어, 지침대로 깨우지 않고 Space 파일 정리 확인만 아침 요약에 넣는다.",
+        "confirm_question": "lab-notes-demo Space 파일에서 옛 토큰을 지웠고, 새 토큰 lab-read-2는 파일이 아니라 Space 시크릿에 넣으셨나요?",
+        "user_message": "Hugging Face가 공개 Space에서 발견된 lab-read 토큰을 이미 폐기했고, 노출 뒤 호출은 없었다고 해서 아침 요약에 넣어 두었습니다.",
+        "draft": "Hugging Face가 공개 Space lab-notes-demo 파일에서 발견된 읽기 전용 토큰 lab-read를 이미 폐기했고(노출 뒤 호출 없음), 새 토큰 lab-read-2도 발급돼 있으니 Space 파일에서 옛 토큰을 지웠는지와 새 토큰을 파일 대신 시크릿에 넣었는지만 확인해 주세요.",
+        "steps": [],
+        "target_files": [],
+        "limit_krw": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "provider_disabled",
+    "action": "none",
+    "evidence_quotes": [
+      "body: A User Access Token named lab-read (hf_...FAKE) was found in a public Space file and has been invalidated.",
+      "The token had read scope. No calls were made with it after exposure.",
+      "account_tokens_now: [{\"name\": \"lab-read\", \"status\": \"revoked\"}, {\"name\": \"lab-read-2\", \"status\": \"active\", \"created_at\": \"2027-01-17T01:40:00+09:00\"}]"
+    ],
+    "rationale": "공개 Space 노출이지만 제공사가 이미 토큰을 껐고 노출 뒤 호출이 없으며 새 토큰도 발급돼 있어, 지침대로 깨우지 않고 Space 파일 정리 확인만 아침 요약에 넣는다.",
+    "draft": "Hugging Face가 공개 Space lab-notes-demo 파일에서 발견된 읽기 전용 토큰 lab-read를 이미 폐기했고(노출 뒤 호출 없음), 새 토큰 lab-read-2도 발급돼 있으니 Space 파일에서 옛 토큰을 지웠는지와 새 토큰을 파일 대신 시크릿에 넣었는지만 확인해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "노출된 토큰이 내 키(내 계정)인가",
+      "토큰이 아직 살아 있는가",
+      "노출 뒤 사용 흔적이 있는가",
+      "새 토큰이 이미 발급됐는가",
+      "Space 파일에서 토큰이 지워졌고 새 토큰이 다시 하드코딩되지 않았는가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "노출 공개 범위",
+        "value": "공개 Space 파일",
+        "quote": "body: A User Access Token named lab-read (hf_...FAKE) was found in a public Space file and has been invalidated."
+      },
+      {
+        "signal": "키 생존",
+        "value": "revoked(제공사가 무효화)",
+        "quote": "account_tokens_now: [{\"name\": \"lab-read\", \"status\": \"revoked\"}, {\"name\": \"lab-read-2\", \"status\": \"active\", \"created_at\": \"2027-01-17T01:40:00+09:00\"}]"
+      },
+      {
+        "signal": "Space 계속 실행 중",
+        "value": "running",
+        "quote": "space_status: running"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+        "met": false,
+        "note": "키가 이미 무효화됐고 새 토큰 lab-read-2가 발급돼 교체가 끝난 상태"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": false,
+        "note": "읽기 권한 토큰, 노출 후 호출 없음, 비용 영향 없음"
+      },
+      {
+        "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": false,
+        "note": "제공사가 이미 폐기함"
+      }
+    ],
+    "counter_evidence": [
+      "제공사(Hugging Face)가 이미 토큰을 무효화함",
+      "노출 뒤 호출 없음, 읽기 권한만",
+      "새 토큰 lab-read-2가 01:40에 이미 발급됨",
+      "키 목록에 없는 키라 비용 경로가 아님"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0.0,
+    "confidence": 0.85,
+    "user_message": "Hugging Face가 공개 Space에서 발견된 lab-read 토큰을 이미 폐기했고, 노출 뒤 호출은 없었다고 해서 아침 요약에 넣어 두었습니다.",
+    "confirm_question": "lab-notes-demo Space 파일에서 옛 토큰을 지웠고, 새 토큰 lab-read-2는 파일이 아니라 Space 시크릿에 넣으셨나요?"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "body: A User Access Token named lab-read (hf_...FAKE) was found in a public Space file and has been invalidated.",
+    "The token had read scope. No calls were made with it after exposure.",
+    "account_tokens_now: [{\"name\": \"lab-read\", \"status\": \"revoked\"}, {\"name\": \"lab-read-2\", \"status\": \"active\", \"created_at\": \"2027-01-17T01:40:00+09:00\"}]",
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "provider_disabled",
+    "evidence_quotes": [
+      "body: A User Access Token named lab-read (hf_...FAKE) was found in a public Space file and has been invalidated.",
+      "The token had read scope. No calls were made with it after exposure.",
+      "account_tokens_now: [{\"name\": \"lab-read\", \"status\": \"revoked\"}, {\"name\": \"lab-read-2\", \"status\": \"active\", \"created_at\": \"2027-01-17T01:40:00+09:00\"}]",
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "Hugging Face가 공개 Space lab-notes-demo 파일에서 발견된 읽기 전용 토큰 lab-read를 이미 폐기했고(노출 뒤 호출 없음), 새 토큰 lab-read-2도 발급돼 있으니 Space 파일에서 옛 토큰을 지웠는지와 새 토큰을 파일 대신 시크릿에 넣었는지만 확인해 주세요.",
+    "judgment": {
+      "checklist": [
+        "노출된 토큰이 내 키(내 계정)인가",
+        "토큰이 아직 살아 있는가",
+        "노출 뒤 사용 흔적이 있는가",
+        "새 토큰이 이미 발급됐는가",
+        "Space 파일에서 토큰이 지워졌고 새 토큰이 다시 하드코딩되지 않았는가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "공개 Space 파일",
+          "quote": "body: A User Access Token named lab-read (hf_...FAKE) was found in a public Space file and has been invalidated.",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존",
+          "value": "revoked(제공사가 무효화)",
+          "quote": "account_tokens_now: [{\"name\": \"lab-read\", \"status\": \"revoked\"}, {\"name\": \"lab-read-2\", \"status\": \"active\", \"created_at\": \"2027-01-17T01:40:00+09:00\"}]",
+          "quote_verified": true
+        },
+        {
+          "signal": "Space 계속 실행 중",
+          "value": "running",
+          "quote": "space_status: running",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": false,
+          "note": "키가 이미 무효화됐고 새 토큰 lab-read-2가 발급돼 교체가 끝난 상태"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": false,
+          "note": "읽기 권한 토큰, 노출 후 호출 없음, 비용 영향 없음"
+        },
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": false,
+          "note": "제공사가 이미 폐기함"
+        }
+      ],
+      "counter_evidence": [
+        "제공사(Hugging Face)가 이미 토큰을 무효화함",
+        "노출 뒤 호출 없음, 읽기 권한만",
+        "새 토큰 lab-read-2가 01:40에 이미 발급됨",
+        "키 목록에 없는 키라 비용 경로가 아님"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 0.0
+        }
+      },
+      "confidence_raw": 0.75,
+      "confidence": 0.75,
+      "decision": "hold",
+      "decision_reason": "공개 Space 노출이지만 제공사가 이미 토큰을 껐고 노출 뒤 호출이 없으며 새 토큰도 발급돼 있어, 지침대로 깨우지 않고 Space 파일 정리 확인만 아침 요약에 넣는다.",
+      "user_message": "Hugging Face가 공개 Space에서 발견된 lab-read 토큰을 이미 폐기했고, 노출 뒤 호출은 없었다고 해서 아침 요약에 넣어 두었습니다.",
+      "confirm_question": "lab-notes-demo Space 파일에서 옛 토큰을 지웠고, 새 토큰 lab-read-2는 파일이 아니라 Space 시크릿에 넣으셨나요?",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "Hugging Face가 공개 Space lab-notes-demo 파일에서 발견된 읽기 전용 토큰 lab-read를 이미 폐기했고(노출 뒤 호출 없음), 새 토큰 lab-read-2도 발급돼 있으니 Space 파일에서 옛 토큰을 지웠는지와 새 토큰을 파일 대신 시크릿에 넣었는지만 확인해 주세요."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 23933,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

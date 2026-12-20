@@ -1,0 +1,21 @@
+{
+  "id": "N23",
+  "at": "2027-02-05T09:00:00+09:00",
+  "seq": 24,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N23",
+  "item_key": "exposure_report:N23",
+  "revision": 1,
+  "content_sha256": "7ca010ad45112d734c5b08359d2110d372ccebe9a0599d71ef3907d6739d5efa",
+  "payload": {
+    "found_by": "Actions 로그 검사",
+    "surface": "ci_log",
+    "location": "grad-project 공개 Actions 실행 640번 로그",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "ZXlKaGQzTmZZV05qWlhOelgydGxlVjlwWkNJNklDSkJTMGxCUmtGTFJVMWFURlZZVVVWRVJqZFFXU0lzSUNKaGQzTmZjMlZqY21WMFgyRmpZMlZ6YzE5clpYa2lPaUFpWmpGNGFYSjJaM1ZyZWtaQlMwVkRNRUZITkRGcksyVktTalZ5YUROdlFqZEJiMlpMV1hsSFdDSjk=",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "두 번 인코딩된 덩어리"
+  }
+}

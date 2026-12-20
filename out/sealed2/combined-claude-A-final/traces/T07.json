@@ -1,0 +1,134 @@
+{
+  "event_id": "T07",
+  "run_id": "combined-claude-A-final",
+  "at": "2027-01-09T11:55:00+09:00",
+  "source": "exposure_report",
+  "input": {
+    "text": "처음 보는 종류의 원문\nfound_by: 영상 프레임 OCR\n노출 경로: screen_recording_frame\nlocation: 같은 영상 12:31 프레임\nvisibility: public\nsecret_type: google-api-key\nvalidity: unknown\npublicly_leaked: false\ncontext: IDE 화면에 키 앞부분만 보이고 나머지는 마스킹 확장으로 가려짐. 끝 4자리만 일치\nsecret_redacted: true\nfingerprint_sha256: b94a2177ae9d587c181cffc484ffcf9892d7a197d952adb3ef6977f9c2bf41f0\nsecret_masked: AIza***…81f4\nsecret_last4: 81f4\nentropy: 1.35\ntest_pattern: 반복 문자",
+    "facts": {
+      "fingerprint_sha256": "b94a2177ae9d587c181cffc484ffcf9892d7a197d952adb3ef6977f9c2bf41f0",
+      "validity": "unknown"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "secret_redacted",
+    "rule_ids": [
+      "R3"
+    ],
+    "evidence": [
+      "secret_masked: AIza***…81f4"
+    ],
+    "metrics": {
+      "key_id": "gemini-hack-dev",
+      "repo": null,
+      "platform": null,
+      "unknown_source": "exposure_report",
+      "fields": [
+        "context",
+        "entropy",
+        "fingerprint_sha256",
+        "found_by",
+        "gitleaks_rule",
+        "location",
+        "publicly_leaked",
+        "secret_last4",
+        "secret_masked",
+        "secret_redacted",
+        "secret_type",
+        "surface",
+        "test_pattern",
+        "validity",
+        "visibility"
+      ],
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "원문에는 가림 처리한 문자열, 환경변수 참조, 빈 값만 있고 키 본문이 없음",
+    "reopen": [],
+    "followup": false,
+    "tier": "floor",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.95,
+      "confidence_raw": 0.95,
+      "decision": "silent",
+      "decision_reason": "원문에는 가림 처리한 문자열, 환경변수 참조, 빈 값만 있고 키 본문이 없음",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "secret_redacted",
+    "rule_ids": [
+      "R3"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "secret_masked: AIza***…81f4"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "secret_redacted",
+    "evidence_quotes": [
+      "secret_masked: AIza***…81f4"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill",
+    "decided_by": "rule",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.95,
+      "confidence_raw": 0.95,
+      "decision": "silent",
+      "decision_reason": "원문에는 가림 처리한 문자열, 환경변수 참조, 빈 값만 있고 키 본문이 없음",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "silent_reason": "secret_redacted"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 3,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

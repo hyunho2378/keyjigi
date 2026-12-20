@@ -1,0 +1,16 @@
+{
+  "id": "D079",
+  "at": "2027-01-11T15:00:00+09:00",
+  "seq": 81,
+  "source": "platform_notice",
+  "thread_key": "mail:vercel-2027-01-11",
+  "item_key": "mail:vercel-2027-01-11",
+  "revision": 1,
+  "content_sha256": "bb74ca770991b494dfade855ee0533945abad834001c79081057bf38b918a9a1",
+  "payload": {
+    "platform": "vercel",
+    "from": "securityD079.com",
+    "subject": "Vercel 보안 공지: 환경변수 교체 권고",
+    "body": "일부 팀 프로젝트의 환경변수가 외부에서 조회된 기록이 있습니다. Vercel 환경변수에 저장한 비밀값을 교체해 주세요."
+  }
+}

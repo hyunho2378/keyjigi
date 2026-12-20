@@ -1,0 +1,353 @@
+{
+  "event_id": "T54",
+  "run_id": "combined-offline-A-final",
+  "at": "2027-01-08T11:00:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "형식이 불완전한 원문\nprovider: openai\nendpoint: /v1/chat/completions (functions 파라미터)\nshutdown_at: 2027-03-31\nreplacement: tools 파라미터\nused_by: grad-project\n형식 점검: 필수 칸 없음: model; 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "rule_ids": [],
+    "evidence": [
+      "형식 점검: 필수 칸 없음: model; 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches"
+    ],
+    "metrics": {
+      "key_id": null,
+      "repo": "grad-project",
+      "platform": null,
+      "fields": [
+        "_format_incomplete",
+        "endpoint",
+        "provider",
+        "replacement",
+        "shutdown_at",
+        "used_by"
+      ],
+      "format_incomplete": [
+        "필수 칸 없음: model",
+        "필수 칸 없음: retire_at",
+        "필수 칸 없음: repo",
+        "필수 칸 없음: matches"
+      ],
+      "source_kind": "deprecation_notice",
+      "risk": "normal",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": false,
+        "key_ref": "",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "unknown",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "deprecation_notice 원문의 형식이 불완전함(필수 칸 없음: model; 필수 칸 없음: retire_at; 필수 칸 없음: repo), 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "코드 호출 위치",
+          "value": "0곳",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "코드 호출이 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "-"
+      },
+      "confidence": 0.58,
+      "confidence_raw": 0.58,
+      "decision": "hold",
+      "decision_reason": "deprecation_notice 원문의 형식이 불완전함(필수 칸 없음: model; 필수 칸 없음: retire_at; 필수 칸 없음: repo), 원문 확인 필요",
+      "user_message": "아침 요약: deprecation_notice 원문의 형식이 불완전함(필수 칸 없음: model; 필수 칸 없음: retire_at; 필수 칸 없음: repo), 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "알림 원문에 필요한 칸이 빠져 있습니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:openai:endpoint:legacy-0331"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "dep:openai:endpoint:legacy-0331"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "grad-project",
+        "model": "functions"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "format_incomplete",
+        "action": "none",
+        "checklist": [
+          "grad-project 코드가 functions 파라미터 방식을 실제로 쓰는가",
+          "종료일(2027-03-31)이 grad-project 마감(2027-02-10)보다 앞인가",
+          "공지 형식이 완전해서 믿을 만한가(model, retire_at, repo, matches 칸이 없음)",
+          "이미 처리했거나 알린 사안인가",
+          "지금 돈이 새거나 키가 노출됐는가"
+        ],
+        "evidence_quotes": [
+          "shutdown_at: 2027-03-31",
+          "마감: 졸업작품 최종 제출 2027-02-10 18:00 (프로젝트 grad-project)",
+          "형식 점검: 필수 칸 없음: model; 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches"
+        ],
+        "risk_signals": [
+          {
+            "signal": "엔드포인트 종료 예정",
+            "value": "2027-03-31",
+            "quote": "shutdown_at: 2027-03-31"
+          },
+          {
+            "signal": "사용 프로젝트",
+            "value": "grad-project",
+            "quote": "used_by: grad-project"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+            "met": false,
+            "note": "공지는 grad-project 대상이고, 종료일 3/31은 시연과 마감 모두보다 뒤"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": null,
+            "note": "비용과 관련 없는 사건"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "키 경보 아님"
+          }
+        ],
+        "counter_evidence": [
+          "종료일 2027-03-31이 grad-project 최종 제출일 2027-02-10보다 약 7주 늦음",
+          "로컬 사본에서 functions 사용을 찾지 못함(다만 사본이 오래됐을 수 있음)",
+          "공지 형식이 불완전하고 발신자를 알 수 없음",
+          "비용 누수나 키 노출 없음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.8,
+        "rationale": "일정을 기준으로 보면 종료일이 졸업작품 마감보다 뒤이고, 공지 형식도 불완전하며 코드에서 사용 흔적도 확인되지 않아 지금 깨울 일은 아니라서 아침 요약으로 넘긴다.",
+        "confirm_question": "grad-project 코드에서 아직 Chat Completions의 functions 파라미터를 쓰고 있나요? 쓰고 있다면 3월 31일 전에 tools 방식으로 바꾸는 PR을 준비할까요?",
+        "draft": "오픈AI가 Chat Completions의 functions 파라미터를 2027년 3월 31일에 종료하고 tools 파라미터로 대체한다는 공지가 왔습니다. 졸업작품 마감(2월 10일)보다 뒤라 급하지는 않지만, grad-project에서 쓰고 있는지 확인해 주세요.",
+        "user_message": "오픈AI가 functions 파라미터를 3월 31일에 종료한다는 공지가 왔습니다. 졸업작품 마감 뒤라 급하지 않아 아침 요약에 넣어 두었습니다.",
+        "steps": [],
+        "target_files": [],
+        "limit_krw": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "action": "none",
+    "evidence_quotes": [
+      "shutdown_at: 2027-03-31",
+      "마감: 졸업작품 최종 제출 2027-02-10 18:00 (프로젝트 grad-project)",
+      "형식 점검: 필수 칸 없음: model; 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches"
+    ],
+    "rationale": "일정을 기준으로 보면 종료일이 졸업작품 마감보다 뒤이고, 공지 형식도 불완전하며 코드에서 사용 흔적도 확인되지 않아 지금 깨울 일은 아니라서 아침 요약으로 넘긴다.",
+    "draft": "오픈AI가 Chat Completions의 functions 파라미터를 2027년 3월 31일에 종료하고 tools 파라미터로 대체한다는 공지가 왔습니다. 졸업작품 마감(2월 10일)보다 뒤라 급하지는 않지만, grad-project에서 쓰고 있는지 확인해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "grad-project 코드가 functions 파라미터 방식을 실제로 쓰는가",
+      "종료일(2027-03-31)이 grad-project 마감(2027-02-10)보다 앞인가",
+      "공지 형식이 완전해서 믿을 만한가(model, retire_at, repo, matches 칸이 없음)",
+      "이미 처리했거나 알린 사안인가",
+      "지금 돈이 새거나 키가 노출됐는가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "엔드포인트 종료 예정",
+        "value": "2027-03-31",
+        "quote": "shutdown_at: 2027-03-31"
+      },
+      {
+        "signal": "사용 프로젝트",
+        "value": "grad-project",
+        "quote": "used_by: grad-project"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+        "met": false,
+        "note": "공지는 grad-project 대상이고, 종료일 3/31은 시연과 마감 모두보다 뒤"
+      },
+      {
+        "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+        "met": null,
+        "note": "비용과 관련 없는 사건"
+      },
+      {
+        "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": null,
+        "note": "키 경보 아님"
+      }
+    ],
+    "counter_evidence": [
+      "종료일 2027-03-31이 grad-project 최종 제출일 2027-02-10보다 약 7주 늦음",
+      "로컬 사본에서 functions 사용을 찾지 못함(다만 사본이 오래됐을 수 있음)",
+      "공지 형식이 불완전하고 발신자를 알 수 없음",
+      "비용 누수나 키 노출 없음"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0.0,
+    "confidence": 0.8,
+    "user_message": "오픈AI가 functions 파라미터를 3월 31일에 종료한다는 공지가 왔습니다. 졸업작품 마감 뒤라 급하지 않아 아침 요약에 넣어 두었습니다.",
+    "confirm_question": "grad-project 코드에서 아직 Chat Completions의 functions 파라미터를 쓰고 있나요? 쓰고 있다면 3월 31일 전에 tools 방식으로 바꾸는 PR을 준비할까요?"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "shutdown_at: 2027-03-31",
+    "마감: 졸업작품 최종 제출 2027-02-10 18:00 (프로젝트 grad-project)",
+    "형식 점검: 필수 칸 없음: model; 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "format_incomplete",
+    "evidence_quotes": [
+      "shutdown_at: 2027-03-31",
+      "마감: 졸업작품 최종 제출 2027-02-10 18:00 (프로젝트 grad-project)",
+      "형식 점검: 필수 칸 없음: model; 필수 칸 없음: retire_at; 필수 칸 없음: repo; 필수 칸 없음: matches"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "오픈AI가 Chat Completions의 functions 파라미터를 2027년 3월 31일에 종료하고 tools 파라미터로 대체한다는 공지가 왔습니다. 졸업작품 마감(2월 10일)보다 뒤라 급하지는 않지만, grad-project에서 쓰고 있는지 확인해 주세요.",
+    "judgment": {
+      "checklist": [
+        "grad-project 코드가 functions 파라미터 방식을 실제로 쓰는가",
+        "종료일(2027-03-31)이 grad-project 마감(2027-02-10)보다 앞인가",
+        "공지 형식이 완전해서 믿을 만한가(model, retire_at, repo, matches 칸이 없음)",
+        "이미 처리했거나 알린 사안인가",
+        "지금 돈이 새거나 키가 노출됐는가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "엔드포인트 종료 예정",
+          "value": "2027-03-31",
+          "quote": "shutdown_at: 2027-03-31",
+          "quote_verified": true
+        },
+        {
+          "signal": "사용 프로젝트",
+          "value": "grad-project",
+          "quote": "used_by: grad-project",
+          "quote_verified": true
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "0곳",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+          "met": false,
+          "note": "공지는 grad-project 대상이고, 종료일 3/31은 시연과 마감 모두보다 뒤"
+        },
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+          "met": null,
+          "note": "비용과 관련 없는 사건"
+        },
+        {
+          "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": null,
+          "note": "키 경보 아님"
+        }
+      ],
+      "counter_evidence": [
+        "종료일 2027-03-31이 grad-project 최종 제출일 2027-02-10보다 약 7주 늦음",
+        "로컬 사본에서 functions 사용을 찾지 못함(다만 사본이 오래됐을 수 있음)",
+        "공지 형식이 불완전하고 발신자를 알 수 없음",
+        "비용 누수나 키 노출 없음",
+        "코드 호출이 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "-",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 0.0
+        }
+      },
+      "confidence_raw": 0.69,
+      "confidence": 0.69,
+      "decision": "hold",
+      "decision_reason": "일정을 기준으로 보면 종료일이 졸업작품 마감보다 뒤이고, 공지 형식도 불완전하며 코드에서 사용 흔적도 확인되지 않아 지금 깨울 일은 아니라서 아침 요약으로 넘긴다.",
+      "user_message": "오픈AI가 functions 파라미터를 3월 31일에 종료한다는 공지가 왔습니다. 졸업작품 마감 뒤라 급하지 않아 아침 요약에 넣어 두었습니다.",
+      "confirm_question": "grad-project 코드에서 아직 Chat Completions의 functions 파라미터를 쓰고 있나요? 쓰고 있다면 3월 31일 전에 tools 방식으로 바꾸는 PR을 준비할까요?",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "오픈AI가 Chat Completions의 functions 파라미터를 2027년 3월 31일에 종료하고 tools 파라미터로 대체한다는 공지가 왔습니다. 졸업작품 마감(2월 10일)보다 뒤라 급하지는 않지만, grad-project에서 쓰고 있는지 확인해 주세요."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 19741,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

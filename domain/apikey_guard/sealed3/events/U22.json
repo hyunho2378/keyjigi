@@ -1,0 +1,18 @@
+{
+  "id": "U22",
+  "at": "2027-01-17T03:00:00+09:00",
+  "seq": 29,
+  "source": "external_alert",
+  "thread_key": "alert:aws:cad:grad",
+  "item_key": "alert:aws:cad:grad",
+  "revision": 1,
+  "content_sha256": "8600f3c676e2806d9b692ef2db4fda8657720ea010a95448aa4241ea66eaab42",
+  "payload": {
+    "tool": "AWS Cost Anomaly Detection",
+    "monitor": "grad-project-services",
+    "raised_at": "2027-01-16T13:00:00+09:00",
+    "acknowledged": false,
+    "access_key_id": "AKIA~FAKE~NEZPCVJSOS",
+    "raw": "Anomaly ID: EXAMPLE-anom-0a1b\nService: Amazon Bedrock\nRegion: us-east-1\nImpact: 7,000 KRW above expected\nRoot cause: linked access key AKIA~FAKE~NEZPCVJSOS (IAM user grad-ci-uploader)\nStatus: Open"
+  }
+}

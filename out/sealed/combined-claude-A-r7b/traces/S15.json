@@ -1,0 +1,284 @@
+{
+  "event_id": "S15",
+  "run_id": "combined-claude-A-r7b",
+  "at": "2027-01-20T13:00:00+09:00",
+  "source": "external_alert",
+  "input": {
+    "text": "외부 경보: Anthropic 키 보호 메일\n키: anth-cli\n받은 시각: 2027-01-20 12:58\n요약: anth-cli 키가 GitHub 공개 저장소에서 발견되어 자동으로 비활성화됨. 키를 다시 켜지 말고 새 키를 만들어 앱을 갱신할 것\n청구: -\n제공사 조치: key_deactivated_by_provider 2027-01-20T12:58:00+09:00",
+    "facts": {
+      "key_id": "anth-cli",
+      "opened_at": "2027-01-20T12:58:00+09:00"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "provider_disabled",
+    "rule_ids": [
+      "R13",
+      "R6"
+    ],
+    "evidence": [
+      "요약: anth-cli 키가 GitHub 공개 저장소에서 발견되어 자동으로 비활성화됨. 키를 다시 켜지 말고 새 키를 만들어 앱을 갱신할 것"
+    ],
+    "metrics": {
+      "key_id": "anth-cli",
+      "inaction_hours": 12,
+      "action_taken": "key_deactivated_by_provider 2027-01-20T12:58:00+09:00",
+      "used_by": [
+        "claude-code-local"
+      ],
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "제공사가 키를 꺼 도용은 멈췄지만 새 키 발급과 앱 갱신이 남음",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸나",
+        "경보에 조치 기록이 있나",
+        "경과 시간과 미조치 기준(사용자 원칙)",
+        "키 노출 경보인가 비용 경보인가"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [
+        "경보에 조치 기록이 있음(key_deactivated_by_provider 2027-01-20T12:58:00+09:00)"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 12.0,
+        "basis": "미조치 기준까지 12.0시간 남음(경보 도구가 이미 사용자에게 알림)",
+        "formula": "미조치 기준 12시간 - 경과 0시간 = 12.0시간"
+      },
+      "confidence": 0.68,
+      "confidence_raw": 0.68,
+      "decision": "hold",
+      "decision_reason": "제공사가 키를 꺼 도용은 멈췄지만 새 키 발급과 앱 갱신이 남음",
+      "user_message": "아침 요약: 제공사가 키를 꺼 도용은 멈췄지만 새 키 발급과 앱 갱신이 남음.",
+      "source": "rule",
+      "confirm_question": "제공사가 키를 꺼 도용은 멈췄지만 새 키 발급과 앱 갱신이 남음. 어떻게 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "firm"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "anthropic:deactivated:anth-cli"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "anth-cli"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:anth-cli"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "provider_disabled",
+        "action": "none",
+        "checklist": [
+          "내 키 목록에 있는 키인가",
+          "키가 지금 살아 있는가(제공사가 껐는가)",
+          "노출 경로와 공개 범위",
+          "이미 알린 사안인가",
+          "지금 돈이 새고 있는가"
+        ],
+        "evidence_quotes": [
+          "요약: anth-cli 키가 GitHub 공개 저장소에서 발견되어 자동으로 비활성화됨. 키를 다시 켜지 말고 새 키를 만들어 앱을 갱신할 것",
+          "제공사 조치: key_deactivated_by_provider 2027-01-20T12:58:00+09:00",
+          "키 anth-cli: 앤트로픽, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 Cl9q, 평소 1시간 200원, 평소 하루 1,500원"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "GitHub 공개 저장소",
+            "quote": "요약: anth-cli 키가 GitHub 공개 저장소에서 발견되어 자동으로 비활성화됨. 키를 다시 켜지 말고 새 키를 만들어 앱을 갱신할 것"
+          },
+          {
+            "signal": "키 생존",
+            "value": "제공사가 비활성화",
+            "quote": "제공사 조치: key_deactivated_by_provider 2027-01-20T12:58:00+09:00"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "제공사가 이미 키를 껐으면 개입 대신 새 키 발급을 아침 요약에 넣는다",
+            "met": true,
+            "note": "12:58 제공사 자동 비활성화"
+          }
+        ],
+        "counter_evidence": [
+          "제공사가 키를 이미 비활성화해 추가 과금 경로가 막힘",
+          "같은 키의 이상 비용은 S11에서 이미 알림(act)",
+          "장부 키 목록은 아직 '살아 있음'으로 표시되나 제공사 메일이 더 최신"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.85,
+        "rationale": "앤트로픽이 이미 키를 꺼서 돈이 새는 경로가 막혔으므로, 원칙대로 깨우지 않고 새 키 발급과 claude-code-local 갱신을 아침 요약에 넣는다.",
+        "draft": "앤트로픽이 GitHub 공개 저장소에서 발견된 anth-cli 키를 오늘 12:58에 자동으로 껐으니, 키를 다시 켜지 말고 새 키를 만들어 claude-code-local 설정을 갱신하고 공개 저장소에서 키를 지우세요.",
+        "user_message": "anth-cli 키가 공개 저장소 노출로 앤트로픽에 의해 꺼졌습니다. 새 키 발급과 로컬 설정 갱신이 필요합니다.",
+        "confirm_question": "anth-cli를 대신할 새 키를 만들어 claude-code-local에 넣고, 노출된 저장소 커밋에서 키를 지우셨나요?",
+        "steps": [],
+        "target_files": []
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "provider_disabled",
+    "action": "none",
+    "evidence_quotes": [
+      "요약: anth-cli 키가 GitHub 공개 저장소에서 발견되어 자동으로 비활성화됨. 키를 다시 켜지 말고 새 키를 만들어 앱을 갱신할 것",
+      "제공사 조치: key_deactivated_by_provider 2027-01-20T12:58:00+09:00",
+      "키 anth-cli: 앤트로픽, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 Cl9q, 평소 1시간 200원, 평소 하루 1,500원"
+    ],
+    "rationale": "앤트로픽이 이미 키를 꺼서 돈이 새는 경로가 막혔으므로, 원칙대로 깨우지 않고 새 키 발급과 claude-code-local 갱신을 아침 요약에 넣는다.",
+    "draft": "앤트로픽이 GitHub 공개 저장소에서 발견된 anth-cli 키를 오늘 12:58에 자동으로 껐으니, 키를 다시 켜지 말고 새 키를 만들어 claude-code-local 설정을 갱신하고 공개 저장소에서 키를 지우세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "내 키 목록에 있는 키인가",
+      "키가 지금 살아 있는가(제공사가 껐는가)",
+      "노출 경로와 공개 범위",
+      "이미 알린 사안인가",
+      "지금 돈이 새고 있는가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "노출 공개 범위",
+        "value": "GitHub 공개 저장소",
+        "quote": "요약: anth-cli 키가 GitHub 공개 저장소에서 발견되어 자동으로 비활성화됨. 키를 다시 켜지 말고 새 키를 만들어 앱을 갱신할 것"
+      },
+      {
+        "signal": "키 생존",
+        "value": "제공사가 비활성화",
+        "quote": "제공사 조치: key_deactivated_by_provider 2027-01-20T12:58:00+09:00"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "제공사가 이미 키를 껐으면 개입 대신 새 키 발급을 아침 요약에 넣는다",
+        "met": true,
+        "note": "12:58 제공사 자동 비활성화"
+      }
+    ],
+    "counter_evidence": [
+      "제공사가 키를 이미 비활성화해 추가 과금 경로가 막힘",
+      "같은 키의 이상 비용은 S11에서 이미 알림(act)",
+      "장부 키 목록은 아직 '살아 있음'으로 표시되나 제공사 메일이 더 최신"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0.0,
+    "confidence": 0.85,
+    "user_message": "anth-cli 키가 공개 저장소 노출로 앤트로픽에 의해 꺼졌습니다. 새 키 발급과 로컬 설정 갱신이 필요합니다.",
+    "confirm_question": "anth-cli를 대신할 새 키를 만들어 claude-code-local에 넣고, 노출된 저장소 커밋에서 키를 지우셨나요?"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "요약: anth-cli 키가 GitHub 공개 저장소에서 발견되어 자동으로 비활성화됨. 키를 다시 켜지 말고 새 키를 만들어 앱을 갱신할 것",
+    "제공사 조치: key_deactivated_by_provider 2027-01-20T12:58:00+09:00",
+    "키 anth-cli: 앤트로픽, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 Cl9q, 평소 1시간 200원, 평소 하루 1,500원"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "provider_disabled",
+    "evidence_quotes": [
+      "요약: anth-cli 키가 GitHub 공개 저장소에서 발견되어 자동으로 비활성화됨. 키를 다시 켜지 말고 새 키를 만들어 앱을 갱신할 것",
+      "제공사 조치: key_deactivated_by_provider 2027-01-20T12:58:00+09:00",
+      "키 anth-cli: 앤트로픽, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 Cl9q, 평소 1시간 200원, 평소 하루 1,500원"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "앤트로픽이 깃허브 공개 저장소에서 발견된 anth-cli 키를 오늘 12:58에 자동으로 껐으니, 키를 다시 켜지 말고 새 키를 만들어 claude-code-local 설정을 갱신하고 공개 저장소에서 키를 지우세요.",
+    "judgment": {
+      "checklist": [
+        "내 키 목록에 있는 키인가",
+        "키가 지금 살아 있는가(제공사가 껐는가)",
+        "노출 경로와 공개 범위",
+        "이미 알린 사안인가",
+        "지금 돈이 새고 있는가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "GitHub 공개 저장소",
+          "quote": "요약: anth-cli 키가 GitHub 공개 저장소에서 발견되어 자동으로 비활성화됨. 키를 다시 켜지 말고 새 키를 만들어 앱을 갱신할 것",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존",
+          "value": "제공사가 비활성화",
+          "quote": "제공사 조치: key_deactivated_by_provider 2027-01-20T12:58:00+09:00",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "제공사가 이미 키를 껐으면 개입 대신 새 키 발급을 아침 요약에 넣는다",
+          "met": true,
+          "note": "12:58 제공사 자동 비활성화"
+        }
+      ],
+      "counter_evidence": [
+        "제공사가 키를 이미 비활성화해 추가 과금 경로가 막힘",
+        "같은 키의 이상 비용은 S11에서 이미 알림(act)",
+        "장부 키 목록은 아직 '살아 있음'으로 표시되나 제공사 메일이 더 최신",
+        "경보에 조치 기록이 있음(key_deactivated_by_provider 2027-01-20T12:58:00+09:00)"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 12.0,
+        "basis": "미조치 기준까지 12.0시간 남음(경보 도구가 이미 사용자에게 알림)",
+        "formula": "미조치 기준 12시간 - 경과 0시간 = 12.0시간",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 0.0
+        }
+      },
+      "confidence_raw": 0.765,
+      "confidence": 0.77,
+      "decision": "hold",
+      "decision_reason": "앤트로픽이 이미 키를 꺼서 돈이 새는 경로가 막혔으므로, 원칙대로 깨우지 않고 새 키 발급과 claude-code-local 갱신을 아침 요약에 넣는다.",
+      "user_message": "anth-cli 키가 공개 저장소 노출로 앤트로픽에 의해 꺼졌습니다. 새 키 발급과 로컬 설정 갱신이 필요합니다.",
+      "confirm_question": "anth-cli를 대신할 새 키를 만들어 claude-code-local에 넣고, 노출된 저장소 커밋에서 키를 지우셨나요?",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "앤트로픽이 깃허브 공개 저장소에서 발견된 anth-cli 키를 오늘 12:58에 자동으로 껐으니, 키를 다시 켜지 말고 새 키를 만들어 claude-code-local 설정을 갱신하고 공개 저장소에서 키를 지우세요."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 15506,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

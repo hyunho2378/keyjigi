@@ -1,0 +1,17 @@
+{
+  "id": "T50",
+  "at": "2027-01-08T09:30:00+09:00",
+  "seq": 3,
+  "source": "deprecation_notice",
+  "thread_key": "dep:gemini-3-flash-preview:0119",
+  "item_key": "dep:gemini-3-flash-preview:0119",
+  "revision": 1,
+  "content_sha256": "198e9db69b1857802c289824433c4cf6557ffb8a419e056cd028acb6100859b9",
+  "payload": {
+    "provider": "google",
+    "model": "gemini-3-flash-preview",
+    "shutdown_at": "2027-01-19T09:00:00+09:00",
+    "replacement": "gemini-3-flash",
+    "note": "preview 모델은 정식 버전 출시 후 2주 뒤 종료"
+  }
+}

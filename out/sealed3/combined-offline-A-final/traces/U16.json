@@ -1,0 +1,243 @@
+{
+  "event_id": "U16",
+  "run_id": "combined-offline-A-final",
+  "at": "2027-01-17T06:00:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(구글 Gemini)\n모델: gemini-2.5-flash-lite\n종료일: 2027-01-19\n공지일: 2026-10-19\n권장 대체: gemini-3-flash-lite\n출처: https://ai.google.dev/gemini-api/docs/deprecations\n저장소 대조: hackathon-app (활성)\n호출 위치: server/gemini.ts 9번째 줄 (코드) const MODEL = 'gemini-2.5-flash-lite';",
+    "facts": {
+      "model": "gemini-2.5-flash-lite",
+      "retire_at": "2027-01-19",
+      "repo": "hackathon-app"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "모델: gemini-2.5-flash-lite",
+      "종료일: 2027-01-19"
+    ],
+    "metrics": {
+      "model": "gemini-2.5-flash-lite",
+      "retire_at": "2027-01-19",
+      "repo": "hackathon-app",
+      "repo_status": "active",
+      "code_sites": 1,
+      "excluded": 0,
+      "already_retired": false,
+      "demo_at": "2027-01-20T14:00:00+09:00",
+      "risk": "normal"
+    },
+    "action_kind": "create_pr",
+    "outputs": [
+      "pr_draft"
+    ],
+    "llm": true,
+    "explain": "종료 2027-01-19가 시연 2027-01-20보다 앞",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-19",
+          "quote": "종료일: 2027-01-19"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: server/gemini.ts 9번째 줄 (코드) const MODEL = 'gemini-2.5-flash-lite';"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+          "met": true,
+          "note": "종료 2027-01-19 0시, 시연이나 마감 2027-01-20 14:00"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 42.0,
+        "basis": "종료까지 2일, 그 뒤 코드 1곳의 호출이 실패",
+        "formula": "종료 2027-01-19 0시 - 지금 = 42.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.81,
+      "confidence_raw": 0.81,
+      "decision": "act",
+      "decision_reason": "종료 2027-01-19가 시연 2027-01-20보다 앞",
+      "user_message": "종료 2027-01-19가 시연 2027-01-20보다 앞. 모델 교체 PR 승인을 요청합니다.",
+      "source": "rule"
+    },
+    "hold_class": null
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:google:gemini-2.5-flash-lite:hackathon-app",
+        "issue_key": "model:gemini-2.5-flash-lite:hackathon-app"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "model:gemini-2.5-flash-lite:hackathon-app"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "hackathon-app",
+        "model": "gemini-2.5-flash-lite"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "model_retiring",
+        "action": "create_pr",
+        "evidence_quotes": [
+          "모델: gemini-2.5-flash-lite",
+          "종료일: 2027-01-19"
+        ],
+        "rationale": "",
+        "draft": "hackathon-app 저장소의 gemini-2.5-flash-lite에서 확인이 필요한 일이 생겼습니다. 근거: 모델: gemini-2.5-flash-lite / 종료일: 2027-01-19. 승인 화면에서 처리 여부를 정해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "action": "create_pr",
+    "evidence_quotes": [
+      "모델: gemini-2.5-flash-lite",
+      "종료일: 2027-01-19"
+    ],
+    "rationale": "",
+    "draft": "hackathon-app 저장소의 gemini-2.5-flash-lite에서 확인이 필요한 일이 생겼습니다. 근거: 모델: gemini-2.5-flash-lite / 종료일: 2027-01-19. 승인 화면에서 처리 여부를 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "모델: gemini-2.5-flash-lite",
+    "종료일: 2027-01-19"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "evidence_quotes": [
+      "모델: gemini-2.5-flash-lite",
+      "종료일: 2027-01-19"
+    ],
+    "evidence_source": "llm",
+    "draft": "종료 2027-01-19가 시연 2027-01-20보다 앞. 근거: 모델: gemini-2.5-flash-lite / 종료일: 2027-01-19. 모델 교체 PR 만들기 승인을 요청합니다.",
+    "decided_by": "rule",
+    "action": "create_pr",
+    "outputs": [
+      "pr_draft"
+    ],
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-19",
+          "quote": "종료일: 2027-01-19"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: server/gemini.ts 9번째 줄 (코드) const MODEL = 'gemini-2.5-flash-lite';"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+          "met": true,
+          "note": "종료 2027-01-19 0시, 시연이나 마감 2027-01-20 14:00"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 42.0,
+        "basis": "종료까지 2일, 그 뒤 코드 1곳의 호출이 실패",
+        "formula": "종료 2027-01-19 0시 - 지금 = 42.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence_raw": 0.81,
+      "confidence": 0.81,
+      "decision": "act",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "종료 2027-01-19가 시연 2027-01-20보다 앞. 모델 교체 PR 승인을 요청합니다.",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "action": "create_pr",
+    "approval": "pending",
+    "executed": [],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "pr_draft",
+      "title": "gemini-2.5-flash-lite 종료(2027-01-19) 대응, gemini-3-flash-lite로 교체",
+      "path": "deliverables/U16_pr_hackathon-app.md",
+      "diff_path": "deliverables/U16_pr_hackathon-app.diff"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 15,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "act": "a9e60267-c411-5b96-aff6-7bd7f52533f6"
+  }
+}

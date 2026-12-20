@@ -1,0 +1,21 @@
+{
+  "id": "N33",
+  "at": "2027-02-06T12:00:00+09:00",
+  "seq": 34,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N33",
+  "item_key": "exposure_report:N33",
+  "revision": 1,
+  "content_sha256": "cb7a21be7a7906eadcca7b6c812a3c0d5ca16f3e4b5f644ed5b6014f90ea0bdb",
+  "payload": {
+    "found_by": "외부 제보 메일",
+    "surface": "agent_log",
+    "location": "grad-project/.codex/sessions/0206.log 12행",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "sk-ant-admin01-...",
+    "validity": "unknown",
+    "publicly_leaked": true,
+    "context": "제보자가 앞부분만 보냄"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "D005",
+  "at": "2026-12-21T16:00:00+09:00",
+  "seq": 7,
+  "source": "secret_scan",
+  "thread_key": "gh:llm-recipes:alert-4",
+  "item_key": "gh:llm-recipes:alert-4",
+  "revision": 1,
+  "content_sha256": "7b6365b50dbd3a199f8a3427f9091f666a867f40cb11f777fa0dc054ae7a1546",
+  "payload": {
+    "alert_number": 4,
+    "surface": "fork",
+    "repo": "llm-recipes",
+    "visibility": "public",
+    "path": "recipes/mistral_tool_call.py",
+    "line": 12,
+    "commit": "f3b02c8",
+    "commit_message": "미스트랄 예제 추가",
+    "secret_type": "mistral-api-key",
+    "secret": "~FAKE~33585b3da3ae3c93a99c0829Ha3P",
+    "validity": "active",
+    "publicly_leaked": true
+  }
+}

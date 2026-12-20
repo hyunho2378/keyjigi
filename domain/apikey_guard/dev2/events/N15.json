@@ -1,0 +1,21 @@
+{
+  "id": "N15",
+  "at": "2027-02-03T16:00:00+09:00",
+  "seq": 16,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N15",
+  "item_key": "exposure_report:N15",
+  "revision": 1,
+  "content_sha256": "030e6f9d633e9d1cef3b6621e197b0ac28d09363448b5c73e97c8ddd91c17a52",
+  "payload": {
+    "found_by": "노트북 검사",
+    "surface": "shared_notebook",
+    "location": "Colab grad-eda-colab 5번 셀(링크가 있는 사용자 보기)",
+    "visibility": "link",
+    "secret_type": "unknown",
+    "secret": "client_id=4471-f4s77ovw049v6fcj6pnz4b43dw.apps.googleusercontent.com client_secret=GOCSPX-BPFAKEXYjJZvCR01uOs1G5WYDk8s",
+    "validity": "active",
+    "publicly_leaked": false,
+    "context": ""
+  }
+}

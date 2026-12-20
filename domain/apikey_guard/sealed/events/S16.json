@@ -1,0 +1,18 @@
+{
+  "id": "S16",
+  "at": "2027-01-21T10:00:00+09:00",
+  "seq": 18,
+  "source": "external_alert",
+  "thread_key": "gg:incident:gemini-lab",
+  "item_key": "gg:incident:gemini-lab",
+  "revision": 1,
+  "content_sha256": "68987046369d05f26bcb799340b5e6603cb6d092d8f8eee2db3c4d59d9870ed9",
+  "payload": {
+    "tool": "GitGuardian",
+    "key_id": "gemini-lab",
+    "opened_at": "2027-01-21T10:00:00+09:00",
+    "summary": "gemini-lab 키가 공개 Gist에서 발견됨. 키 작성자에게 메일로 알림",
+    "billing_note": "",
+    "action_taken": "none"
+  }
+}

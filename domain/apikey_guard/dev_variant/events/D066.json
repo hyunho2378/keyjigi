@@ -1,0 +1,30 @@
+{
+  "id": "D066",
+  "at": "2027-01-07T15:00:00+09:00",
+  "seq": 68,
+  "source": "billing_digest",
+  "thread_key": "usage:groq-hack:2027-01-07T14",
+  "item_key": "usage:groq-hack:2027-01-07T14",
+  "revision": 1,
+  "content_sha256": "6a5fb2d6c1ae51c9e0ac435d94df3d9d08bc5ef246b44624a525fbce9e432e5a",
+  "payload": {
+    "provider": "groq",
+    "key_id": "groq-hack",
+    "key_last4": "u8Zs",
+    "window_start": "2027-01-07T14:00:00+09:00",
+    "window_end": "2027-01-07T15:00:00+09:00",
+    "hour_cost_krw": 0,
+    "requests": 1800,
+    "models": {
+      "llama-4-scout": 0
+    },
+    "day_to_date_krw": 0,
+    "month_to_date_krw": 0,
+    "server_requests": 1800,
+    "errors": {
+      "429 rate_limit_exceeded": 620
+    },
+    "tier": "free"
+  },
+  "orig_source": "usage_snapshot"
+}

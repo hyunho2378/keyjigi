@@ -33,10 +33,21 @@ def main() -> None:
     ln.add_argument("--profile", default="A")
     sub.add_parser("rehash", help="이벤트 content_sha256 다시 계산")
     h = sub.add_parser("holdout", help="처음 보는 사건 40건 평가(판단 방식 x 모델 x 프로필)")
-    h.add_argument("--mode", choices=["offline", "local", "claude"], default="offline")
+    h.add_argument("--mode", choices=["offline", "local", "neon", "claude"], default="offline")
     h.add_argument("--profile", default="A")
     h.add_argument("--judge", choices=["rule", "llm", "combined"], default="combined")
     h.add_argument("--tag", default="", help="실행 이름 접미사(예: -r2)")
+    h.add_argument("--set", dest="set_name", choices=["dev", "dev2", "dev_variant", "holdout", "sealed", "sealed2", "sealed3"], default="holdout",
+                   help="평가 세트(dev 개선용, holdout 중간 확인용, sealed 최종 시험용)")
+    h.add_argument("--labels", default="", help="정답 파일 경로(sealed 는 저장소 밖 정답 파일)")
+    q = sub.add_parser("quality", help="결과물 품질 점검표 채점(템플릿본과 LLM 작성본 비교). 출력 out/quality/")
+    q.add_argument("--template-run", required=True, help="템플릿 결과물이 있는 실행 폴더(예: out/dev/rule-offline-A-r6)")
+    q.add_argument("--events", default="domain/apikey_guard/dev/events")
+    q.add_argument("--llm-run", default="", help="같은 사건을 Claude 로 재생한 실행 폴더(템플릿에 LLM 요약이 들어간 결과물)")
+    q.add_argument("--mode", choices=["offline", "claude"], default="offline", help="claude 면 LLM 작성본을 만들어 채점")
+    sc = sub.add_parser("score-sealed", help="봉인 세트 실행 기록을 저장소 밖 정답 파일로 채점만 한다")
+    sc.add_argument("--labels", required=True)
+    sc.add_argument("--runs", default="", help="실행 폴더들(쉼표). 비우면 out/sealed/* 전부")
     w = sub.add_parser("watch", help="실시간 감시 데몬: 커넥터 폴링 → 같은 파이프라인, 승인 대기는 재시작 뒤에도 남는다")
     w.add_argument("--once", action="store_true", help="모든 커넥터를 1번 폴링하고 대기열을 처리한 뒤 끝낸다")
     w.add_argument("--only", default="", help="쉼표로 고른 커넥터만(예: git_commits,deprecations)")
@@ -105,7 +116,23 @@ def main() -> None:
         watch_main(a)
     elif a.cmd == "holdout":
         from .holdout import run as holdout_run
-        holdout_run(a.mode, a.profile, a.judge, OUT / "holdout", a.tag)
+        out_root = OUT / ("holdout" if a.set_name == "holdout" else a.set_name)
+        holdout_run(a.mode, a.profile, a.judge, out_root, a.tag, a.set_name, Path(a.labels) if a.labels else None)
+    elif a.cmd == "quality":
+        import json as _json
+        from .output_quality import evaluate
+        model = None
+        if a.mode == "claude":
+            from .llm_cost import DEFAULT_MODEL, make_claude
+            os.environ.setdefault("KEYJIGI_RUN_ID", "quality")
+            model, _, _ = make_claude(os.getenv("KEYJIGI_MODEL") or DEFAULT_MODEL, run_id="quality")
+        res = evaluate(Path(a.template_run), Path(a.events), OUT / "quality", model=model,
+                       llm_run=Path(a.llm_run) if a.llm_run else None)
+        print(_json.dumps(res["summary"], ensure_ascii=False, indent=1))
+        print(f"# 저장: {OUT / 'quality' / 'quality.json'}")
+    elif a.cmd == "score-sealed":
+        from .holdout import score_sealed
+        score_sealed(Path(a.labels), [Path(x) for x in a.runs.split(",") if x.strip()] or None, OUT / "sealed")
     elif a.cmd == "trace-records":
         from . import tracing
         if not (tracing.load_env_file() and tracing.enabled()):

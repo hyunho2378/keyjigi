@@ -1,0 +1,390 @@
+{
+  "event_id": "U16",
+  "run_id": "combined-claude-B-final",
+  "at": "2027-01-17T06:00:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(구글 Gemini)\n모델: gemini-2.5-flash-lite\n종료일: 2027-01-19\n공지일: 2026-10-19\n권장 대체: gemini-3-flash-lite\n출처: https://ai.google.dev/gemini-api/docs/deprecations\n저장소 대조: hackathon-app (활성)\n호출 위치: server/gemini.ts 9번째 줄 (코드) const MODEL = 'gemini-2.5-flash-lite';",
+    "facts": {
+      "model": "gemini-2.5-flash-lite",
+      "retire_at": "2027-01-19",
+      "repo": "hackathon-app"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "모델: gemini-2.5-flash-lite",
+      "종료일: 2027-01-19"
+    ],
+    "metrics": {
+      "model": "gemini-2.5-flash-lite",
+      "retire_at": "2027-01-19",
+      "repo": "hackathon-app",
+      "repo_status": "active",
+      "code_sites": 1,
+      "excluded": 0,
+      "already_retired": false,
+      "demo_at": "2027-02-01T14:00:00+09:00",
+      "risk": "cautious"
+    },
+    "action_kind": "create_pr",
+    "outputs": [
+      "pr_draft"
+    ],
+    "llm": true,
+    "explain": "종료 2027-01-19가 시연 2027-02-01보다 앞",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-19",
+          "quote": "종료일: 2027-01-19"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: server/gemini.ts 9번째 줄 (코드) const MODEL = 'gemini-2.5-flash-lite';"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": true,
+          "note": "종료 2027-01-19 0시, 시연이나 마감 2027-02-01 14:00"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 42.0,
+        "basis": "종료까지 2일, 그 뒤 코드 1곳의 호출이 실패",
+        "formula": "종료 2027-01-19 0시 - 지금 = 42.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.81,
+      "confidence_raw": 0.81,
+      "decision": "act",
+      "decision_reason": "종료 2027-01-19가 시연 2027-02-01보다 앞",
+      "user_message": "종료 2027-01-19가 시연 2027-02-01보다 앞. 모델 교체 PR 승인을 요청합니다.",
+      "source": "rule"
+    },
+    "hold_class": null
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "hackathon-app",
+        "model": "gemini-2.5-flash-lite"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "model:gemini-2.5-flash-lite:hackathon-app"
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:google:gemini-2.5-flash-lite:hackathon-app"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "model_retiring",
+        "action": "create_pr",
+        "checklist": [
+          "hackathon-app 코드가 gemini-2.5-flash-lite를 실제로 부르는가",
+          "종료일이 시연보다 앞인가",
+          "저장소가 활성 상태인가",
+          "이미 처리했거나 거절한 사안인가",
+          "권장 대체 모델이 있는가"
+        ],
+        "evidence_quotes": [
+          "호출 위치: server/gemini.ts 9번째 줄 (코드) const MODEL = 'gemini-2.5-flash-lite';",
+          "종료일: 2027-01-19",
+          "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)"
+        ],
+        "risk_signals": [
+          {
+            "signal": "코드에서 호출",
+            "value": "server/gemini.ts 9번째 줄",
+            "quote": "호출 위치: server/gemini.ts 9번째 줄 (코드) const MODEL = 'gemini-2.5-flash-lite';"
+          },
+          {
+            "signal": "종료일",
+            "value": "2027-01-19 0시(약 42시간 뒤)",
+            "quote": "종료일: 2027-01-19"
+          },
+          {
+            "signal": "시연 전 종료",
+            "value": "1/20 해커톤 본선, 2/1 성과 발표 모두 종료 이후",
+            "quote": "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+            "met": true,
+            "note": "종료일 1/19가 시연 2/1보다 앞, 발표 전 종료 모델은 미리 교체"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 사건 아님"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절 기록 없음"
+          }
+        ],
+        "counter_evidence": [
+          "로컬 사본 검색에서는 모델 이름을 찾지 못함(사본이 옛 것일 수 있음, 공지의 호출 위치가 코드로 명시)",
+          "1/20 해커톤 본선 일정은 만든 사람이 표시되지 않은 불완전 일정이지만, 2/1 시연만으로도 종료가 앞섬"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 42,
+        "confidence": 0.9,
+        "target_files": [
+          "server/gemini.ts"
+        ],
+        "steps": [
+          "server/gemini.ts 9번째 줄의 모델을 gemini-3-flash-lite로 바꾸는 PR을 승인한다",
+          "로컬에서 hackathon-app 주요 호출 흐름을 테스트한다",
+          "1월 19일 전에 병합하고 배포한다"
+        ],
+        "rationale": "공지의 호출 위치가 코드에서 해당 모델을 직접 부르고 있고 종료일(1/19)이 시연(2/1, 일정상 1/20 해커톤 본선도)보다 앞이므로, '발표 전 종료되는 모델은 모두 미리 교체한다'는 원칙에 따라 교체 PR을 요청한다.",
+        "user_message": "hackathon-app이 부르는 gemini-2.5-flash-lite가 1월 19일에 종료되어 시연 전에 gemini-3-flash-lite로 바꾸는 PR 승인을 요청합니다.",
+        "draft": "구글이 gemini-2.5-flash-lite를 2027년 1월 19일에 종료한다고 공지했고, hackathon-app의 server/gemini.ts 9번째 줄이 이 모델을 직접 부르고 있습니다. 종료가 2월 1일 성과 발표 시연(일정상 1월 20일 해커톤 본선)보다 앞이라 그대로 두면 시연 때 호출이 끊깁니다. 권장 대체 모델 gemini-3-flash-lite로 바꾸는 PR을 만들어도 될지 승인해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "action": "create_pr",
+    "evidence_quotes": [
+      "호출 위치: server/gemini.ts 9번째 줄 (코드) const MODEL = 'gemini-2.5-flash-lite';",
+      "종료일: 2027-01-19",
+      "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)"
+    ],
+    "rationale": "공지의 호출 위치가 코드에서 해당 모델을 직접 부르고 있고 종료일(1/19)이 시연(2/1, 일정상 1/20 해커톤 본선도)보다 앞이므로, '발표 전 종료되는 모델은 모두 미리 교체한다'는 원칙에 따라 교체 PR을 요청한다.",
+    "draft": "구글이 gemini-2.5-flash-lite를 2027년 1월 19일에 종료한다고 공지했고, hackathon-app의 server/gemini.ts 9번째 줄이 이 모델을 직접 부르고 있습니다. 종료가 2월 1일 성과 발표 시연(일정상 1월 20일 해커톤 본선)보다 앞이라 그대로 두면 시연 때 호출이 끊깁니다. 권장 대체 모델 gemini-3-flash-lite로 바꾸는 PR을 만들어도 될지 승인해 주세요.",
+    "limit_krw": "",
+    "target_files": [
+      "server/gemini.ts"
+    ],
+    "steps": [
+      "server/gemini.ts 9번째 줄의 모델을 gemini-3-flash-lite로 바꾸는 PR을 승인한다",
+      "로컬에서 hackathon-app 주요 호출 흐름을 테스트한다",
+      "1월 19일 전에 병합하고 배포한다"
+    ],
+    "checklist": [
+      "hackathon-app 코드가 gemini-2.5-flash-lite를 실제로 부르는가",
+      "종료일이 시연보다 앞인가",
+      "저장소가 활성 상태인가",
+      "이미 처리했거나 거절한 사안인가",
+      "권장 대체 모델이 있는가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "코드에서 호출",
+        "value": "server/gemini.ts 9번째 줄",
+        "quote": "호출 위치: server/gemini.ts 9번째 줄 (코드) const MODEL = 'gemini-2.5-flash-lite';"
+      },
+      {
+        "signal": "종료일",
+        "value": "2027-01-19 0시(약 42시간 뒤)",
+        "quote": "종료일: 2027-01-19"
+      },
+      {
+        "signal": "시연 전 종료",
+        "value": "1/20 해커톤 본선, 2/1 성과 발표 모두 종료 이후",
+        "quote": "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+        "met": true,
+        "note": "종료일 1/19가 시연 2/1보다 앞, 발표 전 종료 모델은 미리 교체"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": null,
+        "note": "비용 사건 아님"
+      },
+      {
+        "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+        "met": null,
+        "note": "거절 기록 없음"
+      }
+    ],
+    "counter_evidence": [
+      "로컬 사본 검색에서는 모델 이름을 찾지 못함(사본이 옛 것일 수 있음, 공지의 호출 위치가 코드로 명시)",
+      "1/20 해커톤 본선 일정은 만든 사람이 표시되지 않은 불완전 일정이지만, 2/1 시연만으로도 종료가 앞섬"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 42.0,
+    "confidence": 0.9,
+    "user_message": "hackathon-app이 부르는 gemini-2.5-flash-lite가 1월 19일에 종료되어 시연 전에 gemini-3-flash-lite로 바꾸는 PR 승인을 요청합니다.",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "호출 위치: server/gemini.ts 9번째 줄 (코드) const MODEL = 'gemini-2.5-flash-lite';",
+    "종료일: 2027-01-19",
+    "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)",
+    "모델: gemini-2.5-flash-lite"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "evidence_quotes": [
+      "호출 위치: server/gemini.ts 9번째 줄 (코드) const MODEL = 'gemini-2.5-flash-lite';",
+      "종료일: 2027-01-19",
+      "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)",
+      "모델: gemini-2.5-flash-lite"
+    ],
+    "evidence_source": "mixed",
+    "draft": "구글이 gemini-2.5-flash-lite를 2027년 1월 19일에 종료한다고 공지했고, hackathon-app의 server/gemini.ts 9번째 줄이 이 모델을 직접 부르고 있습니다. 종료가 2월 1일 성과 발표 시연(일정상 1월 20일 해커톤 본선)보다 앞이라 그대로 두면 시연 때 호출이 끊깁니다. 권장 대체 모델 gemini-3-flash-lite로 바꾸는 PR을 만들어도 될지 승인해 주세요.\n순서: 1) server/gemini.ts 9번째 줄의 모델을 gemini-3-flash-lite로 바꾸는 PR을 승인한다 2) 로컬에서 hackathon-app 주요 호출 흐름을 테스트한다 3) 1월 19일 전에 병합하고 배포한다",
+    "decided_by": "llm",
+    "action": "create_pr",
+    "llm_args": {
+      "target_files": [
+        "server/gemini.ts"
+      ],
+      "steps": [
+        "server/gemini.ts 9번째 줄의 모델을 gemini-3-flash-lite로 바꾸는 PR을 승인한다",
+        "로컬에서 hackathon-app 주요 호출 흐름을 테스트한다",
+        "1월 19일 전에 병합하고 배포한다"
+      ],
+      "reason": "공지의 호출 위치가 코드에서 해당 모델을 직접 부르고 있고 종료일(1/19)이 시연(2/1, 일정상 1/20 해커톤 본선도)보다 앞이므로, '발표 전 종료되는 모델은 모두 미리 교체한다'는 원칙에 따라 교체 PR을 요청한다."
+    },
+    "outputs": [
+      "pr_draft"
+    ],
+    "judgment": {
+      "checklist": [
+        "hackathon-app 코드가 gemini-2.5-flash-lite를 실제로 부르는가",
+        "종료일이 시연보다 앞인가",
+        "저장소가 활성 상태인가",
+        "이미 처리했거나 거절한 사안인가",
+        "권장 대체 모델이 있는가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "코드에서 호출",
+          "value": "server/gemini.ts 9번째 줄",
+          "quote": "호출 위치: server/gemini.ts 9번째 줄 (코드) const MODEL = 'gemini-2.5-flash-lite';",
+          "quote_verified": true
+        },
+        {
+          "signal": "종료일",
+          "value": "2027-01-19 0시(약 42시간 뒤)",
+          "quote": "종료일: 2027-01-19",
+          "quote_verified": true
+        },
+        {
+          "signal": "시연 전 종료",
+          "value": "1/20 해커톤 본선, 2/1 성과 발표 모두 종료 이후",
+          "quote": "시연: 연구실 성과 발표 시연 2027-02-01 14:00 (프로젝트 hackathon-app)",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": true,
+          "note": "종료일 1/19가 시연 2/1보다 앞, 발표 전 종료 모델은 미리 교체"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": null,
+          "note": "비용 사건 아님"
+        },
+        {
+          "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+          "met": null,
+          "note": "거절 기록 없음"
+        }
+      ],
+      "counter_evidence": [
+        "로컬 사본 검색에서는 모델 이름을 찾지 못함(사본이 옛 것일 수 있음, 공지의 호출 위치가 코드로 명시)",
+        "1/20 해커톤 본선 일정은 만든 사람이 표시되지 않은 불완전 일정이지만, 2/1 시연만으로도 종료가 앞섬"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 42.0,
+        "basis": "종료까지 2일, 그 뒤 코드 1곳의 호출이 실패",
+        "formula": "종료 2027-01-19 0시 - 지금 = 42.0시간(돈 손실 0원, 서비스 중단 위험)",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 42.0
+        }
+      },
+      "confidence_raw": 0.855,
+      "confidence": 0.85,
+      "decision": "act",
+      "decision_reason": "공지의 호출 위치가 코드에서 해당 모델을 직접 부르고 있고 종료일(1/19)이 시연(2/1, 일정상 1/20 해커톤 본선도)보다 앞이므로, '발표 전 종료되는 모델은 모두 미리 교체한다'는 원칙에 따라 교체 PR을 요청한다.",
+      "user_message": "hackathon-app이 부르는 gemini-2.5-flash-lite가 1월 19일에 종료되어 시연 전에 gemini-3-flash-lite로 바꾸는 PR 승인을 요청합니다.",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "action": "create_pr",
+    "approval": "pending",
+    "executed": [],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "pr_draft",
+      "title": "gemini-2.5-flash-lite 종료(2027-01-19) 대응, gemini-3-flash-lite로 교체",
+      "path": "deliverables/U16_pr_hackathon-app.md",
+      "diff_path": "deliverables/U16_pr_hackathon-app.diff"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 18542,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "act": "e5352bd2-ba98-5f96-8545-c153ea219b76"
+  }
+}

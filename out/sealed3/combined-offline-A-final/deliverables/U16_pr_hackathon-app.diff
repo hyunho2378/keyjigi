@@ -1,0 +1,5 @@
+--- a/server/gemini.ts
++++ b/server/gemini.ts
+@@ -1 +1 @@
+-const MODEL = 'gemini-2.5-flash-lite';
++const MODEL = 'gemini-3-flash-lite';

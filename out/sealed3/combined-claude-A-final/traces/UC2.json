@@ -1,0 +1,60 @@
+{
+  "event_id": "UC2",
+  "run_id": "combined-claude-A-final",
+  "at": "2027-01-16T23:00:00+09:00",
+  "source": "calendar",
+  "input": {
+    "text": "형식이 불완전한 원문\nevents: [{\"title\": \"졸업작품 평가 배치(Claude)\", \"project\": \"grad-project\", \"key_id\": \"anth-grad-prod\", \"start\": \"2027-01-17T02:00:00+09:00\", \"end\": \"2027-01-17T05:00:00+09:00\", \"runner\": \"github_actions\", \"expected_hour_krw\": 42000}, {\"title\": \"해커톤 본선 시연\", \"project\": \"hackathon-app\", \"start\": \"2027-01-20T14:00:00+09:00\"}]\n형식 점검: 필수 칸 없음: jobs",
+    "facts": {}
+  },
+  "rule": null,
+  "pregate": {
+    "result": "silent",
+    "reason_code": "context_only",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [],
+  "final": {
+    "decision": "silent",
+    "reason_code": "context_only",
+    "evidence_quotes": [],
+    "draft": "",
+    "judgment": {
+      "checklist": [
+        "원문이 수집 뒤 바뀌지 않았나",
+        "같은 내용이 이미 왔나",
+        "판단할 사건인가, 맥락 원문인가"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [
+        "사전 차단: context_only"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "판단할 사건이 아님"
+      },
+      "confidence": 0.95,
+      "decision": "silent",
+      "decision_reason": "사전 차단(context_only)",
+      "user_message": "",
+      "source": "pregate"
+    }
+  },
+  "outcome": {
+    "silent_reason": "context_only"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 1,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

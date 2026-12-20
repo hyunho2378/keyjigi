@@ -1,0 +1,269 @@
+{
+  "event_id": "S11",
+  "run_id": "combined-offline-B-sealed-offline",
+  "at": "2027-01-19T04:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(앤트로픽)\n키: anth-cli (끝 4자리 Cl9q)\n구간: 2027-01-19 03:00~04:00\n1시간 비용: 19,000원\n요청 수: 820건\n모델별: claude-sonnet-4-6 19,000원\n오늘 누적 비용: 19,400원\n이번 달 누적 비용: 52,000원\n내 서버 요청 수(같은 구간): 0건",
+    "facts": {
+      "key_id": "anth-cli",
+      "window_start": "2027-01-19T03:00:00+09:00",
+      "hour_cost_krw": "19000"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "rule_ids": [
+      "R10"
+    ],
+    "evidence": [
+      "1시간 비용: 19,000원",
+      "오늘 누적 비용: 19,400원"
+    ],
+    "metrics": {
+      "key_id": "anth-cli",
+      "hour_cost_krw": 19000,
+      "usual_hour_krw": 200,
+      "ratio": 95.0,
+      "day_to_date_krw": 19400,
+      "usual_day_krw": 1500,
+      "day_ratio": 12.9,
+      "immediate_krw": 100000,
+      "max_budget_krw": 500000,
+      "budget_alerts": [
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 0,
+      "requests": 820,
+      "own_traffic": false,
+      "scheduled_job_now": false,
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "평소보다 늘었지만 즉시 알림 기준 아래, 아침 요약",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가, 이미 폐기됐나",
+        "평소 대비 배수와 즉시 기준(사용자 원칙)",
+        "요청이 내 서버에서 나갔나",
+        "예정 작업 시간 안인가",
+        "거절 이력과 재질문 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "95.0배(1시간 19,000원, 평소 200원)",
+          "quote": "1시간 비용: 19,000원"
+        },
+        {
+          "signal": "내 서버 요청 비율",
+          "value": "0/820건",
+          "quote": "요청 수: 820건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": "projected_limit_exceeded",
+          "quote": "이번 달 누적 비용: 52,000원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": false,
+          "note": "1시간 19,000원, 기준 100,000원"
+        }
+      ],
+      "counter_evidence": [
+        "1시간 비용이 즉시 기준 100,000원 아래"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 75200,
+        "hours": 4.0,
+        "basis": "평소를 넘는 1시간 18,800원이 아침 요약까지 4시간 이어진다고 가정"
+      },
+      "confidence": 0.77,
+      "confidence_raw": 0.77,
+      "decision": "hold",
+      "decision_reason": "평소보다 늘었지만 즉시 알림 기준 아래, 아침 요약",
+      "user_message": "아침 요약: 평소보다 늘었지만 즉시 알림 기준 아래, 아침 요약.",
+      "source": "rule",
+      "confirm_question": "평소보다 늘었지만 즉시 알림 기준 아래, 아침 요약. 어떻게 처리할지 정해 줄 수 있나요?"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:anth-cli:2027-01-19T03",
+        "issue_key": "key:anth-cli"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:anth-cli"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "anth-cli"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "anth-cli"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "cost_rising",
+        "action": "none",
+        "evidence_quotes": [
+          "1시간 비용: 19,000원",
+          "오늘 누적 비용: 19,400원"
+        ],
+        "rationale": "",
+        "draft": "아침 요약: 1시간 비용: 19,000원 / 오늘 누적 비용: 19,400원"
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "action": "none",
+    "evidence_quotes": [
+      "1시간 비용: 19,000원",
+      "오늘 누적 비용: 19,400원"
+    ],
+    "rationale": "",
+    "draft": "아침 요약: 1시간 비용: 19,000원 / 오늘 누적 비용: 19,400원",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 19,000원",
+    "오늘 누적 비용: 19,400원"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "evidence_quotes": [
+      "1시간 비용: 19,000원",
+      "오늘 누적 비용: 19,400원"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [
+      "cost_report"
+    ],
+    "held_reason": "평소보다 늘었지만 즉시 알림 기준 아래, 아침 요약",
+    "judgment": {
+      "checklist": [
+        "내 키인가, 이미 폐기됐나",
+        "평소 대비 배수와 즉시 기준(사용자 원칙)",
+        "요청이 내 서버에서 나갔나",
+        "예정 작업 시간 안인가",
+        "거절 이력과 재질문 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "95.0배(1시간 19,000원, 평소 200원)",
+          "quote": "1시간 비용: 19,000원"
+        },
+        {
+          "signal": "내 서버 요청 비율",
+          "value": "0/820건",
+          "quote": "요청 수: 820건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": "projected_limit_exceeded",
+          "quote": "이번 달 누적 비용: 52,000원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": false,
+          "note": "1시간 19,000원, 기준 100,000원"
+        }
+      ],
+      "counter_evidence": [
+        "1시간 비용이 즉시 기준 100,000원 아래"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 75200,
+        "hours": 4.0,
+        "basis": "평소를 넘는 1시간 18,800원이 아침 요약까지 4시간 이어진다고 가정"
+      },
+      "confidence_raw": 0.77,
+      "confidence": 0.77,
+      "decision": "hold",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "아침 요약: 평소보다 늘었지만 즉시 알림 기준 아래, 아침 요약.",
+      "confirm_question": "평소보다 늘었지만 즉시 알림 기준 아래, 아침 요약. 어떻게 처리할지 정해 줄 수 있나요?",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "평소보다 늘었지만 즉시 알림 기준 아래, 아침 요약"
+  },
+  "outputs": [
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(anth-cli)",
+      "path": "deliverables/S11_cost_anth-cli.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 15,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

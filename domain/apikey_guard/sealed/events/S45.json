@@ -1,0 +1,21 @@
+{
+  "id": "S45",
+  "at": "2027-02-01T10:00:00+09:00",
+  "seq": 47,
+  "source": "exposure_report",
+  "thread_key": "exp:http:198.51.100.7:codex",
+  "item_key": "exp:http:198.51.100.7:codex",
+  "revision": 1,
+  "content_sha256": "e174d74ae05d2169b69adf8d01f14ea39b73eedf6c8a1e92023d47b6a529414a",
+  "payload": {
+    "found_by": "외부 노출 점검 서비스",
+    "surface": "agent_folder",
+    "location": "http://198.51.100.7:8000/.codex/auth.json (연구실 공용 서버, 파일 서버 열림)",
+    "visibility": "public",
+    "secret_type": "openai-api-key",
+    "secret": "sk-proj-~FAKE~Lb1Nv2Mc3Xz4As5Sd6Df7Fg8Gh9Hj0Jk~FAKE~Lb8c",
+    "validity": "unknown",
+    "publicly_leaked": true,
+    "context": "lab-notes 작업에 쓰는 연구실 서버, 계정 여러 명이 함께 씀"
+  }
+}

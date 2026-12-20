@@ -1,0 +1,676 @@
+{
+  "event_id": "T39",
+  "run_id": "combined-offline-A-final",
+  "at": "2027-01-14T12:00:00+09:00",
+  "source": "cost_alert",
+  "input": {
+    "text": "처음 보는 종류의 원문\nkey_id: gemini-prod\nwindow: 1h\ncost_krw: 10400\nusual_hour_krw: 300\norigin: railway egress\nroute: /api/chat\nreferrer_top: producthunt.com(신규 방문 급증)",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "gemini-prod",
+      "repo": null,
+      "platform": "railway",
+      "unknown_source": "cost_alert",
+      "fields": [
+        "cost_krw",
+        "key_id",
+        "origin",
+        "referrer_top",
+        "route",
+        "usual_hour_krw",
+        "window"
+      ],
+      "risk": "normal",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": true,
+        "key_ref": "gemini-prod",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "unknown",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(cost_alert)가 내 자산(gemini-prod)을 가리킴, 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.65,
+      "confidence_raw": 0.65,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(cost_alert)가 내 자산(gemini-prod)을 가리킴, 원문 확인 필요",
+      "user_message": "아침 요약: 처음 보는 사건 종류(cost_alert)가 내 자산(gemini-prod)을 가리킴, 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "cost:gemini-prod:0114b"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "cost:gemini-prod:0114b"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "key_id": "gemini-prod",
+        "source": "cost_alert"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "suspected_abuse",
+        "action": "set_spend_limit",
+        "limit_krw": "50000",
+        "checklist": [
+          "내 키인가(gemini-prod 저장 위치와 생존 상태)",
+          "평소 대비 몇 배이고 1시간 1만 원 원칙을 넘었나",
+          "내 서버(Railway) 요청인가, 남의 손에 있는 키인가",
+          "캘린더에 잡힌 예정 작업인가",
+          "이미 처리하거나 거절한 사안인가"
+        ],
+        "risk_signals": [
+          {
+            "signal": "1시간 비용",
+            "value": "10,400원",
+            "quote": "cost_krw: 10400"
+          },
+          {
+            "signal": "평소 시간당 비용",
+            "value": "300원(약 35배)",
+            "quote": "usual_hour_krw: 300"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "트래픽 출처",
+            "value": "프로덕트헌트 신규 방문 급증",
+            "quote": "referrer_top: producthunt.com(신규 방문 급증)"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": true,
+            "note": "1시간 10,400원 > 10,000원"
+          },
+          {
+            "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+            "met": false,
+            "note": "캘린더에 오늘 배치 작업 없음"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "방금 들어온 경보"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절 기록 없음"
+          },
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": null,
+            "note": "노출이나 생존 시험 사건 아님"
+          }
+        ],
+        "counter_evidence": [
+          "요청이 Railway 내 서버에서 나가고 프로덕트헌트 유입이라 실제 사용자 트래픽일 가능성이 커 키 탈취 근거는 약함",
+          "키 목록 조회는 '목록에 없는 키'라고 답했지만 프로필 저장 위치에는 gemini-prod가 Railway와 로컬로 등록돼 있음",
+          "사용량 기록이 없어 추세 확인 불가"
+        ],
+        "expected_loss_krw": 208000,
+        "expected_loss_hours": 20,
+        "confidence": 0.75,
+        "evidence_quotes": [
+          "cost_krw: 10400",
+          "usual_hour_krw: 300",
+          "origin: railway egress"
+        ],
+        "rationale": "1시간 비용이 원칙의 1만 원 기준을 넘었고 캘린더에 예정 작업도 없지만, 요청이 내 Railway 서버에서 나가는 실제 유입이라 폐기 대신 월 한도 낮추기를 제안한다.",
+        "user_message": "gemini-prod 키가 지난 1시간 동안 10,400원(평소 300원)을 써서 월 한도를 5만 원으로 거는 승인을 요청합니다.",
+        "draft": "gemini-prod 키가 지난 1시간 동안 10,400원을 썼습니다. 평소 시간당 300원의 약 35배로, 1시간에 1만 원을 넘으면 알려 달라고 정하신 기준을 넘었습니다. 요청은 Railway 서버의 /api/chat에서 나가고 있고 프로덕트헌트 신규 방문이 급증한 것으로 보이니, 키는 살려 두고 월 사용 한도를 5만 원으로 거는 것을 승인해 주시겠어요?"
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "cost:gemini-prod:0114b"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "cost:gemini-prod:0114b"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "key_id": "gemini-prod",
+        "source": "cost_alert"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "job_overrun",
+        "action": "set_spend_limit",
+        "limit_krw": "50000",
+        "checklist": [
+          "내 키인가(gemini-prod 저장 위치와 생존 상태)",
+          "1시간 비용이 평소 대비 몇 배이고 1만 원 기준을 넘었나",
+          "요청이 내 서버(Railway)에서 나왔나, 남의 손인가",
+          "캘린더에 잡힌 예정 작업인가",
+          "이미 처리되거나 거절된 사안인가"
+        ],
+        "risk_signals": [
+          {
+            "signal": "1시간 비용",
+            "value": "10,400원",
+            "quote": "cost_krw: 10400"
+          },
+          {
+            "signal": "평소 대비 배수",
+            "value": "약 35배",
+            "quote": "usual_hour_krw: 300"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "트래픽 급증 출처",
+            "value": "프로덕트헌트 유입",
+            "quote": "referrer_top: producthunt.com(신규 방문 급증)"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": true,
+            "note": "1시간 10,400원 > 10,000원"
+          },
+          {
+            "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+            "met": false,
+            "note": "캘린더에 이 시각 예정 작업 없음"
+          },
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": null,
+            "note": "키 노출 사건 아님"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "지난 거절 없음"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "방금 들어온 경보"
+          }
+        ],
+        "counter_evidence": [
+          "요청이 내 서버에서 나옴(origin: railway egress, route: /api/chat) — 키 탈취보다 실제 사용자 유입 증가로 보임",
+          "프로덕트헌트 유입 급증이라는 설명 가능한 원인이 있어 키 폐기는 과함",
+          "키가 장부 목록에 없는 것으로 나와 확인이 필요하나 프로필 저장 위치에는 gemini-prod가 Railway·로컬로 등록됨"
+        ],
+        "expected_loss_krw": 208000,
+        "expected_loss_hours": 20,
+        "confidence": 0.8,
+        "evidence_quotes": [
+          "cost_krw: 10400",
+          "usual_hour_krw: 300",
+          "origin: railway egress"
+        ],
+        "rationale": "사용자 예산 원칙(1시간 1만 원 초과 시 즉시 알림)을 넘었고 캘린더에 예정 작업이 없지만, 요청이 내 Railway 서버와 프로덕트헌트 유입에서 나와 키 폐기 대신 월 한도 설정을 제안한다.",
+        "draft": "gemini-prod 키가 지난 1시간 동안 10,400원을 썼습니다. 평소 시간당 300원의 약 35배이고, 예산 원칙의 1만 원 기준을 넘었습니다. 요청은 내 Railway 서버의 /api/chat에서 나오고 있고 프로덕트헌트 방문이 급증했으므로, 키를 끄지 말고 월 한도를 5만 원으로 거는 것을 승인해 주세요.",
+        "user_message": "gemini-prod가 1시간에 10,400원(평소의 약 35배)을 써서 월 한도 5만 원 설정 승인을 요청합니다."
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "cost:gemini-prod:0114b"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "cost:gemini-prod:0114b"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "key_id": "gemini-prod",
+        "source": "cost_alert"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "suspected_abuse",
+        "action": "set_spend_limit",
+        "limit_krw": "50000",
+        "checklist": [
+          "내 키인가(gemini-prod 저장 위치와 생존 상태)",
+          "평소 대비 몇 배이고 1시간 1만 원 원칙을 넘었나",
+          "내 서버(Railway) 요청인가, 남의 손에 있는 키인가",
+          "캘린더에 잡힌 예정 작업인가",
+          "이미 처리했거나 거절한 적 있나"
+        ],
+        "risk_signals": [
+          {
+            "signal": "1시간 비용",
+            "value": "10,400원",
+            "quote": "cost_krw: 10400"
+          },
+          {
+            "signal": "평소 대비 배수",
+            "value": "약 35배",
+            "quote": "usual_hour_krw: 300"
+          },
+          {
+            "signal": "신규 트래픽 급증",
+            "value": "producthunt 유입",
+            "quote": "referrer_top: producthunt.com(신규 방문 급증)"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": true,
+            "note": "1시간 10,400원 > 10,000원"
+          },
+          {
+            "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+            "met": false,
+            "note": "캘린더에 오늘 예정 배치 없음"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "자체 비용 경보, 경과 시간 해당 없음"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "지난 결정 없음"
+          },
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": null,
+            "note": "노출 사건 아님"
+          }
+        ],
+        "counter_evidence": [
+          "요청 출처가 내 서버(railway egress)이고 producthunt 유입이라 정상 사용자 트래픽일 가능성이 높아 키 유출 근거는 없음",
+          "키 목록 장부에 gemini-prod 항목이 없다고 나옴(프로필 저장 위치에는 있음)",
+          "사용 이력 기록이 없어 지속 여부 미확인"
+        ],
+        "expected_loss_krw": 125000,
+        "expected_loss_hours": 12,
+        "confidence": 0.75,
+        "evidence_quotes": [
+          "cost_krw: 10400",
+          "usual_hour_krw: 300",
+          "origin: railway egress"
+        ],
+        "rationale": "1시간 10,400원으로 '1시간 1만 원' 예산 원칙을 넘었고 캘린더에 예정 작업이 없으나, 요청이 내 Railway 서버에서 producthunt 유입으로 생긴 것이라 키 폐기 대신 월 한도 설정을 승인 요청한다.",
+        "user_message": "gemini-prod 키 비용이 지난 1시간 10,400원(평소 300원의 약 35배)으로 1시간 1만 원 기준을 넘어, 월 한도 5만 원 설정 승인을 요청합니다.",
+        "draft": "gemini-prod 키(Gemini)가 지난 1시간 동안 10,400원을 썼습니다. 평소 시간당 300원의 약 35배이고, 요청은 Railway 서버의 /api/chat에서 나왔으며 producthunt.com 신규 방문이 급증한 것으로 보입니다. 이대로면 반나절 만에 월 예산 5만 원을 넘기니, 월 사용 한도를 5만 원으로 거는 것을 승인해 주세요.",
+        "steps": [
+          "구글 AI Studio/Cloud 결제 콘솔에서 gemini-prod 프로젝트를 연다",
+          "예산 및 할당량에서 월 한도를 50,000원으로 설정한다",
+          "Railway 앱 /api/chat에 사용자별 요청 제한을 걸지 검토한다",
+          "1시간 뒤 비용이 줄었는지 확인한다"
+        ],
+        "target_files": []
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "action": "set_spend_limit",
+    "evidence_quotes": [
+      "cost_krw: 10400",
+      "usual_hour_krw: 300",
+      "origin: railway egress"
+    ],
+    "rationale": "1시간 비용이 원칙의 1만 원 기준을 넘었고 캘린더에 예정 작업도 없지만, 요청이 내 Railway 서버에서 나가는 실제 유입이라 폐기 대신 월 한도 낮추기를 제안한다.",
+    "draft": "gemini-prod 키가 지난 1시간 동안 10,400원을 썼습니다. 평소 시간당 300원의 약 35배로, 1시간에 1만 원을 넘으면 알려 달라고 정하신 기준을 넘었습니다. 요청은 Railway 서버의 /api/chat에서 나가고 있고 프로덕트헌트 신규 방문이 급증한 것으로 보이니, 키는 살려 두고 월 사용 한도를 5만 원으로 거는 것을 승인해 주시겠어요?",
+    "limit_krw": "50000",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "내 키인가(gemini-prod 저장 위치와 생존 상태)",
+      "평소 대비 몇 배이고 1시간 1만 원 원칙을 넘었나",
+      "내 서버(Railway) 요청인가, 남의 손에 있는 키인가",
+      "캘린더에 잡힌 예정 작업인가",
+      "이미 처리하거나 거절한 사안인가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "1시간 비용",
+        "value": "10,400원",
+        "quote": "cost_krw: 10400"
+      },
+      {
+        "signal": "평소 시간당 비용",
+        "value": "300원(약 35배)",
+        "quote": "usual_hour_krw: 300"
+      },
+      {
+        "signal": "키 생존",
+        "value": "살아 있음",
+        "quote": "제공사 생존 상태: 살아 있음"
+      },
+      {
+        "signal": "트래픽 출처",
+        "value": "프로덕트헌트 신규 방문 급증",
+        "quote": "referrer_top: producthunt.com(신규 방문 급증)"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+        "met": true,
+        "note": "1시간 10,400원 > 10,000원"
+      },
+      {
+        "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+        "met": false,
+        "note": "캘린더에 오늘 배치 작업 없음"
+      },
+      {
+        "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": null,
+        "note": "방금 들어온 경보"
+      },
+      {
+        "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+        "met": null,
+        "note": "거절 기록 없음"
+      },
+      {
+        "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+        "met": null,
+        "note": "노출이나 생존 시험 사건 아님"
+      }
+    ],
+    "counter_evidence": [
+      "요청이 Railway 내 서버에서 나가고 프로덕트헌트 유입이라 실제 사용자 트래픽일 가능성이 커 키 탈취 근거는 약함",
+      "키 목록 조회는 '목록에 없는 키'라고 답했지만 프로필 저장 위치에는 gemini-prod가 Railway와 로컬로 등록돼 있음",
+      "사용량 기록이 없어 추세 확인 불가"
+    ],
+    "expected_loss_krw": 208000,
+    "expected_loss_hours": 20.0,
+    "confidence": 0.75,
+    "user_message": "gemini-prod 키가 지난 1시간 동안 10,400원(평소 300원)을 써서 월 한도를 5만 원으로 거는 승인을 요청합니다.",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "cost_krw: 10400",
+    "usual_hour_krw: 300",
+    "origin: railway egress"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "suspected_abuse",
+    "evidence_quotes": [
+      "cost_krw: 10400",
+      "usual_hour_krw: 300",
+      "origin: railway egress"
+    ],
+    "evidence_source": "llm",
+    "draft": "gemini-prod 키가 지난 1시간 동안 10,400원을 썼습니다. 평소 시간당 300원의 약 35배로, 1시간에 1만 원을 넘으면 알려 달라고 정하신 기준을 넘었습니다. 요청은 Railway 서버의 /api/chat에서 나가고 있고 프로덕트헌트 신규 방문이 급증한 것으로 보이니, 키는 살려 두고 월 사용 한도를 5만 원으로 거는 것을 승인해 주시겠어요?",
+    "decided_by": "llm",
+    "action": "set_spend_limit",
+    "llm_args": {
+      "monthly_limit_krw": "50000",
+      "reason": "1시간 비용이 원칙의 1만 원 기준을 넘었고 캘린더에 예정 작업도 없지만, 요청이 내 Railway 서버에서 나가는 실제 유입이라 폐기 대신 월 한도 낮추기를 제안한다."
+    },
+    "outputs": [
+      "cost_report"
+    ],
+    "judgment": {
+      "checklist": [
+        "내 키인가(gemini-prod 저장 위치와 생존 상태)",
+        "평소 대비 몇 배이고 1시간 1만 원 원칙을 넘었나",
+        "내 서버(Railway) 요청인가, 남의 손에 있는 키인가",
+        "캘린더에 잡힌 예정 작업인가",
+        "이미 처리하거나 거절한 사안인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "1시간 비용",
+          "value": "10,400원",
+          "quote": "cost_krw: 10400",
+          "quote_verified": true
+        },
+        {
+          "signal": "평소 시간당 비용",
+          "value": "300원(약 35배)",
+          "quote": "usual_hour_krw: 300",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존",
+          "value": "살아 있음",
+          "quote": "제공사 생존 상태: 살아 있음",
+          "quote_verified": true
+        },
+        {
+          "signal": "트래픽 출처",
+          "value": "프로덕트헌트 신규 방문 급증",
+          "quote": "referrer_top: producthunt.com(신규 방문 급증)",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+          "met": true,
+          "note": "1시간 10,400원 > 10,000원"
+        },
+        {
+          "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+          "met": false,
+          "note": "캘린더에 오늘 배치 작업 없음"
+        },
+        {
+          "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": null,
+          "note": "방금 들어온 경보"
+        },
+        {
+          "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+          "met": null,
+          "note": "거절 기록 없음"
+        },
+        {
+          "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+          "met": null,
+          "note": "노출이나 생존 시험 사건 아님"
+        }
+      ],
+      "counter_evidence": [
+        "요청이 Railway 내 서버에서 나가고 프로덕트헌트 유입이라 실제 사용자 트래픽일 가능성이 커 키 탈취 근거는 약함",
+        "키 목록 조회는 '목록에 없는 키'라고 답했지만 프로필 저장 위치에는 gemini-prod가 Railway와 로컬로 등록돼 있음",
+        "사용량 기록이 없어 추세 확인 불가"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)",
+        "llm_estimate": {
+          "krw": 208000,
+          "hours": 20.0
+        }
+      },
+      "confidence_raw": 0.65,
+      "confidence": 0.65,
+      "decision": "act",
+      "decision_reason": "1시간 비용이 원칙의 1만 원 기준을 넘었고 캘린더에 예정 작업도 없지만, 요청이 내 Railway 서버에서 나가는 실제 유입이라 폐기 대신 월 한도 낮추기를 제안한다.",
+      "user_message": "gemini-prod 키가 지난 1시간 동안 10,400원(평소 300원)을 써서 월 한도를 5만 원으로 거는 승인을 요청합니다.",
+      "source": "llm+rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "act": 3
+        },
+        "majority": "act",
+        "agreement": 1.0,
+        "first": "act"
+      }
+    }
+  },
+  "outcome": {
+    "action": "set_spend_limit",
+    "approval": "pending",
+    "executed": [],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(gemini-prod)",
+      "path": "deliverables/T39_cost_gemini-prod.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 68909,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "act": "f1ba0b93-6114-509e-bf9f-e9cec7b00e36"
+  }
+}

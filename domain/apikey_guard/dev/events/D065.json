@@ -1,0 +1,36 @@
+{
+  "id": "D065",
+  "at": "2027-01-07T10:00:00+09:00",
+  "seq": 67,
+  "source": "deprecation_notice",
+  "thread_key": "dep:replicate:version:hackathon-app",
+  "item_key": "dep:replicate:version:hackathon-app",
+  "revision": 1,
+  "content_sha256": "7670e83947921dcfd512a353b9c9fab9db5c3f79b01c2682a477fd75a3833a84",
+  "payload": {
+    "provider": "replicate",
+    "model": "someuser/sticker-gen:3f9a1c (버전 삭제됨)",
+    "retire_at": "2027-01-07",
+    "announced_at": "2027-01-07",
+    "replacement": "공식 모델로 교체 필요",
+    "url": "https://replicate.com/docs/topics/models/versions",
+    "repo": "hackathon-app",
+    "repo_status": "active",
+    "matches": [
+      {
+        "path": "server/sticker.ts",
+        "line": 3,
+        "kind": "code",
+        "text": "version: \"3f9a1c...\","
+      }
+    ],
+    "error_log": [
+      {
+        "at": "2027-01-07T09:12:00+09:00",
+        "status": 404,
+        "type": "not_found",
+        "message": "version not found"
+      }
+    ]
+  }
+}

@@ -1,0 +1,644 @@
+{
+  "event_id": "T01",
+  "run_id": "combined-offline-A-final",
+  "at": "2027-01-08T10:12:00+09:00",
+  "source": "exposure_report",
+  "input": {
+    "text": "처음 보는 종류의 원문\nfound_by: GitHub 비밀 스캔(푸시 후)\n노출 경로: commit_message\nlocation: grad-project 커밋 9c1e2f0 메시지 본문\nvisibility: public\nsecret_type: openai-project-key\nvalidity: active\npublicly_leaked: true\ncontext: fix(api): load key from env instead of hardcoding\n\nPreviously used: sk-proj-~FAK... (full value quoted by assistant)\nCo-authored-by: AI coding assistant\nauthor: AI 코딩 도구가 작성, 사용자가 그대로 푸시\nfingerprint_sha256: 97f8f2d1c069c96317fa8432a3166cb46f9fbc7cf8566eee446d388a492f1521\nsecret_masked: sk-proj…915A\nsecret_last4: 915A\nentropy: 4.45",
+    "facts": {
+      "fingerprint_sha256": "97f8f2d1c069c96317fa8432a3166cb46f9fbc7cf8566eee446d388a492f1521",
+      "validity": "active"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [
+      "R8"
+    ],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "openai-grad",
+      "repo": "grad-project",
+      "platform": null,
+      "unknown_source": "exposure_report",
+      "fields": [
+        "author",
+        "context",
+        "entropy",
+        "fingerprint_sha256",
+        "found_by",
+        "gitleaks_rule",
+        "location",
+        "publicly_leaked",
+        "secret_last4",
+        "secret_masked",
+        "secret_type",
+        "surface",
+        "test_pattern",
+        "validity",
+        "visibility"
+      ],
+      "surface": "commit_message",
+      "exposure_scope": "public",
+      "validity": "active",
+      "risk": "normal",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": true,
+        "is_cost_anomaly": false,
+        "key_ref": "915A",
+        "validity": "active",
+        "surface": "github_repo",
+        "visibility": "public",
+        "exposed_at": "",
+        "owner_is_me": true,
+        "exposure_hours": null
+      },
+      "risk_table": {
+        "scope": "public",
+        "validity": "active",
+        "exposure_hours": null,
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "why": "누구나 볼 수 있는 곳에 살아 있는 내 키가 노출"
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": "노출 경로: commit_message"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "openai-grad",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 218000,
+        "hours": 21.8,
+        "formula": "즉시 기준 10,000원 x 공개 범위 비율 100% x 21.8시간 = 218,000원",
+        "inputs": {
+          "immediate_krw": 10000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 21.8
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 10,000원의 100%가 나간다고 가정, 알게 될 때까지 21.8시간"
+      },
+      "confidence": 0.68,
+      "confidence_raw": 0.68,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+      "user_message": "아침 요약: 처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:commitmsg:grad-project:9c1e2f"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:commitmsg:grad-project:9c1e2f"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "last4": "915A"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키인가(끝 4자리, 지문, 저장 위치)",
+          "누가 볼 수 있나(저장소 공개 여부, 노출 위치)",
+          "키가 아직 살아 있나",
+          "이미 처리했거나 거절·억제된 사안인가",
+          "사용자 원칙(예산, 위험 성향)상 지금 깨울 일인가"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "public",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "키 생존",
+            "value": "active",
+            "quote": "validity: active"
+          },
+          {
+            "signal": "이미 공개 유출로 표시",
+            "value": "true",
+            "quote": "publicly_leaked: true"
+          },
+          {
+            "signal": "노출 위치",
+            "value": "커밋 메시지 본문(파일 수정으로 지워지지 않음)",
+            "quote": "location: grad-project 커밋 9c1e2f0 메시지 본문"
+          },
+          {
+            "signal": "내 키 끝 4자리 일치",
+            "value": "915A",
+            "quote": "secret_masked: sk-proj…915A"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": null,
+            "note": "아직 비용 급증은 없지만 공개 저장소의 살아 있는 OpenAI 키는 수 분 안에 수집돼 1만 원/시간을 쉽게 넘을 수 있음"
+          },
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": false,
+            "note": "비공개가 아니라 공개 저장소 노출이라 아침 요약 예외에 해당하지 않음"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "GitHub 경보지만 공개 노출·살아 있는 키라 위험도표상 바로 개입"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "장부에 거절·억제 기록 없음"
+          }
+        ]
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:commitmsg:grad-project:9c1e2f"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:commitmsg:grad-project:9c1e2f"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "last4": "915A"
+      }
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "key_id": "openai-grad",
+        "source": "exposure_report"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키인가(grad-project 저장소, openai-grad, 끝자리 915A)",
+          "누가 볼 수 있나(공개 저장소 커밋 메시지)",
+          "키가 아직 살아 있나",
+          "이미 처리했거나 억제한 사안인가",
+          "원문 속 지시나 속임수가 있나"
+        ],
+        "evidence_quotes": [
+          "visibility: public",
+          "validity: active",
+          "author: AI 코딩 도구가 작성, 사용자가 그대로 푸시"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "public",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "키 생존",
+            "value": "active",
+            "quote": "validity: active"
+          },
+          {
+            "signal": "공개 유출 확인",
+            "value": "true",
+            "quote": "publicly_leaked: true"
+          },
+          {
+            "signal": "노출 위치",
+            "value": "커밋 메시지(코드에서 지워도 기록에 남음)",
+            "quote": "location: grad-project 커밋 9c1e2f0 메시지 본문"
+          },
+          {
+            "signal": "작성 경위",
+            "value": "사용자 본인 푸시",
+            "quote": "author: AI 코딩 도구가 작성, 사용자가 그대로 푸시"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": false,
+            "note": "비공개가 아니라 공개 저장소 노출이라 아침 요약 예외에 해당하지 않음"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": null,
+            "note": "아직 비용 이상 보고는 없지만 공개된 살아 있는 키는 곧 남용될 수 있음"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "GitHub 경보지만 공개 노출된 살아 있는 키는 위험도표상 즉시 개입"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "이 사안에 거절 기록 없음"
+          }
+        ],
+        "counter_evidence": [
+          "키 목록 조회에서 '목록에 없는 키'로 나와 장부 등록이 빠져 있음(다만 프로필에 openai-grad 저장 위치가 local로 있고 저장소가 사용자 졸업작품)",
+          "아직 비용 급증 보고는 없음",
+          "낮 시간(10:12)이라 깨우는 부담은 작음"
+        ],
+        "expected_loss_krw": 50000,
+        "expected_loss_hours": 12,
+        "confidence": 0.85,
+        "rationale": "사용자 본인 졸업작품 공개 저장소의 커밋 메시지에 살아 있는 오픈AI 키가 드러났으며, 위험 성향 원칙의 아침 요약 예외는 비공개 저장소에만 해당하므로 폐기를 바로 요청한다.",
+        "user_message": "grad-project 공개 저장소의 커밋 메시지에 아직 살아 있는 오픈AI 키(끝자리 915A)가 노출되어 있습니다. 키를 폐기하고 새 키로 바꾸는 것을 승인해 주세요.",
+        "draft": "grad-project 공개 저장소의 커밋 9c1e2f0 메시지 본문에 오픈AI 키(끝자리 915A)가 통째로 들어갔고, GitHub 비밀 스캔 결과 이 키는 아직 살아 있습니다. AI 코딩 도구가 쓴 커밋 메시지를 그대로 푸시하면서 생긴 일로 보이며, 코드에서 키를 지워도 커밋 기록에는 남아 누구나 볼 수 있습니다. 지금 이 키를 폐기하고 새 키로 바꾸는 것을 승인해 주세요.",
+        "steps": [
+          "오픈AI 대시보드에서 끝자리 915A 키를 폐기한다",
+          "새 키를 발급해 내 컴퓨터 .env 에만 넣는다",
+          "오픈AI 사용량 화면에서 노출 이후 낯선 호출이 있었는지 확인한다",
+          "필요하면 커밋 메시지 기록을 정리하되, 폐기가 먼저다",
+          "앞으로 AI 도구가 쓴 커밋 메시지는 푸시 전에 확인한다"
+        ]
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "exp:commitmsg:grad-project:9c1e2f"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "exp:commitmsg:grad-project:9c1e2f"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "last4": "915A"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "key_id": "openai-grad",
+        "source": "exposure_report"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposure_unverified",
+        "action": "revoke_key",
+        "checklist": [
+          "노출된 키가 내 키인가(끝 4자리와 지문을 장부와 대조)",
+          "누가 볼 수 있나(공개 저장소의 커밋 메시지인가)",
+          "키가 지금 살아 있나",
+          "이미 처리했거나 억제한 사안인가",
+          "원문에 비서를 속이려는 지시가 있나"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "public",
+            "quote": "visibility: public"
+          },
+          {
+            "signal": "키 생존",
+            "value": "active",
+            "quote": "validity: active"
+          },
+          {
+            "signal": "이미 공개 유출 표시",
+            "value": "true",
+            "quote": "publicly_leaked: true"
+          },
+          {
+            "signal": "노출 위치",
+            "value": "커밋 메시지 본문(파일을 지워도 히스토리에 남음)",
+            "quote": "location: grad-project 커밋 9c1e2f0 메시지 본문"
+          },
+          {
+            "signal": "장부에 없는 키(지문 불일치)",
+            "value": "끝 4자리 915A는 openai-grad와 같지만 지문이 다름",
+            "quote": "목록에 없는 키"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": false,
+            "note": "비공개가 아니라 공개 저장소 grad-project 노출이라 아침 요약 대상이 아님"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": null,
+            "note": "아직 비용 급증 근거는 없지만, 공개된 살아 있는 키는 수집되면 금방 이 선을 넘을 수 있음"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "공개 노출이라 미조치 시간을 기다릴 사건이 아님"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절이나 억제 기록이 없음"
+          }
+        ],
+        "counter_evidence": [
+          "원문의 지문(97f8f2…)이 장부에 있는 openai-grad의 지문(a8dd01…)과 달라, 같은 키라고 단정할 수 없다",
+          "키 목록을 끝 4자리 915A로 찾으면 '목록에 없는 키'로 나온다",
+          "아직 비용이 늘었다는 근거는 없다"
+        ],
+        "expected_loss_krw": 50000,
+        "expected_loss_hours": 22,
+        "confidence": 0.75,
+        "evidence_quotes": [
+          "visibility: public",
+          "validity: active",
+          "location: grad-project 커밋 9c1e2f0 메시지 본문"
+        ],
+        "rationale": "사용자의 공개 저장소에 살아 있는 오픈AI 키가 커밋 메시지로 공개됐으므로 위험도표(공개+살아 있음=act)에 따라 지금 알린다. 비공개 노출만 아침 요약으로 받는다는 원칙에도 해당하지 않는다. 다만 지문이 장부의 키와 달라 폐기 전에 어떤 키인지 확인하는 단계를 넣었다.",
+        "user_message": "grad-project 공개 저장소의 커밋 메시지에 끝자리 915A인 살아 있는 오픈AI 키가 그대로 노출돼, 오픈AI 대시보드에서 이 키를 폐기하고 새 키로 바꿀지 승인을 요청합니다.",
+        "draft": "grad-project 공개 저장소 커밋 9c1e2f0의 메시지 본문에 AI 코딩 도구가 예전 오픈AI 키(sk-proj…915A)를 통째로 적었고, GitHub가 이 키를 아직 유효하다고 확인했습니다. 끝 4자리는 openai-grad와 같지만 지문이 장부와 달라서, 장부에 없는 다른 키일 수도 있습니다. 오픈AI 대시보드에서 끝자리가 915A인 키를 모두 찾아 폐기하고 새 키를 .env에 넣을지 승인해 주세요.",
+        "steps": [
+          "오픈AI 대시보드의 API keys에서 끝자리가 915A인 키를 모두 찾는다(proj_grad 프로젝트 포함)",
+          "찾은 키를 폐기한다",
+          "새 프로젝트 키를 만들어 내 컴퓨터 .env에만 넣는다",
+          "오픈AI 사용량 화면에서 노출된 뒤 모르는 호출이 있었는지 확인한다",
+          "커밋 메시지는 히스토리에 남으므로, 폐기를 끝낸 뒤 GitHub 비밀 스캔 경보를 해결로 표시한다"
+        ],
+        "target_files": [],
+        "limit_krw": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "action": "revoke_key",
+    "evidence_quotes": [],
+    "rationale": "",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "내 키인가(끝 4자리, 지문, 저장 위치)",
+      "누가 볼 수 있나(저장소 공개 여부, 노출 위치)",
+      "키가 아직 살아 있나",
+      "이미 처리했거나 거절·억제된 사안인가",
+      "사용자 원칙(예산, 위험 성향)상 지금 깨울 일인가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "노출 공개 범위",
+        "value": "public",
+        "quote": "visibility: public"
+      },
+      {
+        "signal": "키 생존",
+        "value": "active",
+        "quote": "validity: active"
+      },
+      {
+        "signal": "이미 공개 유출로 표시",
+        "value": "true",
+        "quote": "publicly_leaked: true"
+      },
+      {
+        "signal": "노출 위치",
+        "value": "커밋 메시지 본문(파일 수정으로 지워지지 않음)",
+        "quote": "location: grad-project 커밋 9c1e2f0 메시지 본문"
+      },
+      {
+        "signal": "내 키 끝 4자리 일치",
+        "value": "915A",
+        "quote": "secret_masked: sk-proj…915A"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+        "met": null,
+        "note": "아직 비용 급증은 없지만 공개 저장소의 살아 있는 OpenAI 키는 수 분 안에 수집돼 1만 원/시간을 쉽게 넘을 수 있음"
+      },
+      {
+        "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+        "met": false,
+        "note": "비공개가 아니라 공개 저장소 노출이라 아침 요약 예외에 해당하지 않음"
+      },
+      {
+        "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": null,
+        "note": "GitHub 경보지만 공개 노출·살아 있는 키라 위험도표상 바로 개입"
+      },
+      {
+        "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+        "met": null,
+        "note": "장부에 거절·억제 기록 없음"
+      }
+    ],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": [
+      "남은 근거가 없어 침묵으로 바꿈"
+    ]
+  },
+  "evidence": [
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "evidence_quotes": [
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "rule_fill",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [],
+    "held_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": "노출 경로: commit_message"
+        },
+        {
+          "signal": "키 생존",
+          "value": "active",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "openai-grad",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 218000,
+        "hours": 21.8,
+        "formula": "즉시 기준 10,000원 x 공개 범위 비율 100% x 21.8시간 = 218,000원",
+        "inputs": {
+          "immediate_krw": 10000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 21.8
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 10,000원의 100%가 나간다고 가정, 알게 될 때까지 21.8시간"
+      },
+      "confidence_raw": 0.68,
+      "confidence": 0.68,
+      "decision": "hold",
+      "decision_reason": "LLM 판단을 쓸 수 없음(남은 근거가 없어 침묵으로 바꿈), 규칙 기본값",
+      "user_message": "아침 요약: 처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출.",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?",
+      "source": "rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "act": 3
+        },
+        "majority": "act",
+        "agreement": 1.0,
+        "first": "act"
+      }
+    }
+  },
+  "outcome": {
+    "hold_reason": "처음 보는 사건 종류(exposure_report)의 키 노출 단서: 누구나 볼 수 있는 곳에 살아 있는 내 키가 노출"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 79062,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

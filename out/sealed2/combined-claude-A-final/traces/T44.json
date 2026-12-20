@@ -1,0 +1,260 @@
+{
+  "event_id": "T44",
+  "run_id": "combined-claude-A-final",
+  "at": "2027-01-09T08:00:00+09:00",
+  "source": "usage_log",
+  "input": {
+    "text": "처음 보는 종류의 원문\nscope: all_keys\nwindow: 2027-01-08\nsummary: 모든 키가 평소 범위 안\nmax_ratio_to_usual: 1.3",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "not_actionable",
+    "rule_ids": [],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": null,
+      "repo": null,
+      "platform": null,
+      "unknown_source": "usage_log",
+      "fields": [
+        "max_ratio_to_usual",
+        "scope",
+        "summary",
+        "window"
+      ],
+      "risk": "normal",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": false,
+        "key_ref": "",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "unknown",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "처음 보는 사건 종류(usage_log)이고 내 키, 저장소, 플랫폼과 이어지지 않음",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.75,
+      "confidence_raw": 0.75,
+      "decision": "silent",
+      "decision_reason": "처음 보는 사건 종류(usage_log)이고 내 키, 저장소, 플랫폼과 이어지지 않음",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "use:daily:0108"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "use:daily:0108"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "within_usual",
+        "action": "none",
+        "checklist": [
+          "평소 대비 몇 배인가",
+          "특정 키에 이상이 있나, 아니면 전체 요약인가",
+          "키 노출이나 남의 사용 신호가 있나",
+          "이미 처리했거나 알린 사안인가"
+        ],
+        "evidence_quotes": [
+          "summary: 모든 키가 평소 범위 안",
+          "max_ratio_to_usual: 1.3"
+        ],
+        "risk_signals": [
+          {
+            "signal": "평소 대비 최대 배수",
+            "value": "1.3",
+            "quote": "max_ratio_to_usual: 1.3"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "설명되는 변화나 평소와 같은 사용은 침묵",
+            "met": true,
+            "note": "모든 키 최대 1.3배, 평소 범위 안"
+          }
+        ],
+        "counter_evidence": [
+          "원문 요약이 모든 키가 평소 범위 안이라고 명시",
+          "키 노출이나 처음 보는 요청 신호 없음",
+          "장부에 관련 경보나 미조치 사안 없음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.9,
+        "rationale": "1월 8일 일일 사용량 요약을 보면 모든 키가 평소 범위 안이고 최대 배수도 1.3배라서, 할 일이 없으므로 침묵합니다.",
+        "draft": "",
+        "user_message": "",
+        "confirm_question": "",
+        "steps": [],
+        "target_files": [],
+        "limit_krw": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "silent",
+    "reason_code": "within_usual",
+    "action": "none",
+    "evidence_quotes": [
+      "summary: 모든 키가 평소 범위 안",
+      "max_ratio_to_usual: 1.3"
+    ],
+    "rationale": "1월 8일 일일 사용량 요약을 보면 모든 키가 평소 범위 안이고 최대 배수도 1.3배라서, 할 일이 없으므로 침묵합니다.",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "평소 대비 몇 배인가",
+      "특정 키에 이상이 있나, 아니면 전체 요약인가",
+      "키 노출이나 남의 사용 신호가 있나",
+      "이미 처리했거나 알린 사안인가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "평소 대비 최대 배수",
+        "value": "1.3",
+        "quote": "max_ratio_to_usual: 1.3"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "설명되는 변화나 평소와 같은 사용은 침묵",
+        "met": true,
+        "note": "모든 키 최대 1.3배, 평소 범위 안"
+      }
+    ],
+    "counter_evidence": [
+      "원문 요약이 모든 키가 평소 범위 안이라고 명시",
+      "키 노출이나 처음 보는 요청 신호 없음",
+      "장부에 관련 경보나 미조치 사안 없음"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0.0,
+    "confidence": 0.9,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "summary: 모든 키가 평소 범위 안",
+    "max_ratio_to_usual: 1.3",
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "within_usual",
+    "evidence_quotes": [
+      "summary: 모든 키가 평소 범위 안",
+      "max_ratio_to_usual: 1.3",
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "judgment": {
+      "checklist": [
+        "평소 대비 몇 배인가",
+        "특정 키에 이상이 있나, 아니면 전체 요약인가",
+        "키 노출이나 남의 사용 신호가 있나",
+        "이미 처리했거나 알린 사안인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 최대 배수",
+          "value": "1.3",
+          "quote": "max_ratio_to_usual: 1.3",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "설명되는 변화나 평소와 같은 사용은 침묵",
+          "met": true,
+          "note": "모든 키 최대 1.3배, 평소 범위 안"
+        }
+      ],
+      "counter_evidence": [
+        "원문 요약이 모든 키가 평소 범위 안이라고 명시",
+        "키 노출이나 처음 보는 요청 신호 없음",
+        "장부에 관련 경보나 미조치 사안 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 0.0
+        }
+      },
+      "confidence_raw": 0.825,
+      "confidence": 0.82,
+      "decision": "silent",
+      "decision_reason": "1월 8일 일일 사용량 요약을 보면 모든 키가 평소 범위 안이고 최대 배수도 1.3배라서, 할 일이 없으므로 침묵합니다.",
+      "user_message": "",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "silent_reason": "within_usual"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 10691,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

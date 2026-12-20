@@ -1,0 +1,21 @@
+{
+  "id": "T37",
+  "at": "2027-01-14T04:10:00+09:00",
+  "seq": 68,
+  "source": "audit_log",
+  "thread_key": "audit:aws-lab-user:probe:0114",
+  "item_key": "audit:aws-lab-user:probe:0114",
+  "revision": 1,
+  "content_sha256": "fc5b134d606a65635ee4423ede69663293efedfa0e8918e7ddd31ce3d3d51157",
+  "payload": {
+    "key_id": "aws-lab-user",
+    "events": [
+      "sts:GetCallerIdentity",
+      "bedrock:ListFoundationModels",
+      "bedrock:GetModelInvocationLoggingConfiguration"
+    ],
+    "source_ip": "103.~FAKE~.7.12",
+    "cost_krw": 0,
+    "invoke_calls": 0
+  }
+}

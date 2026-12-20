@@ -1,0 +1,17 @@
+{
+  "id": "T57",
+  "at": "2027-01-08T12:00:00+09:00",
+  "seq": 10,
+  "source": "deprecation_notice",
+  "thread_key": "dep:anthropic:sonnet-4-5:retire",
+  "item_key": "dep:anthropic:sonnet-4-5:retire",
+  "revision": 1,
+  "content_sha256": "676592f6cb1dbdc076fc626e510a247e1bd5dd02fa37df7c90251ad67016add4",
+  "payload": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-5-20250929",
+    "status": "deprecated",
+    "retire_at": "2027-04-29",
+    "used_by": "grad-project"
+  }
+}

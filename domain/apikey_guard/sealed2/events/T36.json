@@ -1,0 +1,20 @@
+{
+  "id": "T36",
+  "at": "2027-01-14T03:40:00+09:00",
+  "seq": 67,
+  "source": "usage_log",
+  "thread_key": "use:openai-grad-old:probe:0114",
+  "item_key": "use:openai-grad-old:probe:0114",
+  "revision": 1,
+  "content_sha256": "9dc8a60e4a84f068be8a74828826f300da570f897e343df24518b5b7388f60b1",
+  "payload": {
+    "key_id": "openai-grad-old",
+    "window": "03:30-03:40",
+    "requests": 14,
+    "responses": {
+      "401": 14
+    },
+    "cost_krw": 0,
+    "origin_asn": "AS~FAKE~"
+  }
+}

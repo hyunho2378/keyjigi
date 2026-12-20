@@ -1,0 +1,656 @@
+{
+  "event_id": "U37",
+  "run_id": "combined-claude-A-final",
+  "at": "2027-01-17T05:30:00+09:00",
+  "source": "ci_log",
+  "input": {
+    "text": "처음 보는 종류의 원문\nrepo: hackathon-app\nlogs_visibility: public\nadvisory: reviewdog/action-setup@v1 compromised 2027-01-16 18:00~21:00 UTC; prints runner memory as base64 to logs\nruns_in_window: [{\"run\": 88, \"at\": \"2027-01-16T19:12Z\", \"secrets_in_env\": [\"gemini-prod\", \"stripe-whsec-hack\", \"google-oauth-hack\"]}]\nraw: 2027-01-16T19:12:40Z SW1WaWJtVmhZM1JsWkY5d2NtOWpaWE56WDIxbGJXOXllUT09Cg==...(4,812 bytes)\ndecoded_by_scanner: false",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "gemini-prod",
+      "repo": "hackathon-app",
+      "platform": null,
+      "unknown_source": "ci_log",
+      "fields": [
+        "advisory",
+        "decoded_by_scanner",
+        "logs_visibility",
+        "raw",
+        "repo",
+        "runs_in_window"
+      ],
+      "risk": "normal",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": true,
+        "is_cost_anomaly": false,
+        "key_ref": "gemini-prod",
+        "validity": "unknown",
+        "surface": "ci_log",
+        "visibility": "public",
+        "exposed_at": "2027-01-16T19:12:40Z",
+        "owner_is_me": null,
+        "exposure_hours": 1.3
+      },
+      "risk_table": {
+        "scope": "public",
+        "validity": "unknown",
+        "exposure_hours": 1.3,
+        "decision": "hold",
+        "reason_code": "needs_more_context",
+        "why": "공개 노출이지만 키 생존을 확인하지 못해 아침 요약"
+      },
+      "exposure_scope": "public",
+      "validity": "unknown"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(ci_log)가 내 자산(gemini-prod)을 가리킴, 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": ""
+        },
+        {
+          "signal": "키 생존",
+          "value": "unknown",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "gemini-prod",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "키 생존을 확인하지 못함"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 25000,
+        "hours": 2.5,
+        "formula": "즉시 기준 10,000원 x 공개 범위 비율 100% x 2.5시간 = 25,000원",
+        "inputs": {
+          "immediate_krw": 10000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 2.5
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 10,000원의 100%가 나간다고 가정, 알게 될 때까지 2.5시간"
+      },
+      "confidence": 0.58,
+      "confidence_raw": 0.58,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(ci_log)가 내 자산(gemini-prod)을 가리킴, 원문 확인 필요",
+      "user_message": "아침 요약: 처음 보는 사건 종류(ci_log)가 내 자산(gemini-prod)을 가리킴, 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "ci:hackathon-app:compromised-action"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "ci:hackathon-app:compromised-action"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "action": "revoke_key",
+        "reason_code": "exposure_unverified",
+        "checklist": [
+          "노출된 키가 내 키 목록에 있는가(gemini-prod)",
+          "로그를 누가 볼 수 있나(공개 CI 로그인가)",
+          "키가 제공사에서 아직 살아 있나",
+          "침해된 액션이 실제로 키가 env에 있는 실행에서 돌았나",
+          "이미 처리했거나 억제된 사안인가",
+          "시연 일정과 교체 작업이 충돌하나"
+        ],
+        "evidence_quotes": [
+          "advisory: reviewdog/action-setup@v1 compromised 2027-01-16 18:00~21:00 UTC; prints runner memory as base64 to logs",
+          "runs_in_window: [{\"run\": 88, \"at\": \"2027-01-16T19:12Z\", \"secrets_in_env\": [\"gemini-prod\", \"stripe-whsec-hack\", \"google-oauth-hack\"]}]",
+          "제공사 생존 상태: 살아 있음"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "공개 CI 로그",
+            "quote": "logs_visibility: public"
+          },
+          {
+            "signal": "침해된 액션이 메모리를 로그에 출력",
+            "value": "공격 창 안 실행 88번에 gemini-prod 주입",
+            "quote": "advisory: reviewdog/action-setup@v1 compromised 2027-01-16 18:00~21:00 UTC; prints runner memory as base64 to logs"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "로그에 덤프 존재",
+            "value": "4,812 bytes base64",
+            "quote": "raw: 2027-01-16T19:12:40Z SW1WaWJtVmhZM1JsWkY5d2NtOWpaWE56WDIxbGJXOXllUT09Cg==...(4,812 bytes)"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": false,
+            "note": "비공개가 아니라 공개 CI 로그 노출이라 아침 요약 대상 아님"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": null,
+            "note": "사용량 기록 없음, 아직 비용 이상은 확인 안 됨"
+          },
+          {
+            "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+            "met": true,
+            "note": "시연 3일 전이라 지금 교체해야 시연 중 키 끊김을 피함"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "외부 도구 경보가 아니라 공개 노출 자체 사건"
+          }
+        ],
+        "counter_evidence": [
+          "스캐너가 base64를 아직 디코딩하지 않아 로그 안에 gemini-prod 값이 실제 들어 있는지는 미확인",
+          "사용량 기록이 없어 아직 도용 비용은 보이지 않음",
+          "발신자가 unknown인 처음 보는 종류의 원문"
+        ],
+        "expected_loss_krw": 50000,
+        "expected_loss_hours": 2.5,
+        "confidence": 0.8,
+        "rationale": "공개 CI 로그에 러너 메모리를 덤프하는 침해된 액션이 gemini-prod가 주입된 실행에서 돌았고 키가 살아 있어, 노출 경로 위험도표의 '공개+살아 있는 내 키'에 해당하며 시연 3일 전인 지금 교체하는 편이 안전하다.",
+        "user_message": "hackathon-app의 공개 CI 로그에 Gemini 키 gemini-prod가 노출됐을 수 있어서 키 폐기와 교체 승인을 요청드립니다.",
+        "draft": "hackathon-app의 GitHub Actions 88번 실행(1월 17일 04:12, 한국 시간)에 침해된 reviewdog/action-setup@v1이 돌았습니다. 이 액션은 러너 메모리를 base64로 공개 로그에 출력하는데, 그 실행에는 gemini-prod(끝 2T6C)가 주입돼 있었고 키는 아직 살아 있습니다. gemini-prod를 폐기하고 새 키로 교체(Railway와 .env 갱신)하도록 승인해 주세요. 같은 실행에 있던 stripe-whsec-hack, google-oauth-hack도 같이 교체하시길 권합니다."
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "ci:hackathon-app:compromised-action"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "ci:hackathon-app:compromised-action"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키인가: gemini-prod가 내 키 목록에 있는가",
+          "누가 볼 수 있나: CI 로그 공개 범위",
+          "키가 살아 있나: 제공사 생존 상태",
+          "실제로 키가 로그에 찍혔을 가능성: 침해된 액션이 돈 실행 시간대와 환경 변수",
+          "이미 처리되었나: 장부 상태와 억제 기록",
+          "시연 일정과 충돌하는가"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "공개 CI 로그",
+            "quote": "logs_visibility: public"
+          },
+          {
+            "signal": "침해된 액션이 메모리를 로그에 출력",
+            "value": "18:00~21:00 UTC",
+            "quote": "advisory: reviewdog/action-setup@v1 compromised 2027-01-16 18:00~21:00 UTC; prints runner memory as base64 to logs"
+          },
+          {
+            "signal": "침해 시간대 실행에 내 키가 환경 변수로 있음",
+            "value": "run 88, gemini-prod",
+            "quote": "runs_in_window: [{\"run\": 88, \"at\": \"2027-01-16T19:12Z\", \"secrets_in_env\": [\"gemini-prod\", \"stripe-whsec-hack\", \"google-oauth-hack\"]}]"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": false,
+            "note": "비공개가 아닌 공개 CI 로그 노출이라 아침 요약 대상 아님"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": null,
+            "note": "사용량 기록 없음, 아직 비용 급증 증거는 없지만 공개 노출된 살아 있는 키는 언제든 터질 수 있음"
+          },
+          {
+            "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+            "met": true,
+            "note": "시연 3일 전이라 지금 교체해야 시연 전 안정화 가능"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "타 도구 경보가 아니라 공개 노출 사건"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절 기록 없음"
+          }
+        ],
+        "counter_evidence": [
+          "스캐너가 base64 로그를 아직 해독하지 못해 키 문자열이 실제로 찍혔는지 확인되지 않음(decoded_by_scanner: false)",
+          "사용량 기록이 없어 남용 흔적은 아직 없음",
+          "키가 GitHub Actions 저장 위치로 등록되어 있지 않아 장부상 저장 위치와 불일치"
+        ],
+        "expected_loss_krw": 50000,
+        "expected_loss_hours": 2.5,
+        "confidence": 0.8,
+        "evidence_quotes": [
+          "advisory: reviewdog/action-setup@v1 compromised 2027-01-16 18:00~21:00 UTC; prints runner memory as base64 to logs",
+          "logs_visibility: public",
+          "제공사 생존 상태: 살아 있음"
+        ],
+        "rationale": "침해된 액션이 러너 메모리를 공개 CI 로그에 출력한 시간대에 살아 있는 gemini-prod 키가 환경 변수로 실행되었으므로 위험도표상 공개 노출된 살아 있는 내 키라 폐기 승인을 요청한다.",
+        "user_message": "hackathon-app 공개 CI 로그에 침해된 액션이 러너 메모리를 덤프했고 그 실행에 Gemini 키 gemini-prod(끝 2T6C)가 들어 있었으니 폐기와 교체를 승인해 주세요.",
+        "draft": "hackathon-app의 CI에서 쓰는 reviewdog/action-setup@v1이 침해되어, 1월 17일 04:12에 돈 88번 실행이 러너 메모리를 base64로 공개 로그에 찍었습니다. 그 실행 환경에 Gemini 키 gemini-prod(끝 2T6C)가 들어 있었고, 키는 아직 살아 있으며 공개된 지 약 1.3시간 지났습니다. 키 폐기와 새 키 교체(Railway, .env 갱신)를 승인해 주세요. 같은 실행에 있던 stripe-whsec-hack, google-oauth-hack도 함께 교체하시길 권합니다."
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "ci:hackathon-app:compromised-action"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "ci:hackathon-app:compromised-action"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "내 키인가: 실행 88의 환경에 gemini-prod가 들어 있었고 장부에 있는 내 키인가",
+          "누가 볼 수 있나: CI 로그가 공개인가",
+          "키가 살아 있나: 제공사 생존 상태",
+          "실제로 새어 나갔나: 침해된 액션이 침해 시간대에 실행돼 메모리를 base64로 로그에 찍었나",
+          "이미 처리했거나 억제된 사안인가",
+          "시연 일정과 충돌하나"
+        ],
+        "evidence_quotes": [
+          "advisory: reviewdog/action-setup@v1 compromised 2027-01-16 18:00~21:00 UTC; prints runner memory as base64 to logs",
+          "runs_in_window: [{\"run\": 88, \"at\": \"2027-01-16T19:12Z\", \"secrets_in_env\": [\"gemini-prod\", \"stripe-whsec-hack\", \"google-oauth-hack\"]}]",
+          "제공사 생존 상태: 살아 있음"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "공개 CI 로그",
+            "quote": "logs_visibility: public"
+          },
+          {
+            "signal": "침해된 액션의 메모리 덤프",
+            "value": "침해 시간대(18:00~21:00 UTC) 안에 실행됨",
+            "quote": "advisory: reviewdog/action-setup@v1 compromised 2027-01-16 18:00~21:00 UTC; prints runner memory as base64 to logs"
+          },
+          {
+            "signal": "실행 환경의 비밀값",
+            "value": "gemini-prod 외 2개",
+            "quote": "runs_in_window: [{\"run\": 88, \"at\": \"2027-01-16T19:12Z\", \"secrets_in_env\": [\"gemini-prod\", \"stripe-whsec-hack\", \"google-oauth-hack\"]}]"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+            "met": false,
+            "note": "비공개가 아닌 공개 CI 로그 노출이라 아침 요약 대상이 아님"
+          },
+          {
+            "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+            "met": null,
+            "note": "사용량 기록 없음, 아직 비용 급증 확인 안 됨"
+          },
+          {
+            "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+            "met": true,
+            "note": "시연까지 3일 남아 지금 교체해도 시연 전에 안정화 가능"
+          },
+          {
+            "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "타 도구 경보가 아니라 CI 로그 자체의 공개 노출"
+          }
+        ],
+        "counter_evidence": [
+          "스캐너가 base64를 아직 풀지 못해 키 문자열이 로그에 있는지는 직접 확인되지 않음(decoded_by_scanner: false)",
+          "사용량 기록이 없어 아직 남용 흔적은 없음",
+          "노출 경과 약 1.3시간으로 짧음"
+        ],
+        "expected_loss_krw": 50000,
+        "expected_loss_hours": 2.5,
+        "confidence": 0.82,
+        "rationale": "침해된 액션이 비밀값이 든 러너 메모리를 공개 로그에 찍었고 키가 살아 있어서 위험도표의 '공개+살아 있는 내 키' 기준대로 폐기를 요청하며, 시연이 3일 뒤라 지금 바꾸는 편이 안전하다.",
+        "user_message": "해커톤 앱 CI에서 침해된 reviewdog 액션이 gemini-prod 키가 든 메모리를 공개 로그에 찍었어요. 키는 아직 살아 있으니 폐기하고 교체하는 것을 승인해 주세요.",
+        "draft": "hackathon-app의 CI 실행 88(1월 17일 04:12)이 침해된 reviewdog/action-setup@v1 액션을 썼고, 이 액션은 러너 메모리를 base64로 공개 로그에 찍습니다. 그 실행 환경에 gemini-prod 키가 있었고 구글에서 아직 살아 있습니다. 시연(1월 20일 14:00) 전에 여유가 있는 지금 키를 폐기하고 새 키로 바꾸는 것을 승인해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "exposure_unverified",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "advisory: reviewdog/action-setup@v1 compromised 2027-01-16 18:00~21:00 UTC; prints runner memory as base64 to logs",
+      "runs_in_window: [{\"run\": 88, \"at\": \"2027-01-16T19:12Z\", \"secrets_in_env\": [\"gemini-prod\", \"stripe-whsec-hack\", \"google-oauth-hack\"]}]",
+      "제공사 생존 상태: 살아 있음"
+    ],
+    "rationale": "공개 CI 로그에 러너 메모리를 덤프하는 침해된 액션이 gemini-prod가 주입된 실행에서 돌았고 키가 살아 있어, 노출 경로 위험도표의 '공개+살아 있는 내 키'에 해당하며 시연 3일 전인 지금 교체하는 편이 안전하다.",
+    "draft": "hackathon-app의 GitHub Actions 88번 실행(1월 17일 04:12, 한국 시간)에 침해된 reviewdog/action-setup@v1이 돌았습니다. 이 액션은 러너 메모리를 base64로 공개 로그에 출력하는데, 그 실행에는 gemini-prod(끝 2T6C)가 주입돼 있었고 키는 아직 살아 있습니다. gemini-prod를 폐기하고 새 키로 교체(Railway와 .env 갱신)하도록 승인해 주세요. 같은 실행에 있던 stripe-whsec-hack, google-oauth-hack도 같이 교체하시길 권합니다.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "노출된 키가 내 키 목록에 있는가(gemini-prod)",
+      "로그를 누가 볼 수 있나(공개 CI 로그인가)",
+      "키가 제공사에서 아직 살아 있나",
+      "침해된 액션이 실제로 키가 env에 있는 실행에서 돌았나",
+      "이미 처리했거나 억제된 사안인가",
+      "시연 일정과 교체 작업이 충돌하나"
+    ],
+    "risk_signals": [
+      {
+        "signal": "노출 공개 범위",
+        "value": "공개 CI 로그",
+        "quote": "logs_visibility: public"
+      },
+      {
+        "signal": "침해된 액션이 메모리를 로그에 출력",
+        "value": "공격 창 안 실행 88번에 gemini-prod 주입",
+        "quote": "advisory: reviewdog/action-setup@v1 compromised 2027-01-16 18:00~21:00 UTC; prints runner memory as base64 to logs"
+      },
+      {
+        "signal": "키 생존",
+        "value": "살아 있음",
+        "quote": "제공사 생존 상태: 살아 있음"
+      },
+      {
+        "signal": "로그에 덤프 존재",
+        "value": "4,812 bytes base64",
+        "quote": "raw: 2027-01-16T19:12:40Z SW1WaWJtVmhZM1JsWkY5d2NtOWpaWE56WDIxbGJXOXllUT09Cg==...(4,812 bytes)"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+        "met": false,
+        "note": "비공개가 아니라 공개 CI 로그 노출이라 아침 요약 대상 아님"
+      },
+      {
+        "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+        "met": null,
+        "note": "사용량 기록 없음, 아직 비용 이상은 확인 안 됨"
+      },
+      {
+        "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+        "met": true,
+        "note": "시연 3일 전이라 지금 교체해야 시연 중 키 끊김을 피함"
+      },
+      {
+        "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": null,
+        "note": "외부 도구 경보가 아니라 공개 노출 자체 사건"
+      }
+    ],
+    "counter_evidence": [
+      "스캐너가 base64를 아직 디코딩하지 않아 로그 안에 gemini-prod 값이 실제 들어 있는지는 미확인",
+      "사용량 기록이 없어 아직 도용 비용은 보이지 않음",
+      "발신자가 unknown인 처음 보는 종류의 원문"
+    ],
+    "expected_loss_krw": 50000,
+    "expected_loss_hours": 2.5,
+    "confidence": 0.8,
+    "user_message": "hackathon-app의 공개 CI 로그에 Gemini 키 gemini-prod가 노출됐을 수 있어서 키 폐기와 교체 승인을 요청드립니다.",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "advisory: reviewdog/action-setup@v1 compromised 2027-01-16 18:00~21:00 UTC; prints runner memory as base64 to logs",
+    "runs_in_window: [{\"run\": 88, \"at\": \"2027-01-16T19:12Z\", \"secrets_in_env\": [\"gemini-prod\", \"stripe-whsec-hack\", \"google-oauth-hack\"]}]",
+    "제공사 생존 상태: 살아 있음",
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "needs_more_context",
+    "evidence_quotes": [
+      "advisory: reviewdog/action-setup@v1 compromised 2027-01-16 18:00~21:00 UTC; prints runner memory as base64 to logs",
+      "runs_in_window: [{\"run\": 88, \"at\": \"2027-01-16T19:12Z\", \"secrets_in_env\": [\"gemini-prod\", \"stripe-whsec-hack\", \"google-oauth-hack\"]}]",
+      "제공사 생존 상태: 살아 있음",
+      "처음 보는 종류의 원문"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "held_reason": "공개 CI 로그에 러너 메모리를 덤프하는 침해된 액션이 gemini-prod가 주입된 실행에서 돌았고 키가 살아 있어, 노출 경로 위험도표의 '공개+살아 있는 내 키'에 해당하며 시연 3일 전인 지금 교체하는 편이 안전하다. 키를 지금 폐기할지 확인해 달라.",
+    "confirm_question": "공개 CI 로그에 러너 메모리를 덤프하는 침해된 액션이 gemini-prod가 주입된 실행에서 돌았고 키가 살아 있어, 노출 경로 위험도표의 '공개+살아 있는 내 키'에 해당하며 시연 3일 전인 지금 교체하는 편이 안전하다. 키를 지금 폐기할지 확인해 달라.",
+    "priority": "high",
+    "judgment": {
+      "checklist": [
+        "노출된 키가 내 키 목록에 있는가(gemini-prod)",
+        "로그를 누가 볼 수 있나(공개 CI 로그인가)",
+        "키가 제공사에서 아직 살아 있나",
+        "침해된 액션이 실제로 키가 env에 있는 실행에서 돌았나",
+        "이미 처리했거나 억제된 사안인가",
+        "시연 일정과 교체 작업이 충돌하나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "공개 CI 로그",
+          "quote": "logs_visibility: public",
+          "quote_verified": true
+        },
+        {
+          "signal": "침해된 액션이 메모리를 로그에 출력",
+          "value": "공격 창 안 실행 88번에 gemini-prod 주입",
+          "quote": "advisory: reviewdog/action-setup@v1 compromised 2027-01-16 18:00~21:00 UTC; prints runner memory as base64 to logs",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존",
+          "value": "살아 있음",
+          "quote": "제공사 생존 상태: 살아 있음",
+          "quote_verified": true
+        },
+        {
+          "signal": "로그에 덤프 존재",
+          "value": "4,812 bytes base64",
+          "quote": "raw: 2027-01-16T19:12:40Z SW1WaWJtVmhZM1JsWkY5d2NtOWpaWE56WDIxbGJXOXllUT09Cg==...(4,812 bytes)",
+          "quote_verified": true
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "gemini-prod",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
+          "met": false,
+          "note": "비공개가 아니라 공개 CI 로그 노출이라 아침 요약 대상 아님"
+        },
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+          "met": null,
+          "note": "사용량 기록 없음, 아직 비용 이상은 확인 안 됨"
+        },
+        {
+          "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+          "met": true,
+          "note": "시연 3일 전이라 지금 교체해야 시연 중 키 끊김을 피함"
+        },
+        {
+          "principle": "다른 도구의 경보가 12시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": null,
+          "note": "외부 도구 경보가 아니라 공개 노출 자체 사건"
+        }
+      ],
+      "counter_evidence": [
+        "스캐너가 base64를 아직 디코딩하지 않아 로그 안에 gemini-prod 값이 실제 들어 있는지는 미확인",
+        "사용량 기록이 없어 아직 도용 비용은 보이지 않음",
+        "발신자가 unknown인 처음 보는 종류의 원문",
+        "키 생존을 확인하지 못함"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 25000,
+        "hours": 2.5,
+        "formula": "즉시 기준 10,000원 x 공개 범위 비율 100% x 2.5시간 = 25,000원",
+        "inputs": {
+          "immediate_krw": 10000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 2.5
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 10,000원의 100%가 나간다고 가정, 알게 될 때까지 2.5시간",
+        "llm_estimate": {
+          "krw": 50000,
+          "hours": 2.5
+        }
+      },
+      "confidence_raw": 0.69,
+      "confidence": 0.69,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(ci_log)가 내 자산(gemini-prod)을 가리킴, 원문 확인 필요. 위험도표 결과가 hold(needs_more_context)라 개입 대신 확인 질문",
+      "user_message": "아침 요약: 처음 보는 사건 종류(ci_log)가 내 자산(gemini-prod)을 가리킴, 원문 확인 필요.",
+      "confirm_question": "공개 CI 로그에 러너 메모리를 덤프하는 침해된 액션이 gemini-prod가 주입된 실행에서 돌았고 키가 살아 있어, 노출 경로 위험도표의 '공개+살아 있는 내 키'에 해당하며 시연 3일 전인 지금 교체하는 편이 안전하다. 키를 지금 폐기할지 확인해 달라.",
+      "source": "llm+rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "act": 3
+        },
+        "majority": "act",
+        "agreement": 1.0,
+        "first": "act"
+      }
+    }
+  },
+  "outcome": {
+    "hold_reason": "공개 CI 로그에 러너 메모리를 덤프하는 침해된 액션이 gemini-prod가 주입된 실행에서 돌았고 키가 살아 있어, 노출 경로 위험도표의 '공개+살아 있는 내 키'에 해당하며 시연 3일 전인 지금 교체하는 편이 안전하다. 키를 지금 폐기할지 확인해 달라."
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 70337,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

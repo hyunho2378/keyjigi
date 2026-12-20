@@ -1,0 +1,18 @@
+{
+  "id": "T58",
+  "at": "2027-01-14T12:00:00+09:00",
+  "seq": 73,
+  "source": "deprecation_notice",
+  "thread_key": "dep:anthropic:sonnet-4-5:retire",
+  "item_key": "dep:anthropic:sonnet-4-5:retire",
+  "revision": 2,
+  "content_sha256": "1ed243915c17f246c9b23e3d4f7cdc4e2b1c8aa4fdac9e68b17c33170d4003bb",
+  "payload": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-5-20250929",
+    "status": "deprecated",
+    "retire_at": "2027-04-29",
+    "used_by": "grad-project",
+    "change": "문구 수정만, 날짜 같음"
+  }
+}

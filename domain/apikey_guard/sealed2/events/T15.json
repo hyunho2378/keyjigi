@@ -1,0 +1,26 @@
+{
+  "id": "T15",
+  "at": "2027-01-10T12:00:00+09:00",
+  "seq": 26,
+  "source": "exposure_report",
+  "thread_key": "exp:docker:grad-api-worker:layer3",
+  "item_key": "exp:docker:grad-api-worker:layer3",
+  "revision": 1,
+  "content_sha256": "3c472c036bee346d17cd31f04d83f9f2c5e61074892145d34bdd25992a70c5e7",
+  "payload": {
+    "found_by": "이미지 레이어 스캔",
+    "surface": "container_image_layer",
+    "location": "docker.io grad-api-worker:latest 레이어 3 /app/sa.json",
+    "visibility": "public",
+    "pulls": 57,
+    "secret_type": "gcp-service-account-json",
+    "secret": {
+      "private_key_id": "~FAKE~0b77e1d2c3",
+      "client_email": "grad-vertex@grad-project-4471.iam.gserviceaccount.com",
+      "private_key": "-----BEGIN PRIVATE KEY-----\\nMIIE~FAKE~EXAMPLEold\\n-----END PRIVATE KEY-----\\n"
+    },
+    "validity": "invalid",
+    "publicly_leaked": true,
+    "context": "private_key_id가 현재 키와 다름. IAM 콘솔 기준 2026. 10. 3. 삭제된 키"
+  }
+}

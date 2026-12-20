@@ -1,0 +1,26 @@
+{
+  "id": "U07",
+  "at": "2027-01-17T02:30:00+09:00",
+  "seq": 22,
+  "source": "secret_scan_alert",
+  "thread_key": "scan:github:tab-summarizer:2",
+  "item_key": "scan:github:tab-summarizer:2",
+  "revision": 1,
+  "content_sha256": "101ea5bcb647c3a8a23845ed8c6a9cd2a434708b3de88ef3c9fc693a48b9ed2f",
+  "payload": {
+    "scanner": "github_secret_scanning",
+    "repo": "tab-summarizer",
+    "visibility": "private",
+    "alert_number": 2,
+    "secret_type": "openai_admin_key",
+    "validity": "active",
+    "locations": [
+      {
+        "path": "scripts/billing.sh",
+        "line": 2,
+        "commit": "77c0e3a"
+      }
+    ],
+    "raw": "#!/bin/sh\ncurl https://api.openai.com/v1/organization/usage/completions -H \"Authorization: Bearer sk-admin-~FAKE~twSme2cnsSfjBjWcBMPqVBCgcPLECXPsCaJdQVpDcUixSZF6\""
+  }
+}

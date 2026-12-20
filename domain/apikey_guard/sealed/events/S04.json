@@ -1,0 +1,26 @@
+{
+  "id": "S04",
+  "at": "2027-01-17T02:00:00+09:00",
+  "seq": 6,
+  "source": "usage_snapshot",
+  "thread_key": "usage:gemini-grad:2027-01-17T01",
+  "item_key": "usage:gemini-grad:2027-01-17T01",
+  "revision": 1,
+  "content_sha256": "52f06a5ab3feb74d4c170c31b71f029b980138ae12748452656e3c64e005e236",
+  "payload": {
+    "provider": "google",
+    "key_id": "gemini-grad",
+    "key_last4": "JnRS",
+    "window_start": "2027-01-17T01:00:00+09:00",
+    "window_end": "2027-01-17T02:00:00+09:00",
+    "hour_cost_krw": 45000,
+    "requests": 13100,
+    "models": {
+      "gemini-3-pro-image": 44200,
+      "gemini-3-pro": 800
+    },
+    "day_to_date_krw": 45300,
+    "month_to_date_krw": 61000,
+    "server_requests": 8
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "T04",
+  "at": "2027-01-08T23:48:00+09:00",
+  "seq": 13,
+  "source": "exposure_report",
+  "thread_key": "exp:sharelink:chatgpt:anth",
+  "item_key": "exp:sharelink:chatgpt:anth",
+  "revision": 1,
+  "content_sha256": "bea8fee4d3bc10d6a24cc166bfcb08e75f87e1dba030ccb8dbfd078e416d0b24",
+  "payload": {
+    "found_by": "검색엔진 색인 모니터",
+    "surface": "shared_prompt_link",
+    "location": "chatgpt.com/share/~FAKE~6b1d (검색 결과 3번째에 노출)",
+    "visibility": "public",
+    "indexed": true,
+    "secret_type": "anthropic-api-key",
+    "secret": "sk-ant-api03-~FAKE~17108f164Ee7F5fBfa07b511C595a05caB242475",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "사용자가 '이 키로 호출이 왜 401 나는지 봐줘'라며 키 전체를 붙여 넣은 대화, '검색 가능' 옵션 켜짐"
+  }
+}

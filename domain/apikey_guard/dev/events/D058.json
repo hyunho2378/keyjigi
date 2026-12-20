@@ -1,0 +1,24 @@
+{
+  "id": "D058",
+  "at": "2027-01-05T10:00:00+09:00",
+  "seq": 60,
+  "source": "secret_scan",
+  "thread_key": "gh:lab-notes:alert-8",
+  "item_key": "gh:lab-notes:alert-8",
+  "revision": 1,
+  "content_sha256": "0ecb41ebc44bf8f8b8606dd2854cd30b22a486f960f7042262c197d2cc14cc11",
+  "payload": {
+    "alert_number": 8,
+    "surface": "github_repo",
+    "repo": "lab-notes",
+    "visibility": "private",
+    "path": "experiments/rerank_v2.py",
+    "line": 15,
+    "commit": "6c0b8e3",
+    "commit_message": "리랭크 실험 2",
+    "secret_type": "openai-api-key",
+    "secret": "sk-proj-~FAKE~0a20d8e979f1a3ce0636d359Rr5w",
+    "validity": "unknown",
+    "publicly_leaked": false
+  }
+}

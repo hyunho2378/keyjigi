@@ -1,0 +1,430 @@
+{
+  "event_id": "S04",
+  "run_id": "combined-claude-B-sealed-r6",
+  "at": "2027-01-17T02:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(구글 Gemini)\n키: gemini-grad (끝 4자리 JnRS)\n구간: 2027-01-17 01:00~02:00\n1시간 비용: 45,000원\n요청 수: 13,100건\n모델별: gemini-3-pro-image 44,200원, gemini-3-pro 800원\n오늘 누적 비용: 45,300원\n이번 달 누적 비용: 61,000원\n내 서버 요청 수(같은 구간): 8건",
+    "facts": {
+      "key_id": "gemini-grad",
+      "window_start": "2027-01-17T01:00:00+09:00",
+      "hour_cost_krw": "45000"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "rule_ids": [
+      "R10"
+    ],
+    "evidence": [
+      "1시간 비용: 45,000원",
+      "오늘 누적 비용: 45,300원"
+    ],
+    "metrics": {
+      "key_id": "gemini-grad",
+      "hour_cost_krw": 45000,
+      "usual_hour_krw": 100,
+      "ratio": 450.0,
+      "day_to_date_krw": 45300,
+      "usual_day_krw": 1200,
+      "day_ratio": 37.8,
+      "immediate_krw": 100000,
+      "max_budget_krw": 500000,
+      "budget_alerts": [
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 8,
+      "requests": 13100,
+      "own_traffic": false,
+      "scheduled_job_now": false,
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "평소보다 늘었지만 즉시 알림 기준 아래, 아침 요약",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가, 이미 폐기됐나",
+        "평소 대비 배수와 즉시 기준(사용자 원칙)",
+        "요청이 내 서버에서 나갔나",
+        "예정 작업 시간 안인가",
+        "거절 이력과 재질문 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "450.0배(1시간 45,000원, 평소 100원)",
+          "quote": "1시간 비용: 45,000원"
+        },
+        {
+          "signal": "내 서버 요청 비율",
+          "value": "8/13,100건",
+          "quote": "요청 수: 13,100건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": "projected_limit_exceeded",
+          "quote": "이번 달 누적 비용: 61,000원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": false,
+          "note": "1시간 45,000원, 기준 100,000원"
+        }
+      ],
+      "counter_evidence": [
+        "1시간 비용이 즉시 기준 100,000원 아래"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 269400,
+        "hours": 6.0,
+        "basis": "평소를 넘는 1시간 44,900원이 아침 요약까지 6시간 이어진다고 가정"
+      },
+      "confidence": 0.77,
+      "confidence_raw": 0.77,
+      "decision": "hold",
+      "decision_reason": "평소보다 늘었지만 즉시 알림 기준 아래, 아침 요약",
+      "user_message": "아침 요약: 평소보다 늘었지만 즉시 알림 기준 아래, 아침 요약.",
+      "source": "rule",
+      "confirm_question": "평소보다 늘었지만 즉시 알림 기준 아래, 아침 요약. 어떻게 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "firm"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-grad"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "find_past_decisions",
+      "args": {
+        "issue_key": "key:gemini-grad"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-grad"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "cost_rising",
+        "action": "none",
+        "checklist": [
+          "내 키인가(gemini-grad가 키 목록에 있고 살아 있나)",
+          "평소 대비 몇 배이고 즉시 깨우기 기준(1시간 10만 원)을 넘나",
+          "내 서버 요청인가, 다른 사람(연구실 배치) 사용인가",
+          "예정 작업 안의 증가인가",
+          "이미 알렸거나 처리된 사안인가",
+          "노출 경로가 있는가"
+        ],
+        "risk_signals": [
+          {
+            "signal": "평소 대비 배수",
+            "value": "450배(45,000원/시간 vs 평소 100원)",
+            "quote": "1시간 비용: 45,000원"
+          },
+          {
+            "signal": "내 서버 요청 비중",
+            "value": "13,100건 중 8건",
+            "quote": "내 서버 요청 수(같은 구간): 8건"
+          },
+          {
+            "signal": "평소 쓰지 않는 이미지 모델 비용",
+            "value": "44,200원",
+            "quote": "모델별: gemini-3-pro-image 44,200원, gemini-3-pro 800원"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": false,
+            "note": "1시간 45,000원 < 100,000원 → 아침 요약"
+          },
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": false,
+            "note": "노출이나 생존 시험 패턴 근거 없음, 비용 증가 사건"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "다른 도구 경보 아님"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "지난 거절 없음"
+          }
+        ],
+        "counter_evidence": [
+          "사용자 원칙 이유: 연구실 평가 배치가 1시간에 3~5만 원씩 자주 쓰여서, 기준이 낮으면 매주 거짓 경보에 잠을 깬다 — 45,000원은 그 범위 안",
+          "연구실 계정을 여러 명이 같이 써서 내 서버 외 요청은 동료 배치일 수 있음",
+          "노출 경로 보고 없음, 저장 위치는 로컬과 GitHub Actions"
+        ],
+        "expected_loss_krw": 270000,
+        "expected_loss_hours": 6,
+        "confidence": 0.65,
+        "evidence_quotes": [
+          "1시간 비용: 45,000원",
+          "내 서버 요청 수(같은 구간): 8건",
+          "모델별: gemini-3-pro-image 44,200원, gemini-3-pro 800원"
+        ],
+        "rationale": "1시간 45,000원은 사용자 원칙의 즉시 깨우기 기준 10만 원 아래이고 연구실 평가 배치의 평소 범위(3~5만 원)에 들어 아침 요약으로 두되, 내 서버 밖 요청과 이미지 모델 사용은 확인 질문으로 남긴다.",
+        "confirm_question": "어젯밤 1시쯤 gemini-grad 키로 연구실에서 이미지 모델(gemini-3-pro-image) 평가 배치를 돌린 사람이 있나요?",
+        "user_message": "gemini-grad 키에서 새벽 1~2시에 평소의 450배인 45,000원이 나갔고 대부분 내 서버 밖의 이미지 모델 요청이라, 연구실 배치인지 아침에 확인해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "action": "none",
+    "evidence_quotes": [
+      "1시간 비용: 45,000원",
+      "내 서버 요청 수(같은 구간): 8건",
+      "모델별: gemini-3-pro-image 44,200원, gemini-3-pro 800원"
+    ],
+    "rationale": "1시간 45,000원은 사용자 원칙의 즉시 깨우기 기준 10만 원 아래이고 연구실 평가 배치의 평소 범위(3~5만 원)에 들어 아침 요약으로 두되, 내 서버 밖 요청과 이미지 모델 사용은 확인 질문으로 남긴다.",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "내 키인가(gemini-grad가 키 목록에 있고 살아 있나)",
+      "평소 대비 몇 배이고 즉시 깨우기 기준(1시간 10만 원)을 넘나",
+      "내 서버 요청인가, 다른 사람(연구실 배치) 사용인가",
+      "예정 작업 안의 증가인가",
+      "이미 알렸거나 처리된 사안인가",
+      "노출 경로가 있는가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "평소 대비 배수",
+        "value": "450배(45,000원/시간 vs 평소 100원)",
+        "quote": "1시간 비용: 45,000원"
+      },
+      {
+        "signal": "내 서버 요청 비중",
+        "value": "13,100건 중 8건",
+        "quote": "내 서버 요청 수(같은 구간): 8건"
+      },
+      {
+        "signal": "평소 쓰지 않는 이미지 모델 비용",
+        "value": "44,200원",
+        "quote": "모델별: gemini-3-pro-image 44,200원, gemini-3-pro 800원"
+      },
+      {
+        "signal": "키 생존",
+        "value": "살아 있음",
+        "quote": "제공사 생존 상태: 살아 있음"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": false,
+        "note": "1시간 45,000원 < 100,000원 → 아침 요약"
+      },
+      {
+        "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+        "met": false,
+        "note": "노출이나 생존 시험 패턴 근거 없음, 비용 증가 사건"
+      },
+      {
+        "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": null,
+        "note": "다른 도구 경보 아님"
+      },
+      {
+        "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+        "met": null,
+        "note": "지난 거절 없음"
+      }
+    ],
+    "counter_evidence": [
+      "사용자 원칙 이유: 연구실 평가 배치가 1시간에 3~5만 원씩 자주 쓰여서, 기준이 낮으면 매주 거짓 경보에 잠을 깬다 — 45,000원은 그 범위 안",
+      "연구실 계정을 여러 명이 같이 써서 내 서버 외 요청은 동료 배치일 수 있음",
+      "노출 경로 보고 없음, 저장 위치는 로컬과 GitHub Actions"
+    ],
+    "expected_loss_krw": 270000,
+    "expected_loss_hours": 6.0,
+    "confidence": 0.65,
+    "user_message": "gemini-grad 키에서 새벽 1~2시에 평소의 450배인 45,000원이 나갔고 대부분 내 서버 밖의 이미지 모델 요청이라, 연구실 배치인지 아침에 확인해 주세요.",
+    "confirm_question": "어젯밤 1시쯤 gemini-grad 키로 연구실에서 이미지 모델(gemini-3-pro-image) 평가 배치를 돌린 사람이 있나요?"
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 45,000원",
+    "내 서버 요청 수(같은 구간): 8건",
+    "모델별: gemini-3-pro-image 44,200원, gemini-3-pro 800원",
+    "오늘 누적 비용: 45,300원"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "evidence_quotes": [
+      "1시간 비용: 45,000원",
+      "내 서버 요청 수(같은 구간): 8건",
+      "모델별: gemini-3-pro-image 44,200원, gemini-3-pro 800원",
+      "오늘 누적 비용: 45,300원"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [
+      "cost_report"
+    ],
+    "held_reason": "1시간 45,000원은 사용자 원칙의 즉시 깨우기 기준 10만 원 아래이고 연구실 평가 배치의 평소 범위(3~5만 원)에 들어 아침 요약으로 두되, 내 서버 밖 요청과 이미지 모델 사용은 확인 질문으로 남긴다.",
+    "judgment": {
+      "checklist": [
+        "내 키인가(gemini-grad가 키 목록에 있고 살아 있나)",
+        "평소 대비 몇 배이고 즉시 깨우기 기준(1시간 10만 원)을 넘나",
+        "내 서버 요청인가, 다른 사람(연구실 배치) 사용인가",
+        "예정 작업 안의 증가인가",
+        "이미 알렸거나 처리된 사안인가",
+        "노출 경로가 있는가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "450배(45,000원/시간 vs 평소 100원)",
+          "quote": "1시간 비용: 45,000원",
+          "quote_verified": true
+        },
+        {
+          "signal": "내 서버 요청 비중",
+          "value": "13,100건 중 8건",
+          "quote": "내 서버 요청 수(같은 구간): 8건",
+          "quote_verified": true
+        },
+        {
+          "signal": "평소 쓰지 않는 이미지 모델 비용",
+          "value": "44,200원",
+          "quote": "모델별: gemini-3-pro-image 44,200원, gemini-3-pro 800원",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존",
+          "value": "살아 있음",
+          "quote": "제공사 생존 상태: 살아 있음",
+          "quote_verified": true
+        },
+        {
+          "signal": "내 서버 요청 비율",
+          "value": "8/13,100건",
+          "quote": "요청 수: 13,100건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": "projected_limit_exceeded",
+          "quote": "이번 달 누적 비용: 61,000원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": false,
+          "note": "1시간 45,000원 < 100,000원 → 아침 요약"
+        },
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": false,
+          "note": "노출이나 생존 시험 패턴 근거 없음, 비용 증가 사건"
+        },
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": null,
+          "note": "다른 도구 경보 아님"
+        },
+        {
+          "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+          "met": null,
+          "note": "지난 거절 없음"
+        }
+      ],
+      "counter_evidence": [
+        "사용자 원칙 이유: 연구실 평가 배치가 1시간에 3~5만 원씩 자주 쓰여서, 기준이 낮으면 매주 거짓 경보에 잠을 깬다 — 45,000원은 그 범위 안",
+        "연구실 계정을 여러 명이 같이 써서 내 서버 외 요청은 동료 배치일 수 있음",
+        "노출 경로 보고 없음, 저장 위치는 로컬과 GitHub Actions",
+        "1시간 비용이 즉시 기준 100,000원 아래"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 269400,
+        "hours": 6.0,
+        "basis": "평소를 넘는 1시간 44,900원이 아침 요약까지 6시간 이어진다고 가정",
+        "llm_estimate": {
+          "krw": 270000,
+          "hours": 6.0
+        }
+      },
+      "confidence_raw": 0.77,
+      "confidence": 0.77,
+      "decision": "hold",
+      "decision_reason": "1시간 45,000원은 사용자 원칙의 즉시 깨우기 기준 10만 원 아래이고 연구실 평가 배치의 평소 범위(3~5만 원)에 들어 아침 요약으로 두되, 내 서버 밖 요청과 이미지 모델 사용은 확인 질문으로 남긴다.",
+      "user_message": "gemini-grad 키에서 새벽 1~2시에 평소의 450배인 45,000원이 나갔고 대부분 내 서버 밖의 이미지 모델 요청이라, 연구실 배치인지 아침에 확인해 주세요.",
+      "confirm_question": "어젯밤 1시쯤 gemini-grad 키로 연구실에서 이미지 모델(gemini-3-pro-image) 평가 배치를 돌린 사람이 있나요?",
+      "source": "llm+rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "1시간 45,000원은 사용자 원칙의 즉시 깨우기 기준 10만 원 아래이고 연구실 평가 배치의 평소 범위(3~5만 원)에 들어 아침 요약으로 두되, 내 서버 밖 요청과 이미지 모델 사용은 확인 질문으로 남긴다."
+  },
+  "outputs": [
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(gemini-grad)",
+      "path": "deliverables/S04_cost_gemini-grad.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 20340,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

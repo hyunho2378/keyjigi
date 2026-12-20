@@ -1,0 +1,29 @@
+{
+  "id": "D061",
+  "at": "2027-01-06T04:00:00+09:00",
+  "seq": 63,
+  "source": "usage_snapshot",
+  "thread_key": "usage:azure-grad:2027-01-06T03",
+  "item_key": "usage:azure-grad:2027-01-06T03",
+  "revision": 1,
+  "content_sha256": "a1b758e2844dad6d4bcc95eca84290d09d6a180868fb9d1068bb6867320f3fa8",
+  "payload": {
+    "provider": "azure_openai",
+    "key_id": "azure-grad",
+    "key_last4": "e5Fd",
+    "window_start": "2027-01-06T03:00:00+09:00",
+    "window_end": "2027-01-06T04:00:00+09:00",
+    "hour_cost_krw": 15,
+    "requests": 6,
+    "models": {
+      "gpt-4o-eval (deployment)": 15
+    },
+    "day_to_date_krw": 15,
+    "month_to_date_krw": 21000,
+    "server_requests": 0,
+    "source_ips": [
+      "185.0.2.17"
+    ],
+    "max_tokens_per_request": 1
+  }
+}

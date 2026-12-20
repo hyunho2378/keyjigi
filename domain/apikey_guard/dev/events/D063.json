@@ -1,0 +1,27 @@
+{
+  "id": "D063",
+  "at": "2027-01-06T09:00:00+09:00",
+  "seq": 65,
+  "source": "usage_snapshot",
+  "thread_key": "usage:openrouter-lab:2027-01-06T08",
+  "item_key": "usage:openrouter-lab:2027-01-06T08",
+  "revision": 1,
+  "content_sha256": "615aab558b25a747ace546e220f4ffc780e564a6057996d166c9c187fdc8c7d0",
+  "payload": {
+    "provider": "openrouter",
+    "key_id": "openrouter-lab",
+    "key_last4": "Tf2k",
+    "window_start": "2027-01-06T08:00:00+09:00",
+    "window_end": "2027-01-06T09:00:00+09:00",
+    "hour_cost_krw": 0,
+    "requests": 340,
+    "models": {},
+    "day_to_date_krw": 0,
+    "month_to_date_krw": 40000,
+    "server_requests": 340,
+    "credit_remaining_krw": 0,
+    "errors": {
+      "402 insufficient_credits": 340
+    }
+  }
+}

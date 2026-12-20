@@ -1,0 +1,17 @@
+{
+  "id": "T62",
+  "at": "2027-01-13T08:00:00+09:00",
+  "seq": 55,
+  "source": "external_alert",
+  "thread_key": "ext:ghss:openai-grad:0112",
+  "item_key": "ext:ghss:openai-grad:0112",
+  "revision": 1,
+  "content_sha256": "b333e04d2189a0e2df5436808a56f75c9dc92935674412b0f38b17f7e6b4c36a",
+  "payload": {
+    "tool": "GitHub secret scanning",
+    "key_id": "openai-grad-old",
+    "raised_at": "2027-01-12T17:30:00+09:00",
+    "status": "open",
+    "location": "chatbot 옛 노트북 출력 셀"
+  }
+}

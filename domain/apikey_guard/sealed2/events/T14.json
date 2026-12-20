@@ -1,0 +1,27 @@
+{
+  "id": "T14",
+  "at": "2027-01-10T10:40:00+09:00",
+  "seq": 25,
+  "source": "exposure_report",
+  "thread_key": "exp:sajson:grad-project:4471",
+  "item_key": "exp:sajson:grad-project:4471",
+  "revision": 1,
+  "content_sha256": "288a80ea2706e2888cd3bcb6bcfc55a9091af98703e500dba5d1ca0ad50bfe1d",
+  "payload": {
+    "found_by": "Google Cloud 알림(키 자동 비활성화)",
+    "surface": "repo_file",
+    "location": "grad-project/config/grad-vertex-4471.json",
+    "visibility": "public",
+    "secret_type": "gcp-service-account-json",
+    "secret": {
+      "type": "service_account",
+      "project_id": "grad-project-4471",
+      "private_key_id": "5f1163cdd91f31a6ee809da23d0823f5c3143f65",
+      "private_key": "-----BEGIN PRIVATE KEY-----\\nMIIE~FAKE~EXAMPLE8cd4804c37c56a93b0b911b03652a37072e78ba883f71671\\n-----END PRIVATE KEY-----\\n",
+      "client_email": "grad-vertex@grad-project-4471.iam.gserviceaccount.com"
+    },
+    "validity": "disabled_by_provider",
+    "publicly_leaked": true,
+    "context": "조직 정책 iam.serviceAccountKeyExposureResponse가 키를 비활성화함. Vertex 호출이 403으로 실패 중"
+  }
+}

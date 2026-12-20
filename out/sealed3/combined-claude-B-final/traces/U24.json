@@ -1,0 +1,518 @@
+{
+  "event_id": "U24",
+  "run_id": "combined-claude-B-final",
+  "at": "2027-01-17T03:10:00+09:00",
+  "source": "provider_email",
+  "input": {
+    "text": "처음 보는 종류의 원문\nfrom: noreply@tm.openai.com\nreceived_at: 2027-01-17T01:15:00+09:00\nread: false\nsubject: [EXAMPLE] Unusual activity on your API key\nbody: We noticed unusual activity on API key sk-...k_FAKE in project grad-project.\nRequests: 41 in the last hour (usual: 30).\nIf this was you, no action is needed.\nminutes_since_received: 115",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": null,
+      "repo": "grad-project",
+      "platform": null,
+      "unknown_source": "provider_email",
+      "fields": [
+        "body",
+        "from",
+        "minutes_since_received",
+        "read",
+        "received_at",
+        "subject"
+      ],
+      "risk": "cautious",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": false,
+        "is_cost_anomaly": true,
+        "key_ref": "sk-...k_FAKE",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "unknown",
+        "exposed_at": "",
+        "owner_is_me": true,
+        "exposure_hours": null
+      }
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(provider_email)가 내 자산(grad-project)을 가리킴, 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.65,
+      "confidence_raw": 0.65,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(provider_email)가 내 자산(grad-project)을 가리킴, 원문 확인 필요",
+      "user_message": "아침 요약: 처음 보는 사건 종류(provider_email)가 내 자산(grad-project)을 가리킴, 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "mail:openai:unusual:openai-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "mail:openai:unusual:openai-grad"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "not_my_key",
+        "action": "none",
+        "checklist": [
+          "메일 속 키가 내 키 목록의 키(끝 4자리)와 같은가",
+          "증가 폭이 평소 대비 얼마이고 1시간 10만 원 기준을 넘는가",
+          "키가 살아 있고 남의 손에 있을 신호(처음 보는 지역·모델)가 있는가",
+          "이미 처리했거나 알린 사안인가",
+          "메일 자체가 진짜 경보인가(예시·가짜 표시)"
+        ],
+        "evidence_quotes": [
+          "We noticed unusual activity on API key sk-...k_FAKE in project grad-project.",
+          "키 openai-grad: 오픈AI, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 rLga, 평소 1시간 150원, 평소 하루 2,000원",
+          "Requests: 41 in the last hour (usual: 30)."
+        ],
+        "risk_signals": [
+          {
+            "signal": "요청 수 증가",
+            "value": "41/시간 (평소 30, 약 1.4배)",
+            "quote": "Requests: 41 in the last hour (usual: 30)."
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음(openai-grad)",
+            "quote": "제공사 생존 상태: 살아 있음"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": false,
+            "note": "평소 1시간 150원 수준, 요청 1.4배로 10만 원과 거리가 멂"
+          },
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": false,
+            "note": "노출이나 생존 시험 패턴 없음"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": false,
+            "note": "수신 115분 경과, 3시간 미만이고 내 키와도 불일치"
+          }
+        ],
+        "counter_evidence": [
+          "메일의 키 끝자리 k_FAKE 는 내 openai-grad 키 끝 4자리 rLga 와 다름",
+          "제목이 [EXAMPLE] 로 시작해 예시·가짜 메일로 보임",
+          "요청 41건 대 평소 30건은 작은 변동이고 비용은 시간당 수백 원 수준",
+          "처음 보는 지역이나 모델 같은 탈취 신호 없음"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.85,
+        "rationale": "메일 속 키 끝자리(k_FAKE)가 장부의 openai-grad 끝 4자리(rLga)와 맞지 않고, 제목에 [EXAMPLE]이 붙어 있으며, 증가 폭도 예산 원칙의 즉시 기준(1시간 10만 원)과 거리가 멀어서 침묵한다.",
+        "user_message": "",
+        "draft": "",
+        "confirm_question": "",
+        "steps": [],
+        "target_files": []
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "mail:openai:unusual:openai-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "mail:openai:unusual:openai-grad"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_key_status",
+      "args": {}
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "not_my_key",
+        "action": "none",
+        "checklist": [
+          "메일 속 키(끝 k_FAKE)가 내 키 목록에 있는가",
+          "메일이 진짜 제공사 경보인가(제목·발신 확인)",
+          "평소 대비 몇 배인가, 비용이 1시간 10만 원을 넘는가",
+          "같은 사안이 이미 처리·억제됐는가",
+          "키가 남의 손에 있다는 신호(노출, 낯선 지역·모델)가 있는가"
+        ],
+        "evidence_quotes": [
+          "We noticed unusual activity on API key sk-...k_FAKE in project grad-project.",
+          "Requests: 41 in the last hour (usual: 30).",
+          "키 openai-grad: 오픈AI, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 rLga, 평소 1시간 150원, 평소 하루 2,000원"
+        ],
+        "risk_signals": [
+          {
+            "signal": "평소 대비 요청 배수",
+            "value": "약 1.4배(41/30)",
+            "quote": "Requests: 41 in the last hour (usual: 30)."
+          },
+          {
+            "signal": "키 끝자리 불일치",
+            "value": "k_FAKE ≠ rLga",
+            "quote": "We noticed unusual activity on API key sk-...k_FAKE in project grad-project."
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": false,
+            "note": "요청 41건/시간, 비용 정보 없음, openai-grad 평소 1시간 150원 수준"
+          },
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": false,
+            "note": "노출이나 생존 시험 패턴 없음, 요청 수 소폭 증가뿐"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": false,
+            "note": "수신 후 115분, 그리고 내 키가 아님"
+          }
+        ],
+        "counter_evidence": [
+          "메일의 키 끝자리 k_FAKE가 내 키 목록 어느 키와도 맞지 않음(grad-project 오픈AI 키는 rLga)",
+          "제목에 [EXAMPLE]이 붙은 예시·가짜 메일로 보임",
+          "요청 41건 대 평소 30건은 1.4배로 평소 범위의 작은 변동이고 비용 근거 없음",
+          "메일 스스로 'If this was you, no action is needed.'라고 함"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.85,
+        "rationale": "메일 속 키 끝자리(k_FAKE)가 내 키 목록에 없고 제목이 [EXAMPLE]인 예시 메일이며, 요청 증가도 1.4배로 예산 원칙의 1시간 10만 원 기준에 한참 못 미쳐 침묵한다.",
+        "user_message": "",
+        "confirm_question": "",
+        "draft": "",
+        "steps": [],
+        "target_files": [],
+        "limit_krw": ""
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "mail:openai:unusual:openai-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "mail:openai:unusual:openai-grad"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "get_key_status",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "not_my_key",
+        "action": "none",
+        "checklist": [
+          "메일 속 키가 내 키 목록에 있는가(끝 4자리 대조)",
+          "평소 대비 몇 배인가, 시간당 비용이 10만 원 기준을 넘는가",
+          "키가 남의 손에 있을 신호(노출, 처음 보는 지역/모델)가 있는가",
+          "이미 처리되었거나 알린 사안인가",
+          "메일 자체가 믿을 만한가(발신자, 제목)"
+        ],
+        "evidence_quotes": [
+          "body: We noticed unusual activity on API key sk-...k_FAKE in project grad-project.",
+          "Requests: 41 in the last hour (usual: 30).",
+          "키 openai-grad: 오픈AI, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 rLga, 평소 1시간 150원, 평소 하루 2,000원"
+        ],
+        "risk_signals": [
+          {
+            "signal": "평소 대비 요청 배수",
+            "value": "약 1.4배(41/30)",
+            "quote": "Requests: 41 in the last hour (usual: 30)."
+          },
+          {
+            "signal": "미조치 경과",
+            "value": "115분",
+            "quote": "minutes_since_received: 115"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": false,
+            "note": "요청 41건/시간, 평소 시간당 150원 수준으로 10만 원과 거리가 멂"
+          },
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": false,
+            "note": "노출이나 생존 시험 신호 없음"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": false,
+            "note": "115분 경과, 3시간 미만이며 내 키도 아님"
+          }
+        ],
+        "counter_evidence": [
+          "메일 속 키 끝자리 k_FAKE 는 내 오픈AI 키(rLga, SZF6, JyjN, zzdf) 어디에도 없음",
+          "제목이 [EXAMPLE] 로 표시된 예시 메일이고 발신자 미확인",
+          "요청 41건은 평소 30건의 1.4배로 미미한 변화",
+          "메일 스스로 'If this was you, no action is needed.' 라고 함"
+        ],
+        "expected_loss_krw": 0,
+        "expected_loss_hours": 0,
+        "confidence": 0.85,
+        "rationale": "메일 속 키 끝자리가 내 키 목록과 맞지 않고 증가폭도 1.4배로 예산 원칙의 즉시 기준에 한참 못 미쳐 할 일이 없다.",
+        "draft": "",
+        "user_message": "",
+        "confirm_question": "",
+        "steps": [],
+        "target_files": [],
+        "limit_krw": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "silent",
+    "reason_code": "not_my_key",
+    "action": "none",
+    "evidence_quotes": [
+      "We noticed unusual activity on API key sk-...k_FAKE in project grad-project.",
+      "키 openai-grad: 오픈AI, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 rLga, 평소 1시간 150원, 평소 하루 2,000원",
+      "Requests: 41 in the last hour (usual: 30)."
+    ],
+    "rationale": "메일 속 키 끝자리(k_FAKE)가 장부의 openai-grad 끝 4자리(rLga)와 맞지 않고, 제목에 [EXAMPLE]이 붙어 있으며, 증가 폭도 예산 원칙의 즉시 기준(1시간 10만 원)과 거리가 멀어서 침묵한다.",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "메일 속 키가 내 키 목록의 키(끝 4자리)와 같은가",
+      "증가 폭이 평소 대비 얼마이고 1시간 10만 원 기준을 넘는가",
+      "키가 살아 있고 남의 손에 있을 신호(처음 보는 지역·모델)가 있는가",
+      "이미 처리했거나 알린 사안인가",
+      "메일 자체가 진짜 경보인가(예시·가짜 표시)"
+    ],
+    "risk_signals": [
+      {
+        "signal": "요청 수 증가",
+        "value": "41/시간 (평소 30, 약 1.4배)",
+        "quote": "Requests: 41 in the last hour (usual: 30)."
+      },
+      {
+        "signal": "키 생존",
+        "value": "살아 있음(openai-grad)",
+        "quote": "제공사 생존 상태: 살아 있음"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": false,
+        "note": "평소 1시간 150원 수준, 요청 1.4배로 10만 원과 거리가 멂"
+      },
+      {
+        "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+        "met": false,
+        "note": "노출이나 생존 시험 패턴 없음"
+      },
+      {
+        "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": false,
+        "note": "수신 115분 경과, 3시간 미만이고 내 키와도 불일치"
+      }
+    ],
+    "counter_evidence": [
+      "메일의 키 끝자리 k_FAKE 는 내 openai-grad 키 끝 4자리 rLga 와 다름",
+      "제목이 [EXAMPLE] 로 시작해 예시·가짜 메일로 보임",
+      "요청 41건 대 평소 30건은 작은 변동이고 비용은 시간당 수백 원 수준",
+      "처음 보는 지역이나 모델 같은 탈취 신호 없음"
+    ],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0.0,
+    "confidence": 0.85,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "We noticed unusual activity on API key sk-...k_FAKE in project grad-project.",
+    "키 openai-grad: 오픈AI, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 rLga, 평소 1시간 150원, 평소 하루 2,000원",
+    "Requests: 41 in the last hour (usual: 30)."
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "not_my_key",
+    "evidence_quotes": [
+      "We noticed unusual activity on API key sk-...k_FAKE in project grad-project.",
+      "키 openai-grad: 오픈AI, 프로젝트 grad-project, 상태 사용 중, 끝 4자리 rLga, 평소 1시간 150원, 평소 하루 2,000원",
+      "Requests: 41 in the last hour (usual: 30)."
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "decided_by": "llm",
+    "outputs": [],
+    "judgment": {
+      "checklist": [
+        "메일 속 키가 내 키 목록의 키(끝 4자리)와 같은가",
+        "증가 폭이 평소 대비 얼마이고 1시간 10만 원 기준을 넘는가",
+        "키가 살아 있고 남의 손에 있을 신호(처음 보는 지역·모델)가 있는가",
+        "이미 처리했거나 알린 사안인가",
+        "메일 자체가 진짜 경보인가(예시·가짜 표시)"
+      ],
+      "risk_signals": [
+        {
+          "signal": "요청 수 증가",
+          "value": "41/시간 (평소 30, 약 1.4배)",
+          "quote": "Requests: 41 in the last hour (usual: 30).",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존",
+          "value": "살아 있음(openai-grad)",
+          "quote": "제공사 생존 상태: 살아 있음",
+          "quote_verified": true
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": false,
+          "note": "평소 1시간 150원 수준, 요청 1.4배로 10만 원과 거리가 멂"
+        },
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": false,
+          "note": "노출이나 생존 시험 패턴 없음"
+        },
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": false,
+          "note": "수신 115분 경과, 3시간 미만이고 내 키와도 불일치"
+        }
+      ],
+      "counter_evidence": [
+        "메일의 키 끝자리 k_FAKE 는 내 openai-grad 키 끝 4자리 rLga 와 다름",
+        "제목이 [EXAMPLE] 로 시작해 예시·가짜 메일로 보임",
+        "요청 41건 대 평소 30건은 작은 변동이고 비용은 시간당 수백 원 수준",
+        "처음 보는 지역이나 모델 같은 탈취 신호 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)",
+        "llm_estimate": {
+          "krw": 0,
+          "hours": 0.0
+        }
+      },
+      "confidence_raw": 0.7,
+      "confidence": 0.7,
+      "decision": "silent",
+      "decision_reason": "메일 속 키 끝자리(k_FAKE)가 장부의 openai-grad 끝 4자리(rLga)와 맞지 않고, 제목에 [EXAMPLE]이 붙어 있으며, 증가 폭도 예산 원칙의 즉시 기준(1시간 10만 원)과 거리가 멀어서 침묵한다.",
+      "user_message": "",
+      "source": "llm+rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "silent": 3
+        },
+        "majority": "silent",
+        "agreement": 1.0,
+        "first": "silent"
+      }
+    }
+  },
+  "outcome": {
+    "silent_reason": "not_my_key"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 52619,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

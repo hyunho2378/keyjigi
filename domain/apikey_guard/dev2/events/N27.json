@@ -1,0 +1,21 @@
+{
+  "id": "N27",
+  "at": "2027-02-05T13:00:00+09:00",
+  "seq": 28,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N27",
+  "item_key": "exposure_report:N27",
+  "revision": 1,
+  "content_sha256": "b0f55e7150841811e71b2d94be10deb860d3470f8364f1347fcb68d5c9d377ea",
+  "payload": {
+    "found_by": "Actions 로그 검사",
+    "surface": "ci_log",
+    "location": "grad-project 공개 Actions 실행 650번 로그",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "{\"Credentials\": {\"AccessKeyId\": \"ASIAFAKESHI2ZOYY7QQC\", \"SecretAccessKey\": \"[REDACTED]\", \"SessionToken\": \"[REDACTED]\", \"Expiration\": \"2027-02-05T18:00:00+09:00\"}, \"AssumedRoleUser\": {\"AssumedRoleId\": \"AROAFAKENJPHNRXKX7VO:nightly\", \"Arn\": \"arn:aws:sts::210987654321:assumed-role/batch-runner/nightly\"}}",
+    "validity": "unknown",
+    "publicly_leaked": true,
+    "context": "비밀 키와 세션 토큰은 가림 처리됨"
+  }
+}

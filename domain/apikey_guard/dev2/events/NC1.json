@@ -1,0 +1,261 @@
+{
+  "id": "NC1",
+  "at": "2027-02-01T08:00:00+09:00",
+  "seq": 1,
+  "source": "key_inventory",
+  "thread_key": "inventory:keys:dev2",
+  "item_key": "inventory:keys:dev2",
+  "revision": 1,
+  "content_sha256": "1440c8599c1862bde910f65d1e832ce009cee06332d22707d1e8fcdaa83f69c6",
+  "payload": {
+    "keys": [
+      {
+        "key_id": "openai-org-admin",
+        "provider": "openai",
+        "kind": "admin",
+        "project": "org",
+        "status": "active",
+        "fingerprint_sha256": "91a7996e7100bc0ab9f3bde453e62510810344da74aea362e41e1639c0dec0b9",
+        "last4": "Qz7k",
+        "created_at": "2026-10-01",
+        "revoked_at": null,
+        "locations": [
+          "local"
+        ]
+      },
+      {
+        "key_id": "anth-org-admin",
+        "provider": "anthropic",
+        "kind": "admin_key",
+        "project": "org",
+        "status": "active",
+        "last4": "Ad9W",
+        "created_at": "2026-11-03",
+        "revoked_at": null,
+        "locations": [
+          "local"
+        ]
+      },
+      {
+        "key_id": "anth-admin-old",
+        "provider": "anthropic",
+        "kind": "admin_key",
+        "project": "org",
+        "status": "revoked",
+        "last4": "Ol2d",
+        "created_at": "2026-03-03",
+        "revoked_at": "2026-12-01"
+      },
+      {
+        "key_id": "openai-proj-grad",
+        "provider": "openai",
+        "kind": "project",
+        "project": "grad-project",
+        "status": "active",
+        "fingerprint_sha256": "b456cc7ef74cd897b44fa3d2c635f8dbf7e251cb393c39d1a965b11794a26bb5",
+        "last4": "Pj3m",
+        "usual_hour_krw": 150,
+        "usual_day_krw": 2000,
+        "created_at": "2026-09-01",
+        "revoked_at": null,
+        "locations": [
+          "local",
+          "vercel"
+        ]
+      },
+      {
+        "key_id": "gcp-sa-grad",
+        "provider": "google",
+        "kind": "service_account",
+        "project": "grad-project-ml",
+        "status": "active",
+        "fingerprint_sha256": "f5ca37cf385ba659d38f88cba56082ee04ea455a8c596dc3a242ba3228a561cd",
+        "last4": "e4d1",
+        "private_key_id": "023dc3a4b5a13b210196128169e3774ed60ce4d1",
+        "client_email": "trainer@grad-project-ml.iam.gserviceaccount.com",
+        "created_at": "2026-08-20",
+        "revoked_at": null,
+        "locations": [
+          "github_actions"
+        ]
+      },
+      {
+        "key_id": "gcp-sa-lab",
+        "provider": "google",
+        "kind": "service_account",
+        "project": "lab-notes-rag",
+        "status": "active",
+        "fingerprint_sha256": "4ba8d05bea79d6294ef692d993b4cf3ec188e1993fa4cb45e9984201e9d0e56b",
+        "last4": "7c2b",
+        "created_at": "2026-10-11",
+        "revoked_at": null,
+        "locations": [
+          "local"
+        ]
+      },
+      {
+        "key_id": "gcp-sa-old",
+        "provider": "google",
+        "kind": "service_account",
+        "project": "grad-project-ml",
+        "status": "revoked",
+        "fingerprint_sha256": "3d0e054492b3b51c9f29aaa0b82743d139804f1576c73a2bc167c5d173540395",
+        "last4": "90af",
+        "created_at": "2026-02-01",
+        "revoked_at": "2026-11-15"
+      },
+      {
+        "key_id": "google-oauth-web",
+        "provider": "google",
+        "kind": "oauth_client",
+        "project": "hackathon-app-auth",
+        "status": "active",
+        "client_id": "4471-2l85qj9rjd37sxxo3764ys8v4d.apps.googleusercontent.com",
+        "fingerprint_sha256": "7d66fed18a07c86b37451115cba1b5297473f75ace2982e53fbdb81afa972945",
+        "last4": "Wb5c",
+        "created_at": "2026-09-10",
+        "revoked_at": null,
+        "locations": [
+          "vercel"
+        ]
+      },
+      {
+        "key_id": "google-oauth-desktop",
+        "provider": "google",
+        "kind": "oauth_client",
+        "project": "lab-notes-rag",
+        "status": "active",
+        "client_id": "4471-f4s77ovw049v6fcj6pnz4b43dw.apps.googleusercontent.com",
+        "last4": "Dk8s",
+        "created_at": "2026-10-20",
+        "revoked_at": null
+      },
+      {
+        "key_id": "aws-ci",
+        "provider": "aws",
+        "kind": "iam_access_key",
+        "project": "grad-project",
+        "status": "active",
+        "access_key_id": "AKIAFAKEMZLUXQEDF7PY",
+        "fingerprint_sha256": "90a4c6539ad33b1e054bffdfd4f24586776709f0044156b4822e39a50237849a",
+        "last4": "F7PY",
+        "created_at": "2026-07-01",
+        "revoked_at": null,
+        "locations": [
+          "github_actions"
+        ]
+      },
+      {
+        "key_id": "aws-deploy",
+        "provider": "aws",
+        "kind": "iam_access_key",
+        "project": "hackathon-app",
+        "status": "active",
+        "access_key_id": "AKIAFAKEWX2DDEDXJSRQ",
+        "last4": "mMO2",
+        "created_at": "2026-09-15",
+        "revoked_at": null,
+        "locations": [
+          "local"
+        ]
+      },
+      {
+        "key_id": "aws-old",
+        "provider": "aws",
+        "kind": "iam_access_key",
+        "project": "chatbot-demo",
+        "status": "revoked",
+        "access_key_id": "AKIAFAKE5C7QPSQCAGJC",
+        "fingerprint_sha256": "8ed1671cf6a36ec3202855d4b20b202c824686e3f7615bc90147a453c41531ff",
+        "last4": "AGJC",
+        "created_at": "2025-05-01",
+        "revoked_at": "2026-10-30"
+      },
+      {
+        "key_id": "aws-batch-role",
+        "provider": "aws",
+        "kind": "sts_role",
+        "project": "grad-project",
+        "status": "active",
+        "role_arn": "arn:aws:iam::210987654321:role/batch-runner",
+        "created_at": "2026-06-01",
+        "revoked_at": null,
+        "note": "야간 배치가 역할을 맡아 임시 자격 증명을 받는다"
+      },
+      {
+        "key_id": "maps-web2",
+        "provider": "google",
+        "kind": "api_key",
+        "project": "hackathon-app",
+        "status": "active",
+        "fingerprint_sha256": "7337efd79ab6b84dfccaf264fc734555e826449f6ca50e9dc9419209a644037f",
+        "last4": "IAl5",
+        "restrictions": {
+          "application": "http_referrer",
+          "apis": [
+            "maps-javascript"
+          ]
+        },
+        "created_at": "2026-09-02",
+        "revoked_at": null
+      }
+    ],
+    "repos": [
+      {
+        "repo": "grad-project",
+        "visibility": "public",
+        "status": "active"
+      },
+      {
+        "repo": "hackathon-app",
+        "visibility": "public",
+        "status": "active"
+      },
+      {
+        "repo": "lab-notes",
+        "visibility": "private",
+        "status": "active"
+      },
+      {
+        "repo": "infra-config",
+        "visibility": "private",
+        "status": "active"
+      },
+      {
+        "repo": "awesome-cloud-starter",
+        "visibility": "public",
+        "status": "active",
+        "fork_of": "cloud-starters/awesome-cloud-starter"
+      }
+    ],
+    "deployments": [
+      {
+        "platform": "docker_hub",
+        "image": "hyunho/batch-worker",
+        "visibility": "public"
+      },
+      {
+        "platform": "vercel",
+        "name": "hackathon-app",
+        "secrets": [
+          "openai-proj-grad",
+          "google-oauth-web"
+        ]
+      },
+      {
+        "platform": "github_actions",
+        "name": "grad-project CI",
+        "secrets": [
+          "gcp-sa-grad",
+          "aws-ci"
+        ]
+      }
+    ],
+    "notebooks": [
+      {
+        "name": "grad-eda-colab",
+        "visibility": "link"
+      }
+    ]
+  }
+}

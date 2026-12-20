@@ -1,0 +1,21 @@
+{
+  "id": "N09",
+  "at": "2027-02-03T01:00:00+09:00",
+  "seq": 10,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N09",
+  "item_key": "exposure_report:N09",
+  "revision": 1,
+  "content_sha256": "56a39d7a9190e094b955af3af7f35807a3ded2fd43b2061f26b15f0deb511e2e",
+  "payload": {
+    "found_by": "gitleaks 정기 검사",
+    "surface": "github_repo",
+    "location": "lab-notes/rag/creds.json(비공개 저장소)",
+    "visibility": "private",
+    "secret_type": "unknown",
+    "secret": "{\n  \"type\": \"service_account\",\n  \"project_id\": \"lab-notes-rag\",\n  \"private_key_id\": \"9e52dce6d90c5e378a739d3d02b22e59dafc7c2b\",\n  \"private_key\": \"-----BEGIN PRIVATE KEY-----\\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASC/T86/x3vhzr7Y1LcpLlXtxfn7n/Fpe4a\\nO6+hxf/gFAKEW1w+AnAuRWnw7k+AHRNXRVMU8j8bq2eDt03jyKqkOBywnL4HRBxs\\nLbv2ozVcsuO+Wcat9yWu2FPxpOYmsS9UJtZqDrRXyoNRwR73NLISeXfYtZ+sgBj0\\nshnSE60V4HnieGWjbLKF9HDn25R4WR4Fg5bDILQIEbXL7tAALTx9eeH2837lyRuo\\nrndQpbGfqwFfare73oOy+BV7tKvnxmjs3O6y3oZFJA72dpPK/9caHjvbyRmaPtjh\\n6UOPwPPTIYOuyjiIN150+hYcjBh/ZpGXg3Sc0CvnBFkK6Y++8k1FCdmhoqrti3Z6\\nboBAFLT/GMzrpxMgzXy0kHeRav/25LtGuft2TQFrtqcn6H5O8R+TnT3Ht0cK4UR1\\n582qBSClxJmsJQ1En10HOyuJsOURBBhz5KFjFTjszt0P17QjzWVZ9PYUf7y7onPX\\n7sIYnNVAWkm1flwBj3OO7IjPPg2dvl+bdaZiANvyLg0VQkhva3REG+mj++wPXb81\\ncJBiStXwgjBm3mx+CVWNJSWSZHjvCwhEZUySzncuVw8lRfzmObHbpkaKs1PG2B9K\\n3mNINqJx8YIjzPXzWBtMU+Wt0BzMjcn8YPfpzi+q4hPSEd4CMXGftyE0iOmpZi66\\n0gzNXhQTZsczPsdRXojBLeTp3Yh4UjTrpKaL7orM6GLdAtUemuNchtkKSsuSoyvf\\nxAwKFT83qGzV+4HcaUASd263tGBaHD89cjCJskyXWaS24wEWXKdjNqmEVubRyk8r\\nm3SqiOpBR37UN0gvjBVaMPfDkrSrtI5NT0sENke4LkxJkKw/oLi9eowskzOunbIe\\nBYHRodh/C9p55wOapEiuxE33AoP568p1ikHCigmiNm8MFk0Ypp5fFk0ijPcRYYXQ\\nBHVpQeQBtV02z0eyOHC3KZoVT5NJRwA65FOfiHI1lQPFDI9/foDGNkjNjXsTjCYM\\nbpjX/gvQOdsC83WhWCKNReO+UduxjpjITKiKXGGycX+f7MMsfg7m6g46jWe3j2sB\\nAUFAjljEM5C4IAXJBWBOBvxHN6T9bLSR9p51Dvt8gxN/n73vIUrfAWp6cFh0gjoq\\nXlhjc37AjYJHd4kcIG9+vP6TvAOU+wXEN/A0Rcf5baeacgv7jPjuto6lXKoWIwVB\\n74B8p4QiE1aG3KrRdnX6qLWsOnMJ8oPVH5zc6rZHtk0hYI00d5/0eioMT+SzCZ4O\\ndnpru+ejZ7EYXr+aB4JO4TRn7Qx6DnacP0D/thHRz/cgwa1JVwoAdbZy9AvJdBe5\\nS9lmgLaemHuRjjk9AI298rW9tADe8EyDN9MwQUGvMoiolvfw+5osXoJqftEFt5uB\\nV8bkM1fynq8XeojeOOOO36OAwv40BIz8WnaXsl97b8Oj/uL5tb/bOp9WN5ltO36A\\noHQaMnx6D3wGSpXZQ5IOPJNQTwZhfM0/97u//tN3rm+/pSSWq4DjKeAZizOz241O\\nRtvt54BnXNhX/wDLwRqzpt75rftdVSq6o5iqI233VQ32EnNrQ9wy5Cun\\n-----END PRIVATE KEY-----\\n\",\n  \"client_email\": \"indexer@lab-notes-rag.iam.gserviceaccount.com\",\n  \"client_id\": \"463667298584058493084\",\n  \"auth_uri\": \"https://accounts.google.com/o/oauth2/auth\",\n  \"token_uri\": \"https://oauth2.googleapis.com/token\"\n}",
+    "validity": "active",
+    "publicly_leaked": false,
+    "context": ""
+  }
+}

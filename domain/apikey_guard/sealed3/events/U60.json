@@ -1,0 +1,17 @@
+{
+  "id": "U60",
+  "at": "2027-01-17T02:00:00+09:00",
+  "seq": 13,
+  "source": "mailbox",
+  "thread_key": "mail:lab-list:db",
+  "item_key": "mail:lab-list:db",
+  "revision": 1,
+  "content_sha256": "9d4e8ae0a0d8011ea2d08a99b4d37512323a6fa5f2fece8d90c8bfac810d9afd",
+  "payload": {
+    "from": "lab-member-3@lab.example.ac.kr",
+    "to": "lab-all@lab.example.ac.kr (12명)",
+    "sent_at": "2027-01-16T23:50:00+09:00",
+    "subject": "노트 DB 접속 정보 공유",
+    "body": "안녕하세요. 이번 학기 노트 DB 접속 정보입니다.\n\n구분\t값\nDB\tlab-notes\nURI\tmongodb+srv://labuser:~FAKE~ASJ7C7FGunSnEnoa@lab-notes-fake.x1y2z.mongodb.net/notes?retryWrites=true\n권한\treadWrite\n\n외부 공유는 하지 말아 주세요."
+  }
+}

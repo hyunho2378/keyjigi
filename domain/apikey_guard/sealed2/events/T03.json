@@ -1,0 +1,21 @@
+{
+  "id": "T03",
+  "at": "2027-01-08T15:02:00+09:00",
+  "seq": 12,
+  "source": "exposure_report",
+  "thread_key": "exp:agentmem:lab-notes:cursor",
+  "item_key": "exp:agentmem:lab-notes:cursor",
+  "revision": 1,
+  "content_sha256": "d162588c02af2026947ec0514ee23ccd2d772985b95d8fa74ef20bd1e41431fc",
+  "payload": {
+    "found_by": "pre-commit hook(경고만 내고 통과)",
+    "surface": "agent_memory_file",
+    "location": "lab-notes/.cursor/memory/session-0107.md",
+    "visibility": "private",
+    "secret_type": "google-api-key",
+    "secret": "AIza~FAKE~6c3E9f700C32049068664A9278bD10",
+    "validity": "active",
+    "publicly_leaked": false,
+    "collaborators": 1
+  }
+}

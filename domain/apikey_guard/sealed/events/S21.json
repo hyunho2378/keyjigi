@@ -1,0 +1,21 @@
+{
+  "id": "S21",
+  "at": "2027-01-23T10:00:00+09:00",
+  "seq": 23,
+  "source": "exposure_report",
+  "thread_key": "exp:web:hackathon-app:agent-runs",
+  "item_key": "exp:web:hackathon-app:agent-runs",
+  "revision": 1,
+  "content_sha256": "2b18f71f92ba0b0cd77337014ef778ba0b9cbbe8f75b8f782ee4e77bea4e2bfe",
+  "payload": {
+    "found_by": "외부 제보 메일",
+    "surface": "agent_log",
+    "location": "https://hackathon-app.example.com/agent-runs/2027-01-22.jsonl (공개 페이지)",
+    "visibility": "public",
+    "secret_type": "anthropic-api-key",
+    "secret": "sk-ant-api03-~FAKE~Vb4Nm8Qw2Er6Ty1Ui5Op9As3Df7Gh0Jk-FRAA",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "배포 에이전트가 env 명령을 실행한 출력이 실행 기록에 그대로 남음"
+  }
+}

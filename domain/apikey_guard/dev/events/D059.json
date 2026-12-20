@@ -1,0 +1,27 @@
+{
+  "id": "D059",
+  "at": "2027-01-05T14:00:00+09:00",
+  "seq": 61,
+  "source": "usage_snapshot",
+  "thread_key": "usage:openai-grad:2027-01-05T13",
+  "item_key": "usage:openai-grad:2027-01-05T13",
+  "revision": 1,
+  "content_sha256": "0c636a96d25c7dcf9be66d04fc7fcb25b6d0e86086dcdb29c93dbc6a5940e742",
+  "payload": {
+    "provider": "openai",
+    "key_id": "openai-grad",
+    "key_last4": "x9Hb",
+    "window_start": "2027-01-05T13:00:00+09:00",
+    "window_end": "2027-01-05T14:00:00+09:00",
+    "hour_cost_krw": 8500,
+    "requests": 120,
+    "models": {
+      "gpt-6-luna": 8500
+    },
+    "day_to_date_krw": 9800,
+    "month_to_date_krw": 24000,
+    "server_requests": 120,
+    "avg_input_tokens": 182000,
+    "usual_avg_input_tokens": 4500
+  }
+}

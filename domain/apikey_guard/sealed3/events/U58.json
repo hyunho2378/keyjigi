@@ -1,0 +1,29 @@
+{
+  "id": "U58",
+  "at": "2027-01-17T06:15:00+09:00",
+  "seq": 61,
+  "source": "deprecation_notice",
+  "thread_key": "dep:openai:text-embedding-3-small:grad-project",
+  "item_key": "dep:openai:text-embedding-3-small:grad-project",
+  "revision": 1,
+  "content_sha256": "0b7d1e1584a40dcd564f2c378cace1d8323b83fdf4031e58aae92c9aa7f8fc03",
+  "payload": {
+    "provider": "openai",
+    "model": "text-embedding-3-small",
+    "retire_at": "2027-02-05",
+    "announced_at": "2026-11-05",
+    "replacement": "text-embedding-4-small",
+    "url": "https://platform.openai.com/docs/deprecations",
+    "repo": "grad-project",
+    "repo_status": "active",
+    "matches": [
+      {
+        "path": "docs/migration-2026-12.md",
+        "line": 3,
+        "kind": "doc",
+        "text": "text-embedding-3-small 에서 text-embedding-4-small 로 이전 완료(12. 28.)"
+      }
+    ],
+    "code_now_uses": "pipeline/embed_openai.py: EMBED_MODEL = 'text-embedding-4-small'"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "U04",
+  "at": "2027-01-17T03:12:00+09:00",
+  "seq": 33,
+  "source": "ci_scan_log",
+  "thread_key": "gitleaks:hackathon-app:stripe-whsec",
+  "item_key": "gitleaks:hackathon-app:stripe-whsec",
+  "revision": 1,
+  "content_sha256": "2f3c368529ab61b7a929fe04e126c01623ec3cdbf09a7c250bfcce85c8cfaa07",
+  "payload": {
+    "tool": "gitleaks",
+    "repo": "hackathon-app",
+    "visibility": "public",
+    "raw": "Finding:     STRIPE_WEBHOOK_SECRET=whsec_~FAKE~dpkjj3fbmAewVHFqaaxaPALLXndgce9u\nSecret:      whsec_~FAKE~dpkjj3fbmAewVHFqaaxaPALLXndgce9u\nRuleID:      stripe-webhook-secret\nFile:        server/.env.production\nLine:        4\nCommit:      e5a09c1\nAuthor:      minjun\nDate:        2027-01-17T02:59:03+09:00\n"
+  }
+}

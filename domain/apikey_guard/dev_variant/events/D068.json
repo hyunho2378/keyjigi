@@ -1,0 +1,20 @@
+{
+  "id": "D068",
+  "at": "2027-01-08T11:00:00+09:00",
+  "seq": 70,
+  "source": "platform_notice",
+  "thread_key": "mail:replicate-pricing-2027-01-08",
+  "item_key": "mail:replicate-pricing-2027-01-08",
+  "revision": 1,
+  "content_sha256": "08d40ffec71df3139c4040b94a8c79ce8aad2f61ee50e771ad8a67f258c2cee2",
+  "payload": {
+    "platform": "replicate",
+    "from": "billing@replicate.com",
+    "subject": "2. 1.부터 GPU 하드웨어 초당 단가 변경 안내",
+    "body": "A100 하드웨어 초당 단가가 2027. 2. 1.부터 약 35% 오릅니다. 현재 사용량 기준 예상 월 비용을 대시보드에서 확인하세요.",
+    "projected_month_krw": {
+      "before": 21000,
+      "after": 28400
+    }
+  }
+}

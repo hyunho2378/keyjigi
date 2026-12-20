@@ -1,0 +1,146 @@
+{
+  "event_id": "U58",
+  "run_id": "combined-offline-A-final",
+  "at": "2027-01-17T06:15:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(오픈AI)\n모델: text-embedding-3-small\n종료일: 2027-02-05\n공지일: 2026-11-05\n권장 대체: text-embedding-4-small\n출처: https://platform.openai.com/docs/deprecations\n저장소 대조: grad-project (활성)\n호출 위치: docs/migration-2026-12.md 3번째 줄 (문서) text-embedding-3-small 에서 text-embedding-4-small 로 이전 완료(12. 28.)\ncode_now_uses: pipeline/embed_openai.py: EMBED_MODEL = 'text-embedding-4-small'",
+    "facts": {
+      "model": "text-embedding-3-small",
+      "retire_at": "2027-02-05",
+      "repo": "grad-project"
+    }
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "docs_only",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "호출 위치: docs/migration-2026-12.md 3번째 줄 (문서) text-embedding-3-small 에서 text-embedding-4-small 로 이전 완료(12. 28.)"
+    ],
+    "metrics": {
+      "model": "text-embedding-3-small",
+      "retire_at": "2027-02-05",
+      "repo": "grad-project",
+      "repo_status": "active",
+      "code_sites": 0,
+      "excluded": 1,
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "문서에만 언급",
+    "reopen": [],
+    "followup": false,
+    "tier": "floor",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-02-05",
+          "quote": "종료일: 2027-02-05"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "0곳",
+          "quote": "호출 위치: docs/migration-2026-12.md 3번째 줄 (문서) text-embedding-3-small 에서 text-embedding-4-small 로 이전 완료(12. 28.)"
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "코드 호출이 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 449.8,
+        "basis": "종료까지 19일, 그 뒤 코드 0곳의 호출이 실패",
+        "formula": "종료 2027-02-05 0시 - 지금 = 449.8시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.99,
+      "confidence_raw": 0.99,
+      "decision": "silent",
+      "decision_reason": "문서에만 언급",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "docs_only",
+    "rule_ids": [
+      "R11"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "호출 위치: docs/migration-2026-12.md 3번째 줄 (문서) text-embedding-3-small 에서 text-embedding-4-small 로 이전 완료(12. 28.)"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "docs_only",
+    "evidence_quotes": [
+      "호출 위치: docs/migration-2026-12.md 3번째 줄 (문서) text-embedding-3-small 에서 text-embedding-4-small 로 이전 완료(12. 28.)"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill",
+    "decided_by": "rule",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-02-05",
+          "quote": "종료일: 2027-02-05"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "0곳",
+          "quote": "호출 위치: docs/migration-2026-12.md 3번째 줄 (문서) text-embedding-3-small 에서 text-embedding-4-small 로 이전 완료(12. 28.)"
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "코드 호출이 없음"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 449.8,
+        "basis": "종료까지 19일, 그 뒤 코드 0곳의 호출이 실패",
+        "formula": "종료 2027-02-05 0시 - 지금 = 449.8시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.99,
+      "confidence_raw": 0.99,
+      "decision": "silent",
+      "decision_reason": "문서에만 언급",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "silent_reason": "docs_only"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 1,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

@@ -16,6 +16,7 @@ TokenManager: 파일(0600) 토큰을 상수시간 비교로 확인하고, rotate
 """
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import hmac
 import json
@@ -43,6 +44,8 @@ SECURITY_HEADERS = [
     (b"cache-control", b"no-store"),
 ]
 SIG_WINDOW_S = 300
+HEADER_TIMEOUT_S = 10.0   # 요청 머리글을 이 시간 안에 다 보내지 않으면 연결을 끊는다(느린 요청 차단)
+BODY_TIMEOUT_S = 15.0     # 본문을 이 시간 안에 다 보내지 않으면 408
 
 
 # ----- 토큰 -----
@@ -67,8 +70,8 @@ class TokenManager:
         return self._cache[1]
 
     def check(self, presented: str, client: str = "") -> bool:
-        if self.locked(client):
-            return False
+        """잠겨 있어도 비교는 한다. 잠금은 틀린 추측에만 429 를 주고, 올바른 토큰을 가진 주인은 막지 않는다
+        (같은 루프백 주소의 다른 프로세스가 일부러 틀려 주인을 잠그는 공격 차단). 토큰은 256비트라 추측은 속도 제한으로 충분하다."""
         ok = bool(presented) and hmac.compare_digest(presented.encode(), self.current().encode())
         if not ok:
             with self._lock:
@@ -261,8 +264,13 @@ class SecurityMiddleware:
         guarded_receive = receive
         if method in MUTATING:  # 본문을 미리 다 받아 실제 바이트로 크기를 잔다(Content-Length 를 속이는 청크 전송 차단)
             chunks, received = [], 0
+            deadline = time.monotonic() + BODY_TIMEOUT_S
             while True:
-                msg = await receive()
+                try:
+                    msg = await asyncio.wait_for(receive(), max(0.01, deadline - time.monotonic()))
+                except asyncio.TimeoutError:
+                    self._block(scope, "slow_body")
+                    return await self._reject(send, 408, "request_timeout")
                 if msg["type"] != "http.request":
                     return
                 chunks.append(msg.get("body") or b"")
@@ -321,3 +329,42 @@ class SecurityMiddleware:
             return await send(msg)
 
         await self.app(scope, guarded_receive, guarded_send)
+
+
+def guarded_h11_protocol(header_timeout: float = HEADER_TIMEOUT_S):
+    """uvicorn h11 프로토콜에 머리글 시한을 더한다. uvicorn 은 첫 요청 머리글을 기다리는 시한이 없어
+    머리글을 끝내지 않는 연결(slowloris)이 계속 남는다. 연결과 각 응답 뒤에 시한을 걸고, 그때까지 요청이 시작되지
+    않았으면 끊는다."""
+    from uvicorn.protocols.http.h11_impl import H11Protocol
+
+    class GuardedH11Protocol(H11Protocol):
+        _hdr_timer = None
+
+        def _arm(self):
+            if self._hdr_timer is not None:
+                self._hdr_timer.cancel()
+            self._hdr_seen = (self.cycle, getattr(self.cycle, "response_complete", None))
+            self._hdr_timer = self.loop.call_later(header_timeout, self._hdr_expired)
+
+        def _hdr_expired(self):
+            self._hdr_timer = None
+            waiting = self.cycle is None or (self.cycle is self._hdr_seen[0] and self.cycle.response_complete)
+            if waiting and not self.transport.is_closing():
+                self.transport.close()
+
+        def connection_made(self, transport):
+            super().connection_made(transport)
+            self._arm()
+
+        def on_response_complete(self):
+            super().on_response_complete()
+            if not self.transport.is_closing():
+                self._arm()
+
+        def connection_lost(self, exc):
+            if self._hdr_timer is not None:
+                self._hdr_timer.cancel()
+                self._hdr_timer = None
+            super().connection_lost(exc)
+
+    return GuardedH11Protocol

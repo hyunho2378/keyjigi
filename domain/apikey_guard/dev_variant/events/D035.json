@@ -1,0 +1,19 @@
+{
+  "id": "D035",
+  "at": "2026-12-28T11:00:00+09:00",
+  "seq": 37,
+  "source": "partner_warning",
+  "thread_key": "aws:guardduty:bedrock-lab:1228",
+  "item_key": "aws:guardduty:bedrock-lab:1228",
+  "revision": 1,
+  "content_sha256": "3f815e12484c58a066f50a495f16c83e8be26a588aa9f023a8c8b819b8a54c44",
+  "payload": {
+    "tool": "AWS GuardDuty",
+    "key_id": "bedrock-lab",
+    "opened_at": "2026-12-28T07:00:00+09:00",
+    "summary": "bedrock-lab 자격증명으로 us-west-2에서 Bedrock 모델 접근 권한 활성화 호출 기록(평소 쓰지 않는 지역)",
+    "billing_note": "",
+    "action_taken": "none"
+  },
+  "orig_source": "external_alert"
+}

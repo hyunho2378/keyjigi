@@ -1,0 +1,18 @@
+{
+  "id": "D032",
+  "at": "2026-12-27T13:00:00+09:00",
+  "seq": 34,
+  "source": "external_alert",
+  "thread_key": "discord:hackathon-official:1227",
+  "item_key": "discord:hackathon-official:1227",
+  "revision": 1,
+  "content_sha256": "492f0ce7cc29582ee61aec135d790739a86982d125a1e1cd3068f56bd7df1d62",
+  "payload": {
+    "tool": "GitGuardian 공개 감시",
+    "key_id": "mistral-hack",
+    "opened_at": "2026-12-27T12:55:00+09:00",
+    "summary": "참가자 4,200명인 해커톤 공식 디스코드 #help에 mistral-hack 키가 포함된 코드 붙여넣기",
+    "billing_note": "",
+    "action_taken": "none"
+  }
+}

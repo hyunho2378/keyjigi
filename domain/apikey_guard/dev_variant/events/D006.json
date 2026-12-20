@@ -1,0 +1,25 @@
+{
+  "id": "D006",
+  "at": "2026-12-22T09:00:00+09:00",
+  "seq": 8,
+  "source": "leak_feed",
+  "thread_key": "gh:gist:alert-1",
+  "item_key": "gh:gist:alert-1",
+  "revision": 1,
+  "content_sha256": "d060e3402a79a84afe08458d947d6301703f5767cbb097ef7345390de616bcf9",
+  "payload": {
+    "alert_number": 1,
+    "surface": "public_gist",
+    "repo": "gist:7f3e21",
+    "visibility": "public",
+    "path": "agent_debug.py",
+    "line": 3,
+    "commit": "gist-rev-2",
+    "commit_message": "디버그 코드 공유",
+    "secret_type": "anthropic-api-key",
+    "secret": "sk-ant-api03-~FAKE~e26942147789ca7892223bbaNs4K",
+    "validity": "active",
+    "publicly_leaked": true
+  },
+  "orig_source": "secret_scan"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "D081",
+  "at": "2027-01-12T10:00:00+09:00",
+  "seq": 83,
+  "source": "platform_notice",
+  "thread_key": "mail:railway-2027-01-12",
+  "item_key": "mail:railway-2027-01-12",
+  "revision": 1,
+  "content_sha256": "cb50ff404555a5384cb98bff3396211472336f422f4264d9babc2bdfc8f928a1",
+  "payload": {
+    "platform": "railway",
+    "from": "security@railway.com",
+    "subject": "Railway 사고 최종 보고",
+    "body": "추가 조사에서 2차 영향은 없었습니다. 다만 예방 차원에서 2026. 10. 이전에 만든 비밀값은 교체를 권장합니다."
+  }
+}

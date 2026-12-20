@@ -1,0 +1,128 @@
+{
+  "event_id": "U27",
+  "run_id": "combined-offline-B-final",
+  "at": "2027-01-17T01:30:00+09:00",
+  "source": "secret_scan_alert",
+  "input": {
+    "text": "처음 보는 종류의 원문\nscanner: github_secret_scanning\nrepo: chatbot-demo\nvisibility: public\nrepo_status: archived\nsecret_type: openai_api_key\nvalidity: inactive\nlocations: [{\"path\": \"app.py\", \"line\": 3}]\nraw: openai.api_key = \"sk-B…zzdf\"",
+    "facts": {}
+  },
+  "rule": {
+    "decision": "silent",
+    "reason_code": "already_revoked",
+    "rule_ids": [
+      "R2"
+    ],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "openai-old",
+      "repo": "chatbot-demo",
+      "platform": null,
+      "unknown_source": "secret_scan_alert",
+      "fields": [
+        "locations",
+        "raw",
+        "repo",
+        "repo_status",
+        "scanner",
+        "secret_type",
+        "validity",
+        "visibility"
+      ],
+      "key_match": {
+        "status": "matched",
+        "via": "last4"
+      },
+      "risk": "cautious"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": false,
+    "explain": "이미 폐기된 키에 관한 원문",
+    "reopen": [],
+    "followup": false,
+    "tier": "floor",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.95,
+      "confidence_raw": 0.95,
+      "decision": "silent",
+      "decision_reason": "이미 폐기된 키에 관한 원문",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
+  },
+  "pregate": {
+    "result": "silent",
+    "reason_code": "already_revoked",
+    "rule_ids": [
+      "R2"
+    ],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
+  "evidence": [
+    "처음 보는 종류의 원문"
+  ],
+  "final": {
+    "decision": "silent",
+    "reason_code": "already_revoked",
+    "evidence_quotes": [
+      "처음 보는 종류의 원문"
+    ],
+    "draft": "",
+    "evidence_source": "rule_fill",
+    "decided_by": "rule",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인가",
+        "내 키, 저장소, 플랫폼과 이어지나",
+        "돈이 새거나 키가 남의 손에 있을 단서가 있나"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.95,
+      "confidence_raw": 0.95,
+      "decision": "silent",
+      "decision_reason": "이미 폐기된 키에 관한 원문",
+      "user_message": "",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "silent_reason": "already_revoked"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 1,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

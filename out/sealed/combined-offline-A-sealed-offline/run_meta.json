@@ -1,0 +1,28 @@
+{
+  "run_id": "combined-offline-A-sealed-offline",
+  "profile": "A",
+  "profile_name": "민준",
+  "mode": "offline",
+  "model": "offline-judge(fake)",
+  "judge_mode": "combined",
+  "domain": "apikey_guard",
+  "events": 62,
+  "tracing": false,
+  "started_at": "2026-12-20T06:22:54+09:00",
+  "finished_at": "2026-12-20T06:22:55+09:00",
+  "elapsed_s": 1.0,
+  "events_dir": "domain/apikey_guard/sealed/events",
+  "learning": {
+    "enabled": true,
+    "reflect_model": "template",
+    "principles": 0,
+    "active": 0,
+    "history": 0,
+    "examples": 0
+  },
+  "threads": {
+    "act": "uuid5(run|issue_key|act)",
+    "case": "uuid5(run|issue_key|case|event)",
+    "checkpointer": "SqliteSaver(checkpoints.sqlite)"
+  }
+}

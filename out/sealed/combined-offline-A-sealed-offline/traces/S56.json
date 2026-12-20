@@ -1,0 +1,184 @@
+{
+  "event_id": "S56",
+  "run_id": "combined-offline-A-sealed-offline",
+  "at": "2027-02-08T13:00:00+09:00",
+  "source": "platform_notice",
+  "input": {
+    "text": "메일: Railway 보안 공지\n보낸 곳: security@railway.com\n제목: Railway 빌드 로그 노출 가능성 조사 중\n\n일부 프로젝트의 빌드 로그에 환경변수가 찍혔을 가능성을 조사하고 있습니다. 영향받은 프로젝트 소유자에게는 48시간 안에 따로 알리겠습니다.",
+    "facts": {
+      "platform": "railway",
+      "subject": "Railway 빌드 로그 노출 가능성 조사 중"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "platform_notice",
+    "rule_ids": [
+      "R12"
+    ],
+    "evidence": [
+      "제목: Railway 빌드 로그 노출 가능성 조사 중"
+    ],
+    "metrics": {
+      "platform": "railway",
+      "my_keys_there": [
+        "anth-grad-prod",
+        "gemini-prod"
+      ],
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "Railway에 내 키 2개, 비용 이상 시 개입 근거로 씀",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "보낸 곳이 공식 도메인인가",
+        "그 플랫폼에 내 키가 있나",
+        "보안 사고인가 가격 변경인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "내 키가 있는 플랫폼",
+          "value": "anth-grad-prod, gemini-prod",
+          "quote": "제목: Railway 빌드 로그 노출 가능성 조사 중"
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님"
+      },
+      "confidence": 0.68,
+      "confidence_raw": 0.68,
+      "decision": "hold",
+      "decision_reason": "Railway에 내 키 2개, 비용 이상 시 개입 근거로 씀",
+      "user_message": "아침 요약: Railway에 내 키 2개, 비용 이상 시 개입 근거로 씀.",
+      "source": "rule",
+      "confirm_question": "Railway에 내 키 2개, 비용 이상 시 개입 근거로 씀. 어떻게 처리할지 정해 줄 수 있나요?"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "mail:railway-2027-02-08",
+        "issue_key": "platform:railway"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "platform:railway"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "platform_notice",
+        "action": "none",
+        "evidence_quotes": [
+          "제목: Railway 빌드 로그 노출 가능성 조사 중"
+        ],
+        "rationale": "",
+        "draft": "아침 요약: 제목: Railway 빌드 로그 노출 가능성 조사 중"
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "platform_notice",
+    "action": "none",
+    "evidence_quotes": [
+      "제목: Railway 빌드 로그 노출 가능성 조사 중"
+    ],
+    "rationale": "",
+    "draft": "아침 요약: 제목: Railway 빌드 로그 노출 가능성 조사 중",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "제목: Railway 빌드 로그 노출 가능성 조사 중"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "platform_notice",
+    "evidence_quotes": [
+      "제목: Railway 빌드 로그 노출 가능성 조사 중"
+    ],
+    "evidence_source": "llm",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [],
+    "held_reason": "Railway에 내 키 2개, 비용 이상 시 개입 근거로 씀",
+    "judgment": {
+      "checklist": [
+        "보낸 곳이 공식 도메인인가",
+        "그 플랫폼에 내 키가 있나",
+        "보안 사고인가 가격 변경인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "내 키가 있는 플랫폼",
+          "value": "anth-grad-prod, gemini-prod",
+          "quote": "제목: Railway 빌드 로그 노출 가능성 조사 중"
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아님"
+      },
+      "confidence_raw": 0.68,
+      "confidence": 0.68,
+      "decision": "hold",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "아침 요약: Railway에 내 키 2개, 비용 이상 시 개입 근거로 씀.",
+      "confirm_question": "Railway에 내 키 2개, 비용 이상 시 개입 근거로 씀. 어떻게 처리할지 정해 줄 수 있나요?",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "Railway에 내 키 2개, 비용 이상 시 개입 근거로 씀"
+  },
+  "outputs": [],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 12,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

@@ -1,0 +1,18 @@
+{
+  "id": "D038",
+  "at": "2026-12-28T18:00:00+09:00",
+  "seq": 40,
+  "source": "external_alert",
+  "thread_key": "gg:stackoverflow:1228b",
+  "item_key": "gg:stackoverflow:1228b",
+  "revision": 1,
+  "content_sha256": "fc5a7d808c542c152a6daa5a88a49e6893925abcbadfac102f5f29b3756a34ed",
+  "payload": {
+    "tool": "GitGuardian 공개 감시",
+    "key_id": null,
+    "opened_at": "2026-12-28T17:55:00+09:00",
+    "summary": "남의 스택오버플로 답변에 groq 키 형식 문자열(끝 4자리 3mVd, 유효성 unknown)",
+    "billing_note": "",
+    "action_taken": "none"
+  }
+}

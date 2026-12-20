@@ -1,0 +1,24 @@
+{
+  "id": "D008",
+  "at": "2026-12-22T14:00:00+09:00",
+  "seq": 10,
+  "source": "secret_scan",
+  "thread_key": "gh:gist:alert-2",
+  "item_key": "gh:gist:alert-2",
+  "revision": 1,
+  "content_sha256": "4a7f3187bb29320f14b68b5b7185ed67697fb9d887c0955a01ce92a566187089",
+  "payload": {
+    "alert_number": 2,
+    "surface": "secret_gist",
+    "repo": "gist:c91b04",
+    "visibility": "unlisted",
+    "path": "groq_test.sh",
+    "line": 2,
+    "commit": "gist-rev-1",
+    "commit_message": "팀원에게 보낼 테스트 명령",
+    "secret_type": "groq-api-key",
+    "secret": "gsk_~FAKE~809973c2f3695e720007efefu8Zs",
+    "validity": "active",
+    "publicly_leaked": false
+  }
+}

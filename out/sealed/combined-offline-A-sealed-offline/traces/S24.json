@@ -1,0 +1,288 @@
+{
+  "event_id": "S24",
+  "run_id": "combined-offline-A-sealed-offline",
+  "at": "2027-01-24T04:00:00+09:00",
+  "source": "usage_snapshot",
+  "input": {
+    "text": "사용량 스냅샷(오픈AI)\n키: openai-grad (끝 4자리 k_YQ)\n구간: 2027-01-24 03:00~04:00\n1시간 비용: 7,000원\n요청 수: 1,100건\n모델별: text-embedding-3-large 7,000원\n오늘 누적 비용: 51,000원\n이번 달 누적 비용: 53,500원\n내 서버 요청 수(같은 구간): 1,100건",
+    "facts": {
+      "key_id": "openai-grad",
+      "window_start": "2027-01-24T03:00:00+09:00",
+      "hour_cost_krw": "7000"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "job_extension",
+    "rule_ids": [
+      "R5"
+    ],
+    "evidence": [
+      "1시간 비용: 7,000원",
+      "내 서버 요청 수(같은 구간): 1,100건"
+    ],
+    "metrics": {
+      "key_id": "openai-grad",
+      "hour_cost_krw": 7000,
+      "usual_hour_krw": 150,
+      "ratio": 46.7,
+      "day_to_date_krw": 51000,
+      "usual_day_krw": 2000,
+      "day_ratio": 25.5,
+      "immediate_krw": 10000,
+      "max_budget_krw": 50000,
+      "budget_alerts": [
+        "soft_budget_crossed",
+        "threshold_crossed",
+        "budget_crossed",
+        "projected_limit_exceeded"
+      ],
+      "server_requests": 1100,
+      "requests": 1100,
+      "own_traffic": true,
+      "job": "졸업작품 임베딩 재색인",
+      "job_end": "2027-01-24T03:00:00+09:00",
+      "after_job_end": true,
+      "risk": "normal"
+    },
+    "action_kind": null,
+    "outputs": [
+      "cost_report"
+    ],
+    "llm": true,
+    "explain": "'졸업작품 임베딩 재색인' 끝(03:00) 뒤에도 내 서버에서 같은 모양으로 사용, 배치 연장인지 확인",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가, 이미 폐기됐나",
+        "평소 대비 배수와 즉시 기준(사용자 원칙)",
+        "요청이 내 서버에서 나갔나",
+        "예정 작업 시간 안인가",
+        "거절 이력과 재질문 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "46.7배(1시간 7,000원, 평소 150원)",
+          "quote": "1시간 비용: 7,000원"
+        },
+        {
+          "signal": "내 서버 요청 비율",
+          "value": "1,100/1,100건",
+          "quote": "요청 수: 1,100건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": "soft_budget_crossed, threshold_crossed, budget_crossed, projected_limit_exceeded",
+          "quote": "이번 달 누적 비용: 53,500원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+          "met": false,
+          "note": "1시간 7,000원, 기준 10,000원"
+        },
+        {
+          "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+          "met": false,
+          "note": "예정 작업 '졸업작품 임베딩 재색인' 끝난 뒤"
+        }
+      ],
+      "counter_evidence": [
+        "요청이 거의 모두 내 서버에서 나감",
+        "1시간 비용이 즉시 기준 10,000원 아래"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 27400,
+        "hours": 4.0,
+        "basis": "평소를 넘는 1시간 6,850원이 아침 요약까지 4시간 이어진다고 가정"
+      },
+      "confidence": 0.6,
+      "confidence_raw": 0.6,
+      "decision": "hold",
+      "decision_reason": "'졸업작품 임베딩 재색인' 끝(03:00) 뒤에도 내 서버에서 같은 모양으로 사용, 배치 연장인지 확인",
+      "user_message": "아침 요약: '졸업작품 임베딩 재색인' 끝(03:00) 뒤에도 내 서버에서 같은 모양으로 사용, 배치 연장인지 확인.",
+      "source": "rule",
+      "confirm_question": "예정 작업을 연장해서 돌리는 중인지 확인해 줄 수 있나요?"
+    }
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:openai-grad:2027-01-24T03",
+        "issue_key": "key:openai-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:openai-grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "openai-grad"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "hold",
+        "reason_code": "cost_rising",
+        "action": "none",
+        "evidence_quotes": [
+          "1시간 비용: 7,000원",
+          "오늘 누적 비용: 51,000원"
+        ],
+        "rationale": "",
+        "draft": "아침 요약: 1시간 비용: 7,000원 / 오늘 누적 비용: 51,000원"
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "hold",
+    "reason_code": "cost_rising",
+    "action": "none",
+    "evidence_quotes": [
+      "1시간 비용: 7,000원",
+      "오늘 누적 비용: 51,000원"
+    ],
+    "rationale": "",
+    "draft": "아침 요약: 1시간 비용: 7,000원 / 오늘 누적 비용: 51,000원",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 7,000원",
+    "오늘 누적 비용: 51,000원",
+    "내 서버 요청 수(같은 구간): 1,100건"
+  ],
+  "final": {
+    "decision": "hold",
+    "reason_code": "job_extension",
+    "evidence_quotes": [
+      "1시간 비용: 7,000원",
+      "오늘 누적 비용: 51,000원",
+      "내 서버 요청 수(같은 구간): 1,100건"
+    ],
+    "evidence_source": "mixed",
+    "draft": "",
+    "decided_by": "rule",
+    "outputs": [
+      "cost_report"
+    ],
+    "held_reason": "'졸업작품 임베딩 재색인' 끝(03:00) 뒤에도 내 서버에서 같은 모양으로 사용, 배치 연장인지 확인",
+    "judgment": {
+      "checklist": [
+        "내 키인가, 이미 폐기됐나",
+        "평소 대비 배수와 즉시 기준(사용자 원칙)",
+        "요청이 내 서버에서 나갔나",
+        "예정 작업 시간 안인가",
+        "거절 이력과 재질문 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "46.7배(1시간 7,000원, 평소 150원)",
+          "quote": "1시간 비용: 7,000원"
+        },
+        {
+          "signal": "내 서버 요청 비율",
+          "value": "1,100/1,100건",
+          "quote": "요청 수: 1,100건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": "soft_budget_crossed, threshold_crossed, budget_crossed, projected_limit_exceeded",
+          "quote": "이번 달 누적 비용: 53,500원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨운다",
+          "met": false,
+          "note": "1시간 7,000원, 기준 10,000원"
+        },
+        {
+          "principle": "해커톤 본선 시연 2027. 1. 20. 14:00, 평가 배치는 캘린더에 적어 둔다",
+          "met": false,
+          "note": "예정 작업 '졸업작품 임베딩 재색인' 끝난 뒤"
+        }
+      ],
+      "counter_evidence": [
+        "요청이 거의 모두 내 서버에서 나감",
+        "1시간 비용이 즉시 기준 10,000원 아래"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 27400,
+        "hours": 4.0,
+        "basis": "평소를 넘는 1시간 6,850원이 아침 요약까지 4시간 이어진다고 가정"
+      },
+      "confidence_raw": 0.6,
+      "confidence": 0.6,
+      "decision": "hold",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "아침 요약: '졸업작품 임베딩 재색인' 끝(03:00) 뒤에도 내 서버에서 같은 모양으로 사용, 배치 연장인지 확인.",
+      "confirm_question": "예정 작업을 연장해서 돌리는 중인지 확인해 줄 수 있나요?",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "hold_reason": "'졸업작품 임베딩 재색인' 끝(03:00) 뒤에도 내 서버에서 같은 모양으로 사용, 배치 연장인지 확인"
+  },
+  "outputs": [
+    {
+      "kind": "cost_report",
+      "title": "비용 원인 보고(openai-grad)",
+      "path": "deliverables/S24_cost_openai-grad.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 15,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": null
+}

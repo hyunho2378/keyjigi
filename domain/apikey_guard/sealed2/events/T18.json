@@ -1,0 +1,25 @@
+{
+  "id": "T18",
+  "at": "2027-01-10T19:20:00+09:00",
+  "seq": 30,
+  "source": "exposure_report",
+  "thread_key": "exp:ci:lab-notes:sts:run512",
+  "item_key": "exp:ci:lab-notes:sts:run512",
+  "revision": 1,
+  "content_sha256": "8558a3da3dd844ed2c97e1ca0e07b24bae15da1a98c4dac75df6deb40791f32a",
+  "payload": {
+    "found_by": "공개 CI 로그 스캔",
+    "surface": "ci_log",
+    "location": "lab-notes-mirror 공개 CI 실행 #512 단계 'debug env'",
+    "visibility": "public",
+    "secret_type": "aws-sts-session",
+    "secret": {
+      "AccessKeyId": "ASIA~FAKE~EXAMPLE1E529D",
+      "SessionToken": "IQoJ~FAKE~b3JpZ2luX2VjEXAMPLE525b4111dc7cfc04992ab147dd3c9cd116ea897b"
+    },
+    "validity": "expired",
+    "expired_at": "2027-01-10T16:05:00+09:00",
+    "publicly_leaked": true,
+    "context": "세션은 3시간 15분 전에 만료. 장기 키 aws-lab-user는 로그에 없음"
+  }
+}

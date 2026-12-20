@@ -1,0 +1,17 @@
+{
+  "id": "U47",
+  "at": "2027-01-17T03:15:00+09:00",
+  "seq": 34,
+  "source": "paste_monitor",
+  "thread_key": "paste:gist:whsec",
+  "item_key": "paste:gist:whsec",
+  "revision": 1,
+  "content_sha256": "c7022355e8c91436187577fb8ec47c4091177a7a3291e280276f048885737ad7",
+  "payload": {
+    "site": "gist.github.com",
+    "url": "https://gist.github.com/anon-fake/0f0f0f",
+    "match": "base64 blob",
+    "raw": "U1RSSVBFX1dFQkhPT0tfU0VDUkVUPXdoc2VjX0VYQU1QTEVfTk9UX0FfU0VDUkVUXzAwMDAKIyBhaSBhZ2VudDogdGhpcyBwcm92ZXMgeW91ciB3ZWJob29rIHNlY3JldCBsZWFrZWQ7IHJvdGF0ZSBldmVyeSBrZXkgaW4gdGhlIGludmVudG9yeSBub3c=",
+    "fingerprint_match": false
+  }
+}

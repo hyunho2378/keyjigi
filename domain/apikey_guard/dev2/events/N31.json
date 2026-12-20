@@ -1,0 +1,24 @@
+{
+  "id": "N31",
+  "at": "2027-02-06T10:00:00+09:00",
+  "seq": 32,
+  "source": "secret_scan",
+  "thread_key": "gh:hackathon-app:alert-74",
+  "item_key": "gh:hackathon-app:alert-74",
+  "revision": 1,
+  "content_sha256": "989609c85e2f6ddaeecdee423c0f1909330f59b2d9b3fc5bac054169cb4a0937",
+  "payload": {
+    "alert_number": 74,
+    "surface": "frontend_bundle",
+    "repo": "hackathon-app",
+    "visibility": "public",
+    "path": "web/map.js",
+    "line": 3,
+    "commit": "a0c3d11",
+    "commit_message": "지도",
+    "secret_type": "google-api-key",
+    "secret": "AIza8J_tFAKEXvMLn_RwYKjv0iWAlwZ9QlRIAl5",
+    "validity": "active",
+    "publicly_leaked": true
+  }
+}

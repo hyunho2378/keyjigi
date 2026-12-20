@@ -1,0 +1,5 @@
+--- a/server/summarize.ts
++++ b/server/summarize.ts
+@@ -1 +1 @@
+-model: 'gpt-5-nano-2026-08',
++model: 'gpt-6-nano',

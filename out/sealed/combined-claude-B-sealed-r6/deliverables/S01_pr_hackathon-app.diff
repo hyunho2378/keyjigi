@@ -1,0 +1,5 @@
+--- a/server/route.ts
++++ b/server/route.ts
+@@ -1 +1 @@
+-model: "gpt-4.1-mini",
++model: "gpt-6-luna",

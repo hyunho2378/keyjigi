@@ -1,0 +1,24 @@
+{
+  "id": "N16",
+  "at": "2027-02-04T09:00:00+09:00",
+  "seq": 17,
+  "source": "secret_scan",
+  "thread_key": "gh:hackathon-app:alert-72",
+  "item_key": "gh:hackathon-app:alert-72",
+  "revision": 1,
+  "content_sha256": "f0f5d890ef538da6821b118c4d04e26fd4c8e224a9e6a00c8a2cbe6e330007b8",
+  "payload": {
+    "alert_number": 72,
+    "surface": "github_repo",
+    "repo": "hackathon-app",
+    "visibility": "public",
+    "path": ".env.production",
+    "line": 4,
+    "commit": "51de0a7",
+    "commit_message": "배포 설정",
+    "secret_type": "google-oauth-client-secret",
+    "secret": "GOCSPX-tJFAKEVenXfcbbRTmjt1f8S4Wb5c",
+    "validity": "unknown",
+    "publicly_leaked": true
+  }
+}

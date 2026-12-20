@@ -1,0 +1,27 @@
+{
+  "id": "U01",
+  "at": "2027-01-17T02:45:00+09:00",
+  "seq": 25,
+  "source": "secret_scan_alert",
+  "thread_key": "scan:github:grad-project:41",
+  "item_key": "scan:github:grad-project:41",
+  "revision": 1,
+  "content_sha256": "d18e27f685507c15d6f3f3bd221b251b4febeb85d1cfb957475fdae801172e53",
+  "payload": {
+    "scanner": "github_secret_scanning",
+    "repo": "grad-project",
+    "visibility": "public",
+    "alert_number": 41,
+    "secret_type": "openai_api_key",
+    "validity": "active",
+    "created_at": "2027-01-17T02:41:00+09:00",
+    "locations": [
+      {
+        "path": "config/settings.json",
+        "line": 3,
+        "commit": "9c1e7fa"
+      }
+    ],
+    "raw": "{\n  \"provider\": \"openai\",\n  \"api_key\": \"sk-proj-~FAKE~RTjKdFmYTd28LHv6XVvYiob55xK7G7UbjD89LVmTg3aVrLga\",\n  \"model\": \"gpt-5-mini\"\n}"
+  }
+}

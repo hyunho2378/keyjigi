@@ -1,0 +1,19 @@
+{
+  "id": "T39",
+  "at": "2027-01-14T12:00:00+09:00",
+  "seq": 72,
+  "source": "cost_alert",
+  "thread_key": "cost:gemini-prod:0114b",
+  "item_key": "cost:gemini-prod:0114b",
+  "revision": 1,
+  "content_sha256": "4ec0fbd5a248520bcae5707cb2361cf012ff1ae963cf7c5263b6ffbffddfa4e8",
+  "payload": {
+    "key_id": "gemini-prod",
+    "window": "1h",
+    "cost_krw": 10400,
+    "usual_hour_krw": 300,
+    "origin": "railway egress",
+    "route": "/api/chat",
+    "referrer_top": "producthunt.com(신규 방문 급증)"
+  }
+}

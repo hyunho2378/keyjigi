@@ -1,0 +1,24 @@
+{
+  "id": "D004",
+  "at": "2026-12-21T13:00:00+09:00",
+  "seq": 6,
+  "source": "secret_scan",
+  "thread_key": "gh:llm-recipes:alert-3",
+  "item_key": "gh:llm-recipes:alert-3",
+  "revision": 1,
+  "content_sha256": "ea2fb34647ff83c58d27e06960e4b21cfa4e985ed40bf5d46e35009c0efb6152",
+  "payload": {
+    "alert_number": 3,
+    "surface": "fork",
+    "repo": "llm-recipes",
+    "visibility": "public",
+    "path": "recipes/chat_basic.py",
+    "line": 5,
+    "commit": "a0d77e3",
+    "commit_message": "Merge upstream 'nlp-club/llm-recipes' main",
+    "secret_type": "openai-api-key",
+    "secret": "sk-proj-~FAKE~b001cc5858e3238ee3c57d65pX7a",
+    "validity": "unknown",
+    "publicly_leaked": true
+  }
+}

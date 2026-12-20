@@ -1,0 +1,18 @@
+{
+  "id": "D034",
+  "at": "2026-12-28T09:00:00+09:00",
+  "seq": 36,
+  "source": "external_alert",
+  "thread_key": "gg:blog:1228",
+  "item_key": "gg:blog:1228",
+  "revision": 1,
+  "content_sha256": "b32ab9313bf47ad3723a99d49a00af39184e1b204555b98bb50dc87f18ca5cd8",
+  "payload": {
+    "tool": "GitGuardian 공개 감시",
+    "key_id": "gemini-hack-dev",
+    "opened_at": "2026-12-28T08:50:00+09:00",
+    "summary": "개인 블로그 글 '해커톤 3일 회고'의 코드 블록에 gemini-hack-dev 키(유효) 포함",
+    "billing_note": "",
+    "action_taken": "none"
+  }
+}

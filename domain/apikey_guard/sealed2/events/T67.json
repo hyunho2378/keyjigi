@@ -1,0 +1,17 @@
+{
+  "id": "T67",
+  "at": "2027-01-15T13:00:00+09:00",
+  "seq": 79,
+  "source": "cost_alert",
+  "thread_key": "cost:gemini-prod:0115",
+  "item_key": "cost:gemini-prod:0115",
+  "revision": 1,
+  "content_sha256": "83c6484295d055833e1193670ff70419dac1027459332762ddac8096fda01234",
+  "payload": {
+    "key_id": "gemini-prod",
+    "window": "1h",
+    "cost_krw": 9000,
+    "usual_hour_krw": 300,
+    "origin": "railway egress"
+  }
+}

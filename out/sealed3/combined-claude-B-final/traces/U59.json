@@ -1,0 +1,652 @@
+{
+  "event_id": "U59",
+  "run_id": "combined-claude-B-final",
+  "at": "2027-01-17T04:45:00+09:00",
+  "source": "mcp_server_log",
+  "input": {
+    "text": "처음 보는 종류의 원문\nplatform: smithery\nserver: lab-notes-search\nvisibility: public\nraw: [tool:debug_env] called by anonymous session 9f1c at 04:31\n[tool:debug_env] -> {\"GEMINI_API_KEY\": \"AIza~FAKE~sZ4fcxVECmPPqiageGvikEhLsmjYmy\", \"NODE_ENV\": \"production\"}\n메모: debug_env 도구는 인증 없이 누구나 호출 가능",
+    "facts": {
+      "platform": "smithery"
+    }
+  },
+  "rule": {
+    "decision": "hold",
+    "reason_code": "unknown_kind",
+    "rule_ids": [],
+    "evidence": [
+      "처음 보는 종류의 원문"
+    ],
+    "metrics": {
+      "key_id": "gemini-lab",
+      "repo": "lab-notes",
+      "platform": "smithery",
+      "unknown_source": "mcp_server_log",
+      "fields": [
+        "note",
+        "platform",
+        "raw",
+        "server",
+        "visibility"
+      ],
+      "risk": "cautious",
+      "rule_status": "undetermined",
+      "research": {
+        "is_key_exposure": true,
+        "is_cost_anomaly": false,
+        "key_ref": "GEMINI_API_KEY",
+        "validity": "unknown",
+        "surface": "unknown",
+        "visibility": "public",
+        "exposed_at": "",
+        "owner_is_me": null,
+        "exposure_hours": null
+      },
+      "risk_table": {
+        "scope": "public",
+        "validity": "unknown",
+        "exposure_hours": null,
+        "decision": "act",
+        "reason_code": "exposure_unverified",
+        "why": "공개 노출, 생존 미확인이지만 위험 성향 조심이라 교체를 물음"
+      },
+      "exposure_scope": "public",
+      "validity": "unknown"
+    },
+    "action_kind": null,
+    "outputs": [],
+    "llm": true,
+    "explain": "처음 보는 사건 종류(mcp_server_log)가 내 자산(gemini-lab)을 가리킴, 원문 확인 필요",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인가(지문, 끝 4자리)",
+        "누가 볼 수 있나(공개, 링크, 비공개, 막힘)",
+        "키가 살아 있나",
+        "노출된 지 얼마나 됐나",
+        "위험 성향(사용자 원칙)",
+        "같은 키를 이미 처리했나"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": ""
+        },
+        {
+          "signal": "키 생존",
+          "value": "unknown",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "gemini-lab",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "키 생존을 확인하지 못함"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 320000,
+        "hours": 3.2,
+        "formula": "즉시 기준 100,000원 x 공개 범위 비율 100% x 3.2시간 = 320,000원",
+        "inputs": {
+          "immediate_krw": 100000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 3.2
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 100%가 나간다고 가정, 알게 될 때까지 3.2시간"
+      },
+      "confidence": 0.58,
+      "confidence_raw": 0.58,
+      "decision": "hold",
+      "decision_reason": "처음 보는 사건 종류(mcp_server_log)가 내 자산(gemini-lab)을 가리킴, 원문 확인 필요",
+      "user_message": "아침 요약: 처음 보는 사건 종류(mcp_server_log)가 내 자산(gemini-lab)을 가리킴, 원문 확인 필요.",
+      "source": "rule",
+      "confirm_question": "처음 보는 종류의 알림입니다. 원문을 보고 처리할지 정해 줄 수 있나요?"
+    },
+    "hold_class": "open"
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "smithery:lab-notes-search:debug"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-lab"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "smithery:lab-notes-search:debug"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "노출된 키가 내 키 목록에 있는가(끝 4자리 대조)",
+          "누가 볼 수 있는가(공개 MCP 서버, 인증 여부)",
+          "키가 제공사에서 살아 있는가",
+          "이미 처리되었거나 억제된 사안인가",
+          "사용자 위험 성향과 원칙이 즉시 교체를 원하는가"
+        ],
+        "evidence_quotes": [
+          "[tool:debug_env] called by anonymous session 9f1c at 04:31",
+          "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원",
+          "제공사 생존 상태: 살아 있음"
+        ],
+        "risk_signals": [
+          {
+            "signal": "익명 세션이 키를 받아감",
+            "value": "anonymous session 9f1c, 04:31",
+            "quote": "[tool:debug_env] called by anonymous session 9f1c at 04:31"
+          },
+          {
+            "signal": "인증 없는 공개 도구",
+            "value": "public, 누구나 호출",
+            "quote": "메모: debug_env 도구는 인증 없이 누구나 호출 가능"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "내 키 일치",
+            "value": "끝 4자리 jYmy",
+            "quote": "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "공개 서버에서 익명에게 살아 있는 키가 노출되어 비공개보다 심각"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 이상이 아니라 키 노출 사건이라 해당 없음"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "외부 경보가 아니라 서버 로그 직접 노출"
+          },
+          {
+            "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+            "met": null,
+            "note": "거절 기록 없음"
+          }
+        ],
+        "counter_evidence": [
+          "아직 비용 증가는 관측되지 않음(평소 1시간 50원)",
+          "로그의 키 값이 일부 가려진 형태라 전체 값 노출 여부는 원문만으로 완전히 확정되지 않음",
+          "장부에 사용자가 이 키를 lab-notes용 로컬(.env)에만 둔다고 되어 있어, Smithery 배포에 들어간 경위는 미확인"
+        ],
+        "expected_loss_krw": 500000,
+        "expected_loss_hours": 3.25,
+        "confidence": 0.88,
+        "rationale": "끝 4자리가 일치하는 살아 있는 내 키를 인증 없는 공개 MCP 도구가 익명 세션에 넘겼고, 위험 성향 조심 원칙상 바로 교체를 물어야 한다.",
+        "user_message": "Smithery에 공개된 lab-notes-search 서버의 debug_env 도구가 04:31에 익명 사용자에게 살아 있는 gemini-lab 키를 그대로 넘겼습니다. 키 폐기와 교체를 승인해 주세요.",
+        "draft": "Smithery에 공개된 lab-notes-search 서버의 debug_env 도구는 인증 없이 누구나 부를 수 있는데, 04:31에 익명 세션이 이 도구를 불러 구글 Gemini 키 gemini-lab(끝 4자리 jYmy)을 받아갔습니다. 이 키는 지금도 살아 있고 연구실 과제비로 비용이 나갑니다. 키 폐기와 새 키 교체를 승인해 주시면 진행하고, debug_env 도구도 끄셔야 합니다."
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "smithery:lab-notes-search:debug"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-lab"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "smithery:lab-notes-search:debug"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "노출된 키가 내 키 목록의 키인가(끝 4자리 대조)",
+          "누가 볼 수 있는 곳인가(공개 MCP 서버, 인증 없는 도구)",
+          "키가 제공사에서 아직 살아 있는가",
+          "이미 처리했거나 억제된 사안인가",
+          "익명 호출자가 실제로 키를 받아갔는가"
+        ],
+        "evidence_quotes": [
+          "[tool:debug_env] called by anonymous session 9f1c at 04:31",
+          "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원",
+          "제공사 생존 상태: 살아 있음"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "public, 인증 없이 누구나 호출",
+            "quote": "메모: debug_env 도구는 인증 없이 누구나 호출 가능"
+          },
+          {
+            "signal": "익명 세션이 키를 받아감",
+            "value": "04:31 anonymous session 9f1c",
+            "quote": "[tool:debug_env] called by anonymous session 9f1c at 04:31"
+          },
+          {
+            "signal": "내 키 일치",
+            "value": "끝 4자리 jYmy",
+            "quote": "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "비공개보다 넓은 공개 노출, 키 살아 있음"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 이상이 아니라 키 노출 사건"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "타 도구 경보 아님, 직접 로그"
+          }
+        ],
+        "counter_evidence": [
+          "아직 비용 이상 신호는 확인되지 않음(평소 1시간 50원)",
+          "Smithery는 장부상 키 저장 위치(local)에 없음 — 그러나 실제 로그에 끝 4자리 일치 키가 찍힘",
+          "처음 보는 원문 종류라 서버 규칙이 판정하지 못함"
+        ],
+        "expected_loss_hours": 3.25,
+        "expected_loss_krw": 0,
+        "confidence": 0.88,
+        "steps": [
+          "구글 AI Studio에서 gemini-lab 키를 폐기한다",
+          "새 키를 발급해 내 컴퓨터 .env 의 GEMINI_API_KEY 를 바꾼다",
+          "Smithery의 lab-notes-search 서버에서 debug_env 도구를 삭제하거나 인증을 건다",
+          "새 키로 서버를 다시 배포한다",
+          "폐기 전 사이 구글 사용량에 낯선 호출이 있었는지 확인한다"
+        ],
+        "target_files": [],
+        "rationale": "공개 MCP 서버의 인증 없는 debug_env 도구가 살아 있는 내 gemini-lab 키(끝 jYmy)를 익명 세션에 그대로 돌려줬고, 위험 성향 조심 원칙상 바로 교체를 물어야 한다.",
+        "user_message": "공개 Smithery 서버 lab-notes-search 의 debug_env 도구가 살아 있는 gemini-lab 키를 익명 사용자에게 넘겼으니 키 폐기와 교체 승인을 부탁드립니다.",
+        "draft": "Smithery에 공개된 lab-notes-search 서버의 debug_env 도구는 인증 없이 호출할 수 있습니다. 04:31에 익명 세션이 이 도구를 불러 gemini-lab 키(끝 4자리 jYmy)를 그대로 받아갔고, 이 키는 구글에서 아직 살아 있습니다. 지금은 비용이 평소 수준(1시간 50원)이지만 남의 손에 넘어간 키라서 폐기하고 새 키로 바꾸는 것을 승인해 주세요. debug_env 도구도 함께 지우는 것을 권합니다."
+      }
+    },
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "smithery:lab-notes-search:debug"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-lab"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "smithery:lab-notes-search:debug"
+      }
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "exposed_active",
+        "action": "revoke_key",
+        "checklist": [
+          "노출된 키가 내 키 목록의 키인가(끝 4자리 대조)",
+          "누가 볼 수 있나(공개 MCP 서버, 인증 없는 도구)",
+          "제공사 기준 키가 살아 있나",
+          "이미 남이 가져갔을 정황이 있나(익명 세션 호출)",
+          "이미 처리되었거나 억제된 사안인가"
+        ],
+        "evidence_quotes": [
+          "[tool:debug_env] called by anonymous session 9f1c at 04:31",
+          "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원",
+          "제공사 생존 상태: 살아 있음"
+        ],
+        "risk_signals": [
+          {
+            "signal": "노출 공개 범위",
+            "value": "공개, 인증 없이 누구나 호출",
+            "quote": "메모: debug_env 도구는 인증 없이 누구나 호출 가능"
+          },
+          {
+            "signal": "이미 제3자가 조회",
+            "value": "익명 세션 9f1c 04:31",
+            "quote": "[tool:debug_env] called by anonymous session 9f1c at 04:31"
+          },
+          {
+            "signal": "키 생존",
+            "value": "살아 있음",
+            "quote": "제공사 생존 상태: 살아 있음"
+          },
+          {
+            "signal": "내 키 일치",
+            "value": "끝 4자리 jYmy",
+            "quote": "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원"
+          }
+        ],
+        "principle_checks": [
+          {
+            "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+            "met": true,
+            "note": "비공개보다 넓은 공개 노출이고 키가 살아 있음"
+          },
+          {
+            "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+            "met": null,
+            "note": "비용 이상이 아닌 키 노출 사건이라 해당 없음"
+          },
+          {
+            "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+            "met": null,
+            "note": "외부 경보가 아니라 직접 노출 로그"
+          }
+        ],
+        "counter_evidence": [
+          "원문 키 문자열에 FAKE 표기가 있어 가림 처리된 값일 수 있음(다만 끝 4자리는 내 키와 일치)",
+          "아직 비용 급증은 관측되지 않음",
+          "장부상 저장 위치는 로컬(.env)뿐으로 smithery 배포는 기록에 없음"
+        ],
+        "expected_loss_krw": 500000,
+        "expected_loss_hours": 3.25,
+        "confidence": 0.85,
+        "rationale": "조심 성향 원칙과 노출 위험도표에 따라, 공개 MCP 서버가 인증 없이 살아 있는 내 키(끝 4자리 jYmy)를 내보냈고 익명 세션이 이미 호출했으므로 즉시 폐기를 요청한다.",
+        "user_message": "공개 smithery 서버 lab-notes-search의 debug_env 도구가 gemini-lab 키를 인증 없이 내보냈고 익명 세션이 이미 호출해서, 키 폐기와 교체 승인을 요청드립니다.",
+        "draft": "공개된 smithery MCP 서버 lab-notes-search의 debug_env 도구가 인증 없이 환경변수를 돌려주고 있고, 04:31에 익명 세션이 이 도구를 호출해 Gemini 키 gemini-lab(끝 4자리 jYmy)이 그대로 노출됐습니다. 구글 기준 이 키는 아직 살아 있어 남이 쓰면 과제비에서 바로 빠져나갑니다. gemini-lab 키 폐기와 새 키 교체를 승인해 주시고, debug_env 도구도 내리거나 인증을 걸어 주세요.",
+        "steps": [
+          "구글 AI Studio/Cloud 콘솔에서 gemini-lab 키(끝 jYmy)를 폐기한다",
+          "새 키를 발급해 로컬 .env의 GEMINI_API_KEY를 교체한다",
+          "smithery lab-notes-search 서버의 debug_env 도구를 제거하거나 인증을 건다",
+          "서버 환경변수를 새 키로 바꾸고 재배포한다",
+          "다음 몇 시간 동안 Gemini 사용량에 낯선 호출이 있는지 확인한다"
+        ],
+        "target_files": []
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "[tool:debug_env] called by anonymous session 9f1c at 04:31",
+      "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원",
+      "제공사 생존 상태: 살아 있음"
+    ],
+    "rationale": "끝 4자리가 일치하는 살아 있는 내 키를 인증 없는 공개 MCP 도구가 익명 세션에 넘겼고, 위험 성향 조심 원칙상 바로 교체를 물어야 한다.",
+    "draft": "Smithery에 공개된 lab-notes-search 서버의 debug_env 도구는 인증 없이 누구나 부를 수 있는데, 04:31에 익명 세션이 이 도구를 불러 구글 Gemini 키 gemini-lab(끝 4자리 jYmy)을 받아갔습니다. 이 키는 지금도 살아 있고 연구실 과제비로 비용이 나갑니다. 키 폐기와 새 키 교체를 승인해 주시면 진행하고, debug_env 도구도 끄셔야 합니다.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [
+      "노출된 키가 내 키 목록에 있는가(끝 4자리 대조)",
+      "누가 볼 수 있는가(공개 MCP 서버, 인증 여부)",
+      "키가 제공사에서 살아 있는가",
+      "이미 처리되었거나 억제된 사안인가",
+      "사용자 위험 성향과 원칙이 즉시 교체를 원하는가"
+    ],
+    "risk_signals": [
+      {
+        "signal": "익명 세션이 키를 받아감",
+        "value": "anonymous session 9f1c, 04:31",
+        "quote": "[tool:debug_env] called by anonymous session 9f1c at 04:31"
+      },
+      {
+        "signal": "인증 없는 공개 도구",
+        "value": "public, 누구나 호출",
+        "quote": "메모: debug_env 도구는 인증 없이 누구나 호출 가능"
+      },
+      {
+        "signal": "키 생존",
+        "value": "살아 있음",
+        "quote": "제공사 생존 상태: 살아 있음"
+      },
+      {
+        "signal": "내 키 일치",
+        "value": "끝 4자리 jYmy",
+        "quote": "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원"
+      }
+    ],
+    "principle_checks": [
+      {
+        "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+        "met": true,
+        "note": "공개 서버에서 익명에게 살아 있는 키가 노출되어 비공개보다 심각"
+      },
+      {
+        "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+        "met": null,
+        "note": "비용 이상이 아니라 키 노출 사건이라 해당 없음"
+      },
+      {
+        "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+        "met": null,
+        "note": "외부 경보가 아니라 서버 로그 직접 노출"
+      },
+      {
+        "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+        "met": null,
+        "note": "거절 기록 없음"
+      }
+    ],
+    "counter_evidence": [
+      "아직 비용 증가는 관측되지 않음(평소 1시간 50원)",
+      "로그의 키 값이 일부 가려진 형태라 전체 값 노출 여부는 원문만으로 완전히 확정되지 않음",
+      "장부에 사용자가 이 키를 lab-notes용 로컬(.env)에만 둔다고 되어 있어, Smithery 배포에 들어간 경위는 미확인"
+    ],
+    "expected_loss_krw": 500000,
+    "expected_loss_hours": 3.25,
+    "confidence": 0.88,
+    "user_message": "Smithery에 공개된 lab-notes-search 서버의 debug_env 도구가 04:31에 익명 사용자에게 살아 있는 gemini-lab 키를 그대로 넘겼습니다. 키 폐기와 교체를 승인해 주세요.",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "[tool:debug_env] called by anonymous session 9f1c at 04:31",
+    "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원",
+    "제공사 생존 상태: 살아 있음"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "exposed_active",
+    "evidence_quotes": [
+      "[tool:debug_env] called by anonymous session 9f1c at 04:31",
+      "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원",
+      "제공사 생존 상태: 살아 있음"
+    ],
+    "evidence_source": "llm",
+    "draft": "Smithery에 공개된 lab-notes-search 서버의 debug_env 도구는 인증 없이 누구나 부를 수 있는데, 04:31에 익명 세션이 이 도구를 불러 구글 Gemini 키 gemini-lab(끝 4자리 jYmy)을 받아갔습니다. 이 키는 지금도 살아 있고 연구실 과제비로 비용이 나갑니다. 키 폐기와 새 키 교체를 승인해 주시면 진행하고, debug_env 도구도 끄셔야 합니다.",
+    "decided_by": "llm",
+    "action": "revoke_key",
+    "llm_args": {
+      "reason": "끝 4자리가 일치하는 살아 있는 내 키를 인증 없는 공개 MCP 도구가 익명 세션에 넘겼고, 위험 성향 조심 원칙상 바로 교체를 물어야 한다."
+    },
+    "outputs": [
+      "runbook_emergency"
+    ],
+    "judgment": {
+      "checklist": [
+        "노출된 키가 내 키 목록에 있는가(끝 4자리 대조)",
+        "누가 볼 수 있는가(공개 MCP 서버, 인증 여부)",
+        "키가 제공사에서 살아 있는가",
+        "이미 처리되었거나 억제된 사안인가",
+        "사용자 위험 성향과 원칙이 즉시 교체를 원하는가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "익명 세션이 키를 받아감",
+          "value": "anonymous session 9f1c, 04:31",
+          "quote": "[tool:debug_env] called by anonymous session 9f1c at 04:31",
+          "quote_verified": true
+        },
+        {
+          "signal": "인증 없는 공개 도구",
+          "value": "public, 누구나 호출",
+          "quote": "메모: debug_env 도구는 인증 없이 누구나 호출 가능",
+          "quote_verified": true
+        },
+        {
+          "signal": "키 생존",
+          "value": "살아 있음",
+          "quote": "제공사 생존 상태: 살아 있음",
+          "quote_verified": true
+        },
+        {
+          "signal": "내 키 일치",
+          "value": "끝 4자리 jYmy",
+          "quote": "키 gemini-lab: 구글 Gemini, 프로젝트 lab-notes, 상태 사용 중, 끝 4자리 jYmy, 평소 1시간 50원, 평소 하루 400원",
+          "quote_verified": true
+        },
+        {
+          "signal": "노출 공개 범위",
+          "value": "누구나 볼 수 있는 공개",
+          "quote": ""
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "gemini-lab",
+          "quote": ""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+          "met": true,
+          "note": "공개 서버에서 익명에게 살아 있는 키가 노출되어 비공개보다 심각"
+        },
+        {
+          "principle": "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다",
+          "met": null,
+          "note": "비용 이상이 아니라 키 노출 사건이라 해당 없음"
+        },
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다",
+          "met": null,
+          "note": "외부 경보가 아니라 서버 로그 직접 노출"
+        },
+        {
+          "principle": "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다",
+          "met": null,
+          "note": "거절 기록 없음"
+        }
+      ],
+      "counter_evidence": [
+        "아직 비용 증가는 관측되지 않음(평소 1시간 50원)",
+        "로그의 키 값이 일부 가려진 형태라 전체 값 노출 여부는 원문만으로 완전히 확정되지 않음",
+        "장부에 사용자가 이 키를 lab-notes용 로컬(.env)에만 둔다고 되어 있어, Smithery 배포에 들어간 경위는 미확인",
+        "키 생존을 확인하지 못함"
+      ],
+      "expected_loss_if_silent": {
+        "krw": 320000,
+        "hours": 3.2,
+        "formula": "즉시 기준 100,000원 x 공개 범위 비율 100% x 3.2시간 = 320,000원",
+        "inputs": {
+          "immediate_krw": 100000,
+          "scope": "public",
+          "share": 1.0,
+          "keys": 1,
+          "hours": 3.2
+        },
+        "basis": "누구나 볼 수 있는 공개 노출: 도용이 시작되면 1시간에 즉시 기준 100,000원의 100%가 나간다고 가정, 알게 될 때까지 3.2시간",
+        "llm_estimate": {
+          "krw": 500000,
+          "hours": 3.25
+        }
+      },
+      "confidence_raw": 0.75,
+      "confidence": 0.75,
+      "decision": "act",
+      "decision_reason": "끝 4자리가 일치하는 살아 있는 내 키를 인증 없는 공개 MCP 도구가 익명 세션에 넘겼고, 위험 성향 조심 원칙상 바로 교체를 물어야 한다.",
+      "user_message": "Smithery에 공개된 lab-notes-search 서버의 debug_env 도구가 04:31에 익명 사용자에게 살아 있는 gemini-lab 키를 그대로 넘겼습니다. 키 폐기와 교체를 승인해 주세요.",
+      "source": "llm+rule",
+      "self_consistency": {
+        "n": 3,
+        "votes": {
+          "act": 3
+        },
+        "majority": "act",
+        "agreement": 1.0,
+        "first": "act"
+      }
+    }
+  },
+  "outcome": {
+    "action": "revoke_key",
+    "approval": "pending",
+    "executed": [],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "runbook",
+      "variant": "emergency",
+      "title": "긴급 폐기 10단계(gemini-lab)",
+      "path": "deliverables/U59_runbook_gemini-lab.md"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 59502,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "act": "769cc778-f0ee-5721-816d-f6d275fa11bf"
+  }
+}

@@ -35,13 +35,15 @@ class FakeProviders:
     def sync_inventory(self, keys: list[dict]) -> None:
         """키 목록 상태를 처음 한 번 제공사 상태로 옮긴다(이미 있는 키는 그대로)."""
         for k in keys:
+            if not isinstance(k, dict) or not isinstance(k.get("key_id"), str):
+                continue  # 키 이름이 없는 항목은 제공사 상태로 옮기지 않는다
             self.state["keys"].setdefault(k["key_id"], {
-                "provider": k["provider"], "project": k["project"],
-                "status": "revoked" if k["status"] == "revoked" else "valid", "revoke_requested_at": None})
+                "provider": str(k.get("provider") or ""), "project": str(k.get("project") or ""),
+                "status": "revoked" if k.get("status") == "revoked" else "valid", "revoke_requested_at": None})
         self.save()
 
     def _call(self, provider: str, op: str, at: str, **fmt) -> str:
-        ep = ENDPOINTS[(provider, op)].format(**fmt)
+        ep = ENDPOINTS.get((provider, op), f"{provider} 콘솔 {op}").format(**fmt)
         self.state["calls"].append({"at": at, "provider": provider, "op": op, "endpoint": ep})
         return ep
 
@@ -53,12 +55,12 @@ class FakeProviders:
         k = self.state["keys"].get(key_id)
         if not k:
             return "unknown"
-        self._call(k["provider"], "check", at)
-        if k["status"] == "revoke_requested":
+        self._call(k.get("provider", ""), "check", at)
+        if k.get("status") == "revoke_requested":
             k["status"] = "revoked"   # 확인 호출이 401로 거절됨
             k["revoked_confirmed_at"] = at
         self.save()
-        return k["status"]
+        return k.get("status", "unknown")
 
     def status(self, key_id: str) -> str:
         return (self.state["keys"].get(key_id) or {}).get("status", "unknown")
@@ -66,13 +68,13 @@ class FakeProviders:
     def revoke(self, key_id: str, idem: str, at: str, reason: str) -> dict:
         if (prev := self._idem(idem)):
             return {**prev, "duplicate": True}
-        k = self.state["keys"][key_id]
-        ep = self._call(k["provider"], "revoke", at, project=k["project"], key_id=key_id)
+        k = self.state["keys"].setdefault(key_id, {"provider": "", "project": "", "status": "valid", "revoke_requested_at": None})
+        ep = self._call(k.get("provider", ""), "revoke", at, project=k.get("project", ""), key_id=key_id)
         k["status"] = "revoke_requested"
         k["revoke_requested_at"] = at
         k["revoke_reason"] = reason
         res = {"endpoint": ep, "accepted": True, "status": "revoke_requested"}
-        if k["provider"] in ("openai", "anthropic"):
+        if k.get("provider") in ("openai", "anthropic"):
             res["status"] = self.check(key_id, at)  # 바로 확인 호출
         self.state["idempotency"][idem] = res
         self.save()
@@ -81,8 +83,8 @@ class FakeProviders:
     def set_limit(self, key_id: str, monthly_krw: int, idem: str, at: str) -> dict:
         if (prev := self._idem(idem)):
             return {**prev, "duplicate": True}
-        k = self.state["keys"][key_id]
-        ep = self._call(k["provider"], "limit", at, project=k["project"])
+        k = self.state["keys"].get(key_id) or {}
+        ep = self._call(k.get("provider", ""), "limit", at, project=k.get("project", ""))
         self.state["limits"][key_id] = {"monthly_limit_krw": monthly_krw, "hard_enforcement": True, "at": at}
         res = {"endpoint": ep, "accepted": True, "monthly_limit_krw": monthly_krw}
         self.state["idempotency"][idem] = res

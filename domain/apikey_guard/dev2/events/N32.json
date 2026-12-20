@@ -1,0 +1,21 @@
+{
+  "id": "N32",
+  "at": "2027-02-06T11:00:00+09:00",
+  "seq": 33,
+  "source": "exposure_report",
+  "thread_key": "exposure_report:N32",
+  "item_key": "exposure_report:N32",
+  "revision": 1,
+  "content_sha256": "68332c092702eb4cda67eaac7295250dff5949c17b000d1a59b63f6fd7b2c528",
+  "payload": {
+    "found_by": "gitleaks 정기 검사",
+    "surface": "github_repo",
+    "location": "grad-project/experiments/run2.py(공개 저장소)",
+    "visibility": "public",
+    "secret_type": "unknown",
+    "secret": "OPENAI_API_KEY=sk-proj-hSMZ2OFAKEsLSFQELvZGNu2GpPL0V5_JoRwH-LijM3qHmRLs0WzfezFvW8_mzBKI31cZYkUizZVVQmdSTtgviiabwgyk5dzz7Cu8FvVhJGKUWgYkRZ3GHzZuZz0q",
+    "validity": "active",
+    "publicly_leaked": true,
+    "context": "팀원이 올린 실험 파일"
+  }
+}

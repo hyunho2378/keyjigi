@@ -1,0 +1,25 @@
+{
+  "id": "U34",
+  "at": "2027-01-17T03:25:00+09:00",
+  "seq": 36,
+  "source": "secret_scan_alert",
+  "thread_key": "scan:github:hackathon-app:13",
+  "item_key": "scan:github:hackathon-app:13",
+  "revision": 1,
+  "content_sha256": "d70a7cd4045b1cc9ea1069ee4b43ec49a8bd56b4eba2b8fa56e7d0563fd45d5e",
+  "payload": {
+    "scanner": "github_secret_scanning",
+    "repo": "hackathon-app",
+    "visibility": "public",
+    "alert_number": 13,
+    "secret_type": "google_oauth_client_secret",
+    "validity": "unknown",
+    "locations": [
+      {
+        "path": "server/auth/client_secret.json",
+        "line": 1
+      }
+    ],
+    "raw": "{\"web\": {\"client_id\": \"123456789012-fake.apps.googleusercontent.com\", \"client_secret\": \"GOCSPX-~FAKE~ELda8BUdaA3QFGeFpbzADWiE\", \"redirect_uris\": [\"https://hackathon-app.example.com/auth/callback\"]}}"
+  }
+}

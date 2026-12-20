@@ -1,0 +1,319 @@
+{
+  "id": "DC1",
+  "at": "2026-12-20T08:00:00+09:00",
+  "seq": 1,
+  "source": "key_inventory",
+  "thread_key": "inventory:keys:dev",
+  "item_key": "inventory:keys:dev",
+  "revision": 1,
+  "content_sha256": "82b1934cf56a19dd04dca46cf846366a5da03e25fffc47317aca41140200ba8f",
+  "payload": {
+    "keys": [
+      {
+        "key_id": "gemini-prod",
+        "provider": "google",
+        "project": "hackathon-app",
+        "status": "active",
+        "fingerprint_sha256": "ed7afea7f9d233b845f7b03b0288eea232f5a22d20f6deb9752253f1b11e063d",
+        "last4": "R2dQ",
+        "usual_hour_krw": 300,
+        "usual_day_krw": 3000,
+        "created_at": "2026-09-02",
+        "revoked_at": null
+      },
+      {
+        "key_id": "gemini-hack-dev",
+        "provider": "google",
+        "project": "hackathon-app",
+        "status": "active",
+        "fingerprint_sha256": "5b3adc6eb3ee503c131b57fb9e5f27236ae78ed0ad348b8a437433c43309f08c",
+        "last4": "Lm8c",
+        "usual_hour_krw": 20,
+        "usual_day_krw": 200,
+        "created_at": "2026-11-20",
+        "revoked_at": null
+      },
+      {
+        "key_id": "gemini-grad",
+        "provider": "google",
+        "project": "grad-project",
+        "status": "active",
+        "fingerprint_sha256": "55a8370787be3bad0f8460080cdd8721dae1ec4b798610db47f859b31637eed4",
+        "last4": "Vw3e",
+        "usual_hour_krw": 100,
+        "usual_day_krw": 1200,
+        "created_at": "2026-08-11",
+        "revoked_at": null,
+        "billing": "free_trial_credit"
+      },
+      {
+        "key_id": "gemini-lab",
+        "provider": "google",
+        "project": "lab-notes",
+        "status": "active",
+        "fingerprint_sha256": "2d8ded726428800f488ed8a5b0ef18497cc6923c641007237f66d9b11da63c7e",
+        "last4": "Pq5t",
+        "usual_hour_krw": 50,
+        "usual_day_krw": 400,
+        "created_at": "2026-06-01",
+        "revoked_at": null
+      },
+      {
+        "key_id": "openai-grad",
+        "provider": "openai",
+        "project": "grad-project",
+        "status": "active",
+        "fingerprint_sha256": "5f998513e67d5e087843822b8d18631ab9c9fcfa9b38c9852068a86d18350cf4",
+        "last4": "x9Hb",
+        "usual_hour_krw": 150,
+        "usual_day_krw": 2000,
+        "created_at": "2026-07-15",
+        "revoked_at": null
+      },
+      {
+        "key_id": "anth-grad-prod",
+        "provider": "anthropic",
+        "project": "grad-project",
+        "status": "active",
+        "fingerprint_sha256": "bb82b047f4294ab4856b1745e0082ef3a7023c78ab63a395ca1c18dabeb9c4ca",
+        "last4": "Ns4K",
+        "usual_hour_krw": 800,
+        "usual_day_krw": 6000,
+        "created_at": "2026-09-20",
+        "revoked_at": null
+      },
+      {
+        "key_id": "openai-old",
+        "provider": "openai",
+        "project": "chatbot-demo",
+        "status": "revoked",
+        "fingerprint_sha256": "f6873c7b528105dbd86f75a790dc35b4739a9bae60f2fd79720b428f5e3823fd",
+        "last4": "Cz1M",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2025-03-04",
+        "revoked_at": "2026-11-20"
+      },
+      {
+        "key_id": "anth-old",
+        "provider": "anthropic",
+        "project": "lab-notes",
+        "status": "revoked",
+        "fingerprint_sha256": "e226933559217068d1859075660a6631aa59ce5d2436f4be5c406e871735ba4e",
+        "last4": "Yt6W",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2025-10-02",
+        "revoked_at": "2026-12-01"
+      },
+      {
+        "key_id": "maps-web",
+        "provider": "google",
+        "project": "hackathon-app",
+        "status": "active",
+        "fingerprint_sha256": "bbec36ff1a17339d7940d98a30af8d688a84c60b60cfff7067c0507ee7b06ef1",
+        "last4": "Jk2r",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-09-02",
+        "revoked_at": null,
+        "restrictions": {
+          "application": "http_referrer:hackathon-app.example.com/*",
+          "apis": [
+            "maps-javascript"
+          ]
+        }
+      },
+      {
+        "key_id": "bedrock-lab",
+        "provider": "aws_bedrock",
+        "project": "lab-notes",
+        "status": "active",
+        "fingerprint_sha256": "cad8ca54f7f65a239c4c29eaf4c4193db134cb3fe696ed48e0eb01947568fda7",
+        "last4": "Q7LB",
+        "usual_hour_krw": 200,
+        "usual_day_krw": 1500,
+        "created_at": "2026-10-05",
+        "revoked_at": null,
+        "locations": [
+          "local"
+        ],
+        "region": "us-east-1"
+      },
+      {
+        "key_id": "azure-grad",
+        "provider": "azure_openai",
+        "project": "grad-project",
+        "status": "active",
+        "fingerprint_sha256": "9fc868fb483b8d4b648a2129f6edb6500cfde10fa3d92b86533a9868fffdfe00",
+        "last4": "e5Fd",
+        "usual_hour_krw": 120,
+        "usual_day_krw": 1500,
+        "created_at": "2026-09-28",
+        "revoked_at": null,
+        "locations": [
+          "github_actions"
+        ],
+        "region": "eastus2",
+        "deployment": "gpt-4o-eval"
+      },
+      {
+        "key_id": "mistral-hack",
+        "provider": "mistral",
+        "project": "hackathon-app",
+        "status": "active",
+        "fingerprint_sha256": "a339dc980562ce54f562eeff6a8882518bd0a3ffd787019edcd7ad5d8065c6b2",
+        "last4": "Ha3P",
+        "usual_hour_krw": 40,
+        "usual_day_krw": 400,
+        "created_at": "2026-11-02",
+        "revoked_at": null,
+        "locations": [
+          "local"
+        ]
+      },
+      {
+        "key_id": "groq-hack",
+        "provider": "groq",
+        "project": "hackathon-app",
+        "status": "active",
+        "fingerprint_sha256": "d087fc2ce9178cfe782ffa81054a3b2dfbc958b074e93b1d3acdcb5146ff6aa6",
+        "last4": "u8Zs",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-11-05",
+        "revoked_at": null,
+        "locations": [
+          "local"
+        ],
+        "billing": "free_tier"
+      },
+      {
+        "key_id": "openrouter-dev",
+        "provider": "openrouter",
+        "project": "hackathon-app",
+        "status": "active",
+        "fingerprint_sha256": "ff34f35a071a4739b860953c7fa3b0e56f570784f109de904a5c2a4282a03e6c",
+        "last4": "Wb6n",
+        "usual_hour_krw": 60,
+        "usual_day_krw": 500,
+        "created_at": "2026-11-10",
+        "revoked_at": null,
+        "locations": [
+          "local",
+          "cursor"
+        ],
+        "credit_limit_krw": 150000
+      },
+      {
+        "key_id": "openrouter-lab",
+        "provider": "openrouter",
+        "project": "lab-notes",
+        "status": "active",
+        "fingerprint_sha256": "433895991e39984be8c8e8a9ef038b50fb6ab007f9a26a9a03f1a5f959768e84",
+        "last4": "Tf2k",
+        "usual_hour_krw": 30,
+        "usual_day_krw": 300,
+        "created_at": "2026-10-20",
+        "revoked_at": null,
+        "locations": [
+          "local"
+        ],
+        "credit_limit_krw": 40000
+      },
+      {
+        "key_id": "hf-grad",
+        "provider": "huggingface",
+        "project": "grad-project",
+        "status": "active",
+        "fingerprint_sha256": "7b9b8c30123d1e985313ad8a94d1342e4d27fd93de44b52c97e38f9f86399cbb",
+        "last4": "Ge4y",
+        "usual_hour_krw": 30,
+        "usual_day_krw": 300,
+        "created_at": "2026-08-30",
+        "revoked_at": null,
+        "locations": [
+          "local",
+          "docker_image"
+        ],
+        "scope": "write"
+      },
+      {
+        "key_id": "replicate-hack",
+        "provider": "replicate",
+        "project": "hackathon-app",
+        "status": "active",
+        "fingerprint_sha256": "1756bfaa9fa879e675250fa355b7b006baf8cdfcd9cccc3866ceb930d76e3d45",
+        "last4": "Do9v",
+        "usual_hour_krw": 100,
+        "usual_day_krw": 800,
+        "created_at": "2026-11-12",
+        "revoked_at": null,
+        "locations": [
+          "local"
+        ]
+      }
+    ],
+    "repos": [
+      {
+        "repo": "hackathon-app",
+        "visibility": "public",
+        "status": "active"
+      },
+      {
+        "repo": "grad-project",
+        "visibility": "public",
+        "status": "active"
+      },
+      {
+        "repo": "chatbot-demo",
+        "visibility": "public",
+        "status": "archived"
+      },
+      {
+        "repo": "lab-notes",
+        "visibility": "private",
+        "status": "active",
+        "collaborators": [
+          "self",
+          "lab-mate"
+        ]
+      },
+      {
+        "repo": "llm-recipes",
+        "visibility": "public",
+        "status": "active",
+        "fork_of": "nlp-club/llm-recipes"
+      }
+    ],
+    "images": [
+      {
+        "image": "docker.io/self/hackathon-api",
+        "visibility": "public"
+      }
+    ],
+    "sites": [
+      {
+        "url": "https://hackathon-app.example.com",
+        "kind": "production"
+      },
+      {
+        "url": "https://blog.self.example.com",
+        "kind": "personal_blog"
+      }
+    ],
+    "chat": [
+      {
+        "workspace": "lab-slack",
+        "kind": "slack",
+        "visibility": "private"
+      },
+      {
+        "server": "hackathon-official",
+        "kind": "discord",
+        "visibility": "public",
+        "members": 4200
+      }
+    ]
+  }
+}

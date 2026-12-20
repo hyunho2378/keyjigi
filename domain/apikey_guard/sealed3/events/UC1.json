@@ -1,0 +1,510 @@
+{
+  "id": "UC1",
+  "at": "2027-01-16T23:00:00+09:00",
+  "seq": 1,
+  "source": "key_inventory",
+  "thread_key": "inventory:keys",
+  "item_key": "inventory:keys",
+  "revision": 1,
+  "content_sha256": "a14f98518a03b27300a9cfdf4fdd8aab29b4625917426b80221247038f96acd1",
+  "payload": {
+    "keys": [
+      {
+        "key_id": "gemini-prod",
+        "provider": "google",
+        "project": "hackathon-app",
+        "key_type": "api_key",
+        "status": "active",
+        "fingerprint_sha256": "82f3b513cd1aab50d4ff35f9aa02aff4a992070f63747acec04b786f0a21e1b1",
+        "last4": "2T6C",
+        "usual_hour_krw": 300,
+        "usual_day_krw": 3000,
+        "created_at": "2026-09-02",
+        "revoked_at": null
+      },
+      {
+        "key_id": "gemini-hack-dev",
+        "provider": "google",
+        "project": "hackathon-app",
+        "key_type": "api_key",
+        "status": "active",
+        "fingerprint_sha256": "5c9e238220fc43a90496af7c432ec21f81000f1064bc4e7adca8ba9c13cda913",
+        "last4": "TUUB",
+        "usual_hour_krw": 20,
+        "usual_day_krw": 200,
+        "created_at": "2026-11-20",
+        "revoked_at": null
+      },
+      {
+        "key_id": "gemini-grad",
+        "provider": "google",
+        "project": "grad-project",
+        "key_type": "api_key",
+        "status": "active",
+        "fingerprint_sha256": "30d3970a453e65771bc7d052f945c2d644e5a8d59c04342de92b9bfe011c48d8",
+        "last4": "xJt5",
+        "usual_hour_krw": 100,
+        "usual_day_krw": 1200,
+        "created_at": "2026-08-11",
+        "revoked_at": null
+      },
+      {
+        "key_id": "gemini-lab",
+        "provider": "google",
+        "project": "lab-notes",
+        "key_type": "api_key",
+        "status": "active",
+        "fingerprint_sha256": "ec3c6a04160908e39434ffb7cf34f755d0a2f3a026d4fdcb828f794fa401e7bd",
+        "last4": "jYmy",
+        "usual_hour_krw": 50,
+        "usual_day_krw": 400,
+        "created_at": "2026-06-01",
+        "revoked_at": null
+      },
+      {
+        "key_id": "openai-grad",
+        "provider": "openai",
+        "project": "grad-project",
+        "key_type": "project_api_key",
+        "status": "active",
+        "fingerprint_sha256": "6a8c523cf027517fa5735d080d4da3b48b2f6adde2393cbc790f06c9dc2abfdc",
+        "last4": "rLga",
+        "usual_hour_krw": 150,
+        "usual_day_krw": 2000,
+        "created_at": "2026-07-15",
+        "revoked_at": null
+      },
+      {
+        "key_id": "openai-ext",
+        "provider": "openai",
+        "project": "tab-summarizer",
+        "key_type": "project_api_key",
+        "status": "active",
+        "fingerprint_sha256": "d6708835b61009d7496cb9c714a54741487600debd0e4ec42f6b4cae065cc56b",
+        "last4": "JyjN",
+        "usual_hour_krw": 30,
+        "usual_day_krw": 300,
+        "created_at": "2026-12-01",
+        "revoked_at": null,
+        "used_by": [
+          "chrome-extension-backend"
+        ]
+      },
+      {
+        "key_id": "openai-admin",
+        "provider": "openai",
+        "project": "grad-project",
+        "key_type": "admin_api_key",
+        "status": "active",
+        "fingerprint_sha256": "74b3a6b28d0d5c90a82cdc49c7d2a35f66b808da03c78eb94bd27efcd9001f83",
+        "last4": "SZF6",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-10-01",
+        "revoked_at": null,
+        "scope": "organization: usage, billing, project and key management"
+      },
+      {
+        "key_id": "openai-old",
+        "provider": "openai",
+        "project": "chatbot-demo",
+        "key_type": "project_api_key",
+        "status": "revoked",
+        "fingerprint_sha256": "78ae94f539f50835d1f865f9323e0c31241752be0e14c22dfb00bb893d83037d",
+        "last4": "zzdf",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2025-03-04",
+        "revoked_at": "2026-11-20"
+      },
+      {
+        "key_id": "anth-grad-prod",
+        "provider": "anthropic",
+        "project": "grad-project",
+        "key_type": "api_key",
+        "status": "active",
+        "fingerprint_sha256": "8faf58b61755bc2c4fa4bd41a8562d67172ef796fc394a51681a5b770d6b3339",
+        "last4": "W-AA",
+        "usual_hour_krw": 800,
+        "usual_day_krw": 6000,
+        "created_at": "2026-09-20",
+        "revoked_at": null
+      },
+      {
+        "key_id": "anth-cli",
+        "provider": "anthropic",
+        "project": "grad-project",
+        "key_type": "api_key",
+        "status": "active",
+        "fingerprint_sha256": "d863228ebac0ff4d7c79b696ef20b1d359ea46cbebd4a32066080a92a4f087d4",
+        "last4": "M-AA",
+        "usual_hour_krw": 200,
+        "usual_day_krw": 1500,
+        "created_at": "2026-10-05",
+        "revoked_at": null,
+        "used_by": [
+          "claude-code-local"
+        ]
+      },
+      {
+        "key_id": "anth-admin",
+        "provider": "anthropic",
+        "project": "grad-project",
+        "key_type": "admin_api_key",
+        "status": "active",
+        "fingerprint_sha256": "6ea9acfe318e535ca60bcd00974931dacd50e805d9a2c949b65b6d0c6dc02a88",
+        "last4": "Q-AA",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-10-05",
+        "revoked_at": null,
+        "scope": "organization: members, workspaces, api keys"
+      },
+      {
+        "key_id": "aws-grad-ci",
+        "provider": "aws",
+        "project": "grad-project",
+        "key_type": "cloud_access_key",
+        "status": "active",
+        "fingerprint_sha256": "998f587707a2fa1f83dbf10de954a91535e5c48fac011acaa6bb8141f22ac3ce",
+        "last4": "JSOS",
+        "usual_hour_krw": 50,
+        "usual_day_krw": 500,
+        "created_at": "2026-08-20",
+        "revoked_at": null,
+        "access_key_id": "AKIA~FAKE~NEZPCVJSOS",
+        "iam_user": "grad-ci-uploader",
+        "policy": "s3:PutObject on grad-project-artifacts-fake",
+        "used_by": [
+          "github_actions"
+        ]
+      },
+      {
+        "key_id": "gcp-sa-grad",
+        "provider": "google",
+        "project": "grad-project",
+        "key_type": "service_account_key",
+        "status": "active",
+        "fingerprint_sha256": "93ccf4053c34bdb8c952549418451fcb2a9ed89bfb2a5b5c6fcf2de3ab7e34fa",
+        "last4": "e2zf",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-08-25",
+        "revoked_at": null,
+        "client_email": "grad-uploader@grad-project-fake.iam.gserviceaccount.com",
+        "private_key_id": "fqc2skrjtyfxjaqdekkyej4uqtxynesuwjbte2zf",
+        "roles": [
+          "roles/storage.objectAdmin",
+          "roles/aiplatform.user"
+        ]
+      },
+      {
+        "key_id": "google-oauth-hack",
+        "provider": "google",
+        "project": "hackathon-app",
+        "key_type": "oauth_client_secret",
+        "status": "active",
+        "fingerprint_sha256": "b5444fbe6ebe5a575e59386fe16db84d59ef470d03f8ac8139f27d43190d82bb",
+        "last4": "DWiE",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-09-05",
+        "revoked_at": null,
+        "client_id": "123456789012-fake.apps.googleusercontent.com",
+        "client_type": "web_application"
+      },
+      {
+        "key_id": "gh-pat-grad",
+        "provider": "github",
+        "project": "grad-project",
+        "key_type": "personal_access_token",
+        "status": "active",
+        "fingerprint_sha256": "6cbca27b0205b4a8ca546357bb9204df2e8724f0fb44e916337f753153c11757",
+        "last4": "QBYA",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-10-12",
+        "revoked_at": null,
+        "scope": "contents:write, actions:write on grad-project"
+      },
+      {
+        "key_id": "stripe-whsec-hack",
+        "provider": "stripe",
+        "project": "hackathon-app",
+        "key_type": "webhook_signing_secret",
+        "status": "active",
+        "fingerprint_sha256": "4dddb50f498bd73614cc98fcd0f5f0c1a0d55d3fead389cd09e14ad250641a82",
+        "last4": "ce9u",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-09-10",
+        "revoked_at": null,
+        "endpoint": "https://hackathon-app.example.com/api/stripe/webhook",
+        "mode": "live"
+      },
+      {
+        "key_id": "stripe-test-ext",
+        "provider": "stripe",
+        "project": "tab-summarizer",
+        "key_type": "secret_key",
+        "status": "active",
+        "fingerprint_sha256": "d62b7ab16748ea37f583e51b26d41c264909b49b0bc4ca53b2f4899aa934a8de",
+        "last4": "6SRN",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-12-01",
+        "revoked_at": null,
+        "mode": "test"
+      },
+      {
+        "key_id": "stripe-pk-hack",
+        "provider": "stripe",
+        "project": "hackathon-app",
+        "key_type": "publishable_key",
+        "status": "active",
+        "fingerprint_sha256": "4bd8de38153223314d081d98b60af04b2a11a24dd92f2d8c797a5d7f12fc3060",
+        "last4": "cZhf",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-09-10",
+        "revoked_at": null,
+        "mode": "live"
+      },
+      {
+        "key_id": "supabase-anon-hack",
+        "provider": "supabase",
+        "project": "hackathon-app",
+        "key_type": "anon_key",
+        "status": "active",
+        "fingerprint_sha256": "9e719246d1be911468cbe64856af6226190d2f91f9bc12f2bf9e4e791e795b37",
+        "last4": "LGUL",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-09-03",
+        "revoked_at": null,
+        "rls_enabled_all_tables": true
+      },
+      {
+        "key_id": "mongo-lab",
+        "provider": "mongodb_atlas",
+        "project": "lab-notes",
+        "key_type": "db_connection_string",
+        "status": "active",
+        "fingerprint_sha256": "a77b6ef5946c80883f32fef25e9322ae56a7489a176188495e8e1332b05171e8",
+        "last4": "true",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-06-01",
+        "revoked_at": null,
+        "db_user": "labuser",
+        "roles": [
+          "readWrite@notes"
+        ]
+      },
+      {
+        "key_id": "slack-hook-lab",
+        "provider": "slack",
+        "project": "lab-notes",
+        "key_type": "incoming_webhook_url",
+        "status": "active",
+        "fingerprint_sha256": "6294cf9d0ae6d172ffe02d9475e3bfaf110e14a956c32c36abc2059cddc7dd9c",
+        "last4": "4JpP",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-06-03",
+        "revoked_at": null,
+        "channel": "#lab-alerts"
+      },
+      {
+        "key_id": "hf-lab",
+        "provider": "huggingface",
+        "project": "lab-notes",
+        "key_type": "user_access_token",
+        "status": "active",
+        "fingerprint_sha256": "97675b1cf95eddaea79d756b96af7fc0bd3ec3da3c1eb37fda11a63b27c10bc3",
+        "last4": "5crL",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-11-02",
+        "revoked_at": null,
+        "scope": "read"
+      },
+      {
+        "key_id": "maps-web",
+        "provider": "google",
+        "project": "hackathon-app",
+        "key_type": "api_key",
+        "status": "active",
+        "fingerprint_sha256": "e31f40349b9887a5b54756e50229aab6c41bf87102271b2cc0062d9240552d1c",
+        "last4": "Ls35",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-09-02",
+        "revoked_at": null,
+        "restrictions": {
+          "application": "http_referrer:hackathon-app.example.com/*",
+          "apis": [
+            "maps-javascript"
+          ]
+        }
+      },
+      {
+        "key_id": "maps-android",
+        "provider": "google",
+        "project": "hackathon-app",
+        "key_type": "api_key",
+        "status": "active",
+        "fingerprint_sha256": "1192402d2761127a9d795773cf2766327da728df8ec2ac3ef8fab087024c7d0f",
+        "last4": "ws3P",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-12-10",
+        "revoked_at": null,
+        "restrictions": {
+          "application": "android_apps:com.example.hackathon",
+          "apis": [
+            "maps-android"
+          ]
+        },
+        "used_by": [
+          "android-app"
+        ]
+      },
+      {
+        "key_id": "firebase-web",
+        "provider": "google",
+        "project": "tab-summarizer",
+        "key_type": "api_key",
+        "status": "active",
+        "fingerprint_sha256": "331a769d3d633585e2c768c05cbaacc2eab0b1601acd9b6593bf241be05146b4",
+        "last4": "wPbD",
+        "usual_hour_krw": 0,
+        "usual_day_krw": 0,
+        "created_at": "2026-12-01",
+        "revoked_at": null,
+        "restrictions": {
+          "application": "none",
+          "apis": [
+            "firebase-installations",
+            "identitytoolkit"
+          ]
+        },
+        "used_by": [
+          "chrome-extension"
+        ]
+      }
+    ],
+    "repos": [
+      {
+        "repo": "hackathon-app",
+        "visibility": "public",
+        "status": "active"
+      },
+      {
+        "repo": "grad-project",
+        "visibility": "public",
+        "status": "active"
+      },
+      {
+        "repo": "chatbot-demo",
+        "visibility": "public",
+        "status": "archived"
+      },
+      {
+        "repo": "lab-notes",
+        "visibility": "private",
+        "status": "active",
+        "collaborators": 4
+      },
+      {
+        "repo": "tab-summarizer",
+        "visibility": "private",
+        "status": "active",
+        "collaborators": 1
+      },
+      {
+        "repo": "awesome-llm-starter",
+        "visibility": "public",
+        "status": "active",
+        "fork_of": "llm-starters/awesome-llm-starter"
+      }
+    ],
+    "deployments": [
+      {
+        "platform": "smithery",
+        "name": "lab-notes-search",
+        "kind": "hosted_mcp_server",
+        "secrets": [
+          "gemini-lab",
+          "mongo-lab",
+          "slack-hook-lab"
+        ]
+      },
+      {
+        "platform": "docker_hub",
+        "image": "hyunho/grad-api",
+        "visibility": "public"
+      },
+      {
+        "platform": "chrome_web_store",
+        "item": "tab-summarizer",
+        "version": "1.3.0"
+      },
+      {
+        "platform": "google_play",
+        "package": "com.example.hackathon",
+        "track": "open_testing"
+      },
+      {
+        "platform": "huggingface_spaces",
+        "name": "lab-notes-demo",
+        "visibility": "public",
+        "secrets": [
+          "hf-lab"
+        ]
+      }
+    ],
+    "notebooks": [
+      {
+        "name": "grad-eda",
+        "platform": "colab",
+        "project": "grad-project",
+        "sharing": "anyone_with_link"
+      }
+    ],
+    "ci": [
+      {
+        "repo": "grad-project",
+        "platform": "github_actions",
+        "secrets": [
+          "aws-grad-ci",
+          "gh-pat-grad",
+          "anth-grad-prod",
+          "gemini-grad"
+        ],
+        "logs": "public"
+      },
+      {
+        "repo": "hackathon-app",
+        "platform": "github_actions",
+        "secrets": [
+          "gemini-prod",
+          "stripe-whsec-hack",
+          "google-oauth-hack"
+        ],
+        "logs": "public"
+      }
+    ],
+    "oauth_apps_connected": [
+      {
+        "app": "NoteSync",
+        "workspace": "lab.example.ac.kr",
+        "scopes": [
+          "drive.readonly",
+          "gmail.readonly"
+        ],
+        "admin": "지도교수(워크스페이스 관리자)"
+      }
+    ]
+  }
+}

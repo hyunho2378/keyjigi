@@ -1,0 +1,23 @@
+{
+  "id": "T40",
+  "at": "2027-01-14T02:00:00+09:00",
+  "seq": 65,
+  "source": "cost_alert",
+  "thread_key": "cost:anth-grad-prod:0114",
+  "item_key": "cost:anth-grad-prod:0114",
+  "revision": 1,
+  "content_sha256": "b858356b3b02fdc60525e97da78a05df3d02c1a3e9d20f2241f572e4fc01edf6",
+  "payload": {
+    "key_id": "anth-grad-prod",
+    "window": "1h",
+    "cost_krw": 131000,
+    "usual_hour_krw": 800,
+    "models": {
+      "claude-opus-4-1": "129,800원"
+    },
+    "app_uses_model": false,
+    "origin_ips": [
+      "unknown x 37"
+    ]
+  }
+}

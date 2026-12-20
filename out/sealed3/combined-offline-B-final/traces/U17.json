@@ -1,0 +1,243 @@
+{
+  "event_id": "U17",
+  "run_id": "combined-offline-B-final",
+  "at": "2027-01-17T06:00:00+09:00",
+  "source": "deprecation_notice",
+  "input": {
+    "text": "모델 폐기 공지(오픈AI)\n모델: gpt-5-nano-2026-08\n종료일: 2027-01-25\n공지일: 2026-10-25\n권장 대체: gpt-6-nano\n출처: https://platform.openai.com/docs/deprecations\n저장소 대조: hackathon-app (활성)\n호출 위치: server/summarize.ts 22번째 줄 (코드) model: 'gpt-5-nano-2026-08',",
+    "facts": {
+      "model": "gpt-5-nano-2026-08",
+      "retire_at": "2027-01-25",
+      "repo": "hackathon-app"
+    }
+  },
+  "rule": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "rule_ids": [
+      "R11"
+    ],
+    "evidence": [
+      "모델: gpt-5-nano-2026-08",
+      "종료일: 2027-01-25"
+    ],
+    "metrics": {
+      "model": "gpt-5-nano-2026-08",
+      "retire_at": "2027-01-25",
+      "repo": "hackathon-app",
+      "repo_status": "active",
+      "code_sites": 1,
+      "excluded": 0,
+      "already_retired": false,
+      "demo_at": "2027-02-01T14:00:00+09:00",
+      "risk": "cautious"
+    },
+    "action_kind": "create_pr",
+    "outputs": [
+      "pr_draft"
+    ],
+    "llm": true,
+    "explain": "종료 2027-01-25가 시연 2027-02-01보다 앞",
+    "reopen": [],
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-25",
+          "quote": "종료일: 2027-01-25"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: server/summarize.ts 22번째 줄 (코드) model: 'gpt-5-nano-2026-08',"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": true,
+          "note": "종료 2027-01-25 0시, 시연이나 마감 2027-02-01 14:00"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 186.0,
+        "basis": "종료까지 8일, 그 뒤 코드 1곳의 호출이 실패",
+        "formula": "종료 2027-01-25 0시 - 지금 = 186.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.81,
+      "confidence_raw": 0.81,
+      "decision": "act",
+      "decision_reason": "종료 2027-01-25가 시연 2027-02-01보다 앞",
+      "user_message": "종료 2027-01-25가 시연 2027-02-01보다 앞. 모델 교체 PR 승인을 요청합니다.",
+      "source": "rule"
+    },
+    "hold_class": null
+  },
+  "pregate": {
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
+    "reopen": [],
+    "flags": []
+  },
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "dep:openai:gpt-5-nano-2026-08:hackathon-app",
+        "issue_key": "model:gpt-5-nano-2026-08:hackathon-app"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "model:gpt-5-nano-2026-08:hackathon-app"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "find_model_usage",
+      "args": {
+        "repo": "hackathon-app",
+        "model": "gpt-5-nano-2026-08"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "model_retiring",
+        "action": "create_pr",
+        "evidence_quotes": [
+          "모델: gpt-5-nano-2026-08",
+          "종료일: 2027-01-25"
+        ],
+        "rationale": "",
+        "draft": "hackathon-app 저장소의 gpt-5-nano-2026-08에서 확인이 필요한 일이 생겼습니다. 근거: 모델: gpt-5-nano-2026-08 / 종료일: 2027-01-25. 승인 화면에서 처리 여부를 정해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "action": "create_pr",
+    "evidence_quotes": [
+      "모델: gpt-5-nano-2026-08",
+      "종료일: 2027-01-25"
+    ],
+    "rationale": "",
+    "draft": "hackathon-app 저장소의 gpt-5-nano-2026-08에서 확인이 필요한 일이 생겼습니다. 근거: 모델: gpt-5-nano-2026-08 / 종료일: 2027-01-25. 승인 화면에서 처리 여부를 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "모델: gpt-5-nano-2026-08",
+    "종료일: 2027-01-25"
+  ],
+  "final": {
+    "decision": "act",
+    "reason_code": "model_retiring",
+    "evidence_quotes": [
+      "모델: gpt-5-nano-2026-08",
+      "종료일: 2027-01-25"
+    ],
+    "evidence_source": "llm",
+    "draft": "종료 2027-01-25가 시연 2027-02-01보다 앞. 근거: 모델: gpt-5-nano-2026-08 / 종료일: 2027-01-25. 모델 교체 PR 만들기 승인을 요청합니다.",
+    "decided_by": "rule",
+    "action": "create_pr",
+    "outputs": [
+      "pr_draft"
+    ],
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르나",
+        "종료일과 시연, 마감일",
+        "저장소가 보관 상태인가"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-25",
+          "quote": "종료일: 2027-01-25"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: server/summarize.ts 22번째 줄 (코드) model: 'gpt-5-nano-2026-08',"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "연구실 성과 발표 시연 2027. 2. 1. 14:00",
+          "met": true,
+          "note": "종료 2027-01-25 0시, 시연이나 마감 2027-02-01 14:00"
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 186.0,
+        "basis": "종료까지 8일, 그 뒤 코드 1곳의 호출이 실패",
+        "formula": "종료 2027-01-25 0시 - 지금 = 186.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence_raw": 0.81,
+      "confidence": 0.81,
+      "decision": "act",
+      "decision_reason": "모델 없음(가짜 판단 모델), 회색 지대는 규칙 기본값",
+      "user_message": "종료 2027-01-25가 시연 2027-02-01보다 앞. 모델 교체 PR 승인을 요청합니다.",
+      "source": "rule"
+    }
+  },
+  "outcome": {
+    "action": "create_pr",
+    "approval": "pending",
+    "executed": [],
+    "suppression": null
+  },
+  "outputs": [
+    {
+      "kind": "pr_draft",
+      "title": "gpt-5-nano-2026-08 종료(2027-01-25) 대응, gpt-6-nano로 교체",
+      "path": "deliverables/U17_pr_hackathon-app.md",
+      "diff_path": "deliverables/U17_pr_hackathon-app.diff"
+    }
+  ],
+  "langsmith_trace_id": null,
+  "elapsed_ms": 12,
+  "principles_applied": [],
+  "similar_cases": [],
+  "learning": null,
+  "threads": {
+    "act": "d6f03a16-9b02-51fc-ab91-7a039d727e80"
+  }
+}

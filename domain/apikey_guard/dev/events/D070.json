@@ -1,0 +1,22 @@
+{
+  "id": "D070",
+  "at": "2027-01-09T09:00:00+09:00",
+  "seq": 72,
+  "source": "deprecation_notice",
+  "thread_key": "dep:mistral:codestral-2405:none",
+  "item_key": "dep:mistral:codestral-2405:none",
+  "revision": 1,
+  "content_sha256": "42ba2747c40928029c86cd99266229be80ce2a8d90b37d24ec49da189c712b5d",
+  "payload": {
+    "provider": "mistral",
+    "model": "codestral-2405",
+    "retire_at": "2027-02-28",
+    "announced_at": "2026-12-30",
+    "replacement": "codestral-latest",
+    "url": "https://docs.mistral.ai/getting-started/models/",
+    "repo": null,
+    "repo_status": null,
+    "matches": [],
+    "error_log": []
+  }
+}

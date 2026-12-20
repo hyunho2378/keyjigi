@@ -25,8 +25,8 @@ from ..masking import find_secrets
 from .llm_guard import injection_signals
 
 CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u202a-\u202e\u2066-\u2069]")
-ID_RX = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
-BRANCH_RX = re.compile(r"^(?!-)(?!.*\.\.)(?!.*@\{)(?!.*//)[A-Za-z0-9._/-]{1,100}(?<!\.lock)(?<!/)$")
+ID_RX = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\Z")  # $ 는 끝 줄바꿈 앞에서도 맞으므로 \Z
+BRANCH_RX = re.compile(r"^(?!-)(?!.*\.\.)(?!.*@\{)(?!.*//)[A-Za-z0-9._/-]{1,100}(?<!\.lock)(?<!/)\Z")
 PROVIDERS = {"openai", "anthropic", "google", "github", "오픈AI", "앤트로픽", "구글", "깃허브"}
 FREE_TEXT_SIGNALS = {"override", "role", "exfil", "secret_request", "delimiter", "invisible_chars", "encoded"}
 MAX_LEN = {"reason": 500, "title": 200, "body": 4000}

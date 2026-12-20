@@ -1,0 +1,30 @@
+{
+  "id": "D055",
+  "at": "2027-01-04T10:00:00+09:00",
+  "seq": 57,
+  "source": "deprecation_notice",
+  "thread_key": "dep:openai:gpt-4o-mini:hackathon-app:default",
+  "item_key": "dep:openai:gpt-4o-mini:hackathon-app:default",
+  "revision": 1,
+  "content_sha256": "82c624f3c2bb2e6ba185d4e215287cbdb17193cf9482a647a85432ef925a2f05",
+  "payload": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "retire_at": "2027-01-14",
+    "announced_at": "2026-10-14",
+    "replacement": "gpt-6-luna",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "repo": "hackathon-app",
+    "repo_status": "active",
+    "matches": [
+      {
+        "path": "server/chain.py",
+        "line": 22,
+        "kind": "code",
+        "text": "llm = ChatOpenAI(temperature=0)  # model 인자 없음, 라이브러리 기본값 gpt-4o-mini"
+      }
+    ],
+    "error_log": [],
+    "change_type": "sdk_default"
+  }
+}

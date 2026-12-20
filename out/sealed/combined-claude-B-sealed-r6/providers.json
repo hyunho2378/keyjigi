@@ -1,0 +1,92 @@
+{
+  "keys": {
+    "gemini-prod": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "gemini-hack-dev": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "gemini-grad": {
+      "provider": "google",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "gemini-lab": {
+      "provider": "google",
+      "project": "lab-notes",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "openai-grad": {
+      "provider": "openai",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "anth-grad-prod": {
+      "provider": "anthropic",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "anth-cli": {
+      "provider": "anthropic",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "openai-ext": {
+      "provider": "openai",
+      "project": "tab-summarizer",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "openai-old": {
+      "provider": "openai",
+      "project": "chatbot-demo",
+      "status": "revoked",
+      "revoke_requested_at": null
+    },
+    "maps-web": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "maps-grad": {
+      "provider": "google",
+      "project": "grad-project",
+      "status": "revoked",
+      "revoke_requested_at": null
+    },
+    "maps-grad2": {
+      "provider": "google",
+      "project": "grad-project",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "maps-android": {
+      "provider": "google",
+      "project": "hackathon-app",
+      "status": "valid",
+      "revoke_requested_at": null
+    },
+    "firebase-web": {
+      "provider": "google",
+      "project": "tab-summarizer",
+      "status": "valid",
+      "revoke_requested_at": null
+    }
+  },
+  "limits": {},
+  "prs": [],
+  "idempotency": {},
+  "calls": []
+}

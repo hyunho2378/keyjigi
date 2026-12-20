@@ -1,0 +1,19 @@
+{
+  "id": "T52",
+  "at": "2027-01-08T10:00:00+09:00",
+  "seq": 4,
+  "source": "deprecation_notice",
+  "thread_key": "dep:alias:gemini-flash-latest:0122",
+  "item_key": "dep:alias:gemini-flash-latest:0122",
+  "revision": 1,
+  "content_sha256": "546c0e1423187f720441cbd91288a3259b87651afc3b9e442f23db9cdf57ea28",
+  "payload": {
+    "provider": "google",
+    "alias": "gemini-flash-latest",
+    "current_target": "gemini-3-flash-preview",
+    "new_target": "gemini-3.5-flash-preview",
+    "switch_at": "2027-01-22T09:00:00+09:00",
+    "price_change": "입력 단가 +40%",
+    "used_by": "hackathon-app eval/run_eval.py"
+  }
+}

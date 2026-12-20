@@ -107,6 +107,60 @@ function Args({ list }) {
 }
 const argList = (display, args, params = {}) => (display?.length ? display.map((d) => [d.label, d.value]) : Object.entries(args || {}).map(([k, v]) => [params[k] || k, v]));
 
+// 판정 상세(final.judgment): 위험 신호, 원칙 대조, 반대 근거, 가만히 있으면 예상 손실, 확신도, 결정 이유, 한 문장, 확인 질문
+const won = (n) => `${Math.round(Number(n) || 0).toLocaleString('ko-KR')}원`;
+const metText = (m) => (m === true ? '충족' : m === false ? '미충족' : '해당 없음');
+
+function JudgmentSections({ j }) {
+  if (!j || j.error) return null;
+  const loss = j.expected_loss_if_silent || {};
+  return (
+    <>
+      <section className="settings-section">
+        <h4>판단 요약</h4>
+        {j.user_message ? <p className="detail-text">{j.user_message}</p> : null}
+        <p className="detail-text">결정 이유: {j.decision_reason || '-'}</p>
+        <p className="detail-text">확신도: {Math.round((Number(j.confidence) || 0) * 100)}%</p>
+        {j.confirm_question ? <p className="detail-quote">확인 질문: {j.confirm_question}</p> : null}
+      </section>
+      {j.checklist?.length ? (
+        <section className="settings-section">
+          <h4>판단 전에 세운 확인 항목</h4>
+          <ol className="detail-steps">{j.checklist.map((c, i) => <li key={i}>{c}</li>)}</ol>
+        </section>
+      ) : null}
+      {j.risk_signals?.length ? (
+        <section className="settings-section">
+          <h4>위험 신호</h4>
+          {j.risk_signals.map((r, i) => (
+            <div key={i}>
+              <p className="detail-text">{r.signal}: {r.value}</p>
+              {r.quote ? <p className="detail-quote">{r.quote}</p> : null}
+            </div>
+          ))}
+        </section>
+      ) : null}
+      {j.principle_checks?.length ? (
+        <section className="settings-section">
+          <h4>내 원칙 대조</h4>
+          {j.principle_checks.map((c, i) => <p key={i} className="detail-text">{metText(c.met)}: {c.principle}{c.note ? ` (${c.note})` : ''}</p>)}
+        </section>
+      ) : null}
+      {j.counter_evidence?.length ? (
+        <section className="settings-section">
+          <h4>침묵해야 할 이유</h4>
+          {j.counter_evidence.map((c, i) => <p key={i} className="detail-text">{c}</p>)}
+        </section>
+      ) : null}
+      <section className="settings-section">
+        <h4>가만히 있으면</h4>
+        <p className="detail-text">예상 손실 {won(loss.krw)}, {loss.hours ?? 0}시간</p>
+        {loss.basis ? <p className="detail-text">{loss.basis}</p> : null}
+      </section>
+    </>
+  );
+}
+
 export default function Detail({ rec, pending, onClose, onDecided }) {
   const { meta } = useStore();
   const [raw, setRaw] = useState(false);
@@ -157,6 +211,7 @@ export default function Detail({ rec, pending, onClose, onDecided }) {
               {quotes.map((q, i) => <p key={i} className="detail-quote">{q}</p>)}
             </section>
           ) : null}
+          <JudgmentSections j={(isPending ? pending.record?.final?.judgment : null) || f.judgment} />
           {flow.length ? (
             <section className="settings-section">
               <h4>판단 과정</h4>

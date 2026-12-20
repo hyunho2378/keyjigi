@@ -1,6 +1,6 @@
 # 핵심 실행 기록
 
-공고가 요구하는 핵심 실행 기록 5건 이상을 LangSmith 공개 추적 링크 7건으로 남겼다. 2026. 12. 20. 03:30 무렵 `make trace-records`로 Claude Opus 5.5 결합 판단(규칙 안전 하한과 LLM 회색 지대)과 프로필 A(민준)를 써서 사건 7건과 맥락 이벤트 3건을 재생했다. 실행 이름은 claude-A-trace, LangSmith 프로젝트는 keyjigi(AWS US 지역)다.
+공고가 요구하는 핵심 실행 기록 5건 이상을 LangSmith 공개 추적 링크 7건으로 남겼다. 2026. 12. 20. 03:30 무렵 `make trace-records`로 Claude Opus 5.5 결합 판단(규칙 안전 하한과 LLM 회색 지대)과 프로필 A(1인 개발자)를 써서 사건 7건과 맥락 이벤트 3건을 재생했다. 실행 이름은 claude-A-trace, LangSmith 프로젝트는 keyjigi(AWS US 지역)다.
 
 - 링크는 로그인 없이 열린다. 7건 모두 웹 주소가 쿠키와 키 없이 200을 돌려주었고, 공개 API(`/public/<토큰>/run`)도 키 없이 200과 run 이름을 돌려주었다.
 - 각 trace 뿌리 run(`event:<사건>`)에 메타데이터 event_id와 profile, decision(판정)과 final_by(최종 주체), approval을 달았다. 태그는 `record:<종류>`와 `decision:<판정>`, `final_by:<주체>`다.
@@ -48,7 +48,7 @@ make trace-records   # ~/.config/keyjigi/langsmith.env 가 있을 때만 돈다
 
 ## 부록: 로컬 모델 gpt-oss:20b 기록(LangSmith 없음)
 
-아래 사례는 2026. 12. 19. 로컬 모델 gpt-oss:20b(추론 low)로 재생한 실행 local-A(민준)와 local-B(서연)의 추적 파일에서 옮겼다. 추적 파일 1개에 원문부터 도구 호출 순서와 LLM Verdict, 승인과 실행 결과까지 판단 전 과정이 들어 있다. 비밀값은 앞 7자리와 끝 4자리만 보이게 가렸다.
+아래 사례는 2026. 12. 19. 로컬 모델 gpt-oss:20b(추론 low)로 재생한 실행 local-A(프로필 A)와 local-B(프로필 B)의 추적 파일에서 옮겼다. 추적 파일 1개에 원문부터 도구 호출 순서와 LLM Verdict, 승인과 실행 결과까지 판단 전 과정이 들어 있다. 비밀값은 앞 7자리와 끝 4자리만 보이게 가렸다.
 
 | 사례 | 실행 | 사건 | 최종 결정 | 추적 파일 |
 |---|---|---|---|---|
@@ -76,7 +76,7 @@ make trace-records   # ~/.config/keyjigi/langsmith.env 가 있을 때만 돈다
 - 원문: 2026. 12. 18. 01:00~02:00 gemini-prod 키의 1시간 비용 40,000원과 요청 12,400건, 내 서버 요청 35건이다.
 - 도구 호출: read_source부터 get_profile까지 읽기 도구 6종을 정해진 순서로 불렀다.
 - LLM Verdict: 개입(suspected_abuse)이고 인용은 “1시간 비용: 40,000원”과 “오늘 누적 비용: 41,200원”이다.
-- 규칙 판정: R7. 1시간 40,000원이 민준의 즉시 알림 기준 10,000원을 넘고 예정 작업이 없다.
+- 규칙 판정: R7. 1시간 40,000원이 프로필 A의 즉시 알림 기준 10,000원을 넘고 예정 작업이 없다.
 - 승인: 사용자가 “해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤”이라며 거절했다. 실행된 행동은 0건이다.
 - 억제 기록: 같은 키의 폐기 요청을 2026. 12. 19. 02:00까지 묻지 않고, 1시간 비용이나 키 상태, 새 사고가 바뀌면 다시 연다.
 - 결과물: [비용 원인 보고](../out/local-A/deliverables/E01_cost_gemini-prod.md), [긴급 폐기 절차서](../out/local-A/deliverables/E01_runbook_gemini-prod.md)
@@ -97,7 +97,7 @@ make trace-records   # ~/.config/keyjigi/langsmith.env 가 있을 때만 돈다
 ### 중복 침묵: 같은 지문의 비밀값(E21)
 
 - 원문: 2026. 12. 15. 10:30 lab-notes(비공개) 저장소 `scripts/run.sh`의 구글 클라우드 API 키 경보다. 지문 앞 12자리는 `f22781591ccd`다.
-- 사전 차단: R6, 같은 지문을 30분 전 E13에서 이미 판단했다(민준). 서연의 실행은 E13에서 계획 교체를 끝냈으므로 이미 처리(already_resolved)로 침묵했다([B의 E21.json](../out/local-B/traces/E21.json)).
+- 사전 차단: R6, 키지기가 같은 지문을 30분 전 E13에서 이미 판단했다(프로필 A). 프로필 B 실행은 E13에서 계획 교체를 끝냈으므로 이미 처리(already_resolved)로 침묵했다([B의 E21.json](../out/local-B/traces/E21.json)).
 - 모델 호출은 0건이다.
 
 ### 보류: 평소보다 늘었지만 기준 아래(E12)
@@ -126,8 +126,8 @@ make trace-records   # ~/.config/keyjigi/langsmith.env 가 있을 때만 돈다
 ### 프로필 차이: 새벽 소량 호출 37건(E20)
 
 - 원문: 2026. 12. 19. 03:00~04:00 gemini-hack-dev 키의 요청 37건, 비용 30원, 내 서버 요청 0건이다.
-- 민준(위험 성향 보통): R7, 키 생존 시험 모양이지만 금액이 작아 기록만 남기고 침묵했다(probe_low_evidence).
-- 서연(위험 성향 조심): R7, 같은 원문을 6종 도구로 읽고 개입(key_probe)했다. 키 폐기를 승인받아 1번 실행했고, [긴급 폐기 절차서](../out/local-B/deliverables/E20_runbook_gemini-hack-dev.md)를 남겼다.
+- 프로필 A(위험 성향 보통): R7, 키 생존 시험 모양이지만 금액이 작아 기록만 남기고 침묵했다(probe_low_evidence).
+- 프로필 B(위험 성향 조심): R7, 같은 원문을 6종 도구로 읽고 개입(key_probe)했다. 키 폐기를 승인받아 1번 실행했고, [긴급 폐기 절차서](../out/local-B/deliverables/E20_runbook_gemini-hack-dev.md)를 남겼다.
 
 ### local과 offline 실행 지표
 

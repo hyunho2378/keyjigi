@@ -40,7 +40,7 @@ export default function Audit() {
   const nodes = useMemo(() => {
     if (online === false) return [{ id: 'offline', type: 'keyword', big: true, title: '감시 서버 꺼짐', color: 'red', at: '' }];
     if (!chain) return [];
-    const head = { id: 'chain', type: 'keyword', big: true, at: rows[0]?.at || '', issue: 'chain', title: chain.ok ? '기록 사슬이 이어져 있어요.' : `${chain.broken_at || ''} 번째 기록에서 사슬이 끊겼어요.`.trim(), color: chain.ok ? 'green' : 'red' };
+    const head = { id: 'chain', type: 'keyword', big: true, at: rows[0]?.at || '', issue: 'chain', title: chain.ok ? '기록 사슬이 이어져 있어요.' : `${chain.broken_at || ''}번째 기록에서 사슬이 끊겼어요.`.trim(), color: chain.ok ? 'green' : 'red' };
     return [head, ...rows.map((r) => ({
       id: `a:${r.id}`, row: r, at: r.at, issue: 'chain', type: 'memo',
       meta: [when(r.at), actorName(r.actor)], title: auditTitle(r), fact: target(r), tag: `해시 ${String(r.hash).slice(0, 8)}`,

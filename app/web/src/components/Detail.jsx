@@ -156,12 +156,12 @@ function JudgmentSections({ j }) {
       ) : null}
       {j.counter_evidence?.length ? (
         <section className="settings-section">
-          <h4>알리지 않아도 될 수 있는 이유</h4>
+          <h4>알리지 않는 쪽으로 본 사실</h4>
           {j.counter_evidence.map((c, i) => <p key={i} className="detail-text">{end(tidy(c))}</p>)}
         </section>
       ) : null}
       <section className="settings-section">
-        <h4>가만히 있으면</h4>
+        <h4>그대로 둘 때 손실</h4>
         <p className="detail-text">{loss.hours ?? 0}시간 동안 그대로 두면 예상 손실은 {won(loss.krw)}이에요.</p>
         {loss.basis ? <p className="detail-text">{end(tidy(loss.basis))}</p> : null}
       </section>
@@ -215,7 +215,7 @@ export default function Detail({ rec, pending, onClose, onDecided }) {
           ) : null}
           {quotes.length ? (
             <section className="settings-section">
-              <h4>근거</h4>
+              <h4>원문 인용</h4>
               {quotes.map((q, i) => <p key={i} className="detail-quote">{argText(q)}</p>)}
             </section>
           ) : null}

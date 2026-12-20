@@ -142,7 +142,7 @@ export default function Learning() {
 
   return (
     <>
-      <h2 className="sr-only">배운 것</h2>
+      <h2 className="sr-only">배운 원칙</h2>
       <Canvas ref={canvas} nodes={nodes} edges={edges} place={place} selected={open} onOpen={(id) => (id.startsWith('h:') ? null : setOpen(id))} onItemContext={itemMenu} onCanvasContext={canvasMenu} filters={[{ value: 'green', label: '원한 판단' }, { value: 'red', label: '오경보' }, { value: 'purple', label: '배운 원칙' }, { value: 'none', label: '조용히 넘김' }]} insetLeft={insetLeft} search={hits} />
       {row ? (
         <Modal onClose={() => setOpen(null)} color={cur.color} label={cur.title}>

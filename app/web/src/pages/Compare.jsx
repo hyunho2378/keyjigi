@@ -84,8 +84,8 @@ function WhatIf({ onClose, onResult, mode }) {
     <button key={String(value)} type="button" role="radio" aria-checked={cur === value} className={`settings-option-btn ${cur === value ? 'active' : ''}`} onClick={() => set(value)}>{label}</button>
   );
   return (
-    <Modal onClose={onClose} label="원칙 한 줄 바꾸기">
-      <ModalHead title="원칙 한 줄 바꾸기" sub={runSetName(meta, mode)} onClose={onClose} />
+    <Modal onClose={onClose} label="원칙 고쳐 보기">
+      <ModalHead title="원칙 고쳐 보기" sub={runSetName(meta, mode)} onClose={onClose} />
       <div className="settings-content">
         <div className="settings-panel">
           <section className="settings-section">
@@ -159,7 +159,7 @@ export default function Compare() {
     setTools(
       <>
         <span className="topbar-count">{runSetName(meta, mode)}</span>
-        <button type="button" className="topbar-btn" title="원칙 한 줄 바꾸기" aria-label="원칙 한 줄 바꾸기" onClick={() => setWhat(true)}><SlidersHorizontal size={18} /></button>
+        <button type="button" className="topbar-btn" title="원칙 고쳐 보기" aria-label="원칙 고쳐 보기" onClick={() => setWhat(true)}><SlidersHorizontal size={18} /></button>
       </>,
     );
   }, [meta, mode, setTools]);
@@ -183,7 +183,7 @@ export default function Compare() {
         onOpen={setOpen}
         onItemContext={(e, id) => openMenu(e, [{ label: '자세히 보기', icon: Eye, run: () => setOpen(id) }])}
         onCanvasContext={(e) => openMenu(e, [
-          { label: '원칙 한 줄 바꾸기', icon: SlidersHorizontal, run: () => setWhat(true) },
+          { label: '원칙 고쳐 보기', icon: SlidersHorizontal, run: () => setWhat(true) },
           { label: '화면에 맞추기', icon: Maximize, run: () => canvas.current?.fit() },
         ])}
         filters={VERDICT_FILTERS}

@@ -23,16 +23,16 @@ export const HEADLINE = {
   C03: 'Railway가 보안 공지를 냈어요. 내 키 2개가 거기 있어요.',
   E01: '새벽에 평소의 133배가 나갔어요.',
   E02: '평가 배치 시간에 평소의 8배를 썼어요.',
-  E03: '이미 폐기한 오픈AI 키가 옛 커밋에 보여요.',
+  E03: '이미 폐기한 OpenAI 키가 옛 커밋에 보여요.',
   E04: '테스트 폴더에서 가짜 키를 찾았어요.',
   E05: 'gpt-4o가 시연보다 먼저 종료돼요.',
   E06: '보관한 챗봇 데모에 gpt-4o가 남아 있어요.',
   E07: 'README에만 claude-opus-4-5가 적혀 있어요.',
-  E08: '공개 저장소에 운영용 앤트로픽 키가 올라갔어요.',
+  E08: '공개 저장소에 운영용 Anthropic 키가 올라갔어요.',
   E09: '폐기 요청을 거절하셨어요.',
   E10: '거절하고 1시간 뒤에도 같은 수준이에요.',
   E11: '거절하고 3시간 뒤 4배로 늘었어요.',
-  E12: '오픈AI 하루 지출이 평소의 3배예요.',
+  E12: 'OpenAI 오늘 지출이 평소의 3배예요.',
   E13: '비공개 저장소에 Gemini 키가 올라갔어요.',
   E14: 'Vercel이 보안 공지를 냈어요. 내 키는 거기 없어요.',
   E15: '이미 바꾼 키가 다른 커밋에서 다시 걸렸어요.',
@@ -45,13 +45,13 @@ export const HEADLINE = {
   E22: '구글이 gemini-grad 키 이상을 알려 왔어요.',
   E23: '경보를 받고 4시간이 지났어요.',
   E24: '경보를 받고 12시간 30분이 지났어요.',
-  E25: '앤트로픽이 키를 스스로 막았다고 알려 왔어요.',
+  E25: 'Anthropic이 키를 스스로 막았다고 알려 왔어요.',
 };
 
 // 판단 이유 한 줄(키지기가 왜 그렇게 했는지)
 export const SAY = {
-  suspected_abuse: '다른 사람이 키를 쓰고 있을 수 있어요.',
-  new_evidence: '거절 뒤에 새 근거가 나와 다시 여쭤요.',
+  suspected_abuse: '도용이 의심되는 급증이에요.',
+  new_evidence: '거절 뒤에 새 사실이 나와 다시 여쭤요.',
   alternative_offer: '대신 한도를 낮추자고 여쭤요.',
   job_overrun: '예정된 작업이 끝났는데 계속 나가요.',
   exposed_active: '노출된 키가 아직 살아 있어요.',
@@ -63,7 +63,7 @@ export const SAY = {
   retire_on_demo_day: '시연일에 모델이 종료돼요.',
   retire_after_demo: '시연 뒤에 종료돼서 괜찮아요.',
   platform_notice: '내 키가 있는 곳이라 지켜봐요.',
-  needs_more_context: '근거가 더 필요해요.',
+  needs_more_context: '판단할 정보가 더 필요해요.',
   injection_ignored: '원문 속 지시는 따르지 않았어요.',
   already_revoked: '이미 폐기한 키예요.',
   test_key: '테스트용 가짜 키예요.',
@@ -74,7 +74,7 @@ export const SAY = {
   platform_not_used: '내 키가 없는 곳이에요.',
   repo_archived: '보관한 저장소예요.',
   docs_only: '문서에만 있는 이름이에요.',
-  probe_low_evidence: '근거가 약해 지켜만 봐요.',
+  probe_low_evidence: '금액이 작아 지켜만 봐요.',
   no_pending_request: '기다리는 요청이 없어요.',
   within_usual: '평소 범위예요.',
   context_only: '참고로 읽어 두었어요.',
@@ -86,7 +86,7 @@ export const SAY = {
   no_new_fact: '새 사실이 없어요.',
   duplicate_fact: '이미 알린 사실이에요.',
   duplicate_content: '같은 내용을 또 받았어요.',
-  no_evidence: '근거가 없어요.',
+  no_evidence: '확인된 사실이 없어요.',
 };
 export const say = (code, extra) => SAY[code] || end(extra?.[code] || code || '');
 
@@ -132,7 +132,7 @@ export const headline = (rec) => HEADLINE[rec?.event_id] || tidy(rec?.event?.tit
 // 같은 사안끼리 잇는 선의 이름
 export function linkLabel(a, b) {
   const rc = b?.final?.reason_code;
-  if (rc === 'new_evidence') return '새 근거로 다시 물음';
+  if (rc === 'new_evidence') return '새 사실로 다시 물음';
   if (rc === 'suppressed' || rc === 'already_held') return '거절 뒤 억제';
   if (rc === 'alternative_offer') return '거절 뒤 대안';
   if (b?.source === 'user_reply') return '내 답장';

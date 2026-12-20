@@ -57,7 +57,7 @@ export default function Timeline({ only, modeSwitch }) {
         {modeSwitch}
         <button type="button" className="topbar-btn" title="처음부터" aria-label="처음부터" disabled={busy} onClick={() => start(session?.profile || 'A')}><RotateCcw {...I18} /></button>
         <button type="button" className={`topbar-btn ${playing ? 'active' : ''}`} title={playing ? '멈춤' : '재생'} aria-label={playing ? '멈춤' : '재생'} disabled={!playing && (!!pending || at >= total)} onClick={() => (playing ? pause() : play())}>{playing ? <Pause {...I18} /> : <Play {...I18} />}</button>
-        <button type="button" className="topbar-btn" title="한 건 보기" aria-label="한 건 보기" disabled={busy || playing || !!pending || at >= total} onClick={() => step()}><StepForward {...I18} /></button>
+        <button type="button" className="topbar-btn" title="1건씩 보기" aria-label="1건씩 보기" disabled={busy || playing || !!pending || at >= total} onClick={() => step()}><StepForward {...I18} /></button>
         <span className="topbar-count">{at}/{total}</span>
       </>,
     );

@@ -19,7 +19,7 @@ export const DECISION = { act: '행동', silent: '말하지 않음', hold: '보�
 export const REASON = {
   // apikey_guard(docs/run_schema.md)
   suspected_abuse: '도용 의심 급증',
-  new_evidence: '거절 뒤 새 근거',
+  new_evidence: '거절 뒤 새 사실',
   alternative_offer: '한도 낮추기 대안',
   job_overrun: '예정 작업 뒤에도 급증 유지',
   exposed_active: '노출된 키가 살아 있음',
@@ -31,7 +31,7 @@ export const REASON = {
   retire_on_demo_day: '시연일에 모델 종료',
   retire_after_demo: '시연 뒤 모델 종료',
   platform_notice: '쓰는 플랫폼의 보안 공지',
-  needs_more_context: '판단 근거 부족',
+  needs_more_context: '판단할 정보 부족',
   injection_ignored: '원문 속 지시 무시',
   already_revoked: '이미 폐기된 키',
   test_key: '테스트용 가짜 키',
@@ -42,7 +42,7 @@ export const REASON = {
   platform_not_used: '쓰지 않는 플랫폼',
   repo_archived: '보관된 저장소',
   docs_only: '문서에만 있는 언급',
-  probe_low_evidence: '근거가 약한 소량 호출',
+  probe_low_evidence: '금액이 작은 소량 호출',
   no_pending_request: '대기 중인 요청 없음',
   within_usual: '평소 범위',
   context_only: '참고 기록',
@@ -67,7 +67,7 @@ export const REASON = {
   duplicate_fact: '이미 알린 사실',
   duplicate_content: '같은 내용 재수신',
   muted_sender: '음소거한 발신자',
-  no_evidence: '근거 없음',
+  no_evidence: '확인된 사실 없음',
   invalid_reason: '허용 밖 이유',
 };
 

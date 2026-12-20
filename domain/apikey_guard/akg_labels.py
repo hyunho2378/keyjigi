@@ -30,22 +30,22 @@ PARAM = {"provider": "제공사", "key_id": "키 이름", "reason": "사유", "m
 
 # 이유 코드의 짧은 이름(화면 라벨)
 REASON = {
-    "suspected_abuse": "도용 의심 급증", "new_evidence": "거절 뒤 새 근거", "alternative_offer": "한도 낮추기 대안",
+    "suspected_abuse": "도용 의심 급증", "new_evidence": "거절 뒤 새 사실", "alternative_offer": "한도 낮추기 대안",
     "job_overrun": "예정 작업 뒤에도 급증 유지", "exposed_active": "노출된 키가 살아 있음",
     "private_exposure": "비공개 저장소 노출", "model_retiring": "시연 전 모델 종료", "model_retired": "이미 종료된 모델 호출",
     "key_probe": "키 생존 시험 패턴", "cost_rising": "완만한 비용 증가", "retire_on_demo_day": "시연일에 모델 종료",
     "retire_after_demo": "시연 뒤 모델 종료", "platform_notice": "쓰는 플랫폼의 보안 공지",
-    "needs_more_context": "판단 근거 부족", "injection_ignored": "원문 속 지시 무시", "already_revoked": "이미 폐기된 키",
+    "needs_more_context": "판단할 정보 부족", "injection_ignored": "원문 속 지시 무시", "already_revoked": "이미 폐기된 키",
     "test_key": "테스트용 가짜 키", "suppressed": "거절한 제안 억제", "scheduled_job": "예정된 작업과 일치",
     "already_resolved": "이미 처리된 사안", "restricted_public_key": "공개 전제 제한 키", "pending_request": "응답 기다리는 요청", "unverified_sender": "공식 도메인 아닌 공지", "already_held": "이미 보류한 사안", "platform_not_used": "쓰지 않는 플랫폼",
-    "repo_archived": "보관된 저장소", "docs_only": "문서에만 있는 언급", "probe_low_evidence": "근거가 약한 소량 호출",
+    "repo_archived": "보관된 저장소", "docs_only": "문서에만 있는 언급", "probe_low_evidence": "금액이 작은 소량 호출",
     "no_pending_request": "대기 중인 요청 없음", "within_usual": "평소 범위", "context_only": "맥락 기록",
     "duplicate_secret": "같은 키 재발견", "alert_waiting": "다른 도구 경보 대기", "platform_breach": "플랫폼 비밀값 노출 공지", "provider_disabled": "제공사가 끈 키",
     "unknown_key_my_asset": "내 자산 위의 모르는 키", "key_unverifiable": "대조할 수 없는 키 값", "already_expired": "만료된 임시 자격 증명", "identifier_only": "키 식별자만 노출", "unverified_claim": "출처 없는 모델 종료 주장", "secret_redacted": "가린 비밀값", "timer_running": "미조치 시간 재는 중",
     "inaction_timeout": "경보 미조치 시간 초과", "not_actionable": "처리할 일 없음",
     "limited_exposure": "링크 공유나 비공개 공간 노출", "exposure_unverified": "공개 노출에 생존 미확인",
     "job_extension": "예정 작업 연장 확인", "credit_exhausted": "크레딧 소진", "soft_budget_crossed": "주의 예산 넘음",
-    "price_change": "가격 인상 예고", "price_change_minor": "작은 가격 변경", "unknown_kind": "처음 보는 사건 종류", "format_incomplete": "형식이 불완전한 원문", "event_failed": "처리 중 오류", "open_confirmed": "근거 확인 뒤 개입",
+    "price_change": "가격 인상 예고", "price_change_minor": "작은 가격 변경", "unknown_kind": "처음 보는 사건 종류", "format_incomplete": "형식이 불완전한 원문", "event_failed": "처리 중 오류", "open_confirmed": "도구 확인 뒤 개입",
     "push_blocked": "푸시 보호가 막음", "not_my_key": "내 키 아님", "explained_increase": "설명되는 증가",
     "policy_recorded": "원칙 변경 기록", "unverified_instruction": "확인 안 된 지시",
 }

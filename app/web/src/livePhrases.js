@@ -5,7 +5,7 @@ import { SAY, ask, end, who } from './phrases.js';
 export const CONNECTORS = ['github_secret_scanning', 'git_commits', 'openai_usage', 'anthropic_usage', 'gemini_usage', 'deprecations', 'calendar_ics'];
 
 export const CONNECTOR = {
-  github_secret_scanning: '깃허브 비밀값 경보',
+  github_secret_scanning: 'GitHub 비밀값 경보',
   git_commits: '내 저장소 커밋',
   openai_usage: 'OpenAI 사용량',
   anthropic_usage: 'Anthropic 사용량',

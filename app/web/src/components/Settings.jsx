@@ -46,7 +46,7 @@ export default function Settings({ tab, setTab, onClose, theme, setTheme }) {
         {tab === 'profile' ? (
           <div className="settings-panel" key="profile">
             <section className="settings-section">
-              <h4>누구의 원칙으로 볼까요?</h4>
+              <h4>원칙을 볼 프로필</h4>
               <Options label="프로필" value={session?.profile} onChange={(id) => { if (id !== session?.profile) start(id); }} options={ids.map((id) => ({ value: id, label: profileShort(meta.profiles[id], id) }))} />
             </section>
             {ids.map((id) => (

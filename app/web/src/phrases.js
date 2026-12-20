@@ -11,7 +11,9 @@ export const who = (pid) => `${PEOPLE[pid] || PEOPLE.A || '사용자'} 님`;
 export const end = (x) => { const t = String(x ?? '').trim(); return !t || /[.?!]$/.test(t) ? t : `${t}.`; };
 // 숫자 자리 구분(40,000) 밖의 쉼표를 뺀다. 모델이 쓴 글처럼 저장된 글을 보여 줄 때 쓴다
 // 행동 인자처럼 칸에 들어가는 값: 띄어쓰기가 있는 한국어 서술(…멈춤, …줄임)이면 마침표를 단다
-export const argText = (v) => { const t = tidy(v); return /\s/.test(t) && /[가-힣]$/.test(t) && /[음함됨춤임짐줄임]$/.test(t) ? `${t}.` : t; };
+// 명사형(받침 ㅁ)으로 끝나는 문장(예: '앱이 멈춤', '새 근거가 생김')은 끝에 마침표를 단다. 띄어쓰기가 없는 이름(키 이름 등)은 그대로 둔다
+const nominal = (c) => { const k = c.charCodeAt(0) - 0xac00; return k >= 0 && k < 11172 && k % 28 === 16; };
+export const argText = (v) => { const t = tidy(v); return /\s/.test(t) && t && nominal(t.slice(-1)) ? `${t}.` : t; };
 export const tidy = (x) => String(x ?? '').replace(/(?<!\d),\s*|,(?!\d{3}(?!\d))\s*/g, ' ').replace(/[ \t]{2,}/g, ' ').replace(/ ([.?!)])/g, '$1').trim();
 
 // 사건 한 줄. 사건 번호(events/ 의 id)마다 사람이 쓰는 짧은 문장

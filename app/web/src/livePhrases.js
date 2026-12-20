@@ -1,6 +1,6 @@
 // 실시간 감시 화면의 표시 문장. 백엔드 값은 바꾸지 않고 화면에서만 사람 말로 바꾼다
 import { fmtAt } from './components/ui.jsx';
-import { ask, end, say, who } from './phrases.js';
+import { SAY, ask, end, who } from './phrases.js';
 
 export const CONNECTORS = ['github_secret_scanning', 'git_commits', 'openai_usage', 'anthropic_usage', 'gemini_usage', 'deprecations', 'calendar_ics'];
 
@@ -66,7 +66,8 @@ export function liveFact(ev) {
   return ev.summary && end(ev.summary) !== liveTitle(ev) ? end(ev.summary) : '';
 }
 
-export const liveSay = (ev) => say(ev.reason_code);
+// 사전에 없는 이유 코드는 내부 이름이 화면에 보이지 않게 비워 둔다(사실 줄이 이미 사건을 설명한다)
+export const liveSay = (ev) => (SAY[ev.reason_code] || '');
 
 const APPROVAL_SAY = {
   pending: '답을 기다려요.',

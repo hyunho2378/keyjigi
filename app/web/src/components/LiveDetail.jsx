@@ -122,7 +122,7 @@ export default function LiveDetail({ eventId, approvalId, onClose, onDecided }) 
           {quotes.length ? (
             <section className="settings-section">
               <h4>근거</h4>
-              {quotes.map((q, i) => <p key={i} className="detail-quote">{tidy(q)}</p>)}
+              {quotes.map((q, i) => <p key={i} className="detail-quote">{argText(q)}</p>)}
             </section>
           ) : null}
           {flow.length ? (

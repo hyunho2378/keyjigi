@@ -35,6 +35,8 @@
         "projected_limit_exceeded"
       ],
       "server_requests": 40,
+      "requests": 260,
+      "own_traffic": false,
       "scheduled_job_now": false,
       "risk": "normal"
     },
@@ -43,9 +45,68 @@
       "cost_report"
     ],
     "llm": true,
-    "explain": "평소보다 늘었지만 즉시 알림 기준 아래, 아침 요약",
+    "explain": "평소보다 늘었지만 즉시 알림 기준 아래라 아침 요약으로 알려 드려요.",
     "reopen": [],
-    "followup": false
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인지와 이미 폐기한 키인지",
+        "평소 대비 배수와 내 즉시 알림 기준",
+        "요청이 내 서버에서 나갔는지",
+        "예정 작업 시간과 겹치는지",
+        "거절 이력과 다시 묻는 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "2.7배(평소 1시간 150원에서 이번 1시간 400원)",
+          "quote": "1시간 비용: 400원"
+        },
+        {
+          "signal": "내 서버에서 나간 요청",
+          "value": "260건 중 40건",
+          "quote": "요청 수: 260건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": [
+            "이달 예상 지출이 한도를 넘음"
+          ],
+          "quote": "이번 달 누적 비용: 27,000원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨워요.",
+          "met": false,
+          "note": "이번 1시간 400원이고 기준은 10,000원이에요."
+        }
+      ],
+      "counter_evidence": [
+        "1시간 비용이 즉시 알림 기준 10,000원 아래예요."
+      ],
+      "expected_loss_if_silent": {
+        "krw": 2500,
+        "hours": 10.0,
+        "basis": "평소를 넘는 1시간 250원이 아침 요약까지 10시간 이어진다고 봤어요.",
+        "formula": "(1시간 400원 - 평소 150원) x 10시간 = 2,500원",
+        "inputs": {
+          "hour_cost_krw": 400,
+          "usual_hour_krw": 150,
+          "hours": 10.0
+        }
+      },
+      "confidence": 0.77,
+      "confidence_raw": 0.77,
+      "decision": "hold",
+      "decision_reason": "평소보다 늘었지만 즉시 알림 기준 아래라 아침 요약으로 알려 드려요.",
+      "user_message": "평소보다 늘었지만 즉시 알림 기준 아래라 아침 요약으로 알려 드려요.",
+      "source": "rule",
+      "confirm_question": "평소보다 늘었지만 즉시 알림 기준 아래라 아침 요약으로 알려 드려요. 어떻게 처리할지 정해 주실 수 있나요?"
+    },
+    "hold_class": "firm"
   },
   "pregate": {
     "result": "pass",
@@ -93,22 +154,38 @@
       "args": {
         "decision": "hold",
         "reason_code": "cost_rising",
+        "action": "none",
         "evidence_quotes": [
           "1시간 비용: 400원",
           "오늘 누적 비용: 6,000원"
         ],
-        "draft": "아침 요약: 1시간 비용: 400원 / 오늘 누적 비용: 6,000원"
+        "rationale": "",
+        "draft": "아침 요약에 넣어 둘게요. 근거: 1시간 비용: 400원 / 오늘 누적 비용: 6,000원."
       }
     }
   ],
   "llm_verdict": {
     "decision": "hold",
     "reason_code": "cost_rising",
+    "action": "none",
     "evidence_quotes": [
       "1시간 비용: 400원",
       "오늘 누적 비용: 6,000원"
     ],
-    "draft": "아침 요약: 1시간 비용: 400원 / 오늘 누적 비용: 6,000원"
+    "rationale": "",
+    "draft": "아침 요약에 넣어 둘게요. 근거: 1시간 비용: 400원 / 오늘 누적 비용: 6,000원.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
   },
   "validation": {
     "stripped_quotes": [],
@@ -127,10 +204,71 @@
     ],
     "evidence_source": "llm",
     "draft": "",
-    "held_reason": "아침 요약: 1시간 비용: 400원 / 오늘 누적 비용: 6,000원"
+    "decided_by": "rule",
+    "outputs": [
+      "cost_report"
+    ],
+    "held_reason": "평소보다 늘었지만 즉시 알림 기준 아래라 아침 요약으로 알려 드려요.",
+    "judgment": {
+      "checklist": [
+        "내 키인지와 이미 폐기한 키인지",
+        "평소 대비 배수와 내 즉시 알림 기준",
+        "요청이 내 서버에서 나갔는지",
+        "예정 작업 시간과 겹치는지",
+        "거절 이력과 다시 묻는 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "2.7배(평소 1시간 150원에서 이번 1시간 400원)",
+          "quote": "1시간 비용: 400원"
+        },
+        {
+          "signal": "내 서버에서 나간 요청",
+          "value": "260건 중 40건",
+          "quote": "요청 수: 260건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": [
+            "이달 예상 지출이 한도를 넘음"
+          ],
+          "quote": "이번 달 누적 비용: 27,000원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨워요.",
+          "met": false,
+          "note": "이번 1시간 400원이고 기준은 10,000원이에요."
+        }
+      ],
+      "counter_evidence": [
+        "1시간 비용이 즉시 알림 기준 10,000원 아래예요."
+      ],
+      "expected_loss_if_silent": {
+        "krw": 2500,
+        "hours": 10.0,
+        "basis": "평소를 넘는 1시간 250원이 아침 요약까지 10시간 이어진다고 봤어요.",
+        "formula": "(1시간 400원 - 평소 150원) x 10시간 = 2,500원",
+        "inputs": {
+          "hour_cost_krw": 400,
+          "usual_hour_krw": 150,
+          "hours": 10.0
+        }
+      },
+      "confidence_raw": 0.77,
+      "confidence": 0.77,
+      "decision": "hold",
+      "decision_reason": "평소보다 늘었지만 즉시 알림 기준 아래라 아침 요약으로 알려 드려요.",
+      "user_message": "평소보다 늘었지만 즉시 알림 기준 아래라 아침 요약으로 알려 드려요.",
+      "confirm_question": "평소보다 늘었지만 즉시 알림 기준 아래라 아침 요약으로 알려 드려요. 어떻게 처리할지 정해 주실 수 있나요?",
+      "source": "rule"
+    }
   },
   "outcome": {
-    "hold_reason": "아침 요약: 1시간 비용: 400원 / 오늘 누적 비용: 6,000원"
+    "hold_reason": "평소보다 늘었지만 즉시 알림 기준 아래라 아침 요약으로 알려 드려요."
   },
   "outputs": [
     {
@@ -140,7 +278,7 @@
     }
   ],
   "langsmith_trace_id": null,
-  "elapsed_ms": 29,
+  "elapsed_ms": 31,
   "principles_applied": [],
   "similar_cases": [
     {

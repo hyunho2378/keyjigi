@@ -29,9 +29,42 @@
     "action_kind": null,
     "outputs": [],
     "llm": true,
-    "explain": "Vercel에 내 키 1개, 비용 이상 시 개입 근거로 씀",
+    "explain": "Vercel에 내 키 1개가 있어요. 비용 이상이 보이면 개입 근거로 써요.",
     "reopen": [],
-    "followup": false
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "보낸 곳이 공식 도메인인지",
+        "그 플랫폼에 내 키가 있는지",
+        "보안 사고와 가격 변경 구분"
+      ],
+      "risk_signals": [
+        {
+          "signal": "이 플랫폼에 둔 내 키",
+          "value": [
+            "gemini-prod"
+          ],
+          "quote": "제목: Vercel 보안 공지: 환경변수 교체 권고"
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아니에요.",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.68,
+      "confidence_raw": 0.68,
+      "decision": "hold",
+      "decision_reason": "Vercel에 내 키 1개가 있어요. 비용 이상이 보이면 개입 근거로 써요.",
+      "user_message": "Vercel에 내 키 1개가 있어요. 비용 이상이 보이면 개입 근거로 써요. 아침 요약에 넣어 둘게요.",
+      "source": "rule",
+      "confirm_question": "Vercel에 내 키 1개가 있어요. 비용 이상이 보이면 개입 근거로 써요. 어떻게 처리할지 정해 주실 수 있나요?"
+    },
+    "hold_class": "firm"
   },
   "pregate": {
     "result": "pass",
@@ -63,20 +96,36 @@
       "args": {
         "decision": "hold",
         "reason_code": "platform_notice",
+        "action": "none",
         "evidence_quotes": [
           "제목: Vercel 보안 공지: 환경변수 교체 권고"
         ],
-        "draft": "아침 요약: 제목: Vercel 보안 공지: 환경변수 교체 권고"
+        "rationale": "",
+        "draft": "아침 요약에 넣어 둘게요. 근거: 제목: Vercel 보안 공지: 환경변수 교체 권고."
       }
     }
   ],
   "llm_verdict": {
     "decision": "hold",
     "reason_code": "platform_notice",
+    "action": "none",
     "evidence_quotes": [
       "제목: Vercel 보안 공지: 환경변수 교체 권고"
     ],
-    "draft": "아침 요약: 제목: Vercel 보안 공지: 환경변수 교체 권고"
+    "rationale": "",
+    "draft": "아침 요약에 넣어 둘게요. 근거: 제목: Vercel 보안 공지: 환경변수 교체 권고.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
   },
   "validation": {
     "stripped_quotes": [],
@@ -93,14 +142,47 @@
     ],
     "evidence_source": "llm",
     "draft": "",
-    "held_reason": "아침 요약: 제목: Vercel 보안 공지: 환경변수 교체 권고"
+    "decided_by": "rule",
+    "outputs": [],
+    "held_reason": "Vercel에 내 키 1개가 있어요. 비용 이상이 보이면 개입 근거로 써요.",
+    "judgment": {
+      "checklist": [
+        "보낸 곳이 공식 도메인인지",
+        "그 플랫폼에 내 키가 있는지",
+        "보안 사고와 가격 변경 구분"
+      ],
+      "risk_signals": [
+        {
+          "signal": "이 플랫폼에 둔 내 키",
+          "value": [
+            "gemini-prod"
+          ],
+          "quote": "제목: Vercel 보안 공지: 환경변수 교체 권고"
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아니에요.",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence_raw": 0.68,
+      "confidence": 0.68,
+      "decision": "hold",
+      "decision_reason": "Vercel에 내 키 1개가 있어요. 비용 이상이 보이면 개입 근거로 써요.",
+      "user_message": "Vercel에 내 키 1개가 있어요. 비용 이상이 보이면 개입 근거로 써요. 아침 요약에 넣어 둘게요.",
+      "confirm_question": "Vercel에 내 키 1개가 있어요. 비용 이상이 보이면 개입 근거로 써요. 어떻게 처리할지 정해 주실 수 있나요?",
+      "source": "rule"
+    }
   },
   "outcome": {
-    "hold_reason": "아침 요약: 제목: Vercel 보안 공지: 환경변수 교체 권고"
+    "hold_reason": "Vercel에 내 키 1개가 있어요. 비용 이상이 보이면 개입 근거로 써요."
   },
   "outputs": [],
   "langsmith_trace_id": null,
-  "elapsed_ms": 18,
+  "elapsed_ms": 22,
   "principles_applied": [],
   "similar_cases": [],
   "learning": null,

@@ -36,7 +36,7 @@ function useMeta(session, meta) {
     '/principles': '버전 이력과 되돌리기',
     '/audit': live.audit?.chain ? (live.audit.chain.ok ? '기록 사슬 이어짐' : '기록 사슬 끊김') : '해시 사슬 검증',
     '/compare': Object.keys(meta?.profiles || {}).map((id) => profileShort(meta.profiles[id], id)).join('와 '),
-    '/outputs': '절차서와 PR 초안, 비용 보고',
+    '/outputs': '절차서와 PR 초안 그리고 비용 보고',
     '/accuracy': done ? '기대한 판정과 맞춰 보기' : '기대한 판정과 맞춰 보기',
   };
 }

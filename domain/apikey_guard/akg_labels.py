@@ -20,7 +20,7 @@ SECRET_TYPE = {"openai-api-key": "오픈AI API 키", "anthropic-api-key": "앤�
                "anthropic-admin-api-key": "앤트로픽 관리자 키", "gcp-api-key": "구글 클라우드 API 키",
                "github-pat": "깃허브 개인 토큰", "generic-api-key": "종류를 모르는 API 키"}
 MATCH_KIND = {"code": "코드", "comment": "주석", "doc": "문서"}
-PROVIDER_ACTION = {"none": "없음", "provider_disabled": "제공사가 키를 자동 비활성화함", "key_rotated_by_user": "사용자가 키를 교체함"}
+PROVIDER_ACTION = {"none": "없음", "provider_disabled": "제공사가 키를 자동 비활성화함", "key_rotated_by_user": "직접 키를 교체함"}
 BUDGET_ALERT = {"soft_budget_crossed": "주의 예산을 넘음", "threshold_crossed": "남은 예산 15% 이하",
                 "budget_crossed": "예산 한도를 넘음", "projected_limit_exceeded": "이달 예상 지출이 한도를 넘음"}
 TOOL = {"revoke_key": "키 폐기", "set_spend_limit": "사용 한도 낮추기", "create_pr": "모델 교체 PR 만들기"}
@@ -43,9 +43,9 @@ REASON = {
     "duplicate_secret": "같은 키 재발견", "alert_waiting": "다른 도구 경보 대기", "platform_breach": "플랫폼 비밀값 노출 공지", "provider_disabled": "제공사가 끈 키",
     "unknown_key_my_asset": "내 자산 위의 모르는 키", "key_unverifiable": "대조할 수 없는 키 값", "already_expired": "만료된 임시 자격 증명", "identifier_only": "키 식별자만 노출", "unverified_claim": "출처 없는 모델 종료 주장", "secret_redacted": "가린 비밀값", "timer_running": "미조치 시간 재는 중",
     "inaction_timeout": "경보 미조치 시간 초과", "not_actionable": "처리할 일 없음",
-    "limited_exposure": "링크 공유나 비공개 공간 노출", "exposure_unverified": "공개 노출, 생존 미확인",
+    "limited_exposure": "링크 공유나 비공개 공간 노출", "exposure_unverified": "공개 노출에 생존 미확인",
     "job_extension": "예정 작업 연장 확인", "credit_exhausted": "크레딧 소진", "soft_budget_crossed": "주의 예산 넘음",
-    "price_change": "가격 인상 예고", "price_change_minor": "작은 가격 변경", "unknown_kind": "처음 보는 사건 종류", "format_incomplete": "형식이 불완전한 원문", "event_failed": "처리 중 오류", "open_confirmed": "규칙 미확정, 근거 확인 뒤 개입",
+    "price_change": "가격 인상 예고", "price_change_minor": "작은 가격 변경", "unknown_kind": "처음 보는 사건 종류", "format_incomplete": "형식이 불완전한 원문", "event_failed": "처리 중 오류", "open_confirmed": "근거 확인 뒤 개입",
     "push_blocked": "푸시 보호가 막음", "not_my_key": "내 키 아님", "explained_increase": "설명되는 증가",
     "policy_recorded": "원칙 변경 기록", "unverified_instruction": "확인 안 된 지시",
 }
@@ -87,6 +87,55 @@ def _issue_ko(m: re.Match) -> str:
     return "이 사안"
 
 
+def end(text: str) -> str:
+    """문장 끝 부호를 단다. 이미 . ? ! 로 끝나면 그대로 둔다."""
+    t = (text or "").strip()
+    return t if not t or t[-1] in ".?!" else t + "."
+
+
+_COMMA = re.compile(r"(?<!\d),\s*|,(?!\d{3}(?!\d))\s*")
+
+
+def tidy(text: str) -> str:
+    """화면 글에서 숫자 자리 구분(40,000) 밖의 쉼표를 뺀다."""
+    if not text:
+        return text
+    out = _COMMA.sub(" ", text)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    return re.sub(r" ([.?!)])", r"\1", out)
+
+
+def _batchim(word: str) -> int:
+    """마지막 한글 글자의 받침 번호(0 없음, 8 ㄹ). 한글이 아니면 숫자와 영문 끝소리로 어림한다."""
+    w = (word or "").strip()
+    if not w:
+        return 0
+    c = w[-1]
+    if "가" <= c <= "힣":
+        return (ord(c) - 0xAC00) % 28
+    if c.isdigit():
+        return {"0": 4, "1": 8, "3": 16, "6": 1, "7": 8, "8": 8}.get(c, 0)
+    return 4 if c.lower() in "lmnr" else 0
+
+
+def josa(word: str, pair: str) -> str:
+    """조사 고르기. pair 는 '을를' '이가' '은는' '과와' '으로로' 가운데 하나."""
+    b = _batchim(word)
+    if pair == "으로로":
+        return word + ("로" if b in (0, 8) else "으로")
+    first, second = pair[0], pair[1]
+    return word + (first if b else second)
+
+
+PROJECT = {"hackathon-app": "해커톤 앱", "grad-project": "졸업작품"}
+
+
+def who(profile: dict | None) -> str:
+    """화면 호칭: 프로필 이름 + 님(예: 민준 님)."""
+    name = ((profile or {}).get("user") or {}).get("name") if isinstance(profile, dict) else None
+    return f"{name} 님" if name else "사용자 님"
+
+
 def humanize(text: str) -> str:
     """초안과 보류 사유에 섞여 들어온 사건 번호, 이유 코드, 내부 사안 키를 한국어로 바꾼다."""
     if not text:
@@ -102,7 +151,7 @@ def humanize(text: str) -> str:
     out = re.sub(_EVENT_ID.pattern + r"(과|와|은|는|이|가|에서|의)\s", "이 사건\\1 ", out)
     out = re.sub(_EVENT_ID.pattern + r"\s+", "", out)  # "E05 모델 ..." 처럼 조사 없이 붙은 번호는 지운다  # "E08: ..." 같은 머리말
     out = _EVENT_ID.sub("이 사건", out)
-    return re.sub(r"[ \t]{2,}", " ", out)
+    return tidy(re.sub(r"[ \t]{2,}", " ", out))
 
 
 def display_args(tool: str, args: dict) -> list[dict]:

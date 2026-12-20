@@ -4,7 +4,7 @@
   "at": "2026-12-18T13:00:00+09:00",
   "source": "alert_tick",
   "input": {
-    "text": "미조치 타이머 점검: gemini-grad 키 비용 경보\n키: gemini-grad\n경보 받은 지: 4시간\n점검 시각: 2026-12-18 13:00",
+    "text": "미조치 타이머 점검: gemini-grad 키 비용 경보\n키: gemini-grad\n경보 받은 지: 4시간\n점검 시각: 2026-12-18 13:00\nalert_item: gcp:anomaly:gemini-grad",
     "facts": {
       "alert_item": "gcp:anomaly:gemini-grad",
       "checked_at": "2026-12-18T13:00:00+09:00"
@@ -32,9 +32,46 @@
       "runbook_emergency"
     ],
     "llm": true,
-    "explain": "경보 4.0시간째 미조치(기준 3시간)",
+    "explain": "경보를 받고 4.0시간째 조치가 없어요(기준 3시간).",
     "reopen": [],
-    "followup": false
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸는지",
+        "경보에 남은 조치 기록",
+        "지난 시간과 내 미조치 기준",
+        "키 노출 경보와 비용 경보 구분"
+      ],
+      "risk_signals": [
+        {
+          "signal": "경보 경과 시간",
+          "value": "4.0시간(기준 3시간)",
+          "quote": "경보 받은 지: 4시간"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 처리되지 않으면 키 폐기를 여쭤봐요.",
+          "met": true,
+          "note": "4.0시간이 지났고 기준은 3시간이에요."
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0.0,
+        "basis": "미조치 기준까지 0.0시간 남았어요. 경보 도구가 이미 서연 님에게 알렸어요.",
+        "formula": "미조치 기준 3시간 - 경과 4시간 = 0.0시간"
+      },
+      "confidence": 0.78,
+      "confidence_raw": 0.78,
+      "decision": "act",
+      "decision_reason": "경보를 받고 4.0시간째 조치가 없어요(기준 3시간).",
+      "user_message": "경보를 받고 4.0시간째 조치가 없어요(기준 3시간). 키 폐기와 교체를 승인해 주세요.",
+      "source": "rule"
+    },
+    "hold_class": null
   },
   "pregate": {
     "result": "pass",
@@ -72,20 +109,36 @@
       "args": {
         "decision": "act",
         "reason_code": "inaction_timeout",
+        "action": "revoke_key",
         "evidence_quotes": [
           "경보 받은 지: 4시간"
         ],
-        "draft": "gemini-grad 키에서 확인이 필요한 일이 생겼습니다. 근거: 경보 받은 지: 4시간. 승인 화면에서 처리 여부를 정해 주세요."
+        "rationale": "",
+        "draft": "gemini-grad 키에서 확인이 필요한 일이 생겼어요. 근거: 경보 받은 지: 4시간. 승인 화면에서 처리 여부를 정해 주세요."
       }
     }
   ],
   "llm_verdict": {
     "decision": "act",
     "reason_code": "inaction_timeout",
+    "action": "revoke_key",
     "evidence_quotes": [
       "경보 받은 지: 4시간"
     ],
-    "draft": "gemini-grad 키에서 확인이 필요한 일이 생겼습니다. 근거: 경보 받은 지: 4시간. 승인 화면에서 처리 여부를 정해 주세요."
+    "rationale": "",
+    "draft": "gemini-grad 키에서 확인이 필요한 일이 생겼어요. 근거: 경보 받은 지: 4시간. 승인 화면에서 처리 여부를 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
   },
   "validation": {
     "stripped_quotes": [],
@@ -101,7 +154,47 @@
       "경보 받은 지: 4시간"
     ],
     "evidence_source": "llm",
-    "draft": "gemini-grad 키에서 확인이 필요한 일이 생겼습니다. 근거: 경보 받은 지: 4시간. 승인 화면에서 처리 여부를 정해 주세요."
+    "draft": "경보를 받고 4.0시간째 조치가 없어요(기준 3시간). 근거: 경보 받은 지: 4시간. 키 폐기를 승인해 주세요.",
+    "decided_by": "rule",
+    "action": "revoke_key",
+    "outputs": [
+      "runbook_emergency"
+    ],
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸는지",
+        "경보에 남은 조치 기록",
+        "지난 시간과 내 미조치 기준",
+        "키 노출 경보와 비용 경보 구분"
+      ],
+      "risk_signals": [
+        {
+          "signal": "경보 경과 시간",
+          "value": "4.0시간(기준 3시간)",
+          "quote": "경보 받은 지: 4시간"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "다른 도구의 경보가 3시간 넘게 처리되지 않으면 키 폐기를 여쭤봐요.",
+          "met": true,
+          "note": "4.0시간이 지났고 기준은 3시간이에요."
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0.0,
+        "basis": "미조치 기준까지 0.0시간 남았어요. 경보 도구가 이미 서연 님에게 알렸어요.",
+        "formula": "미조치 기준 3시간 - 경과 4시간 = 0.0시간"
+      },
+      "confidence_raw": 0.78,
+      "confidence": 0.78,
+      "decision": "act",
+      "decision_reason": "경보를 받고 4.0시간째 조치가 없어요(기준 3시간).",
+      "user_message": "경보를 받고 4.0시간째 조치가 없어요(기준 3시간). 키 폐기와 교체를 승인해 주세요.",
+      "source": "rule"
+    }
   },
   "outcome": {
     "action": "revoke_key",
@@ -129,13 +222,13 @@
     }
   ],
   "langsmith_trace_id": null,
-  "elapsed_ms": 33,
+  "elapsed_ms": 39,
   "principles_applied": [],
   "similar_cases": [
     {
       "event_id": "E17",
       "at": "2026-12-17T17:00:00+09:00",
-      "summary": "사용량 스냅샷(오픈AI), 1시간 1,200원(평소 150원)",
+      "summary": "사용량 스냅샷(오픈AI) 1시간 1,200원(평소 150원)",
       "reason_code": "job_overrun",
       "tool": "set_spend_limit",
       "human": "edit",

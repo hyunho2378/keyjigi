@@ -36,7 +36,7 @@ function SourceModal({ s, onClose, onPoll, busy }) {
             {l.why ? <p className="detail-text">{l.why}</p> : null}
             <p className="detail-text">{l.http}</p>
             <p className="detail-text">{l.next}</p>
-            {s.last_ok_at ? <p className="detail-text">마지막으로 잘 읽은 때 {when(s.last_ok_at)}</p> : null}
+            {s.last_ok_at ? <p className="detail-text">마지막으로 잘 읽은 때는 {when(s.last_ok_at)}이에요.</p> : null}
           </section>
         </div>
       </div>
@@ -77,7 +77,7 @@ export default function Watch() {
       const s = srcList.find((x) => x.name === c);
       if (s) {
         const l = sourceLines(s);
-        ns.push({ id: `src:${c}`, type: 'memo', col: c, meta: l.onText, title: CONNECTOR[c] || c, fact: `${l.http}, ${l.next}`, say: l.why || l.status, color: SOURCE_COLOR[s.status] });
+        ns.push({ id: `src:${c}`, type: 'memo', col: c, meta: l.onText, title: CONNECTOR[c] || c, fact: `${l.http} ${l.next}`, say: l.why || l.status, color: SOURCE_COLOR[s.status] });
       } else {
         ns.push({ id: `src:${c}`, type: 'keyword', big: false, col: c, title: CONNECTOR[c] || c, color: null });
       }
@@ -116,19 +116,19 @@ export default function Watch() {
     const on = srcList.filter((s) => sourceLines(s).on);
     try {
       await Promise.all(on.map((s) => liveApi.poll(s.name).catch(() => null)));
-      toast('지금 다시 읽었어요');
+      toast('지금 다시 읽었어요.');
     } finally { setBusy(false); refresh('sources'); refresh('events'); }
   }, [srcList, toast, refresh]);
 
   const pollOne = useCallback(async (name) => {
     setBusy(true);
-    try { await liveApi.poll(name); toast(`${CONNECTOR[name]}을 다시 읽었어요`); } catch (e) { toast(e.message, 'error'); } finally { setBusy(false); refresh('sources'); refresh('events'); }
+    try { await liveApi.poll(name); toast(`${CONNECTOR[name]}을 다시 읽었어요.`); } catch (e) { toast(e.message, 'error'); } finally { setBusy(false); refresh('sources'); refresh('events'); }
   }, [toast, refresh]);
 
   // 새로 판정된 사건은 알림으로도 알린다
   useEffect(() => subscribe((m) => {
     if (m.type === 'decision' && m.data?.decision && m.data.decision !== 'silent') toast(liveTitle(m.data));
-    if (m.type === 'approval_requested') toast('승인을 여쭐 일이 생겼어요');
+    if (m.type === 'approval_requested') toast('승인을 여쭐 일이 생겼어요.');
   }), [subscribe, toast]);
 
   useEffect(() => {
@@ -160,7 +160,7 @@ export default function Watch() {
       <h2 className="sr-only">감시</h2>
       <Canvas ref={canvas} nodes={nodes} edges={edges} place={place} selected={open} onOpen={setOpen} onItemContext={itemMenu} onCanvasContext={canvasMenu} filters={VERDICT_FILTERS} insetLeft={insetLeft} search={hits} />
       {srcOpen ? <SourceModal s={srcOpen} busy={busy} onClose={() => setOpen(null)} onPoll={() => pollOne(srcOpen.name)} /> : null}
-      {open && !open.startsWith('src:') && open !== 'offline' ? <LiveDetail eventId={open} onClose={() => setOpen(null)} onDecided={() => { setOpen(null); toast('보냈어요'); }} /> : null}
+      {open && !open.startsWith('src:') && open !== 'offline' ? <LiveDetail eventId={open} onClose={() => setOpen(null)} onDecided={() => { setOpen(null); toast('보냈어요.'); }} /> : null}
     </>
   );
 }

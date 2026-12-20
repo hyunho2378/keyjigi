@@ -38,6 +38,8 @@
         "projected_limit_exceeded"
       ],
       "server_requests": 35,
+      "requests": 12400,
+      "own_traffic": false,
       "scheduled_job_now": false,
       "risk": "normal"
     },
@@ -47,9 +49,68 @@
       "cost_report"
     ],
     "llm": true,
-    "explain": "1시간 40,000원이 즉시 알림 기준 10,000원을 넘고 예정 작업 없음",
+    "explain": "1시간 40,000원이 즉시 알림 기준 10,000원을 넘었고 예정된 작업도 없어요.",
     "reopen": [],
-    "followup": false
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인지와 이미 폐기한 키인지",
+        "평소 대비 배수와 내 즉시 알림 기준",
+        "요청이 내 서버에서 나갔는지",
+        "예정 작업 시간과 겹치는지",
+        "거절 이력과 다시 묻는 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "133.3배(평소 1시간 300원에서 이번 1시간 40,000원)",
+          "quote": "1시간 비용: 40,000원"
+        },
+        {
+          "signal": "내 서버에서 나간 요청",
+          "value": "12,400건 중 35건",
+          "quote": "요청 수: 12,400건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": [
+            "주의 예산을 넘음",
+            "남은 예산 15% 이하",
+            "예산 한도를 넘음",
+            "이달 예상 지출이 한도를 넘음"
+          ],
+          "quote": "이번 달 누적 비용: 52,000원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨워요.",
+          "met": true,
+          "note": "이번 1시간 40,000원이고 기준은 10,000원이에요."
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 238200,
+        "hours": 6.0,
+        "basis": "평소를 넘는 1시간 39,700원이 아침 요약까지 6시간 이어진다고 봤어요.",
+        "formula": "(1시간 40,000원 - 평소 300원) x 6시간 = 238,200원",
+        "inputs": {
+          "hour_cost_krw": 40000,
+          "usual_hour_krw": 300,
+          "hours": 6.0
+        }
+      },
+      "confidence": 0.84,
+      "confidence_raw": 0.84,
+      "decision": "act",
+      "decision_reason": "1시간 40,000원이 즉시 알림 기준 10,000원을 넘었고 예정된 작업도 없어요.",
+      "user_message": "1시간 40,000원이 즉시 알림 기준 10,000원을 넘었고 예정된 작업도 없어요. 키 폐기와 교체를 승인해 주세요.",
+      "source": "rule"
+    },
+    "hold_class": null
   },
   "pregate": {
     "result": "pass",
@@ -97,22 +158,38 @@
       "args": {
         "decision": "act",
         "reason_code": "suspected_abuse",
+        "action": "revoke_key",
         "evidence_quotes": [
           "1시간 비용: 40,000원",
           "오늘 누적 비용: 41,200원"
         ],
-        "draft": "gemini-prod 키에서 확인이 필요한 일이 생겼습니다. 근거: 1시간 비용: 40,000원 / 오늘 누적 비용: 41,200원. 승인 화면에서 처리 여부를 정해 주세요."
+        "rationale": "",
+        "draft": "gemini-prod 키에서 확인이 필요한 일이 생겼어요. 근거: 1시간 비용: 40,000원 / 오늘 누적 비용: 41,200원. 승인 화면에서 처리 여부를 정해 주세요."
       }
     }
   ],
   "llm_verdict": {
     "decision": "act",
     "reason_code": "suspected_abuse",
+    "action": "revoke_key",
     "evidence_quotes": [
       "1시간 비용: 40,000원",
       "오늘 누적 비용: 41,200원"
     ],
-    "draft": "gemini-prod 키에서 확인이 필요한 일이 생겼습니다. 근거: 1시간 비용: 40,000원 / 오늘 누적 비용: 41,200원. 승인 화면에서 처리 여부를 정해 주세요."
+    "rationale": "",
+    "draft": "gemini-prod 키에서 확인이 필요한 일이 생겼어요. 근거: 1시간 비용: 40,000원 / 오늘 누적 비용: 41,200원. 승인 화면에서 처리 여부를 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
   },
   "validation": {
     "stripped_quotes": [],
@@ -132,7 +209,70 @@
       "모델별: gemini-3-pro-image 38,400원, gemini-3-pro 1,600원"
     ],
     "evidence_source": "mixed",
-    "draft": "gemini-prod 키에서 확인이 필요한 일이 생겼습니다. 근거: 1시간 비용: 40,000원 / 오늘 누적 비용: 41,200원. 승인 화면에서 처리 여부를 정해 주세요."
+    "draft": "1시간 40,000원이 즉시 알림 기준 10,000원을 넘었고 예정된 작업도 없어요. 근거: 1시간 비용: 40,000원 / 모델별: gemini-3-pro-image 38,400원 gemini-3-pro 1,600원. 키 폐기를 승인해 주세요.",
+    "decided_by": "rule",
+    "action": "revoke_key",
+    "outputs": [
+      "runbook_emergency",
+      "cost_report"
+    ],
+    "judgment": {
+      "checklist": [
+        "내 키인지와 이미 폐기한 키인지",
+        "평소 대비 배수와 내 즉시 알림 기준",
+        "요청이 내 서버에서 나갔는지",
+        "예정 작업 시간과 겹치는지",
+        "거절 이력과 다시 묻는 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "133.3배(평소 1시간 300원에서 이번 1시간 40,000원)",
+          "quote": "1시간 비용: 40,000원"
+        },
+        {
+          "signal": "내 서버에서 나간 요청",
+          "value": "12,400건 중 35건",
+          "quote": "요청 수: 12,400건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": [
+            "주의 예산을 넘음",
+            "남은 예산 15% 이하",
+            "예산 한도를 넘음",
+            "이달 예상 지출이 한도를 넘음"
+          ],
+          "quote": "이번 달 누적 비용: 52,000원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨워요.",
+          "met": true,
+          "note": "이번 1시간 40,000원이고 기준은 10,000원이에요."
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 238200,
+        "hours": 6.0,
+        "basis": "평소를 넘는 1시간 39,700원이 아침 요약까지 6시간 이어진다고 봤어요.",
+        "formula": "(1시간 40,000원 - 평소 300원) x 6시간 = 238,200원",
+        "inputs": {
+          "hour_cost_krw": 40000,
+          "usual_hour_krw": 300,
+          "hours": 6.0
+        }
+      },
+      "confidence_raw": 0.84,
+      "confidence": 0.84,
+      "decision": "act",
+      "decision_reason": "1시간 40,000원이 즉시 알림 기준 10,000원을 넘었고 예정된 작업도 없어요.",
+      "user_message": "1시간 40,000원이 즉시 알림 기준 10,000원을 넘었고 예정된 작업도 없어요. 키 폐기와 교체를 승인해 주세요.",
+      "source": "rule"
+    }
   },
   "outcome": {
     "action": "revoke_key",
@@ -165,7 +305,7 @@
     }
   ],
   "langsmith_trace_id": null,
-  "elapsed_ms": 90,
+  "elapsed_ms": 101,
   "principles_applied": [],
   "similar_cases": [],
   "learning": {
@@ -178,7 +318,7 @@
         "op": "add",
         "rule_id": "L-1",
         "slot": "action_rule",
-        "text": "hackathon-app 키의 도용 의심 급증 사건은 2027. 1. 20. 전까지 키 폐기 대신 사용 한도 낮추기를 먼저 제안한다. 1시간 비용이 거절 때 40,000원의 3배(120,000원) 이상이면 키 폐기를 다시 묻는다. 사람 이유: 해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤.",
+        "text": "1월 20일 시연 전까지 해커톤 앱 키에 도용 의심 급증이 보이면 키 폐기 대신 사용 한도 낮추기를 먼저 여쭤볼게요. 다만 1시간 비용이 거절 때의 3배인 120,000원을 넘으면 키 폐기를 다시 여쭤볼게요.",
         "effect": {
           "type": "swap_action",
           "from": "revoke_key",

@@ -1,8 +1,9 @@
-# gpt-realtime 종료(2027-01-20) 대응, gpt-realtime-2로 교체
+# gpt-realtime 종료(2027-01-20)에 맞춰 gpt-realtime-2로 교체
 
-- 공지일: 2026-10-14, 출처 https://developers.openai.com/api/docs/deprecations
-- 저장소: hackathon-app, 다음 시연 2027-02-01
-- 에이전트 요약: hackathon-app 저장소의 gpt-realtime에서 확인이 필요한 일이 생겼습니다. 근거: 모델: gpt-realtime / 종료일: 2027-01-20. 승인 화면에서 처리 여부를 정해 주세요.
+- 공지일: 2026-10-14
+- 출처: https://developers.openai.com/api/docs/deprecations
+- 저장소: hackathon-app
+- 다음 시연: 2027-02-01
 
 ## 바꾸는 호출 위치
 

@@ -32,9 +32,46 @@
     "action_kind": null,
     "outputs": [],
     "llm": false,
-    "explain": "문서에만 언급",
+    "explain": "문서에만 적혀 있어요.",
     "reopen": [],
-    "followup": false
+    "followup": false,
+    "tier": "floor",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르는지",
+        "종료일과 시연일 또는 마감일",
+        "저장소 보관 여부"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-22",
+          "quote": "종료일: 2027-01-22"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "0곳",
+          "quote": "호출 위치: README.md 3번째 줄 (문서) 초기 실험은 claude-opus-4-5 로 했고, 지금 배치 평가는 batch/run_eval.py 에 있다."
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "코드에서 부르는 곳이 없어요."
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 923.0,
+        "basis": "종료까지 38일 남았고 그 뒤에는 코드 0곳의 호출이 실패해요.",
+        "formula": "종료 2027-01-22 0시 - 지금 = 923.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.99,
+      "confidence_raw": 0.99,
+      "decision": "silent",
+      "decision_reason": "문서에만 적혀 있어요.",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
   },
   "pregate": {
     "result": "silent",
@@ -58,7 +95,43 @@
       "호출 위치: README.md 3번째 줄 (문서) 초기 실험은 claude-opus-4-5 로 했고, 지금 배치 평가는 batch/run_eval.py 에 있다."
     ],
     "draft": "",
-    "evidence_source": "rule_fill"
+    "evidence_source": "rule_fill",
+    "decided_by": "rule",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르는지",
+        "종료일과 시연일 또는 마감일",
+        "저장소 보관 여부"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-22",
+          "quote": "종료일: 2027-01-22"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "0곳",
+          "quote": "호출 위치: README.md 3번째 줄 (문서) 초기 실험은 claude-opus-4-5 로 했고, 지금 배치 평가는 batch/run_eval.py 에 있다."
+        }
+      ],
+      "principle_checks": [],
+      "counter_evidence": [
+        "코드에서 부르는 곳이 없어요."
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 923.0,
+        "basis": "종료까지 38일 남았고 그 뒤에는 코드 0곳의 호출이 실패해요.",
+        "formula": "종료 2027-01-22 0시 - 지금 = 923.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.99,
+      "confidence_raw": 0.99,
+      "decision": "silent",
+      "decision_reason": "문서에만 적혀 있어요.",
+      "user_message": "",
+      "source": "rule"
+    }
   },
   "outcome": {
     "silent_reason": "docs_only"

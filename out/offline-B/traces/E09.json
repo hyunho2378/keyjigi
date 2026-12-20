@@ -4,7 +4,7 @@
   "at": "2026-12-18T02:10:00+09:00",
   "source": "user_reply",
   "input": {
-    "text": "승인 요청 응답(키 폐기)\n키: gemini-prod\n응답: 거절\n사유: 해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤",
+    "text": "승인 요청 응답(키 폐기)\n키: gemini-prod\n응답: 거절\n사유: 해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤\nrequest_event: E01",
     "facts": {
       "request_event": "E01",
       "response": "reject"
@@ -25,42 +25,168 @@
     "action_kind": null,
     "outputs": [],
     "llm": false,
-    "explain": "대기 중인 요청 없음",
+    "explain": "기다리는 요청이 없어요.",
     "reopen": [],
-    "followup": false
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인지",
+        "내 키나 저장소 또는 플랫폼과의 연결",
+        "돈이 새거나 키가 남의 손에 있는 단서"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아니에요.",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence": 0.75,
+      "confidence_raw": 0.75,
+      "decision": "silent",
+      "decision_reason": "기다리는 요청이 없어요.",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
   },
   "pregate": {
-    "result": "silent",
-    "reason_code": "no_pending_request",
-    "rule_ids": [
-      "R4"
-    ],
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
     "reopen": [],
     "flags": []
   },
-  "tool_calls": [],
-  "llm_verdict": null,
-  "validation": null,
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "reply:E01",
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "alternative_offer",
+        "action": "set_spend_limit",
+        "evidence_quotes": [
+          "승인 요청 응답(키 폐기)",
+          "응답: 거절"
+        ],
+        "rationale": "",
+        "draft": "gemini-prod 키에서 확인이 필요한 일이 생겼어요. 근거: 승인 요청 응답(키 폐기) / 응답: 거절. 승인 화면에서 처리 여부를 정해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "alternative_offer",
+    "action": "set_spend_limit",
+    "evidence_quotes": [
+      "승인 요청 응답(키 폐기)",
+      "응답: 거절"
+    ],
+    "rationale": "",
+    "draft": "gemini-prod 키에서 확인이 필요한 일이 생겼어요. 근거: 승인 요청 응답(키 폐기) / 응답: 거절. 승인 화면에서 처리 여부를 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
   "evidence": [
+    "승인 요청 응답(키 폐기)",
     "응답: 거절"
   ],
   "final": {
     "decision": "silent",
     "reason_code": "no_pending_request",
     "evidence_quotes": [
+      "승인 요청 응답(키 폐기)",
       "응답: 거절"
     ],
+    "evidence_source": "llm",
     "draft": "",
-    "evidence_source": "rule_fill"
+    "decided_by": "rule",
+    "outputs": [],
+    "judgment": {
+      "checklist": [
+        "처음 보는 종류인지",
+        "내 키나 저장소 또는 플랫폼과의 연결",
+        "돈이 새거나 키가 남의 손에 있는 단서"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "돈이 나가는 사건이 아니에요.",
+        "formula": "0원(비용이나 키 노출 사건이 아님)"
+      },
+      "confidence_raw": 0.75,
+      "confidence": 0.75,
+      "decision": "silent",
+      "decision_reason": "기다리는 요청이 없어요.",
+      "user_message": "",
+      "source": "rule"
+    }
   },
   "outcome": {
     "silent_reason": "no_pending_request"
   },
   "outputs": [],
   "langsmith_trace_id": null,
-  "elapsed_ms": 1,
+  "elapsed_ms": 11,
   "principles_applied": [],
-  "similar_cases": [],
+  "similar_cases": [
+    {
+      "event_id": "E19",
+      "at": "2026-12-17T13:00:00+09:00",
+      "summary": "모델 폐기 공지(오픈AI)",
+      "reason_code": "model_retiring",
+      "tool": "create_pr",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    },
+    {
+      "event_id": "E05",
+      "at": "2026-12-14T13:00:00+09:00",
+      "summary": "모델 폐기 공지(오픈AI)",
+      "reason_code": "model_retiring",
+      "tool": "create_pr",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    }
+  ],
   "learning": null,
   "threads": null
 }

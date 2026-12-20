@@ -3,7 +3,7 @@
 - 시각: 2026-12-17T13:00:00+09:00
 - 사안: model:gpt-realtime:hackathon-app
 - 판정: act (model_retiring), 규칙 R11
-- 설명: 종료 2027-01-20가 시연 2027-02-01보다 앞
+- 설명: 종료일은 2027-01-20로 시연일 2027-02-01보다 앞서요.
 - 원칙 메모리: /memory/AGENTS.md (30줄 읽음)
 
 ## 확정 근거
@@ -19,7 +19,7 @@
 
 ## 결과물(drafter)
 
-- gpt-realtime 종료(2027-01-20) 대응, gpt-realtime-2로 교체 (deliverables/E19_pr_hackathon-app.md)
+- gpt-realtime 종료(2027-01-20)에 맞춰 gpt-realtime-2로 교체 (deliverables/E19_pr_hackathon-app.md)
 
 ## 다음 행동
 

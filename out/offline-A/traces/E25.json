@@ -28,9 +28,34 @@
     "action_kind": null,
     "outputs": [],
     "llm": false,
-    "explain": "이미 조치된 키의 경보",
+    "explain": "이미 조치한 키의 경보예요.",
     "reopen": [],
-    "followup": false
+    "followup": false,
+    "tier": "floor",
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸는지",
+        "경보에 남은 조치 기록",
+        "지난 시간과 내 미조치 기준",
+        "키 노출 경보와 비용 경보 구분"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 12.0,
+        "basis": "미조치 기준까지 12.0시간 남았어요. 경보 도구가 이미 민준 님에게 알렸어요.",
+        "formula": "미조치 기준 12시간 - 경과 0시간 = 12.0시간"
+      },
+      "confidence": 0.95,
+      "confidence_raw": 0.95,
+      "decision": "silent",
+      "decision_reason": "이미 조치한 키의 경보예요.",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
   },
   "pregate": {
     "result": "silent",
@@ -55,7 +80,31 @@
       "요약: 공개 저장소에서 키가 발견되어 비활성화했습니다. 다시 켜지 말고 새 키를 만드세요."
     ],
     "draft": "",
-    "evidence_source": "rule_fill"
+    "evidence_source": "rule_fill",
+    "decided_by": "rule",
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸는지",
+        "경보에 남은 조치 기록",
+        "지난 시간과 내 미조치 기준",
+        "키 노출 경보와 비용 경보 구분"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 12.0,
+        "basis": "미조치 기준까지 12.0시간 남았어요. 경보 도구가 이미 민준 님에게 알렸어요.",
+        "formula": "미조치 기준 12시간 - 경과 0시간 = 12.0시간"
+      },
+      "confidence": 0.95,
+      "confidence_raw": 0.95,
+      "decision": "silent",
+      "decision_reason": "이미 조치한 키의 경보예요.",
+      "user_message": "",
+      "source": "rule"
+    }
   },
   "outcome": {
     "silent_reason": "already_resolved"

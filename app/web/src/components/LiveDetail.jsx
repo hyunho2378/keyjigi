@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { liveApi } from '../api.js';
 import { VERDICT_COLOR } from '../tokens.js';
 import { approvalSay, approvalTitle, liveFact, liveSay, liveTitle, when } from '../livePhrases.js';
-import { steps } from '../phrases.js';
+import { argText, end, steps, tidy, who } from '../phrases.js';
 import { useLive } from '../live.jsx';
 import { Modal, ModalHead } from './Detail.jsx';
 import { LearnedSections } from './Learned.jsx';
@@ -77,7 +77,7 @@ function Args({ list }) {
       {list.map((d) => (
         <div key={d.name} style={{ display: 'contents' }}>
           <dt>{d.label}</dt>
-          <dd>{String(d.value)}</dd>
+          <dd>{argText(String(d.value))}</dd>
         </div>
       ))}
     </dl>
@@ -97,21 +97,21 @@ export default function LiveDetail({ eventId, approvalId, onClose, onDecided }) 
   }, [evId]);
   const pending = apr?.status === 'pending';
   const kind = pending ? 'pending' : brief?.decision || rec?.final?.decision || 'silent';
-  const title = pending ? approvalTitle(apr) : brief ? liveTitle(brief) : '';
+  const title = tidy(pending ? approvalTitle(apr) : brief ? liveTitle(brief) : '');
   const quotes = rec?.final?.evidence_quotes || apr?.evidence || [];
   const flow = rec ? steps(rec) : [];
   const draft = rec?.final?.draft || apr?.draft;
   const fact = brief ? liveFact(brief) : '';
   return (
     <Modal onClose={onClose} color={VERDICT_COLOR[kind]} className="wide" label={title}>
-      <ModalHead title={title} sub={[when(brief?.at || apr?.created_at), brief ? liveTitle(brief) !== title ? liveTitle(brief) : '' : ''].filter(Boolean).join(', ')} onClose={onClose} />
+      <ModalHead title={title} tags={[when(brief?.at || apr?.created_at)]} sub={brief && liveTitle(brief) !== title ? liveTitle(brief) : ''} onClose={onClose} />
       <div className="settings-content">
         <div className="settings-panel">
           <section className="settings-section">
             {fact ? <p className="detail-text">{fact}</p> : null}
             {brief ? <p className="detail-text">{liveSay(brief)}</p> : null}
             {apr && !pending ? <p className="detail-text">{approvalSay(apr)}</p> : null}
-            {apr?.decision?.message ? <p className="detail-quote">{apr.decision.message}</p> : null}
+            {apr?.decision?.message ? <p className="detail-quote">{who()}이 남긴 말: {end(tidy(apr.decision.message))}</p> : null}
           </section>
           {apr ? (
             <section className="settings-section">
@@ -122,7 +122,7 @@ export default function LiveDetail({ eventId, approvalId, onClose, onDecided }) 
           {quotes.length ? (
             <section className="settings-section">
               <h4>근거</h4>
-              {quotes.map((q, i) => <p key={i} className="detail-quote">{q}</p>)}
+              {quotes.map((q, i) => <p key={i} className="detail-quote">{tidy(q)}</p>)}
             </section>
           ) : null}
           {flow.length ? (
@@ -138,7 +138,7 @@ export default function LiveDetail({ eventId, approvalId, onClose, onDecided }) 
           {draft ? (
             <section className="settings-section">
               <h4>보낸 알림</h4>
-              <p className="detail-text">{draft}</p>
+              <p className="detail-text">{end(tidy(draft))}</p>
             </section>
           ) : null}
         </div>

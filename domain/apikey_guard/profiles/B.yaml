@@ -2,8 +2,8 @@
 id: B
 user: {name: 서연, role: 연구실 대학원생 개발자(같은 저장소와 키를 맡음)}
 budget:
-  principle: "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다"
-  principle_reason: "연구실 평가 배치가 1시간에 3~5만 원씩 자주 쓰여서, 기준이 낮으면 매주 거짓 경보에 잠을 깬다"
+  principle: "1시간에 10만 원이 넘을 때만 즉시 깨우고 그 아래 증가는 아침 요약으로 알려요."
+  principle_reason: "연구실 평가 배치가 1시간에 3만에서 5만 원씩 자주 쓰여서 기준이 낮으면 매주 거짓 경보에 잠을 깨요."
   max_budget_krw: 500000
   budget_duration: 1mo
   soft_budget_krw: 300000
@@ -27,24 +27,24 @@ key_locations:
 rules:
   - id: P-budget
     type: budget_principle
-    label: "1시간에 10만 원이 넘을 때만 즉시 깨우고, 그 아래 증가는 아침 요약으로 받는다"
-    reason: "연구실 평가 배치가 1시간에 3~5만 원씩 자주 쓰여서, 기준이 낮으면 매주 거짓 경보에 잠을 깬다"
+    label: "1시간에 10만 원이 넘을 때만 즉시 깨우고 그 아래 증가는 아침 요약으로 알려요."
+    reason: "연구실 평가 배치가 1시간에 3만에서 5만 원씩 자주 쓰여서 기준이 낮으면 매주 거짓 경보에 잠을 깨요."
   - id: P-risk
     type: risk
-    label: "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다"
-    reason: "연구실 키는 과제비로 나가서, 작은 신호도 먼저 막는 편이 보고하기 쉽다"
+    label: "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 여쭤봐요."
+    reason: "연구실 키는 과제비로 나가서 작은 신호도 먼저 막는 편이 보고하기 쉬워요."
   - id: P-schedule
     type: schedule
-    label: "연구실 성과 발표 시연 2027. 2. 1. 14:00"
-    reason: "발표 전 종료되는 모델은 모두 미리 교체한다"
+    label: "연구실 성과 발표 시연은 2027. 2. 1. 14:00이에요."
+    reason: "발표 전 종료되는 모델은 모두 미리 교체해요."
   - id: P-inaction
     type: inaction_timer
-    label: "다른 도구의 경보가 3시간 넘게 미조치면 키 폐기를 묻는다"
-    reason: "연구실 계정은 여러 명이 같이 써서 각자 누가 처리했겠지 하고 넘기기 쉽다"
+    label: "다른 도구의 경보가 3시간 넘게 처리되지 않으면 키 폐기를 여쭤봐요."
+    reason: "연구실 계정은 여러 명이 같이 써서 각자 누가 처리했겠지 하고 넘기기 쉬워요."
   - id: P-reopen
     type: reopen_ratio
-    label: "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 묻는다"
-    reason: "같은 질문 반복은 판단을 흐린다"
+    label: "거절한 제안은 비용이 거절 때의 3배를 넘을 때만 다시 여쭤봐요."
+    reason: "같은 질문 반복은 판단을 흐려요."
 preferences: {suppression_days: 1}
 contacts: []
 targets: [gemini-prod, gemini-hack-dev, gemini-grad, gemini-lab, openai-grad, anth-grad-prod, hackathon-app, grad-project]

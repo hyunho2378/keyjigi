@@ -83,6 +83,7 @@ g.drawing .connection-label { animation: kp-fade-in 0.3s var(--ease-smooth) 0.4s
 .memo-body h3 { font-size: 1.1em; font-weight: 600; margin: 0.2em 0; color: var(--text-primary); }
 .memo-body > * + div { margin-top: calc(1em * 30 / 100); }
 .memo-meta { font-size: 11px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.memo-meta-tag { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; margin-right: 4px; border-radius: var(--radius-sm); background: var(--bg-hover); }
 .memo-say { color: var(--text-primary); }
 .memo-tag { font-size: 11px; font-weight: 500; color: var(--text-secondary); }
 
@@ -301,6 +302,8 @@ g.drawing .connection-label { animation: kp-fade-in 0.3s var(--ease-smooth) 0.4s
 .settings-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 24px 0; flex-shrink: 0; }
 .settings-header h3 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4; word-break: keep-all; }
 .settings-header p { font-size: 13px; color: var(--text-secondary); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.modal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.modal-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--radius-sm); background: var(--bg-hover); color: var(--text-secondary); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .settings-close-btn { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: transparent; border: none; color: var(--text-secondary); cursor: pointer; border-radius: var(--radius-sm); flex-shrink: 0; }
 .settings-close-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
 .settings-tabs { display: flex; gap: 0; padding: 16px 24px 0; overflow: hidden; flex-shrink: 0; border-bottom: 1px solid var(--border-subtle); user-select: none; }

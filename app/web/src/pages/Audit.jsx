@@ -5,6 +5,7 @@ import Canvas from '../canvas/Canvas.jsx';
 import { COL_GAP, MEMO_W, estimate } from '../canvas/layout.js';
 import { Modal, ModalHead } from '../components/Detail.jsx';
 import { AUDIT_COLOR, actorName, approvalTitle, auditTitle, liveTitle, when } from '../livePhrases.js';
+import { end, tidy } from '../phrases.js';
 import { useLive } from '../live.jsx';
 import { CONNECTOR } from '../livePhrases.js';
 
@@ -32,17 +33,17 @@ export default function Audit() {
     if (r.action.startsWith('approval.') && aprBy[r.target]) return approvalTitle({ ...aprBy[r.target], status: 'x' });
     if (d.event_id && evBy[d.event_id]) return liveTitle(evBy[d.event_id]);
     if (r.action === 'source.poll') return CONNECTOR[r.target] || r.target;
-    if (r.action === 'profile.change') return d.reason || '';
+    if (r.action === 'profile.change') return d.reason ? end(tidy(d.reason)) : '';
     return '';
   }, [aprBy, evBy]);
 
   const nodes = useMemo(() => {
     if (online === false) return [{ id: 'offline', type: 'keyword', big: true, title: '감시 서버 꺼짐', color: 'red', at: '' }];
     if (!chain) return [];
-    const head = { id: 'chain', type: 'keyword', big: true, at: rows[0]?.at || '', issue: 'chain', title: chain.ok ? '기록 사슬이 이어져 있어요' : `${chain.broken_at || ''} 번째 기록에서 사슬이 끊겼어요`.trim(), color: chain.ok ? 'green' : 'red' };
+    const head = { id: 'chain', type: 'keyword', big: true, at: rows[0]?.at || '', issue: 'chain', title: chain.ok ? '기록 사슬이 이어져 있어요.' : `${chain.broken_at || ''} 번째 기록에서 사슬이 끊겼어요.`.trim(), color: chain.ok ? 'green' : 'red' };
     return [head, ...rows.map((r) => ({
       id: `a:${r.id}`, row: r, at: r.at, issue: 'chain', type: 'memo',
-      meta: `${when(r.at)}, ${actorName(r.actor)}`, title: auditTitle(r), fact: target(r), tag: `해시 ${String(r.hash).slice(0, 8)}`,
+      meta: [when(r.at), actorName(r.actor)], title: auditTitle(r), fact: target(r), tag: `해시 ${String(r.hash).slice(0, 8)}`,
       color: AUDIT_COLOR[r.action] || null,
     }))];
   }, [chain, rows, online, target]);
@@ -96,7 +97,7 @@ export default function Audit() {
       <Canvas ref={canvas} nodes={nodes} edges={edges} place={place} selected={open} onOpen={setOpen} onCanvasContext={canvasMenu} filters={FILTERS} insetLeft={insetLeft} search={hits} />
       {cur ? (
         <Modal onClose={() => setOpen(null)} color={AUDIT_COLOR[cur.action] || null} label={auditTitle(cur)}>
-          <ModalHead title={auditTitle(cur)} sub={`${when(cur.at)}, ${actorName(cur.actor)}`} onClose={() => setOpen(null)} />
+          <ModalHead title={auditTitle(cur)} tags={[when(cur.at), actorName(cur.actor)]} onClose={() => setOpen(null)} />
           <div className="settings-content">
             <div className="settings-panel">
               {target(cur) ? <section className="settings-section"><p className="detail-text">{target(cur)}</p></section> : null}

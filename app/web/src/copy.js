@@ -9,7 +9,7 @@ export const NAV = [
   { to: '/compare', label: '프로필 비교' },
   { to: '/outputs', label: '결과물' },
   { to: '/accuracy', label: '정확도' },
-  { to: '/learning', label: '배운 것' },
+  { to: '/learning', label: '학습' },
   { to: '/principles', label: '원칙' },
   { to: '/audit', label: '감사' },
 ];
@@ -45,7 +45,7 @@ export const REASON = {
   probe_low_evidence: '근거가 약한 소량 호출',
   no_pending_request: '대기 중인 요청 없음',
   within_usual: '평소 범위',
-  context_only: '맥락 기록',
+  context_only: '참고 기록',
   duplicate_secret: '같은 키 재발견',
   alert_waiting: '다른 도구 경보 대기',
   timer_running: '미조치 시간 재는 중',
@@ -94,14 +94,14 @@ export const TOOL = {
 };
 
 export const CHECK = {
-  hash_integrity: '원문 해시',
-  same_item_revision: '같은 리비전',
+  hash_integrity: '원문 변조 확인',
+  same_item_revision: '같은 수정본',
   content_hash: '같은 내용',
-  context_source: '맥락 전용',
-  domain_hook: '도메인 규칙',
+  context_source: '참고 자료',
+  domain_hook: '키 관리 규칙',
   mute_sender: '음소거',
   suppression: '거절 억제',
-  fact_fingerprint: '사실 지문',
+  fact_fingerprint: '이미 알린 사실',
   resolved: '해결된 사안',
   injection_patterns: '원문 속 지시',
 };
@@ -117,7 +117,7 @@ export const SOURCE = {
   calendar: '일정',
   key_inventory: '키 목록',
   platform_notice: '플랫폼 공지',
-  user_reply: '사용자 응답',
+  user_reply: '내 답장',
   alert_tick: '경보 미조치 점검',
   external_alert: '다른 도구 경보',
   inbox: '메일',

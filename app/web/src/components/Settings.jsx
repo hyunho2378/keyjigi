@@ -46,7 +46,7 @@ export default function Settings({ tab, setTab, onClose, theme, setTheme }) {
         {tab === 'profile' ? (
           <div className="settings-panel" key="profile">
             <section className="settings-section">
-              <h4>누구의 원칙으로 볼까요</h4>
+              <h4>누구의 원칙으로 볼까요?</h4>
               <Options label="프로필" value={session?.profile} onChange={(id) => { if (id !== session?.profile) start(id); }} options={ids.map((id) => ({ value: id, label: profileShort(meta.profiles[id], id) }))} />
             </section>
             {ids.map((id) => (
@@ -71,7 +71,7 @@ export default function Settings({ tab, setTab, onClose, theme, setTheme }) {
         {tab === 'runs' ? (
           <div className="settings-panel" key="runs">
             <section className="settings-section">
-              <h4>프로필 비교와 결과물, 정확도에 쓸 기록</h4>
+              <h4>프로필 비교와 결과물 그리고 정확도에 쓸 기록</h4>
               <Options label="재생 기록" value={mode} onChange={setRunMode} options={(meta?.run_sets || []).map((s) => ({ value: s.mode, label: runSetName(meta, s.mode) }))} />
             </section>
           </div>

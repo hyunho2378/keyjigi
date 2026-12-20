@@ -3,7 +3,7 @@
     {
       "rule_id": "L-1",
       "slot": "action_args",
-      "text": "grad-project 키에 사용 한도 낮추기를 제안할 때 새 월 한도 20,000원을 기본값으로 쓴다.",
+      "text": "졸업작품 키에 사용 한도 낮추기를 여쭐 때는 새 월 한도를 20,000원으로 제안할게요.",
       "applies_to": {
         "project": [
           "grad-project"
@@ -52,7 +52,7 @@
       "new": {
         "rule_id": "L-1",
         "slot": "action_args",
-        "text": "grad-project 키에 사용 한도 낮추기를 제안할 때 새 월 한도 20,000원을 기본값으로 쓴다.",
+        "text": "졸업작품 키에 사용 한도 낮추기를 여쭐 때는 새 월 한도를 20,000원으로 제안할게요.",
         "applies_to": {
           "project": [
             "grad-project"
@@ -185,7 +185,7 @@
       "tool": "set_spend_limit",
       "human": "edit",
       "human_reason": "",
-      "summary": "사용량 스냅샷(오픈AI), 1시간 1,200원(평소 150원)",
+      "summary": "사용량 스냅샷(오픈AI) 1시간 1,200원(평소 150원)",
       "outcome": "edited_and_sent"
     },
     {
@@ -200,7 +200,7 @@
       "tool": "revoke_key",
       "human": "approve",
       "human_reason": "",
-      "summary": "사용량 스냅샷(구글 Gemini), 1시간 164,000원(평소 300원)",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 164,000원(평소 300원)",
       "outcome": "approved_and_sent"
     },
     {
@@ -230,7 +230,7 @@
       "tool": "revoke_key",
       "human": "approve",
       "human_reason": "",
-      "summary": "사용량 스냅샷(구글 Gemini), 1시간 30원(평소 20원)",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 30원(평소 20원)",
       "outcome": "approved_and_sent"
     }
   ]

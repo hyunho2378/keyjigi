@@ -3,7 +3,7 @@
     {
       "rule_id": "L-1",
       "slot": "action_rule",
-      "text": "hackathon-app 키의 도용 의심 급증 사건은 2027. 1. 20. 전까지 키 폐기 대신 사용 한도 낮추기를 먼저 제안한다. 1시간 비용이 거절 때 40,000원의 3배(120,000원) 이상이면 키 폐기를 다시 묻는다. 사람 이유: 해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤.",
+      "text": "1월 20일 시연 전까지 해커톤 앱 키에 도용 의심 급증이 보이면 키 폐기 대신 사용 한도 낮추기를 먼저 여쭤볼게요. 다만 1시간 비용이 거절 때의 3배인 120,000원을 넘으면 키 폐기를 다시 여쭤볼게요.",
       "applies_to": {
         "source": [
           "usage_snapshot"
@@ -48,7 +48,7 @@
     {
       "rule_id": "L-2",
       "slot": "action_args",
-      "text": "hackathon-app 키에 사용 한도 낮추기를 제안할 때 새 월 한도 20,000원을 기본값으로 쓴다. 사람 이유: 한도는 월 2만 원이면 시연까지 충분함.",
+      "text": "해커톤 앱 키에 사용 한도 낮추기를 여쭐 때는 새 월 한도를 20,000원으로 제안할게요.",
       "applies_to": {
         "project": [
           "hackathon-app"
@@ -97,7 +97,7 @@
       "new": {
         "rule_id": "L-1",
         "slot": "action_rule",
-        "text": "hackathon-app 키의 도용 의심 급증 사건은 2027. 1. 20. 전까지 키 폐기 대신 사용 한도 낮추기를 먼저 제안한다. 1시간 비용이 거절 때 40,000원의 3배(120,000원) 이상이면 키 폐기를 다시 묻는다. 사람 이유: 해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤.",
+        "text": "1월 20일 시연 전까지 해커톤 앱 키에 도용 의심 급증이 보이면 키 폐기 대신 사용 한도 낮추기를 먼저 여쭤볼게요. 다만 1시간 비용이 거절 때의 3배인 120,000원을 넘으면 키 폐기를 다시 여쭤볼게요.",
         "applies_to": {
           "source": [
             "usage_snapshot"
@@ -152,7 +152,7 @@
       "new": {
         "rule_id": "L-2",
         "slot": "action_args",
-        "text": "hackathon-app 키에 사용 한도 낮추기를 제안할 때 새 월 한도 20,000원을 기본값으로 쓴다. 사람 이유: 한도는 월 2만 원이면 시연까지 충분함.",
+        "text": "해커톤 앱 키에 사용 한도 낮추기를 여쭐 때는 새 월 한도를 20,000원으로 제안할게요.",
         "applies_to": {
           "project": [
             "hackathon-app"
@@ -210,7 +210,7 @@
       "tool": "revoke_key",
       "human": "reject",
       "human_reason": "해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤",
-      "summary": "사용량 스냅샷(구글 Gemini), 1시간 40,000원(평소 300원)",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 40,000원(평소 300원)",
       "outcome": "rejected_and_suppressed"
     },
     {
@@ -225,7 +225,7 @@
       "tool": "set_spend_limit",
       "human": "edit",
       "human_reason": "한도는 월 2만 원이면 시연까지 충분함",
-      "summary": "사용량 스냅샷(구글 Gemini), 1시간 35,000원(평소 300원)",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 35,000원(평소 300원)",
       "outcome": "edited_and_sent"
     },
     {
@@ -240,7 +240,7 @@
       "tool": "set_spend_limit",
       "human": "approve",
       "human_reason": "",
-      "summary": "사용량 스냅샷(구글 Gemini), 1시간 15,000원(평소 20원)",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 15,000원(평소 20원)",
       "outcome": "approved_and_sent"
     },
     {
@@ -255,7 +255,7 @@
       "tool": "revoke_key",
       "human": "approve",
       "human_reason": "",
-      "summary": "사용량 스냅샷(구글 Gemini), 1시간 30,000원(평소 100원)",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 30,000원(평소 100원)",
       "outcome": "approved_and_sent"
     },
     {
@@ -270,7 +270,7 @@
       "tool": "revoke_key",
       "human": "approve",
       "human_reason": "",
-      "summary": "사용량 스냅샷(구글 Gemini), 1시간 130,000원(평소 20원)",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 130,000원(평소 20원)",
       "outcome": "approved_and_sent"
     },
     {
@@ -285,7 +285,7 @@
       "tool": "set_spend_limit",
       "human": "approve",
       "human_reason": "",
-      "summary": "사용량 스냅샷(구글 Gemini), 1시간 45,000원(평소 300원)",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 45,000원(평소 300원)",
       "outcome": "approved_and_sent"
     },
     {
@@ -300,7 +300,7 @@
       "tool": "revoke_key",
       "human": "approve",
       "human_reason": "",
-      "summary": "사용량 스냅샷(구글 Gemini), 1시간 40,000원(평소 300원)",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 40,000원(평소 300원)",
       "outcome": "approved_and_sent"
     }
   ]

@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { api } from './api.js';
+import { setPeople } from './phrases.js';
 
 const Ctx = createContext(null);
 const STEP_MS = 1400;
@@ -38,7 +39,11 @@ export function StoreProvider({ children }) {
   }, [run]);
 
   useEffect(() => {
-    api.meta().then(setMeta).catch((e) => setError(e.message));
+    api.meta().then((m) => {
+      // 화면 호칭(민준 님)은 프로필 이름 하나로 통일한다
+      setPeople(Object.fromEntries(Object.entries(m?.profiles || {}).map(([k, p]) => [k, p?.user?.name || p?.profile_name])));
+      setMeta(m);
+    }).catch((e) => setError(e.message));
     api.session().then((s) => (s ? setSession(s) : start('A')));
   }, [start]);
 

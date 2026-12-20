@@ -4,7 +4,7 @@
   "at": "2026-12-18T13:00:00+09:00",
   "source": "alert_tick",
   "input": {
-    "text": "미조치 타이머 점검: gemini-grad 키 비용 경보\n키: gemini-grad\n경보 받은 지: 4시간\n점검 시각: 2026-12-18 13:00",
+    "text": "미조치 타이머 점검: gemini-grad 키 비용 경보\n키: gemini-grad\n경보 받은 지: 4시간\n점검 시각: 2026-12-18 13:00\nalert_item: gcp:anomaly:gemini-grad",
     "facts": {
       "alert_item": "gcp:anomaly:gemini-grad",
       "checked_at": "2026-12-18T13:00:00+09:00"
@@ -29,22 +29,120 @@
     "action_kind": null,
     "outputs": [],
     "llm": false,
-    "explain": "경보 4.0시간째, 기준 12시간 전",
+    "explain": "경보를 받고 4.0시간째라 아직 기준 12시간 전이에요.",
     "reopen": [],
-    "followup": false
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸는지",
+        "경보에 남은 조치 기록",
+        "지난 시간과 내 미조치 기준",
+        "키 노출 경보와 비용 경보 구분"
+      ],
+      "risk_signals": [
+        {
+          "signal": "경보 경과 시간",
+          "value": "4.0시간(기준 12시간)",
+          "quote": "경보 받은 지: 4시간"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "다른 도구의 경보가 12시간 넘게 처리되지 않으면 키 폐기를 여쭤봐요.",
+          "met": false,
+          "note": "4.0시간이 지났고 기준은 12시간이에요."
+        }
+      ],
+      "counter_evidence": [
+        "경보 도구가 이미 민준 님에게 알렸고 아직 미조치 기준 전이에요."
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 8.0,
+        "basis": "미조치 기준까지 8.0시간 남았어요. 경보 도구가 이미 민준 님에게 알렸어요.",
+        "formula": "미조치 기준 12시간 - 경과 4시간 = 8.0시간"
+      },
+      "confidence": 0.78,
+      "confidence_raw": 0.78,
+      "decision": "silent",
+      "decision_reason": "경보를 받고 4.0시간째라 아직 기준 12시간 전이에요.",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
   },
   "pregate": {
-    "result": "silent",
-    "reason_code": "timer_running",
-    "rule_ids": [
-      "R13"
-    ],
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
     "reopen": [],
     "flags": []
   },
-  "tool_calls": [],
-  "llm_verdict": null,
-  "validation": null,
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "tick:gcp:anomaly:gemini-grad:1",
+        "issue_key": "key:gemini-grad"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-grad"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-grad"
+      }
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "act",
+        "reason_code": "inaction_timeout",
+        "action": "revoke_key",
+        "evidence_quotes": [
+          "경보 받은 지: 4시간"
+        ],
+        "rationale": "",
+        "draft": "gemini-grad 키에서 확인이 필요한 일이 생겼어요. 근거: 경보 받은 지: 4시간. 승인 화면에서 처리 여부를 정해 주세요."
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "act",
+    "reason_code": "inaction_timeout",
+    "action": "revoke_key",
+    "evidence_quotes": [
+      "경보 받은 지: 4시간"
+    ],
+    "rationale": "",
+    "draft": "gemini-grad 키에서 확인이 필요한 일이 생겼어요. 근거: 경보 받은 지: 4시간. 승인 화면에서 처리 여부를 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
   "evidence": [
     "경보 받은 지: 4시간"
   ],
@@ -54,17 +152,87 @@
     "evidence_quotes": [
       "경보 받은 지: 4시간"
     ],
+    "evidence_source": "llm",
     "draft": "",
-    "evidence_source": "rule_fill"
+    "decided_by": "rule",
+    "outputs": [],
+    "judgment": {
+      "checklist": [
+        "경보 도구가 이미 알렸는지",
+        "경보에 남은 조치 기록",
+        "지난 시간과 내 미조치 기준",
+        "키 노출 경보와 비용 경보 구분"
+      ],
+      "risk_signals": [
+        {
+          "signal": "경보 경과 시간",
+          "value": "4.0시간(기준 12시간)",
+          "quote": "경보 받은 지: 4시간"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "다른 도구의 경보가 12시간 넘게 처리되지 않으면 키 폐기를 여쭤봐요.",
+          "met": false,
+          "note": "4.0시간이 지났고 기준은 12시간이에요."
+        }
+      ],
+      "counter_evidence": [
+        "경보 도구가 이미 민준 님에게 알렸고 아직 미조치 기준 전이에요."
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 8.0,
+        "basis": "미조치 기준까지 8.0시간 남았어요. 경보 도구가 이미 민준 님에게 알렸어요.",
+        "formula": "미조치 기준 12시간 - 경과 4시간 = 8.0시간"
+      },
+      "confidence_raw": 0.78,
+      "confidence": 0.78,
+      "decision": "silent",
+      "decision_reason": "경보를 받고 4.0시간째라 아직 기준 12시간 전이에요.",
+      "user_message": "",
+      "source": "rule"
+    }
   },
   "outcome": {
     "silent_reason": "timer_running"
   },
   "outputs": [],
   "langsmith_trace_id": null,
-  "elapsed_ms": 1,
+  "elapsed_ms": 10,
   "principles_applied": [],
-  "similar_cases": [],
+  "similar_cases": [
+    {
+      "event_id": "E17",
+      "at": "2026-12-17T17:00:00+09:00",
+      "summary": "사용량 스냅샷(오픈AI) 1시간 1,200원(평소 150원)",
+      "reason_code": "job_overrun",
+      "tool": "set_spend_limit",
+      "human": "edit",
+      "human_reason": "",
+      "outcome": "edited_and_sent"
+    },
+    {
+      "event_id": "E18",
+      "at": "2026-12-17T10:00:00+09:00",
+      "summary": "모델 폐기 공지(앤트로픽)",
+      "reason_code": "model_retired",
+      "tool": "create_pr",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    },
+    {
+      "event_id": "E08",
+      "at": "2026-12-16T11:00:00+09:00",
+      "summary": "깃허브 비밀값 경보 #5",
+      "reason_code": "exposed_active",
+      "tool": "revoke_key",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    }
+  ],
   "learning": null,
   "threads": null
 }

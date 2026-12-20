@@ -204,12 +204,12 @@ class Replayer:
         tb = traceback.extract_tb(e.__traceback__)
         where = [f"{Path(t.filename).name}:{t.lineno}" for t in tb[-3:]]  # 파일 이름과 줄 번호만(값은 남기지 않는다)
         final = {"decision": "hold", "reason_code": "event_failed", "evidence_quotes": [], "draft": "",
-                 "decided_by": "isolation", "held_reason": f"사건 처리 중 오류({err[:200]}), 원문 확인 필요",
+                 "decided_by": "isolation", "held_reason": f"사건을 처리하다 오류가 났어요({err[:200]}). 원문을 직접 확인해 주세요.",
                  "judgment": {"checklist": [], "risk_signals": [], "principle_checks": [], "counter_evidence": [err[:200]],
-                              "expected_loss_if_silent": {"krw": 0, "hours": 0, "basis": "처리하지 못한 사건"},
-                              "confidence": 0.3, "decision": "hold", "decision_reason": "사건 처리 중 오류",
+                              "expected_loss_if_silent": {"krw": 0, "hours": 0, "basis": "처리하지 못한 사건이에요."},
+                              "confidence": 0.3, "decision": "hold", "decision_reason": "사건을 처리하다 오류가 났어요.",
                               "user_message": "", "source": "isolation",
-                              "confirm_question": "처리하지 못한 알림이 있습니다. 원문을 직접 확인해 줄 수 있나요?"}}
+                              "confirm_question": "처리하지 못한 알림이 있어요. 원문을 직접 확인해 주실 수 있나요?"}}
         rec = {"run_id": self.run_id, "event_id": ev.id, "case": str(ev.id).startswith("E"), "scene": (ev.expect or {}).get("scene", ""),
                "at": ev.at.isoformat(), "profile": self.profile.id, "mode": self.mode, "model": self.model_name,
                "source": ev.source, "issue_key": "", "input": {"item_key": ev.item_key, "revision": ev.revision, "facts": {},
@@ -353,7 +353,7 @@ class Replayer:
                 if r.get("judgment"):  # 판정 상세(위험 신호, 원칙 대조, 반대 근거, 예상 손실, 확신도, 한 문장, 확인 질문)
                     j = dict(r["judgment"])
                     if j.get("decision") != final["decision"]:  # 학습한 원칙이 규칙 기본값을 바꾼 경우
-                        j.update(decision=final["decision"], user_message="", decision_reason=f"학습한 원칙 적용: {j.get('decision_reason', '')}")
+                        j.update(decision=final["decision"], user_message="", decision_reason=f"배운 원칙을 따랐어요. {j.get('decision_reason', '')}".strip())
                     final["judgment"] = j
                 why = ("안전 하한(규칙 확정)" if r.get("tier") == "floor" else "규칙만 방식, 규칙 기본값")
                 rec["arbitration"] = {"rule_only": {"decision": r["decision"], "reason_code": r["reason_code"],
@@ -366,14 +366,14 @@ class Replayer:
                                       "reason_code": final["reason_code"], "action": None}, "winner": "rule",
                                       "why": "사전 차단(원본 변조, 같은 내용, 맥락 원문)"}
                 final["judgment"] = {
-                    "checklist": ["원문이 수집 뒤 바뀌지 않았나", "같은 내용이 이미 왔나", "판단할 사건인가, 맥락 원문인가"],
+                    "checklist": ["원문이 받은 뒤 바뀌었는지", "같은 내용이 이미 왔는지", "판단할 사건과 맥락 원문 구분"],
                     "risk_signals": [], "principle_checks": [],
-                    "counter_evidence": [f"사전 차단: {gate['reason_code']}"],
-                    "expected_loss_if_silent": {"krw": 0, "hours": 0, "basis": "판단할 사건이 아님"},
-                    "confidence": 0.95, "decision": final["decision"], "decision_reason": f"사전 차단({gate['reason_code']})",
+                    "counter_evidence": ["규칙에서 먼저 걸렀어요."],
+                    "expected_loss_if_silent": {"krw": 0, "hours": 0, "basis": "판단할 사건이 아니에요."},
+                    "confidence": 0.95, "decision": final["decision"], "decision_reason": "규칙에서 먼저 걸렀어요.",
                     "user_message": "", "source": "pregate"}
                 if final["decision"] in ("hold", "ask"):
-                    final["judgment"]["confirm_question"] = "원문이 바뀌었습니다. 다시 확인해 줄 수 있나요?"
+                    final["judgment"]["confirm_question"] = "원문이 바뀌었어요. 다시 확인해 주실 수 있나요?"
             return self.finish(rec, ev, issue_key, "pregate", final, gate["rule_ids"], fkeys)
 
         if gate["reopen"]:
@@ -442,8 +442,8 @@ class Replayer:
                                            "agreement": round(cnt / len(samples), 2), "first": raw.get("decision")}
                 if majority is None:
                     raw = {**raw, "decision": "hold", "reason_code": "needs_more_context", "action": "none",
-                           "rationale": f"같은 사건 {len(samples)}번 판단이 갈림({dict(votes)}), 확인 질문으로 둔다",
-                           "confirm_question": raw.get("confirm_question") or "판단이 갈리는 사건입니다. 어떻게 처리할지 정해 줄 수 있나요?"}
+                           "rationale": f"같은 사건을 {len(samples)}번 판단했더니 결과가 갈려 확인 질문으로 둘게요.",
+                           "confirm_question": raw.get("confirm_question") or "판단이 갈리는 사건이에요. 어떻게 처리할지 정해 주실 수 있나요?"}
                 elif DECISION_GROUP.get(raw.get("decision"), raw.get("decision")) != majority:
                     raw = next(x for x in samples if DECISION_GROUP.get(x["decision"], x["decision"]) == majority)
             calls = [{"name": tc["name"], "args": tc["args"]} for m in msgs if getattr(m, "tool_calls", None) for tc in m.tool_calls]

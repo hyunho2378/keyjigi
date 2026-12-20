@@ -68,7 +68,7 @@ export function ruleText(r) {
   if (!text) {
     if (r.type === 'quiet_hours') text = `${r.start}부터 ${r.end}까지 조용한 시간`;
     else if (r.type === 'mute_sender') text = `${r.sender} 알림 끔`;
-    else text = Object.entries(r).filter(([k]) => !['id', 'type', 'source', 'reason'].includes(k)).map(([k, v]) => `${k} ${v}`).join(', ');
+    else text = Object.entries(r).filter(([k]) => !['id', 'type', 'source', 'reason'].includes(k)).map(([k, v]) => `${k} ${v}`).join(' ');
   }
   let reason = r.reason || r.source || '';
   reason = reason.replace(/^사용자 발화 [\d-]+ [\d:]+:\s*/, '');

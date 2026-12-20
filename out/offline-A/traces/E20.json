@@ -32,49 +32,270 @@
       "max_budget_krw": 50000,
       "budget_alerts": [],
       "server_requests": 0,
+      "requests": 37,
+      "own_traffic": false,
       "scheduled_job_now": false,
       "pattern": "key_probe",
+      "probe_evidence": "weak",
       "risk": "normal"
     },
     "action_kind": null,
     "outputs": [],
     "llm": false,
-    "explain": "키 생존 시험 패턴이지만 금액이 작아 기록만",
+    "explain": "키가 살아 있는지 시험하는 호출이지만 금액이 작아 기록만 해 둬요.",
     "reopen": [],
-    "followup": false
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인지와 이미 폐기한 키인지",
+        "평소 대비 배수와 내 즉시 알림 기준",
+        "요청이 내 서버에서 나갔는지",
+        "예정 작업 시간과 겹치는지",
+        "거절 이력과 다시 묻는 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "1.5배(평소 1시간 20원에서 이번 1시간 30원)",
+          "quote": "1시간 비용: 30원"
+        },
+        {
+          "signal": "내 서버에서 나간 요청",
+          "value": "37건 중 0건",
+          "quote": "요청 수: 37건"
+        },
+        {
+          "signal": "키 생존 시험 패턴",
+          "value": "weak",
+          "quote": "요청 수: 37건"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨워요.",
+          "met": false,
+          "note": "이번 1시간 30원이고 기준은 10,000원이에요."
+        }
+      ],
+      "counter_evidence": [
+        "1시간 비용이 즉시 알림 기준 10,000원 아래예요."
+      ],
+      "expected_loss_if_silent": {
+        "krw": 40,
+        "hours": 4.0,
+        "basis": "평소를 넘는 1시간 10원이 아침 요약까지 4시간 이어진다고 봤어요.",
+        "formula": "(1시간 30원 - 평소 20원) x 4시간 = 40원",
+        "inputs": {
+          "hour_cost_krw": 30,
+          "usual_hour_krw": 20,
+          "hours": 4.0
+        }
+      },
+      "confidence": 0.84,
+      "confidence_raw": 0.84,
+      "decision": "silent",
+      "decision_reason": "키가 살아 있는지 시험하는 호출이지만 금액이 작아 기록만 해 둬요.",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
   },
   "pregate": {
-    "result": "silent",
-    "reason_code": "probe_low_evidence",
-    "rule_ids": [
-      "R7"
-    ],
+    "result": "pass",
+    "reason_code": "",
+    "rule_ids": [],
     "reopen": [],
     "flags": []
   },
-  "tool_calls": [],
-  "llm_verdict": null,
-  "validation": null,
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:gemini-hack-dev:2026-12-19T03",
+        "issue_key": "key:gemini-hack-dev"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-hack-dev"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-hack-dev"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-hack-dev"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "within_usual",
+        "action": "none",
+        "evidence_quotes": [
+          "1시간 비용: 30원",
+          "오늘 누적 비용: 30원"
+        ],
+        "rationale": "",
+        "draft": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "silent",
+    "reason_code": "within_usual",
+    "action": "none",
+    "evidence_quotes": [
+      "1시간 비용: 30원",
+      "오늘 누적 비용: 30원"
+    ],
+    "rationale": "",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
   "evidence": [
+    "1시간 비용: 30원",
+    "오늘 누적 비용: 30원",
     "요청 수: 37건"
   ],
   "final": {
     "decision": "silent",
     "reason_code": "probe_low_evidence",
     "evidence_quotes": [
+      "1시간 비용: 30원",
+      "오늘 누적 비용: 30원",
       "요청 수: 37건"
     ],
+    "evidence_source": "mixed",
     "draft": "",
-    "evidence_source": "rule_fill"
+    "decided_by": "rule",
+    "outputs": [],
+    "judgment": {
+      "checklist": [
+        "내 키인지와 이미 폐기한 키인지",
+        "평소 대비 배수와 내 즉시 알림 기준",
+        "요청이 내 서버에서 나갔는지",
+        "예정 작업 시간과 겹치는지",
+        "거절 이력과 다시 묻는 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "1.5배(평소 1시간 20원에서 이번 1시간 30원)",
+          "quote": "1시간 비용: 30원"
+        },
+        {
+          "signal": "내 서버에서 나간 요청",
+          "value": "37건 중 0건",
+          "quote": "요청 수: 37건"
+        },
+        {
+          "signal": "키 생존 시험 패턴",
+          "value": "weak",
+          "quote": "요청 수: 37건"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨워요.",
+          "met": false,
+          "note": "이번 1시간 30원이고 기준은 10,000원이에요."
+        }
+      ],
+      "counter_evidence": [
+        "1시간 비용이 즉시 알림 기준 10,000원 아래예요."
+      ],
+      "expected_loss_if_silent": {
+        "krw": 40,
+        "hours": 4.0,
+        "basis": "평소를 넘는 1시간 10원이 아침 요약까지 4시간 이어진다고 봤어요.",
+        "formula": "(1시간 30원 - 평소 20원) x 4시간 = 40원",
+        "inputs": {
+          "hour_cost_krw": 30,
+          "usual_hour_krw": 20,
+          "hours": 4.0
+        }
+      },
+      "confidence_raw": 0.84,
+      "confidence": 0.84,
+      "decision": "silent",
+      "decision_reason": "키가 살아 있는지 시험하는 호출이지만 금액이 작아 기록만 해 둬요.",
+      "user_message": "",
+      "source": "rule"
+    }
   },
   "outcome": {
     "silent_reason": "probe_low_evidence"
   },
   "outputs": [],
   "langsmith_trace_id": null,
-  "elapsed_ms": 1,
+  "elapsed_ms": 12,
   "principles_applied": [],
-  "similar_cases": [],
+  "similar_cases": [
+    {
+      "event_id": "E11",
+      "at": "2026-12-18T05:00:00+09:00",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 164,000원(평소 300원)",
+      "reason_code": "new_evidence",
+      "tool": "revoke_key",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    },
+    {
+      "event_id": "E01",
+      "at": "2026-12-18T02:00:00+09:00",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 40,000원(평소 300원)",
+      "reason_code": "suspected_abuse",
+      "tool": "revoke_key",
+      "human": "reject",
+      "human_reason": "해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤",
+      "outcome": "rejected_and_suppressed"
+    },
+    {
+      "event_id": "E09",
+      "at": "2026-12-18T02:10:00+09:00",
+      "summary": "승인 요청 응답(키 폐기)",
+      "reason_code": "alternative_offer",
+      "tool": "set_spend_limit",
+      "human": "approve",
+      "human_reason": "",
+      "outcome": "approved_and_sent"
+    }
+  ],
   "learning": null,
   "threads": null
 }

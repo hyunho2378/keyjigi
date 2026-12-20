@@ -1,8 +1,9 @@
-# claude-sonnet-4-5 종료(2026-11-30) 뒤 404 대응, claude-sonnet-5-5로 교체
+# claude-sonnet-4-5 종료(2026-11-30) 뒤 404 오류를 막으려고 claude-sonnet-5-5로 교체
 
-- 공지일: 2026-08-13, 출처 https://platform.claude.com/docs/en/about-claude/model-deprecations
-- 저장소: grad-project, 다음 시연 2027-02-10
-- 에이전트 요약: claude-sonnet-4-5 모델이 이미 2026-11-30에 폐기되었습니다. 현재 grad-project에서 이 모델을 사용 중인 batch/run_eval.py가 오류를 발생하고 있습니다. 해당 모델을 즉시 교체하거나 사용 중지하도록 조치해 주세요.
+- 공지일: 2026-08-13
+- 출처: https://platform.claude.com/docs/en/about-claude/model-deprecations
+- 저장소: grad-project
+- 다음 시연: 2027-02-10
 
 ## 바꾸는 호출 위치
 

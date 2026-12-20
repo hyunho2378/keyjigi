@@ -93,7 +93,7 @@ function WhatIf({ onClose, onResult, mode }) {
             <div className="settings-option-group" role="radiogroup" aria-label="프로필">{ids.map((id) => opt(id, pid, setPid, profileShort(meta.profiles[id], id)))}</div>
           </section>
           <section className="settings-section">
-            <h4>1시간에 이만큼 넘게 나가면 새벽에도 깨워요</h4>
+            <h4>새벽에도 깨우는 1시간 금액 기준</h4>
             <input type="text" inputMode="numeric" className="modal-input" aria-label="깨우는 기준 금액(원)" value={`${krw.toLocaleString('ko-KR')}원`} onChange={(e) => setKrw(Number(e.target.value.replace(/[^0-9]/g, '')) || 0)} />
             <div className="settings-option-group" role="radiogroup" aria-label="금액">{PRESETS.map((v) => opt(v, krw, setKrw, won(v)))}</div>
           </section>
@@ -145,8 +145,8 @@ export default function Compare() {
       es.push({ id: `cmp:${r.event_id}`, from: `A:${r.event_id}`, to: `B:${r.event_id}`, fh: 'right', th: 'left', label: '같은 사건' });
     });
     (result?.rows || []).forEach((r) => {
-      add(`W0:${r.event_id}`, r, r.before, { pid: result.pid, text: `${name(result.pid)}, 지금 원칙` }, 'what');
-      add(`W1:${r.event_id}`, r, r.after, { pid: result.pid, text: `${name(result.pid)}, 바꾼 원칙` }, 'what');
+      add(`W0:${r.event_id}`, r, r.before, { pid: result.pid, text: `${name(result.pid)} 지금 원칙` }, 'what');
+      add(`W1:${r.event_id}`, r, r.after, { pid: result.pid, text: `${name(result.pid)} 바꾼 원칙` }, 'what');
       es.push({ id: `w:${r.event_id}`, from: `W0:${r.event_id}`, to: `W1:${r.event_id}`, fh: 'right', th: 'left', label: '원칙을 바꾸면' });
     });
     return { nodes: ns, edges: es, recs: rs };
@@ -168,7 +168,7 @@ export default function Compare() {
   const onResult = (s, pid) => {
     setWhat(false);
     setResult({ ...s, pid });
-    toast(s.rows.length ? `판정이 바뀐 사건 ${s.rows.length}건, ${s.elapsed_s}초` : `바뀐 판정이 없어요, ${s.elapsed_s}초`);
+    toast(s.rows.length ? `판정이 바뀐 사건 ${s.rows.length}건을 ${s.elapsed_s}초 만에 찾았어요.` : `${s.elapsed_s}초 동안 다시 재생했는데 바뀐 판정이 없어요.`);
     if (s.rows.length) setTimeout(() => setFollow(`W0:${s.rows[0].event_id}`), 80);
   };
 

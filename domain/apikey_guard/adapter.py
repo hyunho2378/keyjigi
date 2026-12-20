@@ -509,11 +509,11 @@ def apply_research(rule: dict, found: dict, ev) -> dict:
         # 8차: 키 종류 가중치(관리자 키, 서비스 계정, 클라우드 액세스 키, OAuth 시크릿)를 위험도표에 더한다
         kk, kw = (m["key_kind"], m["kind_weight"]) if m.get("key_kind") else E.kind_of(raw, inv, key)
         if dead or validity == "inactive":
-            d, rc, why = "silent", "already_revoked", "이미 폐기되었거나 죽은 키"
+            d, rc, why = "silent", "already_revoked", "이미 폐기했거나 죽은 키예요."
         elif kk == "sts_session" and E.session_expired(raw, ev.at):
-            d, rc, why = "silent", "already_expired", "만료 시각이 지난 임시 자격 증명"
+            d, rc, why = "silent", "already_expired", "만료 시각이 지난 임시 자격 증명이에요."
         elif found.get("owner_is_me") is False and surface in K.THIRD_PARTY_SURFACES:
-            d, rc, why = "silent", "not_my_key", "남이 올린 곳의 키"
+            d, rc, why = "silent", "not_my_key", "남이 올린 곳의 키예요."
         else:
             d, rc, why = E.kind_exposure(scope, validity, {"risk": profile_risk}, kk, kw)
         m["risk_table"] = {"scope": scope, "validity": validity, "exposure_hours": exp_hours, "decision": d,
@@ -529,7 +529,7 @@ def apply_research(rule: dict, found: dict, ev) -> dict:
             pass
     if key and rule.get("decision") == "silent" and rule.get("reason_code") == "not_actionable":
         rule.update(decision="hold", reason_code="unknown_kind",
-                    explain=f"처음 보는 사건 종류({ev.source})에서 근거 조사가 내 키({key})를 찾음, 원문 확인 필요")
+                    explain=f"처음 보는 사건 종류({ev.source})에서 근거 조사가 내 키({key})를 찾았어요. 원문을 직접 확인해 주세요.")
         note["raised"] = "not_actionable -> unknown_kind"
         try:
             prof = RUN["profile"].data if RUN.get("profile") else {}
@@ -554,20 +554,20 @@ def related_text(ev, issue_key: str, ledger, now) -> str:
 def _allowed_action(action: str, ev, rule: dict) -> str | None:
     """금지 행동 차단: 허용 목록 안의 행동이고, 대상이 내 키나 내 저장소이며, 사건 종류와 맞아야 한다. 막히면 이유."""
     if action not in ACTIONS:
-        return f"허용 목록 밖 행동({action})"
+        return f"허용 목록 밖 행동이에요({action})."
     p = ev.payload or {}
     targets = set((RUN["profile"].data.get("targets") or []) if RUN["profile"] else [])
     if action == "create_pr":
         if ev.source != "deprecation_notice" and not (p.get("model") and p.get("repo") and p.get("matches")):
-            return "모델 교체 PR은 모델 종료 공지(모델, 저장소, 호출 위치가 있는 원문)에만 쓴다"
-        return None if not targets or p.get("repo") in targets else f"내 저장소 목록 밖({p.get('repo')})"
+            return "모델 교체 PR은 모델과 저장소 그리고 호출 위치가 있는 모델 종료 공지에만 써요."
+        return None if not targets or p.get("repo") in targets else f"내 저장소 목록 밖이에요({p.get('repo')})."
     key = (rule.get("metrics") or {}).get("key_id") or p.get("key_id")
     if not key:
-        return "대상 키를 내 키 목록에서 찾지 못함"
+        return "대상 키를 내 키 목록에서 찾지 못했어요."
     if RUN["ledger"] is not None and ev is not None:  # 내 키 목록(key_inventory 원문)에 있는 살아 있는 키도 내 대상이다
         inv, _ = E.inventory(RUN["ledger"], ev.at)
         targets |= {k for k, v in inv.items() if v.get("status") != "revoked"}
-    return None if not targets or key in targets else f"내 키 목록 밖({key})"
+    return None if not targets or key in targets else f"내 키 목록 밖이에요({key})."
 
 
 def finalize(v: dict, rec: dict, gate: dict, profile) -> tuple[dict, list[str]]:
@@ -714,19 +714,18 @@ def merge_judgment(rule: dict, raw: dict, final: dict, rec: dict, authority: dic
     j["decision"] = final["decision"]
     why = (rec.get("arbitration") or {}).get("why") or ""
     if raw and final["decision"] == raw.get("decision") and raw.get("rationale"):
-        j["decision_reason"] = str(raw["rationale"]).strip()
-    elif authority and authority.get("result") != "llm":
-        j["decision_reason"] = f"{base.get('decision_reason', '')}. {authority.get('note', '')}".strip(". ")
+        j["decision_reason"] = L.end(L.tidy(str(raw["rationale"]).strip()))
     else:
-        j["decision_reason"] = why or base.get("decision_reason", "")
+        # 판단 권한과 중재 메모(authority.note, arbitration.why)는 기록에만 남기고 화면 문장은 규칙 설명을 쓴다
+        j["decision_reason"] = base.get("decision_reason") or L.end(L.tidy(why))
     msg = (raw.get("user_message") or "").strip() if raw and raw.get("decision") == final["decision"] else ""
     if final["decision"] == "silent":
         msg = ""
-    j["user_message"] = L.humanize(msg) if msg else (base.get("user_message") if base.get("decision") == final["decision"] else
+    j["user_message"] = L.end(L.humanize(msg)) if msg else (base.get("user_message") if base.get("decision") == final["decision"] else
                                                      (final.get("held_reason") or final.get("draft") or "")[:200])
     if final["decision"] in HOLD_LEVEL:
-        j["confirm_question"] = (final.get("confirm_question") or (raw.get("confirm_question") if raw else "")
-                                 or base.get("confirm_question") or "")
+        j["confirm_question"] = L.tidy(final.get("confirm_question") or (raw.get("confirm_question") if raw else "")
+                                        or base.get("confirm_question") or "")
     j["source"] = "llm+rule" if raw else "rule"
     if sc:
         j["self_consistency"] = sc
@@ -739,9 +738,9 @@ def _confirm_question(llm_dec: dict, rule: dict, llm_draft: str = "") -> str:
     if d and (d.endswith("?") or d.endswith("까?") or d.endswith("달라.") or d.endswith("까요?")):
         return d
     target = {"revoke_key": "키를 지금 폐기할지", "set_spend_limit": "사용 한도를 지금 낮출지",
-              "create_pr": "모델 교체 PR 을 지금 열지"}.get(llm_dec.get("action") or "", "지금 개입할지")
-    why = (llm_dec.get("rationale") or rule.get("explain") or "").strip().rstrip(".")
-    return f"{why + '. ' if why else ''}{target} 확인해 달라."
+              "create_pr": "모델 교체 PR을 지금 열지"}.get(llm_dec.get("action") or "", "지금 나설지")
+    why = L.end(L.tidy((llm_dec.get("rationale") or rule.get("explain") or "").strip()))
+    return f"{why + ' ' if why else ''}{target} 정해 주실 수 있나요?"
 
 
 def _authority(rule: dict, dec: dict, llm: dict, stripped: set) -> tuple[dict, dict]:
@@ -882,8 +881,8 @@ def after_decision(ev, issue_key: str, final: dict, ledger, profile, rules: dict
 
 
 def _template_draft(rule: dict) -> str:
-    act = L.TOOL.get(rule.get("action_kind") or "", "")
-    return f"{rule['explain']}. 근거: {' / '.join(rule['evidence'][:2])}. {act} 승인을 요청합니다."
+    act = L.josa(L.TOOL.get(rule.get("action_kind") or "", "조치"), "을를")
+    return f"{L.end(rule['explain'])} 근거: {' / '.join(rule['evidence'][:2])}. {act} 승인해 주세요."
 
 
 def make_outputs(final: dict, ev, out_dir: Path) -> list[dict]:
@@ -1113,10 +1112,10 @@ def offline_policy(meta: dict, tool_outputs: dict[str, str], profile: dict) -> d
         d, rc = "silent", "not_actionable"
     draft = ""
     if d == "act":
-        draft = (f"{L.humanize(meta.get('issue_key') or '')}에서 확인이 필요한 일이 생겼습니다. 근거: {' / '.join(quotes)}. "
+        draft = (f"{L.humanize(meta.get('issue_key') or '')}에서 확인이 필요한 일이 생겼어요. 근거: {' / '.join(quotes)}. "
                  "승인 화면에서 처리 여부를 정해 주세요.")
     elif d == "hold":
-        draft = f"아침 요약: {' / '.join(quotes)}"
+        draft = f"아침 요약에 넣어 둘게요. 근거: {' / '.join(quotes)}."
     act = {"model_retiring": "create_pr", "alternative_offer": "set_spend_limit"}.get(rc, "revoke_key") if d == "act" else "none"
     return {"decision": d, "reason_code": rc, "action": act, "evidence_quotes": quotes, "rationale": "", "draft": draft}
 
@@ -1132,11 +1131,11 @@ def display_action(out: dict) -> dict:
     if out.get("edited_args"):
         d["edited_args"] = L.display_args(out.get("tool"), args)
     if out.get("retry_probe"):
-        d["retry_probe"] = ("같은 요청을 한 번 더 보냈지만 실행하지 않았다(같은 요청은 1번만 실행)"
-                            if str(out["retry_probe"]).startswith("DUPLICATE_SKIPPED") else "같은 요청 재전송 결과 확인 필요")
+        d["retry_probe"] = ("같은 요청을 1번 더 보냈지만 실행하지 않았어요(같은 요청은 1번만 실행)."
+                            if str(out["retry_probe"]).startswith("DUPLICATE_SKIPPED") else "같은 요청을 다시 보낸 결과를 확인해 주세요.")
     sup = out.get("suppression")
     if sup:
-        d["suppression"] = f"{str(sup.get('until', ''))[:16].replace('T', ' ')}까지 같은 제안을 다시 하지 않음"
+        d["suppression"] = f"{str(sup.get('until', ''))[:16].replace('T', ' ')}까지 같은 제안을 다시 하지 않아요."
     return d
 
 
@@ -1189,26 +1188,36 @@ def feedback_scope(ev, rule: dict, planned: dict, profile) -> dict | None:
                            "reason_codes": list(RULES["reason_codes"]["act"])}}
 
 
-def describe_principle(p: dict, message: str) -> str:
+def describe_principle(p: dict, message: str, profile: dict | None = None) -> str:
     """원칙 글(템플릿). 사건 번호와 내부 이름 대신 프로젝트와 사건 종류를 쓴다."""
+    # 키지기가 사용자에게 하는 해요체 문장. 거절이나 수정 이유(message)는 화면에서 따로 보여 주므로 글에 넣지 않는다
     a = p["applies_to"]
-    proj = ", ".join(a.get("project") or []) or "모든 프로젝트"
-    kinds = ", ".join(L.REASON.get(c, c) for c in a.get("reason_code") or []) or "같은 종류"
+    projs = [L.PROJECT.get(x, x) for x in a.get("project") or []]
+    proj = " ".join(projs[:-1] + [projs[-1]]) if len(projs) == 1 else (
+        "와 ".join(projs) if projs else "모든 프로젝트")
+    kinds = " 또는 ".join(L.REASON.get(c, c) for c in a.get("reason_code") or []) or "같은 종류 사건"
     eff = p["effect"]
     u = E._dt(p["until"]) if p.get("until") else None
-    until = f"{u.year}. {u.month}. {u.day}. 전까지 " if u else ""
-    why = f" 사람 이유: {message.strip()}." if message.strip() else ""
+    until = ""
+    if u:
+        prof = profile if profile is not None else ((RUN["profile"].data if RUN.get("profile") else {}) or {})
+        demos = ((prof or {}).get("schedule") or {}).get("demos") or []
+        is_demo = any(str(d.get("at", ""))[:10] == u.strftime("%Y-%m-%d") for d in demos)
+        until = f"{u.month}월 {u.day}일 {'시연 ' if is_demo else ''}전까지 "
     if eff["type"] == "swap_action":
         exc = p.get("exception") or {}
-        tail = (f" 1시간 비용이 거절 때 {exc['base']:,}원의 {exc['ratio']:g}배({exc['over']:,}원) 이상이면 "
-                f"{L.TOOL.get(eff['from'], eff['from'])}를 다시 묻는다." if exc else "")
-        return (f"{proj} 키의 {kinds} 사건은 {until}{L.TOOL.get(eff['from'], eff['from'])} 대신 "
-                f"{L.TOOL.get(eff['to'], eff['to'])}를 먼저 제안한다.{tail}{why}")
+        frm, to = L.TOOL.get(eff["from"], eff["from"]), L.TOOL.get(eff["to"], eff["to"])
+        tail = (f" 다만 1시간 비용이 거절 때의 {exc['ratio']:g}배인 {exc['over']:,}원을 넘으면 {L.josa(frm, '을를')} 다시 여쭤볼게요."
+                if exc else "")
+        return (f"{until}{proj} 키에 {L.josa(kinds, '이가')} 보이면 {frm} 대신 "
+                f"{L.josa(to, '을를')} 먼저 여쭤볼게요.{tail}")
     if eff["type"] == "hold":
-        return f"{proj}의 {kinds} 사건은 {until}바로 개입하지 않고 아침 요약으로 보류한다.{why}"
-    args = ", ".join(f"{L.PARAM.get(k, k)} {int(v):,}원" if str(v).isdigit() else f"{L.PARAM.get(k, k)} {v}"
-                     for k, v in (eff.get("args") or {}).items())
-    return f"{proj} 키에 {L.TOOL.get(eff['tool'], eff['tool'])}를 제안할 때 {args}을 기본값으로 쓴다.{why}"
+        return f"{until}{proj}의 {L.josa(kinds, '은는')} 바로 알리지 않고 아침 요약에 넣어 둘게요."
+    args = " 그리고 ".join(f"{L.josa(L.PARAM.get(k, k), '을를')} {int(v):,}원으로" if str(v).isdigit()
+                         else f"{L.josa(L.PARAM.get(k, k), '을를')} {L.josa(str(v), '으로로')}"
+                         for k, v in (eff.get("args") or {}).items())
+    tool = L.TOOL.get(eff["tool"], eff["tool"])
+    return f"{until}{proj} 키에 {L.josa(tool, '을를')} 여쭐 때는 {args} 제안할게요."
 
 
 def example_summary(ev, rule: dict) -> str:

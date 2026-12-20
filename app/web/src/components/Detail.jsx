@@ -2,7 +2,7 @@ import { X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { principleTypes } from '../copy.js';
 import { VERDICT_COLOR } from '../tokens.js';
-import { ask, done, fact, headline, say, steps } from '../phrases.js';
+import { argText, ask, done, end, fact, headline, say, steps, tidy, who } from '../phrases.js';
 import { useStore } from '../store.jsx';
 import { appliedPrinciples, fmtAt, sourceLabel } from './ui.jsx';
 import { LearnedSections } from './Learned.jsx';
@@ -25,11 +25,14 @@ export function Modal({ onClose, children, className = '', color, label }) {
   );
 }
 
-export function ModalHead({ title, sub, onClose }) {
+// 날짜와 종류처럼 서로 다른 값은 쉼표로 잇지 않고 작은 꼬리표로 나눠 보여 준다
+export function ModalHead({ title, sub, tags, onClose }) {
+  const t = (tags || []).filter(Boolean);
   return (
     <div className="settings-header">
       <div>
         <h3>{title}</h3>
+        {t.length ? <div className="modal-tags">{t.map((x, i) => <span key={i} className="modal-tag">{x}</span>)}</div> : null}
         {sub ? <p>{sub}</p> : null}
       </div>
       <button type="button" className="settings-close-btn" aria-label="닫기" onClick={onClose}><X size={18} /></button>
@@ -99,7 +102,7 @@ function Args({ list }) {
       {list.map(([k, v]) => (
         <div key={k} style={{ display: 'contents' }}>
           <dt>{k}</dt>
-          <dd>{typeof v === 'string' || typeof v === 'number' ? v : JSON.stringify(v)}</dd>
+          <dd>{typeof v === 'string' ? argText(v) : typeof v === 'number' ? v : JSON.stringify(v)}</dd>
         </div>
       ))}
     </dl>
@@ -118,15 +121,15 @@ function JudgmentSections({ j }) {
     <>
       <section className="settings-section">
         <h4>판단 요약</h4>
-        {j.user_message ? <p className="detail-text">{j.user_message}</p> : null}
-        <p className="detail-text">결정 이유: {j.decision_reason || '-'}</p>
+        {j.user_message ? <p className="detail-text">{end(tidy(j.user_message))}</p> : null}
+        <p className="detail-text">결정 이유: {end(tidy(j.decision_reason)) || '-'}</p>
         <p className="detail-text">확신도: {Math.round((Number(j.confidence) || 0) * 100)}%</p>
-        {j.confirm_question ? <p className="detail-quote">확인 질문: {j.confirm_question}</p> : null}
+        {j.confirm_question ? <p className="detail-quote">확인 질문: {end(tidy(j.confirm_question))}</p> : null}
       </section>
       {j.checklist?.length ? (
         <section className="settings-section">
           <h4>판단 전에 세운 확인 항목</h4>
-          <ol className="detail-steps">{j.checklist.map((c, i) => <li key={i}>{c}</li>)}</ol>
+          <ol className="detail-steps">{j.checklist.map((c, i) => <li key={i}>{tidy(c)}</li>)}</ol>
         </section>
       ) : null}
       {j.risk_signals?.length ? (
@@ -134,8 +137,8 @@ function JudgmentSections({ j }) {
           <h4>위험 신호</h4>
           {j.risk_signals.map((r, i) => (
             <div key={i}>
-              <p className="detail-text">{r.signal}: {r.value}</p>
-              {r.quote ? <p className="detail-quote">{r.quote}</p> : null}
+              <p className="detail-text">{r.signal}: {end(tidy(Array.isArray(r.value) ? r.value.join(' 그리고 ') : r.value))}</p>
+              {r.quote ? <p className="detail-quote">{tidy(r.quote)}</p> : null}
             </div>
           ))}
         </section>
@@ -143,19 +146,24 @@ function JudgmentSections({ j }) {
       {j.principle_checks?.length ? (
         <section className="settings-section">
           <h4>내 원칙 대조</h4>
-          {j.principle_checks.map((c, i) => <p key={i} className="detail-text">{metText(c.met)}: {c.principle}{c.note ? ` (${c.note})` : ''}</p>)}
+          {j.principle_checks.map((c, i) => (
+            <div key={i}>
+              <p className="detail-text">{metText(c.met)}: {end(tidy(c.principle))}</p>
+              {c.note ? <p className="detail-quote">{end(tidy(c.note))}</p> : null}
+            </div>
+          ))}
         </section>
       ) : null}
       {j.counter_evidence?.length ? (
         <section className="settings-section">
-          <h4>침묵해야 할 이유</h4>
-          {j.counter_evidence.map((c, i) => <p key={i} className="detail-text">{c}</p>)}
+          <h4>알리지 않아도 될 수 있는 이유</h4>
+          {j.counter_evidence.map((c, i) => <p key={i} className="detail-text">{end(tidy(c))}</p>)}
         </section>
       ) : null}
       <section className="settings-section">
         <h4>가만히 있으면</h4>
-        <p className="detail-text">예상 손실 {won(loss.krw)}, {loss.hours ?? 0}시간</p>
-        {loss.basis ? <p className="detail-text">{loss.basis}</p> : null}
+        <p className="detail-text">{loss.hours ?? 0}시간 동안 그대로 두면 예상 손실은 {won(loss.krw)}이에요.</p>
+        {loss.basis ? <p className="detail-text">{end(tidy(loss.basis))}</p> : null}
       </section>
     </>
   );
@@ -177,7 +185,7 @@ export default function Detail({ rec, pending, onClose, onDecided }) {
   const ev = rec.event || pending?.event || {};
   return (
     <Modal onClose={onClose} color={VERDICT_COLOR[kind]} className="wide" label={headline(rec)}>
-      <ModalHead title={isPending ? ask(pending.tool, f.reason_code) : headline(rec)} sub={`${fmtAt(rec.at)}, ${sourceLabel(rec.source)}`} onClose={onClose} />
+      <ModalHead title={isPending ? ask(pending.tool, f.reason_code) : headline(rec)} tags={[fmtAt(rec.at), sourceLabel(rec.source)]} onClose={onClose} />
       <div className="settings-content">
         <div className="settings-panel">
           {isPending ? (
@@ -191,7 +199,7 @@ export default function Detail({ rec, pending, onClose, onDecided }) {
               {fact(rec) ? <p className="detail-text">{fact(rec)}</p> : null}
               <p className="detail-text">{say(f.reason_code, extra)}</p>
               {act ? <p className="detail-text">{done(act)}</p> : null}
-              {act?.human?.message ? <p className="detail-quote">{act.human.message}</p> : null}
+              {act?.human?.message ? <p className="detail-quote">{who(rec.profile)}이 남긴 말: {end(tidy(act.human.message))}</p> : null}
             </section>
           )}
           {isPending ? (
@@ -208,7 +216,7 @@ export default function Detail({ rec, pending, onClose, onDecided }) {
           {quotes.length ? (
             <section className="settings-section">
               <h4>근거</h4>
-              {quotes.map((q, i) => <p key={i} className="detail-quote">{q}</p>)}
+              {quotes.map((q, i) => <p key={i} className="detail-quote">{tidy(q)}</p>)}
             </section>
           ) : null}
           <JudgmentSections j={(isPending ? pending.record?.final?.judgment : null) || f.judgment} />
@@ -221,14 +229,14 @@ export default function Detail({ rec, pending, onClose, onDecided }) {
           {rules.length ? (
             <section className="settings-section">
               <h4>따른 내 원칙</h4>
-              {rules.map((r) => <p key={r.id} className="detail-text">{r.text}</p>)}
+              {rules.map((r) => <p key={r.id} className="detail-text">{end(tidy(r.text))}</p>)}
             </section>
           ) : null}
           <LearnedSections applied={[...(rec.principles_applied || []), ...(act?.principles_applied || [])]} />
           {f.draft && !isPending ? (
             <section className="settings-section">
               <h4>보낸 알림</h4>
-              <p className="detail-text">{f.draft}</p>
+              <p className="detail-text">{end(tidy(f.draft))}</p>
             </section>
           ) : null}
           {ev.text ? (

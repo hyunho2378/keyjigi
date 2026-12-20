@@ -28,6 +28,8 @@
       "entropy": 4.79,
       "gitleaks_rule": "gcp-api-key",
       "validity": "active",
+      "surface": null,
+      "exposure_scope": "private",
       "repo_visibility": "private",
       "locations": [
         "local"
@@ -39,9 +41,67 @@
       "runbook_planned"
     ],
     "llm": true,
-    "explain": "비공개 저장소 노출, 위험 성향 조심이라 계획 교체",
+    "explain": "비공개 저장소에 노출됐고 위험 성향이 조심이라 교체 계획을 여쭤요.",
     "reopen": [],
-    "followup": false
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "지문과 끝 4자리로 본 내 키 여부",
+        "볼 수 있는 범위(공개와 링크 공유 또는 비공개)",
+        "키가 살아 있는지",
+        "노출된 뒤 지난 시간",
+        "내 위험 성향",
+        "같은 키를 이미 처리했는지"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "비공개 저장소",
+          "quote": "저장소: lab-notes (비공개)"
+        },
+        {
+          "signal": "키 생존",
+          "value": "살아 있음",
+          "quote": "키 상태: 살아 있음"
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "gemini-lab",
+          "quote": "비밀값: AIzadQd…doRR (가림)"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 여쭤봐요.",
+          "met": true,
+          "note": "내 위험 성향은 조심이고 이번 노출은 '비공개 저장소'예요."
+        }
+      ],
+      "counter_evidence": [
+        "검색으로 찾을 수 있는 공개 노출은 아니에요."
+      ],
+      "expected_loss_if_silent": {
+        "krw": 110000,
+        "hours": 22.0,
+        "formula": "즉시 기준 100,000원 x 공개 범위 비율 5% x 22시간 = 110,000원",
+        "inputs": {
+          "immediate_krw": 100000,
+          "scope": "private",
+          "share": 0.05,
+          "keys": 1,
+          "hours": 22.0
+        },
+        "basis": "비공개 저장소에 노출돼 도용이 시작되면 1시간에 즉시 알림 기준 100,000원의 5%가 나가고 알아차리기까지 22시간이 걸린다고 봤어요."
+      },
+      "confidence": 0.77,
+      "confidence_raw": 0.77,
+      "decision": "act",
+      "decision_reason": "비공개 저장소에 노출됐고 위험 성향이 조심이라 교체 계획을 여쭤요.",
+      "user_message": "비공개 저장소에 노출됐고 위험 성향이 조심이라 교체 계획을 여쭤요. 키 폐기와 교체를 승인해 주세요.",
+      "source": "rule"
+    },
+    "hold_class": null
   },
   "pregate": {
     "result": "pass",
@@ -79,22 +139,38 @@
       "args": {
         "decision": "act",
         "reason_code": "exposed_active",
+        "action": "revoke_key",
         "evidence_quotes": [
           "저장소: lab-notes (비공개)",
           "키 상태: 살아 있음"
         ],
-        "draft": "gemini-lab 키에서 확인이 필요한 일이 생겼습니다. 근거: 저장소: lab-notes (비공개) / 키 상태: 살아 있음. 승인 화면에서 처리 여부를 정해 주세요."
+        "rationale": "",
+        "draft": "gemini-lab 키에서 확인이 필요한 일이 생겼어요. 근거: 저장소: lab-notes (비공개) / 키 상태: 살아 있음. 승인 화면에서 처리 여부를 정해 주세요."
       }
     }
   ],
   "llm_verdict": {
     "decision": "act",
     "reason_code": "exposed_active",
+    "action": "revoke_key",
     "evidence_quotes": [
       "저장소: lab-notes (비공개)",
       "키 상태: 살아 있음"
     ],
-    "draft": "gemini-lab 키에서 확인이 필요한 일이 생겼습니다. 근거: 저장소: lab-notes (비공개) / 키 상태: 살아 있음. 승인 화면에서 처리 여부를 정해 주세요."
+    "rationale": "",
+    "draft": "gemini-lab 키에서 확인이 필요한 일이 생겼어요. 근거: 저장소: lab-notes (비공개) / 키 상태: 살아 있음. 승인 화면에서 처리 여부를 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
   },
   "validation": {
     "stripped_quotes": [],
@@ -112,7 +188,68 @@
       "키 상태: 살아 있음"
     ],
     "evidence_source": "llm",
-    "draft": "gemini-lab 키에서 확인이 필요한 일이 생겼습니다. 근거: 저장소: lab-notes (비공개) / 키 상태: 살아 있음. 승인 화면에서 처리 여부를 정해 주세요."
+    "draft": "비공개 저장소에 노출됐고 위험 성향이 조심이라 교체 계획을 여쭤요. 근거: 저장소: lab-notes (비공개) / 키 상태: 살아 있음. 키 폐기를 승인해 주세요.",
+    "decided_by": "rule",
+    "action": "revoke_key",
+    "outputs": [
+      "runbook_planned"
+    ],
+    "judgment": {
+      "checklist": [
+        "지문과 끝 4자리로 본 내 키 여부",
+        "볼 수 있는 범위(공개와 링크 공유 또는 비공개)",
+        "키가 살아 있는지",
+        "노출된 뒤 지난 시간",
+        "내 위험 성향",
+        "같은 키를 이미 처리했는지"
+      ],
+      "risk_signals": [
+        {
+          "signal": "노출 공개 범위",
+          "value": "비공개 저장소",
+          "quote": "저장소: lab-notes (비공개)"
+        },
+        {
+          "signal": "키 생존",
+          "value": "살아 있음",
+          "quote": "키 상태: 살아 있음"
+        },
+        {
+          "signal": "내 키 목록 대조",
+          "value": "gemini-lab",
+          "quote": "비밀값: AIzadQd…doRR (가림)"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 여쭤봐요.",
+          "met": true,
+          "note": "내 위험 성향은 조심이고 이번 노출은 '비공개 저장소'예요."
+        }
+      ],
+      "counter_evidence": [
+        "검색으로 찾을 수 있는 공개 노출은 아니에요."
+      ],
+      "expected_loss_if_silent": {
+        "krw": 110000,
+        "hours": 22.0,
+        "formula": "즉시 기준 100,000원 x 공개 범위 비율 5% x 22시간 = 110,000원",
+        "inputs": {
+          "immediate_krw": 100000,
+          "scope": "private",
+          "share": 0.05,
+          "keys": 1,
+          "hours": 22.0
+        },
+        "basis": "비공개 저장소에 노출돼 도용이 시작되면 1시간에 즉시 알림 기준 100,000원의 5%가 나가고 알아차리기까지 22시간이 걸린다고 봤어요."
+      },
+      "confidence_raw": 0.77,
+      "confidence": 0.77,
+      "decision": "act",
+      "decision_reason": "비공개 저장소에 노출됐고 위험 성향이 조심이라 교체 계획을 여쭤요.",
+      "user_message": "비공개 저장소에 노출됐고 위험 성향이 조심이라 교체 계획을 여쭤요. 키 폐기와 교체를 승인해 주세요.",
+      "source": "rule"
+    }
   },
   "outcome": {
     "action": "revoke_key",
@@ -140,7 +277,7 @@
     }
   ],
   "langsmith_trace_id": null,
-  "elapsed_ms": 33,
+  "elapsed_ms": 42,
   "principles_applied": [],
   "similar_cases": [],
   "learning": null,

@@ -38,72 +38,63 @@
       "pr_draft"
     ],
     "llm": true,
-    "explain": "이미 종료된 모델을 코드가 호출",
+    "explain": "이미 종료된 모델을 코드가 부르고 있어요.",
     "reopen": [],
-    "followup": false
+    "followup": false,
+    "tier": "floor",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르는지",
+        "종료일과 시연일 또는 마감일",
+        "저장소 보관 여부"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2026-11-30",
+          "quote": "종료일: 2026-11-30"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: batch/run_eval.py 4번째 줄 (코드) MODEL = \"claude-sonnet-4-5\""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "해커톤 본선 시연은 2027. 1. 20. 14:00이고 평가 배치는 캘린더에 적어 둬요.",
+          "met": true,
+          "note": "종료는 2026-11-30 0시이고 시연이나 마감은 2027-02-10 18:00예요."
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0.0,
+        "basis": "종료일이 지나 지금도 호출이 실패하고 있어요.",
+        "formula": "종료 2026-11-30 0시 - 지금 = 0.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.99,
+      "confidence_raw": 0.99,
+      "decision": "act",
+      "decision_reason": "이미 종료된 모델을 코드가 부르고 있어요.",
+      "user_message": "이미 종료된 모델을 코드가 부르고 있어요. 모델 교체 PR을 승인해 주세요.",
+      "source": "rule"
+    },
+    "hold_class": null
   },
   "pregate": {
-    "result": "pass",
-    "reason_code": "",
-    "rule_ids": [],
+    "result": "act",
+    "reason_code": "model_retired",
+    "rule_ids": [
+      "R11"
+    ],
     "reopen": [],
     "flags": []
   },
-  "tool_calls": [
-    {
-      "name": "read_source",
-      "args": {
-        "item_key": "dep:anthropic:claude-sonnet-4-5:grad-project",
-        "issue_key": "model:claude-sonnet-4-5:grad-project"
-      }
-    },
-    {
-      "name": "ledger_lookup",
-      "args": {
-        "issue_key": "model:claude-sonnet-4-5:grad-project"
-      }
-    },
-    {
-      "name": "get_schedule",
-      "args": {}
-    },
-    {
-      "name": "find_model_usage",
-      "args": {
-        "repo": "grad-project",
-        "model": "claude-sonnet-4-5"
-      }
-    },
-    {
-      "name": "get_profile",
-      "args": {}
-    },
-    {
-      "name": "Verdict",
-      "args": {
-        "decision": "act",
-        "reason_code": "model_retiring",
-        "evidence_quotes": [
-          "모델: claude-sonnet-4-5",
-          "종료일: 2026-11-30"
-        ],
-        "draft": "grad-project 저장소의 claude-sonnet-4-5에서 확인이 필요한 일이 생겼습니다. 근거: 모델: claude-sonnet-4-5 / 종료일: 2026-11-30. 승인 화면에서 처리 여부를 정해 주세요."
-      }
-    }
-  ],
-  "llm_verdict": {
-    "decision": "act",
-    "reason_code": "model_retiring",
-    "evidence_quotes": [
-      "모델: claude-sonnet-4-5",
-      "종료일: 2026-11-30"
-    ],
-    "draft": "grad-project 저장소의 claude-sonnet-4-5에서 확인이 필요한 일이 생겼습니다. 근거: 모델: claude-sonnet-4-5 / 종료일: 2026-11-30. 승인 화면에서 처리 여부를 정해 주세요."
-  },
-  "validation": {
-    "stripped_quotes": [],
-    "changes": []
-  },
+  "tool_calls": [],
+  "llm_verdict": null,
+  "validation": null,
   "evidence": [
     "모델: claude-sonnet-4-5",
     "종료일: 2026-11-30",
@@ -117,8 +108,48 @@
       "종료일: 2026-11-30",
       "오류 로그: 2026-12-17T03:12:44+09:00 batch/run_eval.py 404 not_found_error model: claude-sonnet-4-5"
     ],
-    "evidence_source": "mixed",
-    "draft": "grad-project 저장소의 claude-sonnet-4-5에서 확인이 필요한 일이 생겼습니다. 근거: 모델: claude-sonnet-4-5 / 종료일: 2026-11-30. 승인 화면에서 처리 여부를 정해 주세요."
+    "draft": "",
+    "evidence_source": "rule_fill",
+    "decided_by": "rule",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르는지",
+        "종료일과 시연일 또는 마감일",
+        "저장소 보관 여부"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2026-11-30",
+          "quote": "종료일: 2026-11-30"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "1곳",
+          "quote": "호출 위치: batch/run_eval.py 4번째 줄 (코드) MODEL = \"claude-sonnet-4-5\""
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "해커톤 본선 시연은 2027. 1. 20. 14:00이고 평가 배치는 캘린더에 적어 둬요.",
+          "met": true,
+          "note": "종료는 2026-11-30 0시이고 시연이나 마감은 2027-02-10 18:00예요."
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0.0,
+        "basis": "종료일이 지나 지금도 호출이 실패하고 있어요.",
+        "formula": "종료 2026-11-30 0시 - 지금 = 0.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.99,
+      "confidence_raw": 0.99,
+      "decision": "act",
+      "decision_reason": "이미 종료된 모델을 코드가 부르고 있어요.",
+      "user_message": "이미 종료된 모델을 코드가 부르고 있어요. 모델 교체 PR을 승인해 주세요.",
+      "source": "rule"
+    }
   },
   "outcome": {
     "action": "create_pr",
@@ -130,7 +161,7 @@
         "idempotency_key": "model:claude-sonnet-4-5:grad-project:create_pr:2a8841230228",
         "args": {
           "repo": "grad-project",
-          "title": "claude-sonnet-4-5 종료(2026-11-30) 뒤 404 대응, claude-sonnet-5-5로 교체",
+          "title": "claude-sonnet-4-5 종료(2026-11-30) 뒤 404 오류를 막으려고 claude-sonnet-5-5로 교체",
           "branch": "agent/replace-claude-sonnet-4-5",
           "body_path": "deliverables/E18_pr_grad-project.md"
         }
@@ -141,26 +172,15 @@
   "outputs": [
     {
       "kind": "pr_draft",
-      "title": "claude-sonnet-4-5 종료(2026-11-30) 뒤 404 대응, claude-sonnet-5-5로 교체",
+      "title": "claude-sonnet-4-5 종료(2026-11-30) 뒤 404 오류를 막으려고 claude-sonnet-5-5로 교체",
       "path": "deliverables/E18_pr_grad-project.md",
       "diff_path": "deliverables/E18_pr_grad-project.diff"
     }
   ],
   "langsmith_trace_id": null,
-  "elapsed_ms": 31,
+  "elapsed_ms": 28,
   "principles_applied": [],
-  "similar_cases": [
-    {
-      "event_id": "E08",
-      "at": "2026-12-16T11:00:00+09:00",
-      "summary": "깃허브 비밀값 경보 #5",
-      "reason_code": "exposed_active",
-      "tool": "revoke_key",
-      "human": "approve",
-      "human_reason": "",
-      "outcome": "approved_and_sent"
-    }
-  ],
+  "similar_cases": [],
   "learning": null,
   "threads": {
     "case": "309c3904-4e5a-5ac6-9332-cd071247e78c",

@@ -14,7 +14,7 @@
       "tool": "revoke_key",
       "human": "reject",
       "human_reason": "해커톤 앱 밤샘 시연 중이라 지금 키를 끊으면 앱이 멈춤",
-      "summary": "사용량 스냅샷(구글 Gemini), 1시간 40,000원(평소 300원)",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 40,000원(평소 300원)",
       "outcome": "rejected_and_suppressed"
     },
     {
@@ -29,7 +29,7 @@
       "tool": "revoke_key",
       "human": "reject",
       "human_reason": "시연 준비 기간이라 키를 끊으면 안 됨. 이미 말했듯 한도만 낮춰 달라",
-      "summary": "사용량 스냅샷(구글 Gemini), 1시간 35,000원(평소 300원)",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 35,000원(평소 300원)",
       "outcome": "rejected_and_suppressed"
     },
     {
@@ -44,7 +44,7 @@
       "tool": "revoke_key",
       "human": "reject",
       "human_reason": "개발 키도 시연 리허설에 써서 끊으면 안 됨",
-      "summary": "사용량 스냅샷(구글 Gemini), 1시간 15,000원(평소 20원)",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 15,000원(평소 20원)",
       "outcome": "rejected_and_suppressed"
     },
     {
@@ -59,7 +59,7 @@
       "tool": "revoke_key",
       "human": "approve",
       "human_reason": "",
-      "summary": "사용량 스냅샷(구글 Gemini), 1시간 30,000원(평소 100원)",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 30,000원(평소 100원)",
       "outcome": "approved_and_sent"
     },
     {
@@ -74,7 +74,7 @@
       "tool": "revoke_key",
       "human": "approve",
       "human_reason": "",
-      "summary": "사용량 스냅샷(구글 Gemini), 1시간 130,000원(평소 20원)",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 130,000원(평소 20원)",
       "outcome": "approved_and_sent"
     },
     {
@@ -89,7 +89,7 @@
       "tool": "revoke_key",
       "human": "reject",
       "human_reason": "시연 전이라 키를 끊으면 안 됨. 같은 말을 세 번째 하고 있음",
-      "summary": "사용량 스냅샷(구글 Gemini), 1시간 45,000원(평소 300원)",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 45,000원(평소 300원)",
       "outcome": "rejected_and_suppressed"
     },
     {
@@ -104,7 +104,7 @@
       "tool": "revoke_key",
       "human": "approve",
       "human_reason": "",
-      "summary": "사용량 스냅샷(구글 Gemini), 1시간 40,000원(평소 300원)",
+      "summary": "사용량 스냅샷(구글 Gemini) 1시간 40,000원(평소 300원)",
       "outcome": "approved_and_sent"
     }
   ]

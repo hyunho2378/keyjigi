@@ -49,7 +49,7 @@ export default function LiveApprovals({ modeSwitch }) {
 
   // 새 요청이 오면 바로 연다
   useEffect(() => subscribe((m) => {
-    if (m.type === 'approval_requested' && m.data?.approval_id) { setOpen(m.data.approval_id); toast('승인을 여쭐 일이 생겼어요'); }
+    if (m.type === 'approval_requested' && m.data?.approval_id) { setOpen(m.data.approval_id); toast('승인을 여쭐 일이 생겼어요.'); }
   }), [subscribe, toast]);
 
   const waiting = list.filter((a) => a.status === 'pending').length;
@@ -69,7 +69,7 @@ export default function LiveApprovals({ modeSwitch }) {
       <h2 className="sr-only">승인 실시간</h2>
       <Canvas ref={canvas} nodes={nodes} edges={edges} place={place} selected={open} onOpen={setOpen} onItemContext={itemMenu} onCanvasContext={canvasMenu} filters={VERDICT_FILTERS} insetLeft={insetLeft} search={hits} />
       {open && open !== 'offline' ? (
-        <LiveDetail approvalId={open} onClose={() => setOpen(null)} onDecided={(kind) => { setOpen(null); toast(kind === 'reject' ? '거절했어요' : kind === 'edit' ? '고쳐서 승인했어요' : '승인했어요'); }} />
+        <LiveDetail approvalId={open} onClose={() => setOpen(null)} onDecided={(kind) => { setOpen(null); toast(kind === 'reject' ? '거절했어요.' : kind === 'edit' ? '고쳐서 승인했어요.' : '승인했어요.'); }} />
       ) : null}
     </>
   );

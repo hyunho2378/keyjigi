@@ -3,7 +3,7 @@
 - 시각: 2026-12-17T10:00:00+09:00
 - 사안: model:claude-sonnet-4-5:grad-project
 - 판정: act (model_retired), 규칙 R11
-- 설명: 이미 종료된 모델을 코드가 호출
+- 설명: 이미 종료된 모델을 코드가 부르고 있어요.
 - 원칙 메모리: /memory/AGENTS.md (30줄 읽음)
 
 ## 확정 근거
@@ -21,7 +21,7 @@
 
 ## 결과물(drafter)
 
-- claude-sonnet-4-5 종료(2026-11-30) 뒤 404 대응, claude-sonnet-5-5로 교체 (deliverables/E18_pr_grad-project.md)
+- claude-sonnet-4-5 종료(2026-11-30) 뒤 404 오류를 막으려고 claude-sonnet-5-5로 교체 (deliverables/E18_pr_grad-project.md)
 
 ## 다음 행동
 

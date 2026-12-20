@@ -32,7 +32,7 @@ function Item({ n, box, selected, dim, hit, isNew, onOpen, onContext, measure })
       ref={ref}
       role="button"
       tabIndex={0}
-      aria-label={[n.meta, n.title, n.say].filter(Boolean).join(', ')}
+      aria-label={[].concat(n.meta || [], n.title || [], n.say || []).filter(Boolean).join(' ')}
       className={cls}
       data-item-type={kw ? 'keyword' : 'memo'}
       data-color={n.color || undefined}
@@ -48,7 +48,7 @@ function Item({ n, box, selected, dim, hit, isNew, onOpen, onContext, measure })
         ) : (
           <div className="item-memo">
             <div className="memo-body">
-              {n.meta ? <div className="memo-meta">{n.meta}</div> : null}
+              {n.meta ? <div className="memo-meta">{Array.isArray(n.meta) ? n.meta.filter(Boolean).map((x, i) => <span key={i} className="memo-meta-tag">{x}</span>) : n.meta}</div> : null}
               {n.title ? <h3>{n.title}</h3> : null}
               {n.fact ? <div>{n.fact}</div> : null}
               {n.say ? <div className="memo-say">{n.say}</div> : null}

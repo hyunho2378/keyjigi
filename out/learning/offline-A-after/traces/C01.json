@@ -23,14 +23,36 @@
     "decision": "silent",
     "reason_code": "context_only",
     "evidence_quotes": [],
-    "draft": ""
+    "draft": "",
+    "judgment": {
+      "checklist": [
+        "원문이 받은 뒤 바뀌었는지",
+        "같은 내용이 이미 왔는지",
+        "판단할 사건과 맥락 원문 구분"
+      ],
+      "risk_signals": [],
+      "principle_checks": [],
+      "counter_evidence": [
+        "규칙에서 먼저 걸렀어요."
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 0,
+        "basis": "판단할 사건이 아니에요."
+      },
+      "confidence": 0.95,
+      "decision": "silent",
+      "decision_reason": "규칙에서 먼저 걸렀어요.",
+      "user_message": "",
+      "source": "pregate"
+    }
   },
   "outcome": {
     "silent_reason": "context_only"
   },
   "outputs": [],
   "langsmith_trace_id": null,
-  "elapsed_ms": 0,
+  "elapsed_ms": 30,
   "principles_applied": [],
   "similar_cases": [],
   "learning": null,

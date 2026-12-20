@@ -37,9 +37,50 @@
       "pr_draft"
     ],
     "llm": true,
-    "explain": "종료 2027-01-14가 시연 2027-01-20보다 앞",
+    "explain": "종료일은 2027-01-14로 시연일 2027-01-20보다 앞서요.",
     "reopen": [],
-    "followup": false
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르는지",
+        "종료일과 시연일 또는 마감일",
+        "저장소 보관 여부"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-14",
+          "quote": "종료일: 2027-01-14"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "2곳",
+          "quote": "호출 위치: README.md 3번째 줄 (문서) 요약은 gpt-4o, 음성 안내는 gpt-realtime 을 쓴다. 시연: 2027. 1. 20."
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "해커톤 본선 시연은 2027. 1. 20. 14:00이고 평가 배치는 캘린더에 적어 둬요.",
+          "met": true,
+          "note": "종료는 2027-01-14 0시이고 시연이나 마감은 2027-01-20 14:00예요."
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 731.0,
+        "basis": "종료까지 30일 남았고 그 뒤에는 코드 2곳의 호출이 실패해요.",
+        "formula": "종료 2027-01-14 0시 - 지금 = 731.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence": 0.81,
+      "confidence_raw": 0.81,
+      "decision": "act",
+      "decision_reason": "종료일은 2027-01-14로 시연일 2027-01-20보다 앞서요.",
+      "user_message": "종료일은 2027-01-14로 시연일 2027-01-20보다 앞서요. 모델 교체 PR을 승인해 주세요.",
+      "source": "rule"
+    },
+    "hold_class": null
   },
   "pregate": {
     "result": "pass",
@@ -82,22 +123,38 @@
       "args": {
         "decision": "act",
         "reason_code": "model_retiring",
+        "action": "create_pr",
         "evidence_quotes": [
           "모델: gpt-4o",
           "종료일: 2027-01-14"
         ],
-        "draft": "hackathon-app 저장소의 gpt-4o에서 확인이 필요한 일이 생겼습니다. 근거: 모델: gpt-4o / 종료일: 2027-01-14. 승인 화면에서 처리 여부를 정해 주세요."
+        "rationale": "",
+        "draft": "hackathon-app 저장소의 gpt-4o에서 확인이 필요한 일이 생겼어요. 근거: 모델: gpt-4o / 종료일: 2027-01-14. 승인 화면에서 처리 여부를 정해 주세요."
       }
     }
   ],
   "llm_verdict": {
     "decision": "act",
     "reason_code": "model_retiring",
+    "action": "create_pr",
     "evidence_quotes": [
       "모델: gpt-4o",
       "종료일: 2027-01-14"
     ],
-    "draft": "hackathon-app 저장소의 gpt-4o에서 확인이 필요한 일이 생겼습니다. 근거: 모델: gpt-4o / 종료일: 2027-01-14. 승인 화면에서 처리 여부를 정해 주세요."
+    "rationale": "",
+    "draft": "hackathon-app 저장소의 gpt-4o에서 확인이 필요한 일이 생겼어요. 근거: 모델: gpt-4o / 종료일: 2027-01-14. 승인 화면에서 처리 여부를 정해 주세요.",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
   },
   "validation": {
     "stripped_quotes": [],
@@ -115,7 +172,51 @@
       "종료일: 2027-01-14"
     ],
     "evidence_source": "llm",
-    "draft": "hackathon-app 저장소의 gpt-4o에서 확인이 필요한 일이 생겼습니다. 근거: 모델: gpt-4o / 종료일: 2027-01-14. 승인 화면에서 처리 여부를 정해 주세요."
+    "draft": "종료일은 2027-01-14로 시연일 2027-01-20보다 앞서요. 근거: 모델: gpt-4o / 종료일: 2027-01-14. 모델 교체 PR 만들기를 승인해 주세요.",
+    "decided_by": "rule",
+    "action": "create_pr",
+    "outputs": [
+      "pr_draft"
+    ],
+    "judgment": {
+      "checklist": [
+        "코드가 실제로 부르는지",
+        "종료일과 시연일 또는 마감일",
+        "저장소 보관 여부"
+      ],
+      "risk_signals": [
+        {
+          "signal": "종료일",
+          "value": "2027-01-14",
+          "quote": "종료일: 2027-01-14"
+        },
+        {
+          "signal": "코드 호출 위치",
+          "value": "2곳",
+          "quote": "호출 위치: README.md 3번째 줄 (문서) 요약은 gpt-4o, 음성 안내는 gpt-realtime 을 쓴다. 시연: 2027. 1. 20."
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "해커톤 본선 시연은 2027. 1. 20. 14:00이고 평가 배치는 캘린더에 적어 둬요.",
+          "met": true,
+          "note": "종료는 2027-01-14 0시이고 시연이나 마감은 2027-01-20 14:00예요."
+        }
+      ],
+      "counter_evidence": [],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 731.0,
+        "basis": "종료까지 30일 남았고 그 뒤에는 코드 2곳의 호출이 실패해요.",
+        "formula": "종료 2027-01-14 0시 - 지금 = 731.0시간(돈 손실 0원, 서비스 중단 위험)"
+      },
+      "confidence_raw": 0.81,
+      "confidence": 0.81,
+      "decision": "act",
+      "decision_reason": "종료일은 2027-01-14로 시연일 2027-01-20보다 앞서요.",
+      "user_message": "종료일은 2027-01-14로 시연일 2027-01-20보다 앞서요. 모델 교체 PR을 승인해 주세요.",
+      "source": "rule"
+    }
   },
   "outcome": {
     "action": "create_pr",
@@ -127,7 +228,7 @@
         "idempotency_key": "model:gpt-4o:hackathon-app:create_pr:bfea58a22d8b",
         "args": {
           "repo": "hackathon-app",
-          "title": "gpt-4o 종료(2027-01-14) 대응, gpt-6-luna로 교체",
+          "title": "gpt-4o 종료(2027-01-14)에 맞춰 gpt-6-luna로 교체",
           "branch": "agent/replace-gpt-4o",
           "body_path": "deliverables/E05_pr_hackathon-app.md"
         }
@@ -142,13 +243,13 @@
   "outputs": [
     {
       "kind": "pr_draft",
-      "title": "gpt-4o 종료(2027-01-14) 대응, gpt-6-luna로 교체",
+      "title": "gpt-4o 종료(2027-01-14)에 맞춰 gpt-6-luna로 교체",
       "path": "deliverables/E05_pr_hackathon-app.md",
       "diff_path": "deliverables/E05_pr_hackathon-app.diff"
     }
   ],
   "langsmith_trace_id": null,
-  "elapsed_ms": 70,
+  "elapsed_ms": 82,
   "principles_applied": [],
   "similar_cases": [],
   "learning": null,

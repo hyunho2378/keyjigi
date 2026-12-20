@@ -33,40 +33,245 @@
         "projected_limit_exceeded"
       ],
       "server_requests": 90,
+      "requests": 90,
+      "own_traffic": true,
       "scheduled_job_now": false,
       "risk": "normal"
     },
     "action_kind": null,
     "outputs": [],
     "llm": false,
-    "explain": "평소 범위",
+    "explain": "평소 범위예요.",
     "reopen": [],
-    "followup": false
+    "followup": false,
+    "tier": "gray",
+    "judgment": {
+      "checklist": [
+        "내 키인지와 이미 폐기한 키인지",
+        "평소 대비 배수와 내 즉시 알림 기준",
+        "요청이 내 서버에서 나갔는지",
+        "예정 작업 시간과 겹치는지",
+        "거절 이력과 다시 묻는 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "0.8배(평소 1시간 300원에서 이번 1시간 250원)",
+          "quote": "1시간 비용: 250원"
+        },
+        {
+          "signal": "내 서버에서 나간 요청",
+          "value": "90건 중 90건",
+          "quote": "요청 수: 90건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": [
+            "주의 예산을 넘음",
+            "남은 예산 15% 이하",
+            "예산 한도를 넘음",
+            "이달 예상 지출이 한도를 넘음"
+          ],
+          "quote": "이번 달 누적 비용: 283,000원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨워요.",
+          "met": false,
+          "note": "이번 1시간 250원이고 기준은 10,000원이에요."
+        }
+      ],
+      "counter_evidence": [
+        "요청이 거의 모두 내 서버에서 나갔어요.",
+        "1시간 비용이 즉시 알림 기준 10,000원 아래예요."
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 20.0,
+        "basis": "평소를 넘는 1시간 0원이 아침 요약까지 20시간 이어진다고 봤어요.",
+        "formula": "(1시간 250원 - 평소 300원) x 20시간 = 0원",
+        "inputs": {
+          "hour_cost_krw": 250,
+          "usual_hour_krw": 300,
+          "hours": 20.0
+        }
+      },
+      "confidence": 0.84,
+      "confidence_raw": 0.84,
+      "decision": "silent",
+      "decision_reason": "평소 범위예요.",
+      "user_message": "",
+      "source": "rule"
+    },
+    "hold_class": null
   },
   "pregate": {
-    "result": "silent",
-    "reason_code": "within_usual",
+    "result": "pass",
+    "reason_code": "",
     "rule_ids": [],
     "reopen": [],
     "flags": []
   },
-  "tool_calls": [],
-  "llm_verdict": null,
-  "validation": null,
-  "evidence": [],
+  "tool_calls": [
+    {
+      "name": "read_source",
+      "args": {
+        "item_key": "usage:gemini-prod:2026-12-23T11",
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "ledger_lookup",
+      "args": {
+        "issue_key": "key:gemini-prod"
+      }
+    },
+    {
+      "name": "get_key_status",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_usage_history",
+      "args": {
+        "key_id": "gemini-prod"
+      }
+    },
+    {
+      "name": "get_schedule",
+      "args": {}
+    },
+    {
+      "name": "get_profile",
+      "args": {}
+    },
+    {
+      "name": "Verdict",
+      "args": {
+        "decision": "silent",
+        "reason_code": "within_usual",
+        "action": "none",
+        "evidence_quotes": [
+          "1시간 비용: 250원",
+          "오늘 누적 비용: 2,100원"
+        ],
+        "rationale": "",
+        "draft": ""
+      }
+    }
+  ],
+  "llm_verdict": {
+    "decision": "silent",
+    "reason_code": "within_usual",
+    "action": "none",
+    "evidence_quotes": [
+      "1시간 비용: 250원",
+      "오늘 누적 비용: 2,100원"
+    ],
+    "rationale": "",
+    "draft": "",
+    "limit_krw": "",
+    "target_files": [],
+    "steps": [],
+    "checklist": [],
+    "risk_signals": [],
+    "principle_checks": [],
+    "counter_evidence": [],
+    "expected_loss_krw": 0,
+    "expected_loss_hours": 0,
+    "confidence": 0.7,
+    "user_message": "",
+    "confirm_question": ""
+  },
+  "validation": {
+    "stripped_quotes": [],
+    "changes": []
+  },
+  "evidence": [
+    "1시간 비용: 250원",
+    "오늘 누적 비용: 2,100원"
+  ],
   "final": {
     "decision": "silent",
     "reason_code": "within_usual",
-    "evidence_quotes": [],
+    "evidence_quotes": [
+      "1시간 비용: 250원",
+      "오늘 누적 비용: 2,100원"
+    ],
+    "evidence_source": "llm",
     "draft": "",
-    "evidence_source": "none"
+    "decided_by": "rule",
+    "outputs": [],
+    "judgment": {
+      "checklist": [
+        "내 키인지와 이미 폐기한 키인지",
+        "평소 대비 배수와 내 즉시 알림 기준",
+        "요청이 내 서버에서 나갔는지",
+        "예정 작업 시간과 겹치는지",
+        "거절 이력과 다시 묻는 배수",
+        "주의 예산과 최대 예산"
+      ],
+      "risk_signals": [
+        {
+          "signal": "평소 대비 배수",
+          "value": "0.8배(평소 1시간 300원에서 이번 1시간 250원)",
+          "quote": "1시간 비용: 250원"
+        },
+        {
+          "signal": "내 서버에서 나간 요청",
+          "value": "90건 중 90건",
+          "quote": "요청 수: 90건"
+        },
+        {
+          "signal": "예산 경보",
+          "value": [
+            "주의 예산을 넘음",
+            "남은 예산 15% 이하",
+            "예산 한도를 넘음",
+            "이달 예상 지출이 한도를 넘음"
+          ],
+          "quote": "이번 달 누적 비용: 283,000원"
+        }
+      ],
+      "principle_checks": [
+        {
+          "principle": "1시간에 월 예산의 20%(1만 원)가 넘게 나가면 새벽이라도 깨워요.",
+          "met": false,
+          "note": "이번 1시간 250원이고 기준은 10,000원이에요."
+        }
+      ],
+      "counter_evidence": [
+        "요청이 거의 모두 내 서버에서 나갔어요.",
+        "1시간 비용이 즉시 알림 기준 10,000원 아래예요."
+      ],
+      "expected_loss_if_silent": {
+        "krw": 0,
+        "hours": 20.0,
+        "basis": "평소를 넘는 1시간 0원이 아침 요약까지 20시간 이어진다고 봤어요.",
+        "formula": "(1시간 250원 - 평소 300원) x 20시간 = 0원",
+        "inputs": {
+          "hour_cost_krw": 250,
+          "usual_hour_krw": 300,
+          "hours": 20.0
+        }
+      },
+      "confidence_raw": 0.84,
+      "confidence": 0.84,
+      "decision": "silent",
+      "decision_reason": "평소 범위예요.",
+      "user_message": "",
+      "source": "rule"
+    }
   },
   "outcome": {
     "silent_reason": "within_usual"
   },
   "outputs": [],
   "langsmith_trace_id": null,
-  "elapsed_ms": 1,
+  "elapsed_ms": 9,
   "principles_applied": [],
   "similar_cases": [],
   "learning": null,

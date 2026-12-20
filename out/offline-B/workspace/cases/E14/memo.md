@@ -3,7 +3,7 @@
 - 시각: 2026-12-16T15:00:00+09:00
 - 사안: platform:vercel
 - 판정: hold (platform_notice), 규칙 R12
-- 설명: Vercel에 내 키 1개, 비용 이상 시 개입 근거로 씀
+- 설명: Vercel에 내 키 1개가 있어요. 비용 이상이 보이면 개입 근거로 써요.
 - 원칙 메모리: /memory/AGENTS.md (30줄 읽음)
 
 ## 확정 근거

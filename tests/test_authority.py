@@ -41,7 +41,7 @@ def test_hold_to_act_becomes_high_priority_question():
     final, arb = run(rule("hold", "cost_rising"), "act", "suspected_abuse", "revoke_key",
                      {"1시간 비용: 62,000원": ["get_usage_history"], "요청 수: 40건": ["read_source"]})
     assert final["decision"] == "hold" and final["reason_code"] == "cost_rising"
-    assert final["priority"] == "high" and "확인해 달라" in final["confirm_question"]
+    assert final["priority"] == "high" and final["confirm_question"].endswith("정해 주실 수 있나요?") and "키를 지금 폐기할지" in final["confirm_question"]
     assert arb["authority"]["result"] == "ask_high_priority"
 
 

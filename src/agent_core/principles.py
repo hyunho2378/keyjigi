@@ -35,8 +35,9 @@ MEMORY_UPDATE_INSTRUCTIONS = """너는 키지기의 원칙 메모리 관리자�
 3. 과도하게 일반화하지 않는다. 범위(프로젝트, 사건 종류)는 피드백이 가리키는 만큼만 잡는다.
 4. 피드백과 직접 충돌하는 기존 원칙만 고치고 나머지는 그대로 둔다.
 출력은 PrincipleOp JSON 하나다. effect_type 과 projects, reason_codes 는 주어진 후보 안에서만 고른다.
-text 는 사용자가 읽는 한국어 평서문 1~2문장이고 "~한다"로 끝낸다(합니다체 금지). 사건 번호와 내부 키 이름 대신
-프로젝트와 사건 종류를 쓴다. 날짜는 "2027. 1. 20." 형식으로 쓴다."""
+text 는 키지기가 사용자에게 직접 하는 해요체 1~2문장이다("~먼저 여쭤볼게요."처럼 끝낸다). 사건 번호와 내부 키 이름 대신
+프로젝트와 사건 종류를 쓰고, 날짜는 "1월 20일" 형식으로 쓴다. 쉼표와 가운뎃점은 쓰지 않는다.
+화면에는 서버가 원칙의 구조 칸(effect, applies_to, exception, until)으로 만든 같은 형식의 문장을 보여 주고, 이 글은 기록(llm_text)에 남는다."""
 
 
 class PrincipleOp(BaseModel):
@@ -47,7 +48,7 @@ class PrincipleOp(BaseModel):
     projects: list[str] = Field(default_factory=list, description="원칙이 걸리는 프로젝트(후보 안에서)")
     reason_codes: list[str] = Field(default_factory=list, description="원칙이 걸리는 사건 종류 이유 코드(후보 안에서)")
     keep_exception: bool = Field(default=True, description="거절 때 비용의 배율을 넘으면 원래 행동으로 돌아가는 예외를 둘지")
-    text: str = Field(description="사용자가 읽는 원칙 글 1~2문장")
+    text: str = Field(description="키지기가 사용자에게 하는 해요체 원칙 글 1~2문장(쉼표 없이)")
     why: str = Field(default="", description="이 갱신을 고른 이유 1문장")
 
 
@@ -160,7 +161,9 @@ class Principles:
             else:
                 continue
             rule["rule_ids"] = list(rule.get("rule_ids") or []) + [p["rule_id"]]
-            rule["explain"] = f"{rule.get('explain', '')}. 학습한 원칙 {p['rule_id']}: {p['text']}".strip(". ")
+            e0 = (rule.get("explain") or "").strip()
+            e0 = e0 if not e0 or e0[-1] in ".?!" else e0 + "."
+            rule["explain"] = f"{e0} 배운 원칙을 따랐어요. {p['text']}".strip()
             rule.setdefault("learned", []).append(p["rule_id"])
             out.append({"rule_id": p["rule_id"], "applied": True, "effect": eff["type"], "before": before,
                         "after": {"decision": rule["decision"], "action_kind": rule.get("action_kind")},
@@ -336,6 +339,11 @@ class Principles:
             notes.append("예외(배율) 유지: 서버 규칙 R4 와 같은 안전선")
         text = mask_text(r.text.strip())[:300]
         if text:
+            p["llm_text"] = text
+        # 화면 문장은 고른 구조 칸으로 다시 만든다(템플릿과 Claude 모두 같은 형식)
+        if hasattr(self.adapter, "describe_principle"):
+            p["text"] = self.adapter.describe_principle(p, "")
+        elif text:
             p["text"] = text
         p["llm_why"], p["validation_notes"] = r.why[:300], notes
         return p

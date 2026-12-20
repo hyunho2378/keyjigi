@@ -86,7 +86,7 @@ export default function Outputs() {
       />
       {cur ? (
         <Modal onClose={() => setOpen(null)} className="wide" color={KIND_COLOR[cur.o.kind]} label={cur.o.title}>
-          <ModalHead title={cur.o.title} sub={`${fmtAt(cur.it.event?.at)}, ${headline({ event_id: cur.it.event_id, event: cur.it.event })}`} onClose={() => setOpen(null)} />
+          <ModalHead title={cur.o.title} tags={[fmtAt(cur.it.event?.at)]} sub={headline({ event_id: cur.it.event_id, event: cur.it.event })} onClose={() => setOpen(null)} />
           <div className="settings-content">
             <div className="settings-panel">
               {cur.o.format === 'diff' ? <Diff text={cur.o.content} /> : null}

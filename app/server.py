@@ -485,8 +485,26 @@ def api_learning(mode=None) -> dict:
         pl = e.get("payload") or {}
         events[e["id"]] = {"at": e.get("at"), "source": e.get("source"), "key_id": pl.get("key_id"),
                            "hour_cost_krw": pl.get("hour_cost_krw"), "project": pl.get("project")}
-    return {"available": True, "mode": m, "summary": summary, "events": events,
-            "principles": json.loads(pj.read_text(encoding="utf-8")) if pj.exists() else None,
+    # 저장된 원칙 글은 학습 때 모델이 쓴 문장일 수 있어 화면 문장은 구조 칸으로 다시 만든다(지금 템플릿과 같은 형식)
+    principles = json.loads(pj.read_text(encoding="utf-8")) if pj.exists() else None
+    dom = ROOT / "domain" / (os.getenv("DOMAIN") or "apikey_guard")
+    try:
+        from agent_core.domain_loader import load_domain
+        ad = load_domain(dom.name)
+        prof = yaml.safe_load((dom / "profiles" / "A.yaml").read_text(encoding="utf-8")) or {}
+        for p in (principles or {}).get("principles", []):
+            if hasattr(ad, "describe_principle"):
+                p["text"] = ad.describe_principle(p, "", prof)
+        exp = yaml.safe_load((dom / "scenarios" / "learning" / "expected.yaml").read_text(encoding="utf-8")) or {}
+        why = {k: v.get("why") for k, v in (exp.get("events") or {}).items() if isinstance(v, dict)}
+        for r in summary.get("rows", []):
+            if why.get(r["event_id"]):
+                r["why"] = why[r["event_id"]]
+        user = (prof.get("user") or {}).get("name") or "사용자"
+    except Exception:  # noqa: BLE001  도메인 파일을 못 읽으면 저장된 글을 그대로 쓴다
+        user = "사용자"
+    return {"available": True, "mode": m, "summary": summary, "events": events, "user": user,
+            "principles": principles,
             "usage": {t: v.get("usage") for t, v in meta.items()}}
 
 
@@ -541,8 +559,8 @@ def won(n: int) -> str:
 
 
 RISK_LABEL = {
-    "normal": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 받는다",
-    "cautious": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 묻는다",
+    "normal": "위험 성향 보통: 비공개 저장소 노출과 키 생존 시험 패턴은 아침 요약으로 알려요.",
+    "cautious": "위험 성향 조심: 비공개 저장소 노출과 키 생존 시험 패턴도 바로 교체를 여쭤봐요.",
 }
 
 
@@ -556,7 +574,7 @@ def edited_profile(pid: str, body: dict) -> tuple[dict, dict]:
     if body.get("budget_hour_krw"):
         krw = max(100, int(body["budget_hour_krw"]))
         b["immediate_ratio"] = krw / mx
-        line = f"1시간에 {won(krw)}이 넘게 나가면 새벽이라도 깨운다"
+        line = f"1시간에 {won(krw)}이 넘게 나가면 새벽이라도 깨워요."
         b["principle"] = line
         changed["budget_principle"] = line
     if body.get("risk") in RISK_LABEL and body["risk"] != data.get("risk"):

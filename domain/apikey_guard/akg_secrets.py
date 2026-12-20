@@ -427,15 +427,15 @@ KIND_WEIGHT = {"admin_key": 4, "service_account": 3, "cloud_access_key": 3, "oau
 KIND_STEPS = {
     "admin_key": {"response": "폐기 뒤 조직 감사", "steps": [
         "관리자 키 목록에서 이 키를 바로 삭제한다(관리자 키는 다른 키를 만들고 지울 수 있어 이중 키 기간을 두지 않는다).",
-        "관리자 키가 만든 API 키, 초대한 사용자, 바꾼 조직 설정과 결제 설정을 감사 기록에서 찾아 되돌린다.",
-        "새 관리자 키가 꼭 필요할 때만 발급하고, 보관은 비밀 관리 도구에만 둔다.",
+        "관리자 키가 만든 API 키와 초대한 사용자 그리고 바꾼 조직 설정과 결제 설정을 감사 기록에서 찾아 되돌린다.",
+        "새 관리자 키가 꼭 필요할 때만 발급하고 보관은 비밀 관리 도구에만 둔다.",
     ], "docs": ["https://platform.openai.com/docs/api-reference/admin-api-keys",
                 "https://docs.claude.com/en/api/administration-api"]},
     "service_account": {"response": "키 삭제와 새 키 발급", "steps": [
         "새 서비스 계정 키를 만들고 사용처에 넣은 뒤 동작을 확인한다(gcloud iam service-accounts keys create).",
         "옛 키를 사용 중지(disable)한 뒤 삭제한다(gcloud iam service-accounts keys delete KEY_ID). 키 ID는 private_key_id 끝 4자리로 찾는다.",
         "옛 키로 이미 발급된 단기 토큰은 키 삭제로 끊기지 않는다. 남용 흔적이 있으면 서비스 계정을 사용 중지하고 토큰 생성자 역할을 거둔다.",
-        "서비스 계정 역할을 꼭 필요한 범위로 줄이고, 가능하면 키 없는 인증(워크로드 아이덴티티 제휴)으로 옮긴다.",
+        "서비스 계정 역할을 꼭 필요한 범위로 줄이고 가능하면 키 없는 인증(워크로드 아이덴티티 제휴)으로 옮긴다.",
     ], "docs": ["https://cloud.google.com/iam/docs/keys-create-delete",
                 "https://cloud.google.com/iam/docs/keys-disable-enable",
                 "https://cloud.google.com/docs/security/compromised-credentials"]},
@@ -447,14 +447,14 @@ KIND_STEPS = {
                 "https://developers.google.com/identity/protocols/oauth2"]},
     "cloud_access_key": {"response": "액세스 키 비활성화와 교체", "steps": [
         "IAM 사용자의 이 액세스 키를 Inactive 로 바꾼다(aws iam update-access-key --status Inactive).",
-        "새 액세스 키를 만들어 사용처에 넣고, 옛 키 마지막 사용 시각이 멈췄는지 확인한 뒤 옛 키를 삭제한다.",
-        "CloudTrail 에서 이 액세스 키 ID로 들어온 호출(새 IAM 사용자, 새 키, 인스턴스 생성)을 찾고 만든 자원을 지운다.",
+        "새 액세스 키를 만들어 사용처에 넣고 옛 키 마지막 사용 시각이 멈췄는지 확인한 뒤 옛 키를 삭제한다.",
+        "CloudTrail 에서 이 액세스 키 ID로 들어온 호출(새 IAM 사용자와 새 키 그리고 인스턴스 생성)을 찾고 만든 자원을 지운다.",
         "이 키로 만든 임시 자격 증명이 있을 수 있으니 같은 사용자 정책에 aws:TokenIssueTime 거부 조건을 건다.",
     ], "docs": ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html",
                 "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_disable-perms.html"]},
     "sts_session": {"response": "세션 무효화", "steps": [
         "임시 자격 증명은 지울 수 없다. 역할의 Revoke sessions 로 지금까지 발급된 세션을 모두 막는다(AWSRevokeOlderSessions 정책).",
-        "세션을 받아 간 장기 자격 증명(액세스 키, 사용자)도 노출됐는지 확인하고, 그렇다면 그 키를 비활성화한다.",
+        "세션을 받아 간 장기 자격 증명(액세스 키와 사용자)도 노출됐는지 확인하고 그렇다면 그 키를 비활성화한다.",
         "만료 시각(Expiration)이 이미 지났으면 무효화 대신 기록만 남긴다.",
     ], "docs": ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html",
                 "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html"]},
@@ -464,7 +464,7 @@ KIND_STEPS = {
     ], "docs": ["https://platform.openai.com/docs/api-reference/project-api-keys"]},
     "api_key": {"response": "폐기와 교체", "steps": [], "docs": []},
     "restricted_public_key": {"response": "범위 축소", "steps": [
-        "HTTP 리퍼러나 앱 제한과 API 제한이 모두 걸려 있는지 확인하고, 빠진 제한을 건다.",
+        "HTTP 리퍼러나 앱 제한과 API 제한이 모두 걸려 있는지 확인하고 빠진 제한을 건다.",
         "제한 밖 호출이 보이면 키를 교체한다.",
     ], "docs": ["https://cloud.google.com/docs/authentication/api-keys-best-practices"]},
 }

@@ -1,8 +1,9 @@
-# gpt-4o 종료(2027-01-14) 대응, gpt-6-luna로 교체
+# gpt-4o 종료(2027-01-14)에 맞춰 gpt-6-luna로 교체
 
-- 공지일: 2026-10-14, 출처 https://developers.openai.com/api/docs/deprecations
-- 저장소: hackathon-app, 다음 시연 2027-01-20
-- 에이전트 요약: 해커톤 앱에서 사용 중인 gpt-4o 모델이 2027-01-14에 종료됩니다. 2027-01-20 시연 전 모델을 교체해야 합니다. 즉시 대체 모델(gpt-6-luna)로 전환해 주세요.
+- 공지일: 2026-10-14
+- 출처: https://developers.openai.com/api/docs/deprecations
+- 저장소: hackathon-app
+- 다음 시연: 2027-01-20
 
 ## 바꾸는 호출 위치
 

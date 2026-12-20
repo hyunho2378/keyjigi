@@ -6,6 +6,7 @@ import Canvas from '../canvas/Canvas.jsx';
 import { COL_GAP, MEMO_W, estimate } from '../canvas/layout.js';
 import { Modal, ModalHead } from '../components/Detail.jsx';
 import { actorName, learnedFrom, liveTitle, versionTitle, when } from '../livePhrases.js';
+import { end, tidy } from '../phrases.js';
 import { useLive } from '../live.jsx';
 
 // 원칙: 왼쪽 줄에 지금 원칙, 오른쪽 줄에 버전 이력(최신이 위). 버전이 고친 원칙과 선으로 잇는다
@@ -18,7 +19,7 @@ function VersionModal({ v, current, rules, evTitle, onClose, onRollback }) {
   const ev = learnedFrom(v);
   return (
     <Modal onClose={onClose} color={v.version === current ? 'blue' : null} label={versionTitle(v)}>
-      <ModalHead title={versionTitle(v)} sub={`${v.version}번째 버전, ${when(v.at)}, ${actorName(v.actor)}`} onClose={onClose} />
+      <ModalHead title={versionTitle(v)} tags={[`${v.version}번째 버전`, when(v.at), actorName(v.actor)]} onClose={onClose} />
       <div className="settings-content">
         <div className="settings-panel">
           <section className="settings-section">
@@ -68,17 +69,17 @@ export default function Principles() {
   const rules = profile?.profile?.rules || [];
   const versions = useMemo(() => [...(profile?.versions || [])].sort((a, b) => b.version - a.version), [profile]);
   const current = profile?.version;
-  const evTitle = useCallback((id) => { const e = (events || []).find((x) => x.event_id === id); return e ? `${liveTitle(e)}, ${when(e.at)}` : id; }, [events]);
+  const evTitle = useCallback((id) => { const e = (events || []).find((x) => x.event_id === id); return e ? `${when(e.at)} ${liveTitle(e)}` : id; }, [events]);
 
   const nodes = useMemo(() => {
     if (online === false) return [{ id: 'offline', type: 'keyword', big: true, title: '감시 서버 꺼짐', color: 'red' }];
     if (!profile) return [];
     const ns = [{ id: 'h:rules', type: 'keyword', big: true, col: 0, title: '지금 원칙', color: null }];
-    rules.forEach((r) => ns.push({ id: `r:${r.id}`, type: 'memo', col: 0, title: r.label, say: r.reason, tag: r.source_event ? `배운 사건: ${evTitle(r.source_event)}` : '', color: null }));
+    rules.forEach((r) => ns.push({ id: `r:${r.id}`, type: 'memo', col: 0, title: end(tidy(r.label)), say: r.reason ? end(tidy(r.reason)) : '', tag: r.source_event ? `배운 사건: ${evTitle(r.source_event)}` : '', color: null }));
     ns.push({ id: 'h:versions', type: 'keyword', big: true, col: 1, title: '바뀐 이력', color: null });
     versions.forEach((v) => {
       const ev = learnedFrom(v);
-      ns.push({ id: `v:${v.version}`, type: 'memo', col: 1, v, meta: `${v.version}번째 버전, ${when(v.at)}, ${actorName(v.actor)}`, title: versionTitle(v), fact: v.reason, say: ev ? `배운 사건: ${evTitle(ev)}` : '', color: v.version === current ? 'blue' : null });
+      ns.push({ id: `v:${v.version}`, type: 'memo', col: 1, v, meta: [`${v.version}번째 버전`, when(v.at), actorName(v.actor)], title: versionTitle(v), fact: v.reason ? end(tidy(v.reason)) : '', say: ev ? `배운 사건: ${evTitle(ev)}` : '', color: v.version === current ? 'blue' : null });
     });
     return ns;
   }, [rules, versions, current, online, evTitle]);
@@ -120,7 +121,7 @@ export default function Principles() {
   const rollback = useCallback(async (v, reason) => {
     try {
       const r = await liveApi.rollback(v, reason);
-      toast(`${v}번째 버전으로 되돌렸어요`);
+      toast(`${v}번째 버전으로 되돌렸어요.`);
       setOpen(`v:${r.version}`);
       refresh('profile');
       setTimeout(() => setOpen(null), 0);

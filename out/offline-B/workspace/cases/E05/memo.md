@@ -3,7 +3,7 @@
 - 시각: 2026-12-14T13:00:00+09:00
 - 사안: model:gpt-4o:hackathon-app
 - 판정: act (model_retiring), 규칙 R11
-- 설명: 종료 2027-01-14가 시연 2027-02-01보다 앞
+- 설명: 종료일은 2027-01-14로 시연일 2027-02-01보다 앞서요.
 - 원칙 메모리: /memory/AGENTS.md (30줄 읽음)
 
 ## 확정 근거
@@ -19,7 +19,7 @@
 
 ## 결과물(drafter)
 
-- gpt-4o 종료(2027-01-14) 대응, gpt-6-luna로 교체 (deliverables/E05_pr_hackathon-app.md)
+- gpt-4o 종료(2027-01-14)에 맞춰 gpt-6-luna로 교체 (deliverables/E05_pr_hackathon-app.md)
 
 ## 다음 행동
 
